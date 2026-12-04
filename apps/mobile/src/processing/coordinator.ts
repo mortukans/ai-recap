@@ -22,6 +22,7 @@ import {
   resolveLLMRoute,
 } from '../ai';
 import { attachmentsRepo, chunksRepo, contextsRepo, recapsRepo, segmentsRepo, usageRepo } from '../db';
+import { preferredRecapLanguage } from '../i18n/recapLang';
 import { ensureShortChunks } from '../features/recap/normalizeChunks';
 import {
   endProcessingActivity,
@@ -499,6 +500,7 @@ export class ProcessingCoordinator {
     const route = await resolveLLMRoute(override ?? (await getSummaryModel()) ?? DEFAULT_SUMMARY_MODEL);
     if (!route) throw new AiRecapError({ code: 'llm/missing-key', message: 'No LLM available (no key, not Unlimited).' });
     const extraContext = await attachmentsRepo.collectExtraContext(recap.id).catch(() => undefined);
+    const recapLanguage = await preferredRecapLanguage().catch(() => undefined);
     const generated = await withRetry(
       () =>
         generateRecap({
@@ -508,6 +510,7 @@ export class ProcessingCoordinator {
             detectedLanguages: recap.detectedLanguages,
             durationSeconds: recap.durationSeconds,
             recordedAt: recap.startedAt,
+            recapLanguage,
           },
           context,
           transcript: segments,

@@ -18,7 +18,7 @@ import type { LLMProvider } from '../types';
 
 export interface GenerateRecapInput {
   recapId: string;
-  meta: { title?: string; detectedLanguages: string[]; durationSeconds: number; speakers?: string[]; recordedAt?: number };
+  meta: { title?: string; detectedLanguages: string[]; durationSeconds: number; speakers?: string[]; recordedAt?: number; recapLanguage?: string };
   context: Context | null;
   transcript: TranscriptSegment[] | string;
   provider: LLMProvider;

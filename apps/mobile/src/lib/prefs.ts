@@ -215,12 +215,13 @@ export async function setProcessingPaused(paused: boolean): Promise<void> {
 }
 
 const APP_LANGUAGE_KEY = 'airecap.pref.appLanguage';
-export type AppLanguage = 'auto' | 'lv' | 'en';
+/** 'auto' follows the device; otherwise a supported language code (validated in resolveLanguage). */
+export type AppLanguage = 'auto' | (string & {});
 
 export async function getAppLanguage(): Promise<AppLanguage> {
   try {
     const v = await AsyncStorage.getItem(APP_LANGUAGE_KEY);
-    return v === 'lv' || v === 'en' ? v : 'auto';
+    return v && v.length > 0 ? v : 'auto';
   } catch {
     return 'auto';
   }
