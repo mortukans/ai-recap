@@ -12,7 +12,7 @@ export function useCapabilities(): Capabilities {
 
 /**
  * Live raw entitlements (which products the user actually owns). Prefer `useCapabilities` for gating;
- * use this only when you must tell Unlimited and BYOK apart — both lift the daily cap, so the derived
+ * use this only when you must tell Unlimited and BYOK apart — both lift the weekly cap, so the derived
  * capability set no longer distinguishes them.
  */
 export function useEntitlements(): Entitlements {

@@ -57,7 +57,7 @@
     "privacy": "Quyền riêng tư",
     "about": "Giới thiệu",
     "maxRecording": "Thời lượng ghi tối đa",
-    "recapsPerDay": "Bản tóm tắt / ngày",
+    "recapsPerDay": "Bản tóm tắt / tuần",
     "byokSection": "OpenRouter (khóa của riêng bạn)",
     "byokSaved": "Một khóa đã được lưu trên thiết bị này (trong Keychain).",
     "byokPaste": "Dán khóa OpenRouter API của bạn (sk-or-…). Khóa được giữ trên thiết bị và chỉ gửi đến OpenRouter.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Xuất bản ghi lời nói"
   },
   "free": {
-    "recapsToday": "{{used}} trên {{max}} bản tóm tắt hôm nay",
-    "limitTitle": "Đã đạt giới hạn hằng ngày",
-    "limitMsg": "Hôm nay bạn đã dùng hết {{max}} bản tóm tắt miễn phí.",
+    "recapsToday": "{{used}} trên {{max}} bản tóm tắt tuần này",
+    "limitTitle": "Đã đạt giới hạn hằng tuần",
+    "limitMsg": "Tuần này bạn đã dùng hết {{max}} bản tóm tắt miễn phí.",
     "limitIn": "Giới hạn miễn phí trong {{time}}",
     "stopped": "Đã đạt giới hạn gói miễn phí — bản ghi đã được lưu.",
     "upgrade": "Xem các gói"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Nâng cấp",
-    "lead": "Gói miễn phí bao gồm ghi âm 15 phút và 5 bản tóm tắt mỗi ngày. Mở khóa thêm với một trong các lựa chọn này — thanh toán qua App Store.",
+    "lead": "Gói miễn phí bao gồm ghi âm 15 phút và 5 bản tóm tắt mỗi tuần. Mở khóa thêm với một trong các lựa chọn này — thanh toán qua App Store.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Dùng khóa của riêng bạn — trọn đời",
     "perMonth": "{{price}} / tháng",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Bao gồm chuyển lời nói và tóm tắt — không cần khóa API",
       "sixty": "Ghi âm tối đa 90 phút",
-      "noCap": "Không giới hạn hằng ngày",
+      "noCap": "Không giới hạn hằng tuần",
       "export": "Xuất bản tóm tắt và bản ghi lời nói",
       "byok": "Dùng khóa OpenRouter của riêng bạn (trả phí trực tiếp cho nhà cung cấp)",
       "templates": "Mẫu tóm tắt nâng cao"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "Chào mừng đến với AI Recap",
-    "lead": "Ghi một cuộc họp một lần — nhận bản ghi lời nói và bản tóm tắt có cấu trúc mà bạn có thể tìm kiếm, chia sẻ và đặt câu hỏi. Tiếng Latvia và tiếng Anh, lẫn lộn cũng được.",
+    "lead": "Ghi một cuộc họp hoặc một ghi chú thoại đơn giản, bạn sẽ nhận được bản ghi lời nói và bản tóm tắt có cấu trúc: tóm lược, quyết định, mục việc cần làm và những ngày được nhắc đến. Nó hiểu ngôn ngữ của bạn, ngay cả khi mọi người chuyển ngôn ngữ giữa câu.",
     "step1": "Ghi trên iPhone hoặc Apple Watch của bạn — âm thanh được giữ trên thiết bị của bạn.",
-    "step2": "Chuyển lời nói tiếng Latvia và tiếng Anh, có nhận diện người nói.",
-    "step3": "Một bản tóm tắt: tóm lược, quyết định, mục việc cần làm, ngày tháng — tạo lại với bất kỳ ngữ cảnh nào.",
-    "step4": "Bộ đếm thời gian trực tiếp trong Dynamic Island; đồng hồ có thể bắt đầu ghi bất cứ lúc nào.",
+    "step2": "Chuyển lời nói có nhận diện người nói, bằng ngôn ngữ của bạn — ngay cả khi lẫn lộn.",
+    "step3": "Một bản tóm tắt: tóm lược, quyết định và mục việc cần làm — tạo lại với bất kỳ ngữ cảnh nào.",
+    "step4": "Những ngày được nhắc đến sẽ vào một lịch mà bạn có thể thêm chỉ bằng một lần chạm.",
+    "step5": "Bộ đếm thời gian trực tiếp trong Dynamic Island; đồng hồ có thể tự ghi âm.",
     "chooseTitle": "Bạn muốn AI chạy như thế nào?",
-    "byokTitle": "Dùng khóa OpenRouter của riêng bạn",
-    "byokText": "Tốt nhất cho tiếng Latvia. Dán khóa từ openrouter.ai — khóa được giữ trên thiết bị này và bạn trả phí trực tiếp cho nhà cung cấp.",
-    "saveKey": "Lưu khóa và bắt đầu",
-    "seePlans": "Xem các gói (Unlimited — không cần khóa)",
+    "seePlans": "Xem các gói",
     "continueFree": "Tạm thời tiếp tục miễn phí",
-    "freeNote": "Miễn phí: ghi âm 15 phút, 5 bản tóm tắt mỗi ngày, chuyển lời nói trên thiết bị (tiếng Anh hoạt động tốt nhất). Bạn có thể thêm khóa hoặc nâng cấp sau trong Cài đặt."
+    "freeNote": "Miễn phí: ghi âm 15 phút, 5 bản tóm tắt mỗi tuần, chuyển lời nói trên thiết bị. Bạn có thể nâng cấp bất cứ lúc nào trong Cài đặt."
   },
   "recap": {
     "titlePlaceholder": "Tiêu đề bản tóm tắt",
@@ -274,7 +272,7 @@
     "plan": "Gói",
     "planFree": "Miễn phí",
     "maxDuration": "độ dài ghi âm tối đa",
-    "perDay": "bản tóm tắt mỗi ngày",
+    "perDay": "bản tóm tắt mỗi tuần",
     "noLimit": "Không giới hạn",
     "aiModels": "Mô hình AI · OpenRouter",
     "ownKey": "Khóa của riêng bạn",

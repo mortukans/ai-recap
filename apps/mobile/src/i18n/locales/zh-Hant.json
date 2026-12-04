@@ -64,7 +64,7 @@
     "privacy": "隱私",
     "about": "關於",
     "maxRecording": "最長錄音",
-    "recapsPerDay": "每日紀要數",
+    "recapsPerDay": "每週紀要數",
     "byokSection": "OpenRouter（你自己的金鑰）",
     "byokSaved": "金鑰已儲存在此裝置（Keychain）。",
     "byokPaste": "貼上你的 OpenRouter API 金鑰（sk-or-…）。它僅儲存在裝置上，且只會傳送給 OpenRouter。",
@@ -119,9 +119,9 @@
     "exportTranscript": "匯出逐字稿"
   },
   "free": {
-    "recapsToday": "今天 {{used}}/{{max}} 則紀要",
-    "limitTitle": "已達每日上限",
-    "limitMsg": "你今天已用完全部 {{max}} 則免費紀要。",
+    "recapsToday": "本週 {{used}}/{{max}} 則紀要",
+    "limitTitle": "已達每週上限",
+    "limitMsg": "你本週已用完全部 {{max}} 則免費紀要。",
     "limitIn": "{{time}} 後恢復免費額度",
     "stopped": "已達免費方案上限——錄音已儲存。",
     "upgrade": "查看方案"
@@ -133,7 +133,7 @@
   },
   "paywall": {
     "title": "升級",
-    "lead": "免費版包含 15 分鐘錄音和每天 5 則紀要。透過以下任一方式解鎖更多功能——付款透過 App Store 進行。",
+    "lead": "免費版包含 15 分鐘錄音和每週 5 則紀要。透過以下任一方式解鎖更多功能——付款透過 App Store 進行。",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "使用自己的金鑰——永久",
     "perMonth": "{{price}} / 月",
@@ -152,7 +152,7 @@
     "f": {
       "hosted": "包含轉錄和紀要——無需 API 金鑰",
       "sixty": "錄音最長 90 分鐘",
-      "noCap": "無每日上限",
+      "noCap": "無每週上限",
       "export": "匯出紀要和逐字稿",
       "byok": "使用你自己的 OpenRouter 金鑰（直接向服務商付費）",
       "templates": "進階紀要範本"
@@ -160,18 +160,16 @@
   },
   "onboarding": {
     "title": "歡迎使用 AI Recap",
-    "lead": "錄製一次會議——獲得可搜尋、分享和提問的逐字稿與結構化紀要。支援拉脫維亞語和英語，混用也沒問題。",
+    "lead": "錄製一場會議或一段簡單的語音備忘，你會獲得逐字稿和結構化紀要：摘要、決策、待辦事項，以及其中提到的日期。它能聽懂你的語言，即使有人在句子中途切換語言。",
     "step1": "用 iPhone 或 Apple Watch 錄製——音訊保留在你的裝置上。",
-    "step2": "拉脫維亞語和英語轉錄，並區分發言人。",
-    "step3": "紀要：摘要、決策、待辦事項、日期——可用任意情境重新生成。",
-    "step4": "Dynamic Island 中的即時計時器；手錶可隨時開始錄音。",
+    "step2": "以你的語言轉錄並區分發言人——即使語言混用。",
+    "step3": "一份紀要：摘要、決策和待辦事項——可用任意情境重新生成。",
+    "step4": "其中提到的日期會進入行事曆，你可一鍵加入。",
+    "step5": "Dynamic Island 中的即時計時器；手錶可獨立錄音。",
     "chooseTitle": "你希望 AI 如何運作？",
-    "byokTitle": "使用你自己的 OpenRouter 金鑰",
-    "byokText": "最適合拉脫維亞語。貼上來自 openrouter.ai 的金鑰——它保留在此裝置上，你直接向服務商付費。",
-    "saveKey": "儲存金鑰並開始",
-    "seePlans": "查看方案（Unlimited——無需金鑰）",
+    "seePlans": "查看方案",
     "continueFree": "暫時繼續使用免費版",
-    "freeNote": "免費版：15 分鐘錄音、每天 5 則紀要、裝置端轉錄（英語效果最佳）。你之後可在設定中新增金鑰或升級。"
+    "freeNote": "免費版：15 分鐘錄音、每週 5 則紀要、裝置端轉錄。你可隨時在設定中升級。"
   },
   "recap": {
     "titlePlaceholder": "紀要標題",
@@ -281,7 +279,7 @@
     "plan": "方案",
     "planFree": "免費",
     "maxDuration": "最長錄音時間",
-    "perDay": "每日紀要數",
+    "perDay": "每週紀要數",
     "noLimit": "無限制",
     "aiModels": "AI 模型 · OpenRouter",
     "ownKey": "你自己的金鑰",

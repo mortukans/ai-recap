@@ -18,7 +18,7 @@ Our backend runs on Supabase (EU, Ireland). It stores **no audio, transcripts or
 - an **anonymous account identifier** created on first launch (no email, name or phone number);
 - your **plan / entitlement status** (Free, Unlimited, Bring-your-own-key), received from our purchase provider;
 - **usage counters**: recording seconds processed, AI tokens used, a per-day count of recaps — needed to enforce plan limits and fair use;
-- a **daily quota counter** for the Free plan.
+- a **quota counter** for the Free plan (used to enforce the weekly recap limit).
 
 We keep these for as long as your anonymous account exists. Uninstalling the app abandons the anonymous account; contact us to have it deleted.
 

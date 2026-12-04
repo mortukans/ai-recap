@@ -56,7 +56,7 @@ export async function pageRecaps({ offset = 0, limit = 50, query }: RecapPagePar
   return rows.map(toDomain);
 }
 
-/** Count recaps started at or after `since` (for Free daily-quota enforcement). */
+/** Count recaps started at or after `since` (for Free weekly-quota enforcement). */
 export async function countStartedSince(since: number): Promise<number> {
   const rows = await getDatabase()
     .select({ n: count() })

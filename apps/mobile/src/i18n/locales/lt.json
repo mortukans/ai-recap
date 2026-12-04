@@ -57,7 +57,7 @@
     "privacy": "Privatumas",
     "about": "Apie programą",
     "maxRecording": "Ilgiausias įrašas",
-    "recapsPerDay": "Santraukų per dieną",
+    "recapsPerDay": "Santraukų per savaitę",
     "byokSection": "OpenRouter (savas raktas)",
     "byokSaved": "Raktas išsaugotas šiame įrenginyje (Keychain).",
     "byokPaste": "Įklijuok savo OpenRouter API raktą (sk-or-…). Jis lieka įrenginyje ir siunčiamas tik OpenRouter.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Eksportuoti transkripciją"
   },
   "free": {
-    "recapsToday": "{{used}} iš {{max}} santraukų šiandien",
-    "limitTitle": "Pasiektas dienos limitas",
-    "limitMsg": "Šiandien panaudojai visas {{max}} nemokamas santraukas.",
+    "recapsToday": "{{used}} iš {{max}} santraukų šią savaitę",
+    "limitTitle": "Pasiektas savaitės limitas",
+    "limitMsg": "Šią savaitę panaudojai visas {{max}} nemokamas santraukas.",
     "limitIn": "Nemokamas limitas po {{time}}",
     "stopped": "Pasiektas nemokamo plano limitas — įrašas išsaugotas.",
     "upgrade": "Žiūrėti planus"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Atnaujinti",
-    "lead": "Nemokama versija apima 15 minučių įrašus ir 5 santraukas per dieną. Atrakink daugiau su vienu iš šių — mokėjimai vykdomi per App Store.",
+    "lead": "Nemokama versija apima 15 minučių įrašus ir 5 santraukas per savaitę. Atrakink daugiau su vienu iš šių — mokėjimai vykdomi per App Store.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Savas raktas — visam laikui",
     "perMonth": "{{price}} / mėn.",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Transkripcija ir santraukos įtrauktos — API raktas nereikalingas",
       "sixty": "Įrašai iki 90 minučių",
-      "noCap": "Jokio dienos limito",
+      "noCap": "Jokio savaitės limito",
       "export": "Santraukų ir transkripcijų eksportas",
       "byok": "Naudok savo OpenRouter raktą (moki tiesiogiai tiekėjui)",
       "templates": "Išplėstiniai santraukų šablonai"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "Sveiki atvykę į AI Recap",
-    "lead": "Įrašyk susitikimą vieną kartą — gauk transkripciją ir struktūruotą santrauką, kurioje gali ieškoti, dalytis ja ir užduoti klausimus. Latvių ir anglų kalbomis, galima ir maišyti.",
+    "lead": "Įrašyk susitikimą arba paprastą balso pastabą ir gausi transkripciją bei struktūruotą santrauką: santrauką, sprendimus, užduotis ir paminėtas datas. Jis supranta tavo kalbą, net kai žmonės ją keičia sakinio viduryje.",
     "step1": "Įrašyk savo iPhone ar Apple Watch — garsas lieka tavo įrenginyje.",
-    "step2": "Transkripcija latvių ir anglų kalbomis, su kalbėtojais.",
-    "step3": "Santrauka: santrauka, sprendimai, užduotys, datos — generuok iš naujo su bet kuriuo kontekstu.",
-    "step4": "Realaus laiko laikmatis Dynamic Island; laikrodis gali pradėti įrašymą bet kada.",
+    "step2": "Transkribuojama su kalbėtojais, tavo kalba — net kai ji maišoma.",
+    "step3": "Santrauka: santrauka, sprendimai ir užduotys — generuok iš naujo su bet kuriuo kontekstu.",
+    "step4": "Paminėtos datos atsiduria kalendoriuje, į kurį gali jas pridėti vienu bakstelėjimu.",
+    "step5": "Realaus laiko laikmatis Dynamic Island; laikrodis gali įrašyti pats.",
     "chooseTitle": "Kaip nori, kad veiktų AI?",
-    "byokTitle": "Naudok savo OpenRouter raktą",
-    "byokText": "Geriausia latvių kalbai. Įklijuok raktą iš openrouter.ai — jis lieka šiame įrenginyje ir moki tiesiogiai tiekėjui.",
-    "saveKey": "Išsaugoti raktą ir pradėti",
-    "seePlans": "Žiūrėti planus (Unlimited — rakto nereikia)",
+    "seePlans": "Žiūrėti planus",
     "continueFree": "Kol kas tęsti nemokamai",
-    "freeNote": "Nemokamai: 15 minučių įrašai, 5 santraukos per dieną, transkripcija įrenginyje (geriausiai veikia angliškai). Raktą ar atnaujinimą gali pridėti vėliau nustatymuose."
+    "freeNote": "Nemokamai: 15 minučių įrašai, 5 santraukos per savaitę, transkripcija įrenginyje. Atnaujinti gali bet kada nustatymuose."
   },
   "recap": {
     "titlePlaceholder": "Santraukos pavadinimas",
@@ -283,7 +281,7 @@
     "plan": "Planas",
     "planFree": "Free",
     "maxDuration": "ilgiausia įrašo trukmė",
-    "perDay": "santraukų per dieną",
+    "perDay": "santraukų per savaitę",
     "noLimit": "Be limito",
     "aiModels": "AI modeliai · OpenRouter",
     "ownKey": "Savas raktas",

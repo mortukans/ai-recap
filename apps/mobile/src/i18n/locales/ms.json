@@ -57,7 +57,7 @@
     "privacy": "Privasi",
     "about": "Perihal",
     "maxRecording": "Rakaman maks.",
-    "recapsPerDay": "Ringkasan / hari",
+    "recapsPerDay": "Ringkasan / minggu",
     "byokSection": "OpenRouter (kunci anda sendiri)",
     "byokSaved": "Sebuah kunci disimpan pada peranti ini (dalam Keychain).",
     "byokPaste": "Tampal kunci OpenRouter API anda (sk-or-…). Ia kekal pada peranti dan hanya dihantar ke OpenRouter.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Eksport transkrip"
   },
   "free": {
-    "recapsToday": "{{used}} daripada {{max}} ringkasan hari ini",
-    "limitTitle": "Had harian dicapai",
-    "limitMsg": "Anda telah menggunakan kesemua {{max}} ringkasan percuma hari ini.",
+    "recapsToday": "{{used}} daripada {{max}} ringkasan minggu ini",
+    "limitTitle": "Had mingguan dicapai",
+    "limitMsg": "Anda telah menggunakan kesemua {{max}} ringkasan percuma minggu ini.",
     "limitIn": "Had percuma dalam {{time}}",
     "stopped": "Had pelan percuma dicapai — rakaman disimpan.",
     "upgrade": "Lihat pelan"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Naik taraf",
-    "lead": "Pelan percuma termasuk rakaman 15 minit dan 5 ringkasan sehari. Buka lebih banyak dengan salah satu daripada ini — pembayaran melalui App Store.",
+    "lead": "Pelan percuma termasuk rakaman 15 minit dan 5 ringkasan seminggu. Buka lebih banyak dengan salah satu daripada ini — pembayaran melalui App Store.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Guna kunci anda sendiri — seumur hidup",
     "perMonth": "{{price}} / bulan",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Transkripsi dan ringkasan disertakan — tiada kunci API diperlukan",
       "sixty": "Rakaman sehingga 90 minit",
-      "noCap": "Tiada had harian",
+      "noCap": "Tiada had mingguan",
       "export": "Eksport ringkasan dan transkrip",
       "byok": "Guna kunci OpenRouter anda sendiri (bayar terus kepada pembekal)",
       "templates": "Templat ringkasan lanjutan"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "Selamat datang ke AI Recap",
-    "lead": "Rakam mesyuarat sekali — dapatkan transkrip dan ringkasan berstruktur yang boleh anda cari, kongsi dan tanya soalan. Bahasa Latvia dan Inggeris, bercampur pun tidak mengapa.",
+    "lead": "Rakam mesyuarat atau nota suara ringkas dan anda akan mendapat transkrip serta ringkasan berstruktur: rumusan, keputusan, item tindakan dan tarikh yang disebut. Ia memahami bahasa anda, walaupun orang bertukar bahasa di tengah ayat.",
     "step1": "Rakam pada iPhone atau Apple Watch anda — audio kekal pada peranti anda.",
-    "step2": "Transkripsi dalam bahasa Latvia dan Inggeris, dengan penutur.",
-    "step3": "Satu ringkasan: rumusan, keputusan, item tindakan, tarikh — jana semula dengan apa-apa konteks.",
-    "step4": "Pemasa langsung dalam Dynamic Island; jam tangan boleh memulakan rakaman bila-bila masa.",
+    "step2": "Ditranskripsi dengan penutur, dalam bahasa anda — walaupun bercampur.",
+    "step3": "Satu ringkasan: rumusan, keputusan dan item tindakan — jana semula dengan apa-apa konteks.",
+    "step4": "Tarikh yang disebut muncul pada kalendar yang boleh anda tambah dengan satu ketikan.",
+    "step5": "Pemasa langsung dalam Dynamic Island; jam tangan boleh merakam dengan sendirinya.",
     "chooseTitle": "Bagaimanakah anda mahu AI berjalan?",
-    "byokTitle": "Guna kunci OpenRouter anda sendiri",
-    "byokText": "Terbaik untuk bahasa Latvia. Tampal kunci daripada openrouter.ai — ia kekal pada peranti ini dan anda membayar terus kepada pembekal.",
-    "saveKey": "Simpan kunci dan mula",
-    "seePlans": "Lihat pelan (Unlimited — tiada kunci diperlukan)",
+    "seePlans": "Lihat pelan",
     "continueFree": "Teruskan percuma buat masa ini",
-    "freeNote": "Percuma: rakaman 15 minit, 5 ringkasan sehari, transkripsi pada peranti (bahasa Inggeris berfungsi paling baik). Anda boleh menambah kunci atau naik taraf kemudian dalam Tetapan."
+    "freeNote": "Percuma: rakaman 15 minit, 5 ringkasan seminggu, transkripsi pada peranti. Anda boleh naik taraf bila-bila masa dalam Tetapan."
   },
   "recap": {
     "titlePlaceholder": "Tajuk ringkasan",
@@ -274,7 +272,7 @@
     "plan": "Pelan",
     "planFree": "Percuma",
     "maxDuration": "panjang rakaman maks.",
-    "perDay": "ringkasan sehari",
+    "perDay": "ringkasan seminggu",
     "noLimit": "Tiada had",
     "aiModels": "Model AI · OpenRouter",
     "ownKey": "Kunci anda sendiri",

@@ -57,7 +57,7 @@
     "privacy": "Personvern",
     "about": "Om appen",
     "maxRecording": "Maks opptakstid",
-    "recapsPerDay": "Referater / dag",
+    "recapsPerDay": "Referater / uke",
     "byokSection": "OpenRouter (egen nøkkel)",
     "byokSaved": "En nøkkel er lagret på denne enheten (i nøkkelringen).",
     "byokPaste": "Lim inn OpenRouter-API-nøkkelen din (sk-or-…). Den blir værende på enheten og sendes bare til OpenRouter.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Eksporter transkripsjon"
   },
   "free": {
-    "recapsToday": "{{used}} av {{max}} referater i dag",
-    "limitTitle": "Daglig grense nådd",
-    "limitMsg": "Du har brukt alle {{max}} gratis referater i dag.",
+    "recapsToday": "{{used}} av {{max}} referater denne uken",
+    "limitTitle": "Ukentlig grense nådd",
+    "limitMsg": "Du har brukt alle {{max}} gratis referater denne uken.",
     "limitIn": "Gratis grense om {{time}}",
     "stopped": "Grensen for gratisabonnementet er nådd — opptaket er lagret.",
     "upgrade": "Se abonnementer"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Oppgrader",
-    "lead": "Gratis inkluderer 15-minutters opptak og 5 referater per dag. Lås opp mer med én av disse — betalinger går gjennom App Store.",
+    "lead": "Gratis inkluderer 15-minutters opptak og 5 referater i uken. Lås opp mer med én av disse — betalinger går gjennom App Store.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Egen nøkkel — livstid",
     "perMonth": "{{price}} / måned",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Transkripsjon og referater inkludert — ingen API-nøkkel nødvendig",
       "sixty": "Opptak på inntil 90 minutter",
-      "noCap": "Ingen daglig grense",
+      "noCap": "Ingen ukentlig grense",
       "export": "Eksporter referater og transkripsjoner",
       "byok": "Bruk din egen OpenRouter-nøkkel (betal leverandøren direkte)",
       "templates": "Avanserte referatmaler"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "Velkommen til AI Recap",
-    "lead": "Ta opp et møte én gang — få en transkripsjon og et strukturert referat du kan søke i, dele og stille spørsmål om. Latvisk og engelsk, blandet går fint.",
+    "lead": "Ta opp et møte eller et enkelt talenotat, så får du en transkripsjon og et strukturert referat: sammendrag, beslutninger, oppgaver og datoene som nevnes. Det forstår språket ditt, selv når folk bytter midt i en setning.",
     "step1": "Ta opp på iPhone eller Apple Watch — lyden blir værende på enheten din.",
-    "step2": "Transkripsjon på latvisk og engelsk, med talere.",
-    "step3": "Et referat: sammendrag, beslutninger, oppgaver, datoer — generer på nytt med hvilken som helst kontekst.",
-    "step4": "Live-tidtaker i Dynamic Island; klokken kan starte et opptak når som helst.",
+    "step2": "Transkribert med talere, på språket ditt — selv når det er blandet.",
+    "step3": "Et referat: sammendrag, beslutninger og oppgaver — generer på nytt med hvilken som helst kontekst.",
+    "step4": "Datoer som nevnes, havner i en kalender du kan legge dem til i med ett trykk.",
+    "step5": "Live-tidtaker i Dynamic Island; klokken kan ta opp på egen hånd.",
     "chooseTitle": "Hvordan vil du at KI-en skal kjøre?",
-    "byokTitle": "Bruk din egen OpenRouter-nøkkel",
-    "byokText": "Best for latvisk. Lim inn en nøkkel fra openrouter.ai — den blir værende på denne enheten, og du betaler leverandøren direkte.",
-    "saveKey": "Lagre nøkkel og start",
-    "seePlans": "Se abonnementer (Unlimited — ingen nøkkel nødvendig)",
+    "seePlans": "Se abonnementer",
     "continueFree": "Fortsett gratis foreløpig",
-    "freeNote": "Gratis: 15-minutters opptak, 5 referater per dag, transkripsjon på enheten (fungerer best på engelsk). Du kan legge til en nøkkel eller oppgradere senere i Innstillinger."
+    "freeNote": "Gratis: 15-minutters opptak, 5 referater i uken, transkripsjon på enheten. Du kan oppgradere når som helst i Innstillinger."
   },
   "recap": {
     "titlePlaceholder": "Referattittel",
@@ -277,7 +275,7 @@
     "plan": "Abonnement",
     "planFree": "Free",
     "maxDuration": "maks opptakstid",
-    "perDay": "referater per dag",
+    "perDay": "referater per uke",
     "noLimit": "Ingen grense",
     "aiModels": "KI-modeller · OpenRouter",
     "ownKey": "Egen nøkkel",

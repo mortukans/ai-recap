@@ -372,16 +372,16 @@ meeting can be lost.
 - **Depends:** M5-1, M0-5
 - **Steps:** Edge Function `/revenuecat/webhook` updates `entitlements`; `GET /entitlements`
   authoritative for hosted features; TS `useCapabilities()` resolves owned entitlements →
-  `{maxRecordingMinutes, maxRecapsPerDay, hostedTranscription, hostedLLM, byokEnabled, export, ...}`.
+  `{maxRecordingMinutes, maxRecapsPerWeek, hostedTranscription, hostedLLM, byokEnabled, export, ...}`.
 - **Acceptance:** hosted recap generation is refused server-side without an active entitlement even if
   the client is tampered.
 - **Files:** `supabase/functions/revenuecat/*`, `apps/mobile/src/purchases/capabilities.ts`.
 
 ### M5-3 · Free-plan enforcement `[TS]/[Backend]`
-- **Goal:** 15-min cap + 5 recaps/day (Product Plan §21/§22).
+- **Goal:** 15-min cap + 5 recaps/week (Product Plan §21/§22).
 - **Depends:** M5-2, M1-8
 - **Steps:** recording timer warns 13:00, strong-warns 14:00, **auto-stops 15:00 but saves +
-  processes**; `/quota/consume` atomically enforces 5/day server-side; show "3 of 5 used today."
+  processes**; `/quota/consume` atomically enforces 5/week server-side; show "3 of 5 used this week."
 - **Acceptance:** the 16th minute is impossible on Free yet the recording is saved; the 6th recap is
   blocked with a clear paywall; audio is never deleted at a limit.
 - **Files:** `apps/mobile/src/features/recorder-ui/limits.ts`, `supabase/functions/quota/*`.

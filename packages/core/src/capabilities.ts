@@ -9,8 +9,8 @@
 export interface Capabilities {
   /** Hard per-recording cap in minutes. Free 15 · paid 90 (launch decision 2026-09-25). */
   maxRecordingMinutes: number;
-  /** Max recaps started per day; null = no daily cap. */
-  maxRecapsPerDay: number | null;
+  /** Max recaps started per week; null = no cap. */
+  maxRecapsPerWeek: number | null;
   hostedTranscription: boolean;
   hostedLLM: boolean;
   byokEnabled: boolean;
@@ -25,19 +25,19 @@ export interface Entitlements {
 }
 
 /**
- * LAUNCH SWITCH. `true` lifts every cap for TestFlight quality tuning (no daily cap, 90-minute
- * recordings on the Free plan too). `false` = store limits: Free 15 min / 5 per day, paid 90 min.
+ * LAUNCH SWITCH. `true` lifts every cap for TestFlight quality tuning (no weekly cap, 90-minute
+ * recordings on the Free plan too). `false` = store limits: Free 15 min / 5 per week, paid 90 min.
  * One place, one line — see docs/LAUNCH_CHECKLIST.md.
  */
 export const TESTING_MODE = false;
 
 const LIMITS = TESTING_MODE
-  ? { freeMinutes: 90, freePerDay: null as number | null, paidMinutes: 90 }
-  : { freeMinutes: 15, freePerDay: 5 as number | null, paidMinutes: 90 };
+  ? { freeMinutes: 90, freePerWeek: null as number | null, paidMinutes: 90 }
+  : { freeMinutes: 15, freePerWeek: 5 as number | null, paidMinutes: 90 };
 
 export const FREE_CAPABILITIES: Capabilities = {
   maxRecordingMinutes: LIMITS.freeMinutes,
-  maxRecapsPerDay: LIMITS.freePerDay,
+  maxRecapsPerWeek: LIMITS.freePerWeek,
   hostedTranscription: true,
   hostedLLM: true, // standard model, basic summary
   byokEnabled: false,
@@ -56,8 +56,8 @@ export function resolveCapabilities(entitlements: Entitlements): Capabilities {
       ...caps,
       maxRecordingMinutes: Math.max(caps.maxRecordingMinutes, PAID_RECORDING_MINUTES),
       // BYOK calls the user's own provider key directly (app→OpenRouter); we bear no inference cost,
-      // so there is no reason to cap daily recaps. No daily limit, same as Unlimited.
-      maxRecapsPerDay: null,
+      // so there is no reason to cap recaps. No weekly limit, same as Unlimited.
+      maxRecapsPerWeek: null,
       byokEnabled: true,
       export: true,
       advancedTemplates: true,
@@ -69,7 +69,7 @@ export function resolveCapabilities(entitlements: Entitlements): Capabilities {
     caps = {
       ...caps,
       maxRecordingMinutes: Math.max(caps.maxRecordingMinutes, PAID_RECORDING_MINUTES),
-      maxRecapsPerDay: null,
+      maxRecapsPerWeek: null,
       hostedTranscription: true,
       hostedLLM: true,
       export: true,

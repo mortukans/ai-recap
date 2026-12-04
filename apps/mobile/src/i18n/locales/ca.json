@@ -57,7 +57,7 @@
     "privacy": "Privadesa",
     "about": "Quant a",
     "maxRecording": "Gravació màxima",
-    "recapsPerDay": "Resums per dia",
+    "recapsPerDay": "Resums per setmana",
     "byokSection": "OpenRouter (la teva pròpia clau)",
     "byokSaved": "Hi ha una clau desada en aquest dispositiu (al Keychain).",
     "byokPaste": "Enganxa la teva clau d'API d'OpenRouter (sk-or-…). Es queda al dispositiu i només s'envia a OpenRouter.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Exporta la transcripció"
   },
   "free": {
-    "recapsToday": "{{used}} de {{max}} resums avui",
-    "limitTitle": "S'ha assolit el límit diari",
-    "limitMsg": "Has utilitzat tots els {{max}} resums gratuïts d'avui.",
+    "recapsToday": "{{used}} de {{max}} resums aquesta setmana",
+    "limitTitle": "Límit setmanal assolit",
+    "limitMsg": "Has utilitzat tots els {{max}} resums gratuïts d'aquesta setmana.",
     "limitIn": "Límit gratuït en {{time}}",
     "stopped": "S'ha assolit el límit del pla gratuït — gravació desada.",
     "upgrade": "Mostra els plans"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Millora",
-    "lead": "El pla gratuït inclou gravacions de 15 minuts i 5 resums al dia. Desbloqueja'n més amb una d'aquestes opcions: els pagaments es fan a través de l'App Store.",
+    "lead": "El pla gratuït inclou gravacions de 15 minuts i 5 resums per setmana. Desbloqueja'n més amb una d'aquestes opcions: els pagaments es fan a través de l'App Store.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Fes servir la teva clau — per sempre",
     "perMonth": "{{price}} / mes",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Transcripció i resums inclosos — no cal cap clau d'API",
       "sixty": "Gravacions de fins a 90 minuts",
-      "noCap": "Sense límit diari",
+      "noCap": "Sense límit setmanal",
       "export": "Exporta resums i transcripcions",
       "byok": "Fes servir la teva clau d'OpenRouter (paga directament el proveïdor)",
       "templates": "Plantilles de resum avançades"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "Et donem la benvinguda a AI Recap",
-    "lead": "Grava una reunió un cop — obtén una transcripció i un resum estructurat que pots cercar, compartir i consultar. En letó i anglès, barrejats no hi ha problema.",
+    "lead": "Grava una reunió o una simple nota de veu i obtindràs una transcripció i un resum estructurat: síntesi, decisions, tasques i les dates que s'hi esmenten. Entén el teu idioma, fins i tot quan la gent el canvia a mitja frase.",
     "step1": "Grava a l'iPhone o l'Apple Watch — l'àudio es queda al teu dispositiu.",
-    "step2": "Transcripció en letó i anglès, amb parlants.",
-    "step3": "Un resum: síntesi, decisions, tasques i dates — regenera'l amb qualsevol context.",
-    "step4": "Temporitzador en directe a la Dynamic Island; el rellotge pot iniciar una gravació en qualsevol moment.",
+    "step2": "Transcripció amb parlants, en el teu idioma — fins i tot quan està barrejat.",
+    "step3": "Un resum: síntesi, decisions i tasques — regenera'l amb qualsevol context.",
+    "step4": "Les dates que s'hi esmenten van a parar a un calendari que pots ampliar amb un sol toc.",
+    "step5": "Temporitzador en directe a la Dynamic Island; el rellotge pot gravar pel seu compte.",
     "chooseTitle": "Com vols que funcioni l'AI?",
-    "byokTitle": "Fes servir la teva clau d'OpenRouter",
-    "byokText": "El millor per al letó. Enganxa una clau d'openrouter.ai — es queda en aquest dispositiu i pagues directament el proveïdor.",
-    "saveKey": "Desa la clau i comença",
-    "seePlans": "Mostra els plans (Unlimited — sense clau)",
+    "seePlans": "Mostra els plans",
     "continueFree": "Continua gratis de moment",
-    "freeNote": "Gratis: gravacions de 15 minuts, 5 resums al dia, transcripció al dispositiu (funciona millor en anglès). Pots afegir una clau o millorar el pla més endavant a Configuració."
+    "freeNote": "Gratis: gravacions de 15 minuts, 5 resums per setmana, transcripció al dispositiu. Pots millorar el pla quan vulguis a Configuració."
   },
   "recap": {
     "titlePlaceholder": "Títol del resum",
@@ -277,7 +275,7 @@
     "plan": "Pla",
     "planFree": "Gratuït",
     "maxDuration": "durada màx. de gravació",
-    "perDay": "resums per dia",
+    "perDay": "resums per setmana",
     "noLimit": "Sense límit",
     "aiModels": "Models d'AI · OpenRouter",
     "ownKey": "La teva pròpia clau",

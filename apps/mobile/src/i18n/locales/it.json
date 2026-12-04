@@ -57,7 +57,7 @@
     "privacy": "Privacy",
     "about": "Informazioni",
     "maxRecording": "Registrazione max",
-    "recapsPerDay": "Resoconti al giorno",
+    "recapsPerDay": "Resoconti a settimana",
     "byokSection": "OpenRouter (la tua chiave)",
     "byokSaved": "Una chiave è salvata su questo dispositivo (nel Keychain).",
     "byokPaste": "Incolla la tua chiave API di OpenRouter (sk-or-…). Resta sul dispositivo e viene inviata solo a OpenRouter.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Esporta trascrizione"
   },
   "free": {
-    "recapsToday": "{{used}} di {{max}} resoconti oggi",
-    "limitTitle": "Limite giornaliero raggiunto",
-    "limitMsg": "Hai usato tutti i {{max}} resoconti gratuiti di oggi.",
+    "recapsToday": "{{used}} di {{max}} resoconti questa settimana",
+    "limitTitle": "Limite settimanale raggiunto",
+    "limitMsg": "Hai usato tutti i {{max}} resoconti gratuiti di questa settimana.",
     "limitIn": "Limite gratuito tra {{time}}",
     "stopped": "Limite del piano gratuito raggiunto — registrazione salvata.",
     "upgrade": "Vedi i piani"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Esegui l'upgrade",
-    "lead": "Il piano gratuito include registrazioni di 15 minuti e 5 resoconti al giorno. Sblocca di più con una di queste opzioni: i pagamenti avvengono tramite l'App Store.",
+    "lead": "Il piano gratuito include registrazioni di 15 minuti e 5 resoconti a settimana. Sblocca di più con una di queste opzioni: i pagamenti avvengono tramite l'App Store.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Usa la tua chiave — a vita",
     "perMonth": "{{price}} / mese",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Trascrizione e resoconti inclusi — nessuna chiave API necessaria",
       "sixty": "Registrazioni fino a 90 minuti",
-      "noCap": "Nessun limite giornaliero",
+      "noCap": "Nessun limite settimanale",
       "export": "Esporta resoconti e trascrizioni",
       "byok": "Usa la tua chiave OpenRouter (paghi direttamente il provider)",
       "templates": "Modelli di resoconto avanzati"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "Ti diamo il benvenuto in AI Recap",
-    "lead": "Registra una riunione una volta — ottieni una trascrizione e un resoconto strutturato che puoi cercare, condividere e interrogare. In lettone e inglese, anche mescolati.",
+    "lead": "Registra una riunione o una semplice nota vocale e otterrai una trascrizione e un resoconto strutturato: riepilogo, decisioni, attività e le date che vengono menzionate. Comprende la tua lingua, anche quando le persone la cambiano a metà frase.",
     "step1": "Registra su iPhone o Apple Watch — l'audio resta sul tuo dispositivo.",
-    "step2": "Trascrizione in lettone e inglese, con gli interlocutori.",
-    "step3": "Un resoconto: riepilogo, decisioni, attività, date — rigeneralo con qualsiasi contesto.",
-    "step4": "Timer in diretta nella Dynamic Island; l'orologio può avviare una registrazione in qualsiasi momento.",
+    "step2": "Trascrizione con gli interlocutori, nella tua lingua — anche quando è mista.",
+    "step3": "Un resoconto: riepilogo, decisioni e attività — rigeneralo con qualsiasi contesto.",
+    "step4": "Le date menzionate finiscono su un calendario a cui puoi aggiungerle con un tocco.",
+    "step5": "Timer in diretta nella Dynamic Island; l'orologio può registrare da solo.",
     "chooseTitle": "Come vuoi far funzionare l'AI?",
-    "byokTitle": "Usa la tua chiave OpenRouter",
-    "byokText": "Ideale per il lettone. Incolla una chiave da openrouter.ai — resta su questo dispositivo e paghi direttamente il provider.",
-    "saveKey": "Salva la chiave e inizia",
-    "seePlans": "Vedi i piani (Unlimited — senza chiave)",
+    "seePlans": "Vedi i piani",
     "continueFree": "Continua gratis per ora",
-    "freeNote": "Gratis: registrazioni di 15 minuti, 5 resoconti al giorno, trascrizione sul dispositivo (funziona meglio in inglese). Puoi aggiungere una chiave o passare a un piano superiore in seguito nelle Impostazioni."
+    "freeNote": "Gratis: registrazioni di 15 minuti, 5 resoconti a settimana, trascrizione sul dispositivo. Puoi passare a un piano superiore in qualsiasi momento nelle Impostazioni."
   },
   "recap": {
     "titlePlaceholder": "Titolo del resoconto",
@@ -277,7 +275,7 @@
     "plan": "Piano",
     "planFree": "Gratis",
     "maxDuration": "durata max. registrazione",
-    "perDay": "resoconti al giorno",
+    "perDay": "resoconti a settimana",
     "noLimit": "Nessun limite",
     "aiModels": "Modelli AI · OpenRouter",
     "ownKey": "La tua chiave",

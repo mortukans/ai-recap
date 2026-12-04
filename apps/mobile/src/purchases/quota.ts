@@ -1,5 +1,5 @@
 /**
- * Free-plan daily quota (MVP task M5-3). The local count is the UX; when the backend is configured the
+ * Free-plan weekly quota (MVP task M5-3). The local count is the UX; when the backend is configured the
  * server also consumes a slot (anti-tamper). A network failure never blocks recording — the local
  * count still applies.
  */
@@ -8,20 +8,20 @@ import { ensureSession, supabase } from '../api/supabase';
 
 export interface QuotaDecision {
   allowed: boolean;
-  startedToday: number | null;
+  startedThisWeek: number | null;
 }
 
-export async function consumeQuota(maxPerDay: number | null): Promise<QuotaDecision> {
-  if (!isBackendConfigured()) return { allowed: true, startedToday: null };
+export async function consumeQuota(maxPerWeek: number | null): Promise<QuotaDecision> {
+  if (!isBackendConfigured()) return { allowed: true, startedThisWeek: null };
   try {
     await ensureSession();
-    const { data, error } = await supabase.functions.invoke<{ allowed: boolean; startedToday: number }>(
+    const { data, error } = await supabase.functions.invoke<{ allowed: boolean; startedThisWeek?: number; startedToday?: number }>(
       'quota-consume',
-      { body: { maxPerDay } },
+      { body: { maxPerWeek } },
     );
-    if (error || !data) return { allowed: true, startedToday: null };
-    return { allowed: data.allowed, startedToday: data.startedToday };
+    if (error || !data) return { allowed: true, startedThisWeek: null };
+    return { allowed: data.allowed, startedThisWeek: data.startedThisWeek ?? data.startedToday ?? null };
   } catch {
-    return { allowed: true, startedToday: null };
+    return { allowed: true, startedThisWeek: null };
   }
 }

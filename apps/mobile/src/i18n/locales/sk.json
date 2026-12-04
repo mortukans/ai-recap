@@ -57,7 +57,7 @@
     "privacy": "Súkromie",
     "about": "O aplikácii",
     "maxRecording": "Max. dĺžka nahrávky",
-    "recapsPerDay": "Súhrnov za deň",
+    "recapsPerDay": "Súhrnov za týždeň",
     "byokSection": "OpenRouter (vlastný kľúč)",
     "byokSaved": "Kľúč je uložený v tomto zariadení (v Keychain).",
     "byokPaste": "Vložte svoj API kľúč OpenRouter (sk-or-…). Zostáva v zariadení a odosiela sa iba do OpenRouter.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Exportovať prepis"
   },
   "free": {
-    "recapsToday": "{{used}} z {{max}} súhrnov dnes",
-    "limitTitle": "Dosiahnutý denný limit",
-    "limitMsg": "Dnes ste využili všetkých {{max}} súhrnov zadarmo.",
+    "recapsToday": "{{used}} z {{max}} súhrnov tento týždeň",
+    "limitTitle": "Dosiahnutý týždenný limit",
+    "limitMsg": "Tento týždeň ste využili všetkých {{max}} súhrnov zadarmo.",
     "limitIn": "Limit zadarmo o {{time}}",
     "stopped": "Dosiahnutý limit plánu zadarmo — nahrávka uložená.",
     "upgrade": "Zobraziť plány"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Vylepšiť",
-    "lead": "Zadarmo zahŕňa 15-minútové nahrávky a 5 súhrnov denne. Odomknite viac pomocou jednej z týchto možností — platby prebiehajú cez App Store.",
+    "lead": "Zadarmo zahŕňa 15-minútové nahrávky a 5 súhrnov týždenne. Odomknite viac pomocou jednej z týchto možností — platby prebiehajú cez App Store.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Vlastný kľúč — navždy",
     "perMonth": "{{price}} / mesiac",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Prepis a súhrny v cene — API kľúč nie je potrebný",
       "sixty": "Nahrávky až 90 minút",
-      "noCap": "Bez denného limitu",
+      "noCap": "Bez týždenného limitu",
       "export": "Export súhrnov a prepisov",
       "byok": "Používajte vlastný kľúč OpenRouter (plaťte priamo poskytovateľovi)",
       "templates": "Pokročilé šablóny súhrnov"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "Vitajte v AI Recap",
-    "lead": "Nahrajte stretnutie raz — získate prepis a štruktúrovaný súhrn, ktorý môžete prehľadávať, zdieľať a pýtať sa naň. Lotyština a angličtina, pokojne aj zmiešané.",
+    "lead": "Nahrajte stretnutie alebo jednoduchú hlasovú poznámku a získate prepis a štruktúrovaný súhrn: zhrnutie, rozhodnutia, úlohy a dátumy, ktoré spomenie. Rozumie vášmu jazyku, aj keď ľudia prepínajú uprostred vety.",
     "step1": "Nahrávajte na iPhone alebo Apple Watch — zvuk zostáva vo vašom zariadení.",
-    "step2": "Prepis v lotyštine a angličtine, s rečníkmi.",
-    "step3": "Súhrn: zhrnutie, rozhodnutia, úlohy, dátumy — znova vygenerujte s ľubovoľným kontextom.",
-    "step4": "Živý časovač v Dynamic Island; hodinky môžu začať nahrávať kedykoľvek.",
+    "step2": "Prepis s rečníkmi, vo vašom jazyku — aj keď je zmiešaný.",
+    "step3": "Súhrn: zhrnutie, rozhodnutia a úlohy — znova vygenerujte s ľubovoľným kontextom.",
+    "step4": "Spomenuté dátumy sa dostanú do kalendára, kam ich pridáte jedným klepnutím.",
+    "step5": "Živý časovač v Dynamic Island; hodinky môžu nahrávať samy.",
     "chooseTitle": "Ako má AI fungovať?",
-    "byokTitle": "Používajte vlastný kľúč OpenRouter",
-    "byokText": "Najlepšie pre lotyštinu. Vložte kľúč z openrouter.ai — zostáva v tomto zariadení a platíte priamo poskytovateľovi.",
-    "saveKey": "Uložiť kľúč a začať",
-    "seePlans": "Zobraziť plány (Unlimited — kľúč nie je potrebný)",
+    "seePlans": "Zobraziť plány",
     "continueFree": "Zatiaľ pokračovať zadarmo",
-    "freeNote": "Zadarmo: 15-minútové nahrávky, 5 súhrnov denne, prepis v zariadení (najlepšie funguje v angličtine). Kľúč alebo vylepšenie môžete pridať neskôr v nastaveniach."
+    "freeNote": "Zadarmo: 15-minútové nahrávky, 5 súhrnov týždenne, prepis v zariadení. Vylepšiť môžete kedykoľvek v nastaveniach."
   },
   "recap": {
     "titlePlaceholder": "Názov súhrnu",
@@ -283,7 +281,7 @@
     "plan": "Plán",
     "planFree": "Free",
     "maxDuration": "max. dĺžka nahrávky",
-    "perDay": "súhrnov za deň",
+    "perDay": "súhrnov za týždeň",
     "noLimit": "Bez limitu",
     "aiModels": "Modely AI · OpenRouter",
     "ownKey": "Vlastný kľúč",

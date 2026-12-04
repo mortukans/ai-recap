@@ -28,28 +28,39 @@ export function recordingLimitState(elapsedSeconds: number, maxRecordingMinutes:
   };
 }
 
-export interface DailyQuotaState {
+export interface QuotaState {
   started: number;
   max: number | null;
   canStart: boolean;
   remaining: number | null;
 }
 
-export function dailyQuotaState(started: number, maxPerDay: number | null): DailyQuotaState {
-  if (maxPerDay === null) {
+/** Free-plan quota state for the current period (a week): `started` recaps so far vs `max` allowed. */
+export function weeklyQuotaState(started: number, maxPerWeek: number | null): QuotaState {
+  if (maxPerWeek === null) {
     return { started, max: null, canStart: true, remaining: null };
   }
   return {
     started,
-    max: maxPerDay,
-    canStart: started < maxPerDay,
-    remaining: Math.max(0, maxPerDay - started),
+    max: maxPerWeek,
+    canStart: started < maxPerWeek,
+    remaining: Math.max(0, maxPerWeek - started),
   };
 }
 
-/** Epoch ms for the start of the local day containing `now` (used to count today's recaps). */
+/** Epoch ms for the start of the local day containing `now`. */
 export function startOfDay(now: number): number {
   const d = new Date(now);
   d.setHours(0, 0, 0, 0);
+  return d.getTime();
+}
+
+/** Epoch ms for the start of the local week (Monday 00:00) containing `now` — the free-quota window. */
+export function startOfWeek(now: number): number {
+  const d = new Date(now);
+  d.setHours(0, 0, 0, 0);
+  const day = d.getDay(); // 0 = Sunday … 6 = Saturday
+  const diff = (day + 6) % 7; // days since Monday
+  d.setDate(d.getDate() - diff);
   return d.getTime();
 }

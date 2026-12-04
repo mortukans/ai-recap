@@ -57,7 +57,7 @@
     "privacy": "Yksityisyys",
     "about": "Tietoja sovelluksesta",
     "maxRecording": "Tallennuksen enimmäiskesto",
-    "recapsPerDay": "Koosteita / päivä",
+    "recapsPerDay": "Koosteita / viikko",
     "byokSection": "OpenRouter (oma avain)",
     "byokSaved": "Avain on tallennettu tähän laitteeseen (avainnippuun).",
     "byokPaste": "Liitä OpenRouter-API-avaimesi (sk-or-…). Se pysyy laitteella ja lähetetään vain OpenRouterille.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Vie litterointi"
   },
   "free": {
-    "recapsToday": "{{used}} / {{max}} koostetta tänään",
-    "limitTitle": "Päivittäinen raja saavutettu",
-    "limitMsg": "Olet käyttänyt tänään kaikki {{max}} ilmaista koostetta.",
+    "recapsToday": "{{used}} / {{max}} koostetta tällä viikolla",
+    "limitTitle": "Viikoittainen raja saavutettu",
+    "limitMsg": "Olet käyttänyt tällä viikolla kaikki {{max}} ilmaista koostetta.",
     "limitIn": "Ilmainen raja {{time}} kuluttua",
     "stopped": "Ilmaisen tilauksen raja saavutettu — tallenne on tallennettu.",
     "upgrade": "Katso tilaukset"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Päivitä",
-    "lead": "Ilmainen sisältää 15 minuutin tallenteet ja 5 koostetta päivässä. Avaa lisää jollakin näistä — maksut hoidetaan App Storen kautta.",
+    "lead": "Ilmainen sisältää 15 minuutin tallenteet ja 5 koostetta viikossa. Avaa lisää jollakin näistä — maksut hoidetaan App Storen kautta.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Oma avain — elinikäinen",
     "perMonth": "{{price}} / kk",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Litterointi ja koosteet sisältyvät — API-avainta ei tarvita",
       "sixty": "Tallenteet jopa 90 minuuttiin",
-      "noCap": "Ei päivittäistä rajaa",
+      "noCap": "Ei viikoittaista rajaa",
       "export": "Vie koosteet ja litteroinnit",
       "byok": "Käytä omaa OpenRouter-avaintasi (maksa palveluntarjoajalle suoraan)",
       "templates": "Edistyneet koostemallit"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "Tervetuloa AI Recapiin",
-    "lead": "Tallenna kokous kerran — saat litteroinnin ja jäsennellyn koosteen, josta voit hakea, jonka voit jakaa ja josta voit kysyä. Latvia ja englanti, myös sekaisin.",
+    "lead": "Tallenna kokous tai pelkkä ääniviesti, niin saat litteroinnin ja jäsennellyn koosteen: yhteenveto, päätökset, tehtävät ja mainitut päivämäärät. Se ymmärtää kieltäsi, vaikka puhujat vaihtaisivat sitä kesken lauseen.",
     "step1": "Tallenna iPhonella tai Apple Watchilla — ääni pysyy laitteellasi.",
-    "step2": "Litterointi latviaksi ja englanniksi, puhujien kanssa.",
-    "step3": "Kooste: yhteenveto, päätökset, tehtävät, päivämäärät — luo uudelleen millä tahansa kontekstilla.",
-    "step4": "Live-ajastin Dynamic Islandissa; kello voi aloittaa tallennuksen milloin tahansa.",
+    "step2": "Litteroitu puhujien kanssa, omalla kielelläsi — myös silloin kun se on sekaisin.",
+    "step3": "Kooste: yhteenveto, päätökset ja tehtävät — luo uudelleen millä tahansa kontekstilla.",
+    "step4": "Mainitut päivämäärät päätyvät kalenteriin, johon voit lisätä ne yhdellä napautuksella.",
+    "step5": "Live-ajastin Dynamic Islandissa; kello voi tallentaa itsenäisesti.",
     "chooseTitle": "Miten haluat tekoälyn toimivan?",
-    "byokTitle": "Käytä omaa OpenRouter-avaintasi",
-    "byokText": "Paras latviaksi. Liitä avain osoitteesta openrouter.ai — se pysyy tällä laitteella, ja maksat palveluntarjoajalle suoraan.",
-    "saveKey": "Tallenna avain ja aloita",
-    "seePlans": "Katso tilaukset (Unlimited — avainta ei tarvita)",
+    "seePlans": "Katso tilaukset",
     "continueFree": "Jatka toistaiseksi ilmaiseksi",
-    "freeNote": "Ilmainen: 15 minuutin tallenteet, 5 koostetta päivässä, litterointi laitteella (toimii parhaiten englanniksi). Voit lisätä avaimen tai päivittää myöhemmin Asetuksissa."
+    "freeNote": "Ilmainen: 15 minuutin tallenteet, 5 koostetta viikossa, litterointi laitteella. Voit päivittää milloin tahansa Asetuksissa."
   },
   "recap": {
     "titlePlaceholder": "Koosteen otsikko",
@@ -277,7 +275,7 @@
     "plan": "Tilaus",
     "planFree": "Free",
     "maxDuration": "tallennuksen enimmäiskesto",
-    "perDay": "koostetta päivässä",
+    "perDay": "koostetta viikossa",
     "noLimit": "Ei rajaa",
     "aiModels": "Tekoälymallit · OpenRouter",
     "ownKey": "Oma avain",

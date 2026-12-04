@@ -57,7 +57,7 @@
     "privacy": "Confidentialité",
     "about": "À propos",
     "maxRecording": "Enregistrement max.",
-    "recapsPerDay": "Comptes rendus / jour",
+    "recapsPerDay": "Comptes rendus / semaine",
     "byokSection": "OpenRouter (votre propre clé)",
     "byokSaved": "Une clé est enregistrée sur cet appareil (dans le Keychain).",
     "byokPaste": "Collez votre clé d'API OpenRouter (sk-or-…). Elle reste sur l'appareil et n'est envoyée qu'à OpenRouter.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Exporter la transcription"
   },
   "free": {
-    "recapsToday": "{{used}} sur {{max}} comptes rendus aujourd'hui",
-    "limitTitle": "Limite quotidienne atteinte",
-    "limitMsg": "Vous avez utilisé vos {{max}} comptes rendus gratuits du jour.",
+    "recapsToday": "{{used}} sur {{max}} comptes rendus cette semaine",
+    "limitTitle": "Limite hebdomadaire atteinte",
+    "limitMsg": "Vous avez utilisé vos {{max}} comptes rendus gratuits de la semaine.",
     "limitIn": "Limite gratuite dans {{time}}",
     "stopped": "Limite de la formule gratuite atteinte — enregistrement sauvegardé.",
     "upgrade": "Voir les formules"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Améliorer",
-    "lead": "La formule gratuite inclut des enregistrements de 15 minutes et 5 comptes rendus par jour. Débloquez-en plus avec l'une de ces options — les paiements passent par l'App Store.",
+    "lead": "La formule gratuite inclut des enregistrements de 15 minutes et 5 comptes rendus par semaine. Débloquez-en plus avec l'une de ces options — les paiements passent par l'App Store.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Utilisez votre propre clé — à vie",
     "perMonth": "{{price}} / mois",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Transcription et comptes rendus inclus — aucune clé d'API requise",
       "sixty": "Enregistrements jusqu'à 90 minutes",
-      "noCap": "Aucune limite quotidienne",
+      "noCap": "Aucune limite hebdomadaire",
       "export": "Exportez comptes rendus et transcriptions",
       "byok": "Utilisez votre propre clé OpenRouter (payez directement le fournisseur)",
       "templates": "Modèles de comptes rendus avancés"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "Bienvenue dans AI Recap",
-    "lead": "Enregistrez une réunion une fois — obtenez une transcription et un compte rendu structuré que vous pouvez rechercher, partager et interroger. En letton et en anglais, le mélange est accepté.",
+    "lead": "Enregistrez une réunion ou une simple note vocale et vous obtenez une transcription et un compte rendu structuré : résumé, décisions, actions et les dates mentionnées. Il comprend votre langue, même lorsque les interlocuteurs en changent en milieu de phrase.",
     "step1": "Enregistrez sur votre iPhone ou votre Apple Watch — l'audio reste sur votre appareil.",
-    "step2": "Transcription en letton et en anglais, avec les intervenants.",
-    "step3": "Un compte rendu : résumé, décisions, actions, dates — régénérez-le avec n'importe quel contexte.",
-    "step4": "Minuteur en direct dans la Dynamic Island ; la montre peut lancer un enregistrement à tout moment.",
+    "step2": "Transcrit avec les intervenants, dans votre langue — même lorsqu'elle est mélangée.",
+    "step3": "Un compte rendu : résumé, décisions et actions — régénérez-le avec n'importe quel contexte.",
+    "step4": "Les dates mentionnées arrivent dans un calendrier que vous pouvez compléter d'une simple touche.",
+    "step5": "Minuteur en direct dans la Dynamic Island ; la montre peut enregistrer seule.",
     "chooseTitle": "Comment voulez-vous faire fonctionner l'AI ?",
-    "byokTitle": "Utilisez votre propre clé OpenRouter",
-    "byokText": "Idéal pour le letton. Collez une clé depuis openrouter.ai — elle reste sur cet appareil et vous payez directement le fournisseur.",
-    "saveKey": "Enregistrer la clé et commencer",
-    "seePlans": "Voir les formules (Unlimited — sans clé)",
+    "seePlans": "Voir les formules",
     "continueFree": "Continuer gratuitement pour l'instant",
-    "freeNote": "Gratuit : enregistrements de 15 minutes, 5 comptes rendus par jour, transcription sur l'appareil (l'anglais fonctionne le mieux). Vous pourrez ajouter une clé ou passer à une formule supérieure plus tard dans les Réglages."
+    "freeNote": "Gratuit : enregistrements de 15 minutes, 5 comptes rendus par semaine, transcription sur l'appareil. Vous pouvez passer à une formule supérieure à tout moment dans les Réglages."
   },
   "recap": {
     "titlePlaceholder": "Titre du compte rendu",
@@ -277,7 +275,7 @@
     "plan": "Formule",
     "planFree": "Gratuit",
     "maxDuration": "durée max. d'enregistrement",
-    "perDay": "comptes rendus par jour",
+    "perDay": "comptes rendus par semaine",
     "noLimit": "Sans limite",
     "aiModels": "Modèles AI · OpenRouter",
     "ownKey": "Votre propre clé",
