@@ -42,6 +42,7 @@ import { chunkUri } from '../../features/recap/audioUri';
 import { deleteRecapCompletely } from '../../features/recap/deleteRecap';
 import { ensureTranscript } from '../../features/recap/ensureTranscript';
 import { MARKDOWN, exportTextFile, safeFilename, shareRichText } from '../../features/share/shareService';
+import { preferredRecapLanguage } from '../../i18n/recapLang';
 import { newId } from '../../lib/ids';
 import { type RecapModels, getDoneTasks, getRecapModels, getSummaryModel, getTranscriptionCoverage, setDefaultContextId, setRecapModels } from '../../lib/prefs';
 import { getOpenRouterKey } from '../../security/byok-store';
@@ -286,6 +287,7 @@ export default function RecapDetailScreen() {
       if (!route) throw new AiRecapError({ code: 'llm/missing-key', message: 'No LLM available.' });
       await attachmentsRepo.setNotes(id, notes, newId);
       const extraContext = await attachmentsRepo.collectExtraContext(id);
+      const recapLanguage = await preferredRecapLanguage().catch(() => undefined);
       await recapsRepo.updateRecapStatus(id, 'summarizing');
       const { doc: generated } = await generateRecap({
         recapId: id,
@@ -295,6 +297,7 @@ export default function RecapDetailScreen() {
           durationSeconds,
           speakers: [...new Set(segments.map((s) => s.speakerLabel).filter(Boolean))] as string[],
           recordedAt: startedAt,
+          recapLanguage,
         },
         context,
         transcript: segments,

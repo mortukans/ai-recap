@@ -13,6 +13,8 @@ const h = vi.hoisted(() => ({
   },
 }));
 
+vi.mock('../i18n/recapLang', () => ({ preferredRecapLanguage: async () => 'English' }));
+
 vi.mock('@react-native-community/netinfo', () => ({
   default: {
     fetch: async () => ({ isConnected: h.state.online }),

@@ -24,9 +24,11 @@ import { Sheet } from '../../design/Sheet';
 import { BRAND, Layout } from '../../design/tokens';
 import { Type } from '../../design/typography';
 import { useTheme } from '../../design/useTheme';
+import { LanguagePicker } from '../../features/settings/LanguagePicker';
 import { ModelPicker } from '../../features/settings/ModelPicker';
 import { applyAudioRetention, deleteAllRecordings, formatBytes, getAudioStorageBytes } from '../../features/storage/audioStorage';
 import i18n, { resolveLanguage } from '../../i18n';
+import { languageNativeName } from '../../i18n/languages';
 import {
   type AppLanguage,
   getAppLanguage,
@@ -63,6 +65,7 @@ export default function SettingsScreen() {
   const [transcriptionModel, setTranscriptionModelState] = useState(DEFAULT_TRANSCRIPTION_MODEL);
   const [models, setModels] = useState<LlmModel[]>([]);
   const [picker, setPicker] = useState<'summary' | 'transcription' | null>(null);
+  const [langPicker, setLangPicker] = useState(false);
   const [sheet, setSheet] = useState<'key' | null>(null);
   const [audioBytes, setAudioBytes] = useState<number | null>(null);
   const [usage, setUsage] = useState<UsageSummary | null>(null);
@@ -199,23 +202,13 @@ export default function SettingsScreen() {
 
         <Rise index={rise++} style={{ gap: 8 }}>
           <SectionLabel>{t('ui.general')}</SectionLabel>
-          <Card style={{ gap: 10 }}>
-            <Text style={[Type.body, { fontSize: 16, lineHeight: 20, color: th.text }]}>{t('ui.appLanguage')}</Text>
-            <Segmented<AppLanguage>
-              value={appLanguage}
-              onChange={(v) => {
-                setAppLanguageState(v);
-                void setAppLanguage(v);
-                void i18n.changeLanguage(resolveLanguage(v));
-              }}
-              options={[
-                { value: 'auto', label: t('ui.langAuto') },
-                { value: 'lv', label: t('ui.langLv') },
-                { value: 'en', label: t('ui.langEn') },
-              ]}
-            />
-          </Card>
           <Group>
+            <Row
+              title={t('ui.appLanguage')}
+              value={appLanguage === 'auto' ? t('ui.langAuto') : languageNativeName(appLanguage)}
+              onPress={() => setLangPicker(true)}
+              chevron
+            />
             <Row
               title={t('ui.forceStop')}
               subtitle={t('ui.forceStopHint')}
@@ -331,6 +324,18 @@ export default function SettingsScreen() {
         palette={legacy}
         onSelect={(mid) => void onPickModel(mid)}
         onClose={() => setPicker(null)}
+      />
+
+      <LanguagePicker
+        visible={langPicker}
+        selectedCode={appLanguage}
+        palette={legacy}
+        onSelect={(code) => {
+          setAppLanguageState(code);
+          void setAppLanguage(code);
+          void i18n.changeLanguage(resolveLanguage(code));
+        }}
+        onClose={() => setLangPicker(false)}
       />
 
       <Sheet visible={sheet === 'key'} onClose={() => setSheet(null)} title={t('ui.keySheetTitle')}>

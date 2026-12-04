@@ -6,7 +6,7 @@
 import type { Context, TranscriptSegment } from '@ai-recap/core';
 import { RECAP_DOCUMENT_JSON_SCHEMA, formatTimestamp } from '@ai-recap/core';
 
-export const RECAP_PROMPT_VERSION = 'recap/2026-11-11.1';
+export const RECAP_PROMPT_VERSION = 'recap/2026-12-04.1';
 export const CHAT_PROMPT_VERSION = 'chat/2026-09-10.1';
 
 export interface LlmMessage {
@@ -21,6 +21,9 @@ export interface MeetingMeta {
   speakers?: string[];
   /** When the meeting was recorded (epoch ms). Anchors relative dates ("next Tuesday") to real dates. */
   recordedAt?: number;
+  /** Preferred recap output language, as an English name (e.g. "German"). The model still understands
+   * any spoken language; this only controls the language the recap is written in. */
+  recapLanguage?: string;
 }
 
 export interface RecapPromptInput {
@@ -37,8 +40,11 @@ export interface RecapPromptInput {
 
 const RECAP_SYSTEM = [
   'You are AI Recap, an assistant that turns meeting transcripts into a structured, reusable recap.',
-  'The audio may mix Latvian and English within the same sentence; understand both fluently and keep',
-  'terms in their original language when that is how they were said.',
+  'The audio may be in any language and may mix languages (for example Latvian and English) within the',
+  'same sentence; understand every language fluently and keep names and terms in their original language',
+  'when that is how they were said.',
+  'When the metadata gives a "Recap language", write the ENTIRE recap — every field — in that language,',
+  'regardless of the spoken language; when it does not, write the recap in the meeting’s main language.',
   'Action items must be EXHAUSTIVE: every task, to-do, intention, promise or "we need to / I have to" mentioned',
   'becomes its own item, including short, informal or personal ones; never merge several into one item',
   'and never drop one because it seems minor. Count them before answering.',
@@ -92,10 +98,11 @@ export function buildRecapMessages(input: RecapPromptInput): LlmMessage[] {
   if (ctx) parts.push(`# User context\n${ctx}`);
   if (input.extraContext && input.extraContext.trim()) parts.push(`# Additional context\n${input.extraContext.trim()}`);
 
+  const recapLang = input.meta.recapLanguage ? `\nRecap language: ${input.meta.recapLanguage}` : '';
   parts.push(
     `# Meeting metadata\nTitle: ${input.meta.title ?? '(untitled)'}\nLanguages: ${langs}\nDuration (s): ${Math.round(
       input.meta.durationSeconds,
-    )}${renderRecordedAt(input.meta.recordedAt)}`,
+    )}${renderRecordedAt(input.meta.recordedAt)}${recapLang}`,
   );
   if (input.meta.speakers && input.meta.speakers.length > 0) {
     parts.push(`Speakers: ${input.meta.speakers.join(', ')}`);
