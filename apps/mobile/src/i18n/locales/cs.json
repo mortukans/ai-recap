@@ -57,7 +57,7 @@
     "privacy": "Soukromí",
     "about": "O aplikaci",
     "maxRecording": "Max. délka nahrávky",
-    "recapsPerDay": "Souhrnů za den",
+    "recapsPerDay": "Souhrnů za týden",
     "byokSection": "OpenRouter (vlastní klíč)",
     "byokSaved": "Klíč je uložen v tomto zařízení (v Keychain).",
     "byokPaste": "Vložte svůj API klíč OpenRouter (sk-or-…). Zůstává v zařízení a odesílá se pouze do OpenRouter.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Exportovat přepis"
   },
   "free": {
-    "recapsToday": "{{used}} z {{max}} souhrnů dnes",
-    "limitTitle": "Dosažen denní limit",
-    "limitMsg": "Dnes jste využili všech {{max}} souhrnů zdarma.",
+    "recapsToday": "{{used}} z {{max}} souhrnů tento týden",
+    "limitTitle": "Dosažen týdenní limit",
+    "limitMsg": "Tento týden jste využili všech {{max}} souhrnů zdarma.",
     "limitIn": "Limit zdarma za {{time}}",
     "stopped": "Dosažen limit tarifu zdarma — nahrávka uložena.",
     "upgrade": "Zobrazit tarify"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Vylepšit",
-    "lead": "Zdarma zahrnuje 15minutové nahrávky a 5 souhrnů denně. Odemkněte více pomocí jedné z těchto možností — platby probíhají přes App Store.",
+    "lead": "Zdarma zahrnuje 15minutové nahrávky a 5 souhrnů týdně. Odemkněte více pomocí jedné z těchto možností — platby probíhají přes App Store.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Vlastní klíč — navždy",
     "perMonth": "{{price}} / měsíc",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Přepis a souhrny v ceně — API klíč není potřeba",
       "sixty": "Nahrávky až 90 minut",
-      "noCap": "Bez denního limitu",
+      "noCap": "Bez týdenního limitu",
       "export": "Export souhrnů a přepisů",
       "byok": "Používejte vlastní klíč OpenRouter (plaťte přímo poskytovateli)",
       "templates": "Pokročilé šablony souhrnů"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "Vítejte v AI Recap",
-    "lead": "Nahrajte schůzku jednou — získáte přepis a strukturovaný souhrn, který můžete prohledávat, sdílet a ptát se na něj. Lotyština a angličtina, klidně i smíchané.",
+    "lead": "Nahrajte schůzku nebo jen hlasovou poznámku a získáte přepis a strukturovaný souhrn: shrnutí, rozhodnutí, úkoly a data, která zazní. Rozumí vašemu jazyku, i když lidé přepínají uprostřed věty.",
     "step1": "Nahrávejte na iPhonu nebo Apple Watch — zvuk zůstává ve vašem zařízení.",
-    "step2": "Přepis v lotyštině a angličtině, s mluvčími.",
-    "step3": "Souhrn: shrnutí, rozhodnutí, úkoly, data — znovu vygenerujte s libovolným kontextem.",
-    "step4": "Živý časovač v Dynamic Island; hodinky mohou začít nahrávat kdykoli.",
+    "step2": "Přepis s mluvčími, ve vašem jazyce — i když je smíchaný.",
+    "step3": "Souhrn: shrnutí, rozhodnutí a úkoly — znovu vygenerujte s libovolným kontextem.",
+    "step4": "Zmíněná data se objeví v kalendáři, který doplníte jedním klepnutím.",
+    "step5": "Živý časovač v Dynamic Island; hodinky mohou nahrávat samy.",
     "chooseTitle": "Jak má AI fungovat?",
-    "byokTitle": "Používejte vlastní klíč OpenRouter",
-    "byokText": "Nejlepší pro lotyštinu. Vložte klíč z openrouter.ai — zůstává v tomto zařízení a platíte přímo poskytovateli.",
-    "saveKey": "Uložit klíč a začít",
-    "seePlans": "Zobrazit tarify (Unlimited — klíč není potřeba)",
+    "seePlans": "Zobrazit tarify",
     "continueFree": "Zatím pokračovat zdarma",
-    "freeNote": "Zdarma: 15minutové nahrávky, 5 souhrnů denně, přepis v zařízení (nejlépe funguje v angličtině). Klíč nebo vylepšení můžete přidat později v nastavení."
+    "freeNote": "Zdarma: 15minutové nahrávky, 5 souhrnů týdně, přepis v zařízení. Kdykoli můžete přejít na vyšší tarif v nastavení."
   },
   "recap": {
     "titlePlaceholder": "Název souhrnu",
@@ -283,7 +281,7 @@
     "plan": "Tarif",
     "planFree": "Free",
     "maxDuration": "max. délka nahrávky",
-    "perDay": "souhrnů za den",
+    "perDay": "souhrnů za týden",
     "noLimit": "Bez limitu",
     "aiModels": "Modely AI · OpenRouter",
     "ownKey": "Vlastní klíč",

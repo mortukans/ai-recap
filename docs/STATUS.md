@@ -25,8 +25,8 @@ _Last updated: 2026-10-07 — **🎉 LIVE ON THE APP STORE** — v1.0.1 (build 4
 - Record → chunked audio → transcribe (Latvian/English via OpenRouter, Apple on-device fallback) → structured AI recap → transcript, speakers, Ask-AI chat, notes-for-AI, search, share/export.
 - Live Activity in the Dynamic Island / Lock Screen; phone-call and AirPods interruption handling.
 - Apple Watch app: remote control when the phone app is open; records on the watch itself otherwise and hands the audio to the phone.
-- Free plan enforced: 15-min recordings, 5 recaps/day (server-verified when online). Paywall with Unlimited + BYOK lifetime (prices appear once Apple's Paid Apps Agreement is active).
-- **Testing limits** (no daily cap, 90-min recordings on all plans) are behind one switch: `TESTING_MODE` in `packages/core/src/capabilities.ts`. Flip to `false` for the release build (see `docs/LAUNCH_CHECKLIST.md`).
+- Free plan enforced: 15-min recordings, 5 recaps/week (server-verified when online). Paywall with Unlimited + BYOK lifetime (prices appear once Apple's Paid Apps Agreement is active).
+- **Testing limits** (no weekly cap, 90-min recordings on all plans) are behind one switch: `TESTING_MODE` in `packages/core/src/capabilities.ts`. Flip to `false` for the release build (see `docs/LAUNCH_CHECKLIST.md`).
 - **Model experiments (temporary, quality tuning):** in the recap's "Pārģenerēt ar piezīmēm" sheet choose a summary and a transcription model for that recording, re-transcribe, and compare versions (recap + transcript screens keep every version with its model). Remove or hide once the best models are chosen.
 - **App language:** Settings → Lietotne → Valoda (Automātiski / Latviešu / English); watch follows the watch language.
 - Chunk-gap "audio missing" banner, usage accounting (Settings → Usage this month), watch haptics, rough speaker labels.

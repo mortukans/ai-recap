@@ -57,7 +57,7 @@
     "privacy": "Privacy",
     "about": "Over de app",
     "maxRecording": "Max. opnameduur",
-    "recapsPerDay": "Verslagen / dag",
+    "recapsPerDay": "Verslagen / week",
     "byokSection": "OpenRouter (eigen sleutel)",
     "byokSaved": "Er is een sleutel op dit apparaat opgeslagen (in de keychain).",
     "byokPaste": "Plak je OpenRouter-API-sleutel (sk-or-…). Die blijft op het apparaat en wordt alleen naar OpenRouter gestuurd.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Transcript exporteren"
   },
   "free": {
-    "recapsToday": "{{used}} van {{max}} verslagen vandaag",
-    "limitTitle": "Daglimiet bereikt",
-    "limitMsg": "Je hebt vandaag alle {{max}} gratis verslagen gebruikt.",
+    "recapsToday": "{{used}} van {{max}} verslagen deze week",
+    "limitTitle": "Weeklimiet bereikt",
+    "limitMsg": "Je hebt deze week alle {{max}} gratis verslagen gebruikt.",
     "limitIn": "Gratis limiet over {{time}}",
     "stopped": "Limiet van het gratis abonnement bereikt — opname opgeslagen.",
     "upgrade": "Abonnementen bekijken"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Upgraden",
-    "lead": "Gratis bevat opnames van 15 minuten en 5 verslagen per dag. Ontgrendel meer met een van deze — betalingen lopen via de App Store.",
+    "lead": "Gratis bevat opnames van 15 minuten en 5 verslagen per week. Ontgrendel meer met een van deze — betalingen lopen via de App Store.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Eigen sleutel — levenslang",
     "perMonth": "{{price}} / maand",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Transcriptie en verslagen inbegrepen — geen API-sleutel nodig",
       "sixty": "Opnames tot 90 minuten",
-      "noCap": "Geen daglimiet",
+      "noCap": "Geen weeklimiet",
       "export": "Verslagen en transcripties exporteren",
       "byok": "Gebruik je eigen OpenRouter-sleutel (betaal de provider rechtstreeks)",
       "templates": "Geavanceerde verslagsjablonen"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "Welkom bij AI Recap",
-    "lead": "Neem een vergadering één keer op — krijg een transcript en een gestructureerd verslag dat je kunt doorzoeken, delen en waarover je vragen kunt stellen. Lets en Engels, gemengd mag ook.",
+    "lead": "Neem een vergadering of een eenvoudige voicememo op en je krijgt een transcript en een gestructureerd verslag: samenvatting, besluiten, actiepunten en de datums die worden genoemd. Het begrijpt je taal, zelfs wanneer mensen midden in een zin wisselen.",
     "step1": "Neem op met je iPhone of Apple Watch — de audio blijft op je apparaat.",
-    "step2": "Transcriptie in het Lets en Engels, met sprekers.",
-    "step3": "Een verslag: samenvatting, besluiten, actiepunten, datums — opnieuw genereren met elke context.",
-    "step4": "Live-timer in de Dynamic Island; de watch kan altijd een opname starten.",
+    "step2": "Getranscribeerd met sprekers, in je taal — ook als die gemengd is.",
+    "step3": "Een verslag: samenvatting, besluiten en actiepunten — opnieuw genereren met elke context.",
+    "step4": "Genoemde datums komen op een kalender waaraan je ze met één tik kunt toevoegen.",
+    "step5": "Live-timer in de Dynamic Island; de watch kan zelfstandig opnemen.",
     "chooseTitle": "Hoe wil je de AI laten werken?",
-    "byokTitle": "Gebruik je eigen OpenRouter-sleutel",
-    "byokText": "Het beste voor Lets. Plak een sleutel van openrouter.ai — die blijft op dit apparaat en je betaalt de provider rechtstreeks.",
-    "saveKey": "Sleutel opslaan en starten",
-    "seePlans": "Abonnementen bekijken (Unlimited — geen sleutel nodig)",
+    "seePlans": "Abonnementen bekijken",
     "continueFree": "Voorlopig gratis doorgaan",
-    "freeNote": "Gratis: opnames van 15 minuten, 5 verslagen per dag, transcriptie op het apparaat (werkt het best in het Engels). Je kunt later een sleutel toevoegen of upgraden bij Instellingen."
+    "freeNote": "Gratis: opnames van 15 minuten, 5 verslagen per week, transcriptie op het apparaat. Je kunt op elk moment upgraden bij Instellingen."
   },
   "recap": {
     "titlePlaceholder": "Verslagtitel",
@@ -277,7 +275,7 @@
     "plan": "Abonnement",
     "planFree": "Free",
     "maxDuration": "max. opnameduur",
-    "perDay": "verslagen per dag",
+    "perDay": "verslagen per week",
     "noLimit": "Geen limiet",
     "aiModels": "AI-modellen · OpenRouter",
     "ownKey": "Eigen sleutel",

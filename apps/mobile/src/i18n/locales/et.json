@@ -57,7 +57,7 @@
     "privacy": "Privaatsus",
     "about": "Teave",
     "maxRecording": "Maks. salvestuse pikkus",
-    "recapsPerDay": "Kokkuvõtteid päevas",
+    "recapsPerDay": "Kokkuvõtteid nädalas",
     "byokSection": "OpenRouter (oma võti)",
     "byokSaved": "Võti on salvestatud sellesse seadmesse (Keychain).",
     "byokPaste": "Kleebi oma OpenRouter API võti (sk-or-…). See jääb seadmesse ja saadetakse ainult OpenRouterile.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Ekspordi transkriptsioon"
   },
   "free": {
-    "recapsToday": "{{used}} / {{max}} kokkuvõtet täna",
-    "limitTitle": "Päevane limiit täis",
-    "limitMsg": "Oled täna kasutanud ära kõik {{max}} tasuta kokkuvõtet.",
+    "recapsToday": "{{used}} / {{max}} kokkuvõtet sel nädalal",
+    "limitTitle": "Nädalane limiit täis",
+    "limitMsg": "Oled sel nädalal kasutanud ära kõik {{max}} tasuta kokkuvõtet.",
     "limitIn": "Tasuta limiit {{time}} pärast",
     "stopped": "Tasuta paketi limiit täis — salvestis salvestatud.",
     "upgrade": "Vaata pakette"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Täienda",
-    "lead": "Tasuta pakett sisaldab 15-minutilisi salvestusi ja 5 kokkuvõtet päevas. Ava rohkem ühega neist — maksed käivad App Store'i kaudu.",
+    "lead": "Tasuta pakett sisaldab 15-minutilisi salvestusi ja 5 kokkuvõtet nädalas. Ava rohkem ühega neist — maksed käivad App Store'i kaudu.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Oma võti — eluaegne",
     "perMonth": "{{price}} / kuus",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Transkriptsioon ja kokkuvõtted sisalduvad — API võtit pole vaja",
       "sixty": "Salvestused kuni 90 minutit",
-      "noCap": "Päevast limiiti pole",
+      "noCap": "Nädalast limiiti pole",
       "export": "Kokkuvõtete ja transkriptsioonide eksport",
       "byok": "Kasuta oma OpenRouteri võtit (maksa teenusepakkujale otse)",
       "templates": "Täiustatud kokkuvõttemallid"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "Tere tulemast AI Recapisse",
-    "lead": "Salvesta koosolek üks kord — saad transkriptsiooni ja struktureeritud kokkuvõtte, mida saad otsida, jagada ja mille kohta küsimusi esitada. Läti ja inglise keel, ka segamini sobib.",
+    "lead": "Salvesta koosolek või lihtne häälmemo ja saad transkriptsiooni ning struktureeritud kokkuvõtte: kokkuvõte, otsused, ülesanded ja mainitud kuupäevad. See mõistab sinu keelt, isegi kui inimesed vahetavad seda keset lauset.",
     "step1": "Salvesta oma iPhone'i või Apple Watchiga — heli jääb sinu seadmesse.",
-    "step2": "Transkriptsioon läti ja inglise keeles, koos kõnelejatega.",
-    "step3": "Kokkuvõte: kokkuvõte, otsused, ülesanded, kuupäevad — genereeri uuesti mis tahes kontekstiga.",
-    "step4": "Reaalajas taimer Dynamic Islandis; kell saab salvestust alustada igal ajal.",
+    "step2": "Transkribeeritud koos kõnelejatega, sinu keeles — isegi kui see on segamini.",
+    "step3": "Kokkuvõte: kokkuvõte, otsused ja ülesanded — genereeri uuesti mis tahes kontekstiga.",
+    "step4": "Mainitud kuupäevad jõuavad kalendrisse, mille saad ühe puudutusega lisada.",
+    "step5": "Reaalajas taimer Dynamic Islandis; kell saab ise salvestada.",
     "chooseTitle": "Kuidas soovid, et AI töötaks?",
-    "byokTitle": "Kasuta oma OpenRouteri võtit",
-    "byokText": "Parim läti keele jaoks. Kleebi võti aadressilt openrouter.ai — see jääb sellesse seadmesse ja sa maksad teenusepakkujale otse.",
-    "saveKey": "Salvesta võti ja alusta",
-    "seePlans": "Vaata pakette (Unlimited — võtit pole vaja)",
+    "seePlans": "Vaata pakette",
     "continueFree": "Jätka praegu tasuta",
-    "freeNote": "Tasuta: 15-minutilised salvestused, 5 kokkuvõtet päevas, transkriptsioon seadmes (inglise keel töötab kõige paremini). Võtme saad lisada või paketti uuendada hiljem Seadetes."
+    "freeNote": "Tasuta: 15-minutilised salvestused, 5 kokkuvõtet nädalas, transkriptsioon seadmes. Saad igal ajal Seadetes paketti uuendada."
   },
   "recap": {
     "titlePlaceholder": "Kokkuvõtte pealkiri",
@@ -277,7 +275,7 @@
     "plan": "Pakett",
     "planFree": "Free",
     "maxDuration": "maks. salvestuse pikkus",
-    "perDay": "kokkuvõtet päevas",
+    "perDay": "kokkuvõtet nädalas",
     "noLimit": "Piiranguteta",
     "aiModels": "AI mudelid · OpenRouter",
     "ownKey": "Sinu oma võti",

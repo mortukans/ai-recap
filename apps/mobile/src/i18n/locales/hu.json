@@ -57,7 +57,7 @@
     "privacy": "Adatvédelem",
     "about": "Névjegy",
     "maxRecording": "Max. felvételi hossz",
-    "recapsPerDay": "Összefoglalók naponta",
+    "recapsPerDay": "Összefoglalók hetente",
     "byokSection": "OpenRouter (saját kulcs)",
     "byokSaved": "Egy kulcs mentve van ezen az eszközön (Keychain).",
     "byokPaste": "Illeszd be az OpenRouter API-kulcsodat (sk-or-…). Az eszközön marad, és csak az OpenRouternek küldjük el.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Átirat exportálása"
   },
   "free": {
-    "recapsToday": "{{used}} / {{max}} összefoglaló ma",
-    "limitTitle": "Elérted a napi korlátot",
-    "limitMsg": "Ma elhasználtad mind a(z) {{max}} ingyenes összefoglalót.",
+    "recapsToday": "{{used}} / {{max}} összefoglaló ezen a héten",
+    "limitTitle": "Elérted a heti korlátot",
+    "limitMsg": "Ezen a héten elhasználtad mind a(z) {{max}} ingyenes összefoglalót.",
     "limitIn": "Ingyenes korlát {{time}} múlva",
     "stopped": "Elérted az ingyenes csomag korlátját — a felvétel mentve.",
     "upgrade": "Csomagok megtekintése"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Előfizetés",
-    "lead": "Az ingyenes csomag 15 perces felvételeket és napi 5 összefoglalót tartalmaz. Oldj fel többet ezek egyikével — a fizetés az App Store-on keresztül történik.",
+    "lead": "Az ingyenes csomag 15 perces felvételeket és heti 5 összefoglalót tartalmaz. Oldj fel többet ezek egyikével — a fizetés az App Store-on keresztül történik.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Saját kulcs — élettartamra",
     "perMonth": "{{price}} / hó",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Az átírás és az összefoglalók benne vannak — nincs szükség API-kulcsra",
       "sixty": "Felvételek akár 90 percig",
-      "noCap": "Nincs napi korlát",
+      "noCap": "Nincs heti korlát",
       "export": "Összefoglalók és átiratok exportálása",
       "byok": "Használd a saját OpenRouter-kulcsodat (közvetlenül a szolgáltatónak fizetsz)",
       "templates": "Speciális összefoglaló-sablonok"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "Üdvözöl az AI Recap",
-    "lead": "Rögzíts egy megbeszélést egyszer — kapsz egy átiratot és egy strukturált összefoglalót, amelyben kereshetsz, megoszthatod és kérdezhetsz róla. Lett és angol, keverve is jó.",
+    "lead": "Rögzíts egy megbeszélést vagy egy egyszerű hangjegyzetet, és kapsz egy átiratot és egy strukturált összefoglalót: összegzés, döntések, feladatok és az említett dátumok. Érti a nyelvedet, akkor is, ha a résztvevők mondat közben váltanak.",
     "step1": "Rögzíts iPhone-oddal vagy Apple Watchoddal — a hang az eszközödön marad.",
-    "step2": "Átírás lett és angol nyelven, beszélőkkel.",
-    "step3": "Összefoglaló: összegzés, döntések, feladatok, dátumok — generáld újra bármilyen kontextussal.",
-    "step4": "Élő időzítő a Dynamic Islandben; az óra bármikor elindíthat egy felvételt.",
+    "step2": "Átírva a beszélőkkel, a saját nyelveden — akkor is, ha kevert.",
+    "step3": "Összefoglaló: összegzés, döntések és feladatok — generáld újra bármilyen kontextussal.",
+    "step4": "Az említett dátumok egy naptárba kerülnek, amelyhez egyetlen koppintással hozzáadhatod őket.",
+    "step5": "Élő időzítő a Dynamic Islandben; az óra önállóan is tud rögzíteni.",
     "chooseTitle": "Hogyan szeretnéd, hogy az AI működjön?",
-    "byokTitle": "Használd a saját OpenRouter-kulcsodat",
-    "byokText": "Lett nyelvhez a legjobb. Illessz be egy kulcsot az openrouter.ai oldalról — ez az eszközön marad, és közvetlenül a szolgáltatónak fizetsz.",
-    "saveKey": "Kulcs mentése és indítás",
-    "seePlans": "Csomagok megtekintése (Unlimited — nincs szükség kulcsra)",
+    "seePlans": "Csomagok megtekintése",
     "continueFree": "Folytatás ingyen egyelőre",
-    "freeNote": "Ingyenes: 15 perces felvételek, napi 5 összefoglaló, eszközön történő átírás (angolul működik a legjobban). Később a Beállításokban hozzáadhatsz kulcsot vagy válthatsz csomagot."
+    "freeNote": "Ingyenes: 15 perces felvételek, heti 5 összefoglaló, eszközön történő átírás. Bármikor válthatsz csomagot a Beállításokban."
   },
   "recap": {
     "titlePlaceholder": "Összefoglaló címe",
@@ -277,7 +275,7 @@
     "plan": "Csomag",
     "planFree": "Free",
     "maxDuration": "max. felvételi hossz",
-    "perDay": "összefoglaló naponta",
+    "perDay": "összefoglaló hetente",
     "noLimit": "Nincs korlát",
     "aiModels": "AI-modellek · OpenRouter",
     "ownKey": "Saját kulcs",

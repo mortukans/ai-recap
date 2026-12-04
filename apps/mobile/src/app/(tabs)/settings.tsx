@@ -52,8 +52,8 @@ export default function SettingsScreen() {
   const legacy = Colors[th.scheme];
   const router = useRouter();
   const caps = useCapabilities();
-  // BYOK and Unlimited both lift the daily cap now, so check the key path first to keep the label right.
-  const planName = caps.byokEnabled ? 'BYOK' : caps.maxRecapsPerDay === null ? 'Unlimited' : t('ui.planFree');
+  // BYOK and Unlimited both lift the weekly cap now, so check the key path first to keep the label right.
+  const planName = caps.byokEnabled ? 'BYOK' : caps.maxRecapsPerWeek === null ? 'Unlimited' : t('ui.planFree');
 
   const [hasKey, setHasKey] = useState(false);
   const [keyVerified, setKeyVerified] = useState(false);
@@ -192,7 +192,7 @@ export default function SettingsScreen() {
               </View>
               <View style={styles.planTile}>
                 <Text style={[Type.body, { fontSize: 20, lineHeight: 24, fontFamily: 'HankenGrotesk_600SemiBold', color: BRAND.bone }]}>
-                  {caps.maxRecapsPerDay === null ? t('ui.noLimit') : String(caps.maxRecapsPerDay)}
+                  {caps.maxRecapsPerWeek === null ? t('ui.noLimit') : String(caps.maxRecapsPerWeek)}
                 </Text>
                 <Text style={[Type.caption, { color: '#A6A29B' }]}>{t('ui.perDay')}</Text>
               </View>

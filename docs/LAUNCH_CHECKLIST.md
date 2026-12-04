@@ -10,10 +10,10 @@ Ordered. "Me" = engineering (Claude), "M" = Martins. Everything marked Me is don
 - [ ] Optional: custom domain (e.g. airecap.lv) for the GitHub Pages site; the github.io URLs work for the App Store meanwhile.
 
 ## B. Code flips before the release build (Me, 10 minutes once A is decided)
-- [x] `TESTING_MODE = false` (Free 15 min / 5 per day, paid 90 min) — 2026-09-25.
+- [x] `TESTING_MODE = false` (Free 15 min / 5 per week, paid 90 min) — 2026-09-25 (quota changed to weekly 2026-12-04).
 - [x] Model-experiment group in the notes sheet shown only when an OpenRouter key is stored (BYOK).
 - [x] Version `1.0.0`; build number keeps auto-incrementing.
-- [x] Onboarding / paywall copy: 15 min / 5 per day verified; "up to 90 minutes" on the paywall.
+- [x] Onboarding / paywall copy: 15 min / 5 per week verified; "up to 90 minutes" on the paywall.
 - [x] Typecheck + tests green; release build triggered 2026-09-25 (first 1.0.0 build).
 
 ## C. Accounts (M)

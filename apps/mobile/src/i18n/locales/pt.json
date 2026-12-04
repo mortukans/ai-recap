@@ -57,7 +57,7 @@
     "privacy": "Privacidade",
     "about": "Acerca de",
     "maxRecording": "Gravação máxima",
-    "recapsPerDay": "Resumos por dia",
+    "recapsPerDay": "Resumos por semana",
     "byokSection": "OpenRouter (a tua própria chave)",
     "byokSaved": "Está guardada uma chave neste dispositivo (no Keychain).",
     "byokPaste": "Cola a tua chave de API do OpenRouter (sk-or-…). Permanece no dispositivo e é enviada apenas para o OpenRouter.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Exportar transcrição"
   },
   "free": {
-    "recapsToday": "{{used}} de {{max}} resumos hoje",
-    "limitTitle": "Limite diário atingido",
-    "limitMsg": "Já usaste todos os {{max}} resumos gratuitos de hoje.",
+    "recapsToday": "{{used}} de {{max}} resumos esta semana",
+    "limitTitle": "Limite semanal atingido",
+    "limitMsg": "Já usaste todos os {{max}} resumos gratuitos desta semana.",
     "limitIn": "Limite gratuito em {{time}}",
     "stopped": "Limite do plano gratuito atingido — gravação guardada.",
     "upgrade": "Ver planos"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Melhorar",
-    "lead": "O plano gratuito inclui gravações de 15 minutos e 5 resumos por dia. Desbloqueia mais com uma destas opções — os pagamentos são feitos através da App Store.",
+    "lead": "O plano gratuito inclui gravações de 15 minutos e 5 resumos por semana. Desbloqueia mais com uma destas opções — os pagamentos são feitos através da App Store.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Usa a tua própria chave — vitalício",
     "perMonth": "{{price}} / mês",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Transcrição e resumos incluídos — sem necessidade de chave de API",
       "sixty": "Gravações até 90 minutos",
-      "noCap": "Sem limite diário",
+      "noCap": "Sem limite semanal",
       "export": "Exporta resumos e transcrições",
       "byok": "Usa a tua própria chave do OpenRouter (paga diretamente ao fornecedor)",
       "templates": "Modelos de resumo avançados"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "Bem-vindo ao AI Recap",
-    "lead": "Grava uma reunião uma vez — obtém uma transcrição e um resumo estruturado que podes pesquisar, partilhar e questionar. Em letão e inglês, misturados não é problema.",
+    "lead": "Grava uma reunião ou uma simples nota de voz e obténs uma transcrição e um resumo estruturado: síntese, decisões, tarefas e as datas que menciona. Percebe o teu idioma, mesmo quando as pessoas mudam a meio da frase.",
     "step1": "Grava no teu iPhone ou Apple Watch — o áudio permanece no teu dispositivo.",
-    "step2": "Transcrição em letão e inglês, com oradores.",
-    "step3": "Um resumo: síntese, decisões, tarefas e datas — regenera com qualquer contexto.",
-    "step4": "Cronómetro em direto na Dynamic Island; o relógio pode iniciar uma gravação a qualquer momento.",
+    "step2": "Transcrição com oradores, no teu idioma — mesmo quando está misturado.",
+    "step3": "Um resumo: síntese, decisões e tarefas — regenera com qualquer contexto.",
+    "step4": "As datas mencionadas vão para um calendário ao qual as adicionas com um toque.",
+    "step5": "Cronómetro em direto na Dynamic Island; o relógio pode gravar sozinho.",
     "chooseTitle": "Como queres que a AI funcione?",
-    "byokTitle": "Usa a tua própria chave do OpenRouter",
-    "byokText": "Melhor para o letão. Cola uma chave de openrouter.ai — permanece neste dispositivo e pagas diretamente ao fornecedor.",
-    "saveKey": "Guardar chave e começar",
-    "seePlans": "Ver planos (Unlimited — sem chave)",
+    "seePlans": "Ver planos",
     "continueFree": "Continuar grátis por agora",
-    "freeNote": "Grátis: gravações de 15 minutos, 5 resumos por dia, transcrição no dispositivo (funciona melhor em inglês). Podes adicionar uma chave ou melhorar o plano mais tarde nas Definições."
+    "freeNote": "Grátis: gravações de 15 minutos, 5 resumos por semana, transcrição no dispositivo. Podes fazer upgrade a qualquer momento nas Definições."
   },
   "recap": {
     "titlePlaceholder": "Título do resumo",
@@ -277,7 +275,7 @@
     "plan": "Plano",
     "planFree": "Grátis",
     "maxDuration": "duração máx. de gravação",
-    "perDay": "resumos por dia",
+    "perDay": "resumos por semana",
     "noLimit": "Sem limite",
     "aiModels": "Modelos de AI · OpenRouter",
     "ownKey": "A tua própria chave",

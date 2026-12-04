@@ -57,7 +57,7 @@
     "privacy": "Gizlilik",
     "about": "Hakkında",
     "maxRecording": "Maks. kayıt süresi",
-    "recapsPerDay": "Günlük özet",
+    "recapsPerDay": "Haftalık özet",
     "byokSection": "OpenRouter (kendi anahtarınız)",
     "byokSaved": "Bu cihazda bir anahtar kayıtlı (Keychain).",
     "byokPaste": "OpenRouter API anahtarınızı yapıştırın (sk-or-…). Cihazda kalır ve yalnızca OpenRouter'a gönderilir.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Dökümü dışa aktar"
   },
   "free": {
-    "recapsToday": "Bugün {{used}} / {{max}} özet",
-    "limitTitle": "Günlük limite ulaşıldı",
-    "limitMsg": "Bugün {{max}} ücretsiz özetin tamamını kullandınız.",
+    "recapsToday": "Bu hafta {{used}} / {{max}} özet",
+    "limitTitle": "Haftalık limite ulaşıldı",
+    "limitMsg": "Bu hafta {{max}} ücretsiz özetin tamamını kullandınız.",
     "limitIn": "Ücretsiz limit {{time}} sonra",
     "stopped": "Ücretsiz plan limitine ulaşıldı — kayıt kaydedildi.",
     "upgrade": "Planları gör"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Yükselt",
-    "lead": "Ücretsiz plan 15 dakikalık kayıtlar ve günde 5 özet içerir. Bunlardan biriyle daha fazlasının kilidini açın — ödemeler App Store üzerinden yapılır.",
+    "lead": "Ücretsiz plan 15 dakikalık kayıtlar ve haftada 5 özet içerir. Bunlardan biriyle daha fazlasının kilidini açın — ödemeler App Store üzerinden yapılır.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Kendi anahtarınız — ömür boyu",
     "perMonth": "{{price}} / ay",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Döküm ve özetler dahildir — API anahtarı gerekmez",
       "sixty": "90 dakikaya kadar kayıtlar",
-      "noCap": "Günlük limit yok",
+      "noCap": "Haftalık limit yok",
       "export": "Özetleri ve dökümleri dışa aktarma",
       "byok": "Kendi OpenRouter anahtarınızı kullanın (doğrudan sağlayıcıya ödersiniz)",
       "templates": "Gelişmiş özet şablonları"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "AI Recap'e hoş geldiniz",
-    "lead": "Bir toplantıyı bir kez kaydedin — arayabileceğiniz, paylaşabileceğiniz ve hakkında soru sorabileceğiniz bir döküm ve yapılandırılmış bir özet elde edin. Letonca ve İngilizce, karışık da olabilir.",
+    "lead": "Bir toplantıyı veya basit bir sesli notu kaydedin; bir döküm ve yapılandırılmış bir özet alın: özet, kararlar, yapılacaklar ve bahsedilen tarihler. Dilinizi anlar, insanlar cümle ortasında dil değiştirse bile.",
     "step1": "iPhone veya Apple Watch'unuzla kaydedin — ses cihazınızda kalır.",
-    "step2": "Letonca ve İngilizce döküm, konuşmacılarla birlikte.",
-    "step3": "Bir özet: özet, kararlar, yapılacaklar, tarihler — herhangi bir bağlamla yeniden oluşturun.",
-    "step4": "Dynamic Island'da canlı sayaç; saat istediğiniz zaman kayıt başlatabilir.",
+    "step2": "Konuşmacılarla birlikte, dilinizde döküme alınır — diller karışık olsa bile.",
+    "step3": "Bir özet: özet, kararlar ve yapılacaklar — herhangi bir bağlamla yeniden oluşturun.",
+    "step4": "Bahsedilen tarihler, tek dokunuşla ekleyebileceğiniz bir takvime düşer.",
+    "step5": "Dynamic Island'da canlı sayaç; saat kendi başına kayıt yapabilir.",
     "chooseTitle": "AI'nın nasıl çalışmasını istersiniz?",
-    "byokTitle": "Kendi OpenRouter anahtarınızı kullanın",
-    "byokText": "Letonca için en iyisi. openrouter.ai'den bir anahtar yapıştırın — bu cihazda kalır ve doğrudan sağlayıcıya ödersiniz.",
-    "saveKey": "Anahtarı kaydet ve başla",
-    "seePlans": "Planları gör (Unlimited — anahtar gerekmez)",
+    "seePlans": "Planları gör",
     "continueFree": "Şimdilik ücretsiz devam et",
-    "freeNote": "Ücretsiz: 15 dakikalık kayıtlar, günde 5 özet, cihazda döküm (en iyi İngilizce ile çalışır). Daha sonra Ayarlar'dan anahtar ekleyebilir veya yükseltebilirsiniz."
+    "freeNote": "Ücretsiz: 15 dakikalık kayıtlar, haftada 5 özet, cihazda döküm. Ayarlar'dan istediğiniz zaman yükseltebilirsiniz."
   },
   "recap": {
     "titlePlaceholder": "Özet başlığı",
@@ -277,7 +275,7 @@
     "plan": "Plan",
     "planFree": "Free",
     "maxDuration": "maks. kayıt süresi",
-    "perDay": "günlük özet",
+    "perDay": "haftalık özet",
     "noLimit": "Limit yok",
     "aiModels": "AI modelleri · OpenRouter",
     "ownKey": "Kendi anahtarınız",

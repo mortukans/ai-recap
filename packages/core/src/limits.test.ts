@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dailyQuotaState, recordingLimitState, startOfDay } from './limits';
+import { recordingLimitState, startOfDay, startOfWeek, weeklyQuotaState } from './limits';
 
 describe('recordingLimitState (15-min Free plan)', () => {
   it('is calm early on', () => {
@@ -29,21 +29,21 @@ describe('recordingLimitState (15-min Free plan)', () => {
   });
 });
 
-describe('dailyQuotaState', () => {
+describe('weeklyQuotaState', () => {
   it('allows starts under the cap', () => {
-    const s = dailyQuotaState(3, 5);
+    const s = weeklyQuotaState(3, 5);
     expect(s.canStart).toBe(true);
     expect(s.remaining).toBe(2);
   });
 
   it('blocks at the cap', () => {
-    const s = dailyQuotaState(5, 5);
+    const s = weeklyQuotaState(5, 5);
     expect(s.canStart).toBe(false);
     expect(s.remaining).toBe(0);
   });
 
   it('is unlimited when max is null', () => {
-    const s = dailyQuotaState(999, null);
+    const s = weeklyQuotaState(999, null);
     expect(s.canStart).toBe(true);
     expect(s.remaining).toBeNull();
   });
@@ -56,5 +56,36 @@ describe('startOfDay', () => {
     expect(d.getHours()).toBe(0);
     expect(d.getMinutes()).toBe(0);
     expect(d.getSeconds()).toBe(0);
+  });
+});
+
+describe('startOfWeek', () => {
+  it('rolls back to Monday 00:00', () => {
+    // 2026-09-12 is a Saturday → Monday is 2026-09-07.
+    const start = startOfWeek(new Date(2026, 8, 12, 15, 42, 7).getTime());
+    const d = new Date(start);
+    expect(d.getFullYear()).toBe(2026);
+    expect(d.getMonth()).toBe(8);
+    expect(d.getDate()).toBe(7);
+    expect(d.getDay()).toBe(1); // Monday
+    expect(d.getHours()).toBe(0);
+    expect(d.getMinutes()).toBe(0);
+    expect(d.getSeconds()).toBe(0);
+  });
+
+  it('keeps Monday as the start of its own week', () => {
+    // 2026-09-07 is a Monday.
+    const start = startOfWeek(new Date(2026, 8, 7, 9, 0, 0).getTime());
+    const d = new Date(start);
+    expect(d.getDate()).toBe(7);
+    expect(d.getDay()).toBe(1);
+  });
+
+  it('treats Sunday as the end of the week (rolls back 6 days)', () => {
+    // 2026-09-13 is a Sunday → Monday is 2026-09-07.
+    const start = startOfWeek(new Date(2026, 8, 13, 23, 0, 0).getTime());
+    const d = new Date(start);
+    expect(d.getDate()).toBe(7);
+    expect(d.getDay()).toBe(1);
   });
 });

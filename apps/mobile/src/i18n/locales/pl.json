@@ -57,7 +57,7 @@
     "privacy": "Prywatność",
     "about": "O aplikacji",
     "maxRecording": "Maks. długość nagrania",
-    "recapsPerDay": "Podsumowań dziennie",
+    "recapsPerDay": "Podsumowań tygodniowo",
     "byokSection": "OpenRouter (własny klucz)",
     "byokSaved": "Klucz jest zapisany na tym urządzeniu (w Keychain).",
     "byokPaste": "Wklej swój klucz API OpenRouter (sk-or-…). Pozostaje on na urządzeniu i jest wysyłany tylko do OpenRouter.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Eksportuj transkrypcję"
   },
   "free": {
-    "recapsToday": "{{used}} z {{max}} podsumowań dzisiaj",
-    "limitTitle": "Osiągnięto dzienny limit",
-    "limitMsg": "Wykorzystano wszystkie {{max}} darmowe podsumowania na dziś.",
+    "recapsToday": "{{used}} z {{max}} podsumowań w tym tygodniu",
+    "limitTitle": "Osiągnięto limit tygodniowy",
+    "limitMsg": "Wykorzystano wszystkie {{max}} darmowe podsumowania w tym tygodniu.",
     "limitIn": "Darmowy limit za {{time}}",
     "stopped": "Osiągnięto limit darmowego planu — nagranie zapisane.",
     "upgrade": "Zobacz plany"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Ulepsz",
-    "lead": "Plan darmowy obejmuje 15-minutowe nagrania i 5 podsumowań dziennie. Odblokuj więcej dzięki jednej z tych opcji — płatności przechodzą przez App Store.",
+    "lead": "Plan darmowy obejmuje 15-minutowe nagrania i 5 podsumowań tygodniowo. Odblokuj więcej dzięki jednej z tych opcji — płatności przechodzą przez App Store.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Własny klucz — dożywotnio",
     "perMonth": "{{price}} / miesiąc",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Transkrypcja i podsumowania w zestawie — klucz API nie jest potrzebny",
       "sixty": "Nagrania do 90 minut",
-      "noCap": "Bez dziennego limitu",
+      "noCap": "Bez limitu tygodniowego",
       "export": "Eksport podsumowań i transkrypcji",
       "byok": "Używaj własnego klucza OpenRouter (płać bezpośrednio dostawcy)",
       "templates": "Zaawansowane szablony podsumowań"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "Witamy w AI Recap",
-    "lead": "Nagraj spotkanie raz — otrzymaj transkrypcję i uporządkowane podsumowanie, które możesz przeszukiwać, udostępniać i o które możesz pytać. Łotewski i angielski, także mieszane.",
+    "lead": "Nagraj spotkanie lub zwykłą notatkę głosową, a otrzymasz transkrypcję i uporządkowane podsumowanie: streszczenie, decyzje, zadania i wspomniane daty. Rozumie Twój język, nawet gdy rozmówcy zmieniają go w połowie zdania.",
     "step1": "Nagrywaj na iPhonie lub Apple Watch — dźwięk pozostaje na Twoim urządzeniu.",
-    "step2": "Transkrypcja po łotewsku i angielsku, z mówcami.",
-    "step3": "Podsumowanie: streszczenie, decyzje, zadania, daty — generuj ponownie z dowolnym kontekstem.",
-    "step4": "Licznik na żywo w Dynamic Island; zegarek może rozpocząć nagrywanie w każdej chwili.",
+    "step2": "Transkrypcja z mówcami, w Twoim języku — nawet gdy jest mieszany.",
+    "step3": "Podsumowanie: streszczenie, decyzje i zadania — generuj ponownie z dowolnym kontekstem.",
+    "step4": "Wspomniane daty trafiają do kalendarza, do którego dodasz je jednym dotknięciem.",
+    "step5": "Licznik na żywo w Dynamic Island; zegarek może nagrywać samodzielnie.",
     "chooseTitle": "Jak ma działać AI?",
-    "byokTitle": "Używaj własnego klucza OpenRouter",
-    "byokText": "Najlepsze dla łotewskiego. Wklej klucz z openrouter.ai — pozostaje on na tym urządzeniu, a Ty płacisz bezpośrednio dostawcy.",
-    "saveKey": "Zapisz klucz i rozpocznij",
-    "seePlans": "Zobacz plany (Unlimited — klucz nie jest potrzebny)",
+    "seePlans": "Zobacz plany",
     "continueFree": "Na razie kontynuuj za darmo",
-    "freeNote": "Za darmo: 15-minutowe nagrania, 5 podsumowań dziennie, transkrypcja na urządzeniu (najlepiej działa po angielsku). Klucz lub ulepszenie możesz dodać później w ustawieniach."
+    "freeNote": "Za darmo: 15-minutowe nagrania, 5 podsumowań tygodniowo, transkrypcja na urządzeniu. Ulepszenie możesz dodać w każdej chwili w ustawieniach."
   },
   "recap": {
     "titlePlaceholder": "Tytuł podsumowania",
@@ -283,7 +281,7 @@
     "plan": "Plan",
     "planFree": "Free",
     "maxDuration": "maks. długość nagrania",
-    "perDay": "podsumowań dziennie",
+    "perDay": "podsumowań tygodniowo",
     "noLimit": "Bez limitu",
     "aiModels": "Modele AI · OpenRouter",
     "ownKey": "Własny klucz",

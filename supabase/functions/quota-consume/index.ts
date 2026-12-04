@@ -1,6 +1,6 @@
-// POST /quota-consume — server-side Free-plan daily cap (anti-tamper, MVP task M5-3).
-// Body: { maxPerDay: number | null }. Unlimited users (server entitlement) always pass.
-// Returns { allowed: boolean, startedToday: number }.
+// POST /quota-consume — server-side Free-plan weekly cap (anti-tamper, MVP task M5-3).
+// Body: { maxPerWeek: number | null }. Unlimited users (server entitlement) always pass.
+// Returns { allowed: boolean, startedThisWeek: number }.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 Deno.serve(async (req) => {
@@ -13,10 +13,10 @@ Deno.serve(async (req) => {
     auth: { persistSession: false },
   });
 
-  let maxPerDay: number | null = null;
+  let maxPerWeek: number | null = null;
   try {
-    const body = (await req.json()) as { maxPerDay?: number | null };
-    maxPerDay = typeof body.maxPerDay === 'number' ? body.maxPerDay : null;
+    const body = (await req.json()) as { maxPerWeek?: number | null };
+    maxPerWeek = typeof body.maxPerWeek === 'number' ? body.maxPerWeek : null;
   } catch {
     /* default: no cap requested by client — server entitlement decides below */
   }
@@ -24,11 +24,11 @@ Deno.serve(async (req) => {
   // Server truth beats the client's claim: an active Unlimited entitlement lifts the cap.
   const { data: ent } = await supabase.from('entitlements').select('unlimited_active, unlimited_expires_at').maybeSingle();
   const exp = ent?.unlimited_expires_at ? new Date(ent.unlimited_expires_at).getTime() : null;
-  if (ent?.unlimited_active && (exp === null || exp > Date.now())) maxPerDay = null;
+  if (ent?.unlimited_active && (exp === null || exp > Date.now())) maxPerWeek = null;
 
-  const { data, error } = await supabase.rpc('consume_daily_quota', { max_per_day: maxPerDay });
+  const { data, error } = await supabase.rpc('consume_weekly_quota', { max_per_week: maxPerWeek });
   if (error) return new Response(error.message, { status: 500 });
 
   const result = data as number;
-  return Response.json({ allowed: result >= 0, startedToday: result >= 0 ? result : maxPerDay ?? 0 });
+  return Response.json({ allowed: result >= 0, startedThisWeek: result >= 0 ? result : maxPerWeek ?? 0 });
 });

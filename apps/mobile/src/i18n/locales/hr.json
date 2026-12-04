@@ -57,7 +57,7 @@
     "privacy": "Privatnost",
     "about": "O aplikaciji",
     "maxRecording": "Najdulje snimanje",
-    "recapsPerDay": "Sažetaka dnevno",
+    "recapsPerDay": "Sažetaka tjedno",
     "byokSection": "OpenRouter (vlastiti ključ)",
     "byokSaved": "Ključ je spremljen na ovom uređaju (u Keychainu).",
     "byokPaste": "Zalijepi svoj OpenRouter API ključ (sk-or-…). Ostaje na uređaju i šalje se samo OpenRouteru.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Izvezi transkript"
   },
   "free": {
-    "recapsToday": "{{used}} od {{max}} sažetaka danas",
-    "limitTitle": "Dnevno ograničenje dosegnuto",
-    "limitMsg": "Danas si iskoristio svih {{max}} besplatnih sažetaka.",
+    "recapsToday": "{{used}} od {{max}} sažetaka ovaj tjedan",
+    "limitTitle": "Tjedno ograničenje dosegnuto",
+    "limitMsg": "Ovaj tjedan si iskoristio svih {{max}} besplatnih sažetaka.",
     "limitIn": "Besplatno ograničenje za {{time}}",
     "stopped": "Dosegnuto ograničenje besplatnog plana — snimka spremljena.",
     "upgrade": "Pogledaj planove"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Nadogradnja",
-    "lead": "Besplatni plan uključuje snimke od 15 minuta i 5 sažetaka dnevno. Otključaj više s jednim od ovih — plaćanja idu preko App Storea.",
+    "lead": "Besplatni plan uključuje snimke od 15 minuta i 5 sažetaka tjedno. Otključaj više s jednim od ovih — plaćanja idu preko App Storea.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Vlastiti ključ — doživotno",
     "perMonth": "{{price}} / mjesečno",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Transkripcija i sažeci uključeni — nije potreban API ključ",
       "sixty": "Snimke do 90 minuta",
-      "noCap": "Bez dnevnog ograničenja",
+      "noCap": "Bez tjednog ograničenja",
       "export": "Izvoz sažetaka i transkripata",
       "byok": "Koristi vlastiti OpenRouter ključ (plaćaš izravno pružatelju)",
       "templates": "Napredni predlošci sažetaka"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "Dobro došao u AI Recap",
-    "lead": "Snimi sastanak jednom — dobij transkript i strukturirani sažetak koji možeš pretraživati, dijeliti i o kojem možeš postavljati pitanja. Latvijski i engleski, i izmiješano je u redu.",
+    "lead": "Snimi sastanak ili jednostavnu glasovnu bilješku i dobit ćeš transkript i strukturirani sažetak: sažetak, odluke, zadaci i spomenuti datumi. Razumije tvoj jezik, čak i kad ga ljudi mijenjaju usred rečenice.",
     "step1": "Snimaj na svom iPhoneu ili Apple Watchu — zvuk ostaje na tvom uređaju.",
-    "step2": "Transkripcija na latvijskom i engleskom, s govornicima.",
-    "step3": "Sažetak: sažetak, odluke, zadaci, datumi — ponovno generiraj s bilo kojim kontekstom.",
-    "step4": "Timer uživo u Dynamic Islandu; sat može započeti snimanje u bilo kojem trenutku.",
+    "step2": "Transkribirano s govornicima, na tvom jeziku — čak i kad je izmiješan.",
+    "step3": "Sažetak: sažetak, odluke i zadaci — ponovno generiraj s bilo kojim kontekstom.",
+    "step4": "Spomenuti datumi stižu u kalendar koji možeš dopuniti jednim dodirom.",
+    "step5": "Timer uživo u Dynamic Islandu; sat može snimati sam.",
     "chooseTitle": "Kako želiš da AI radi?",
-    "byokTitle": "Koristi vlastiti OpenRouter ključ",
-    "byokText": "Najbolje za latvijski. Zalijepi ključ s openrouter.ai — ostaje na ovom uređaju i plaćaš izravno pružatelju.",
-    "saveKey": "Spremi ključ i započni",
-    "seePlans": "Pogledaj planove (Unlimited — ključ nije potreban)",
+    "seePlans": "Pogledaj planove",
     "continueFree": "Zasad nastavi besplatno",
-    "freeNote": "Besplatno: snimke od 15 minuta, 5 sažetaka dnevno, transkripcija na uređaju (najbolje radi na engleskom). Ključ ili nadogradnju možeš dodati kasnije u postavkama."
+    "freeNote": "Besplatno: snimke od 15 minuta, 5 sažetaka tjedno, transkripcija na uređaju. Nadogradnju možeš obaviti bilo kada u postavkama."
   },
   "recap": {
     "titlePlaceholder": "Naslov sažetka",
@@ -280,7 +278,7 @@
     "plan": "Plan",
     "planFree": "Free",
     "maxDuration": "najdulje trajanje snimke",
-    "perDay": "sažetaka dnevno",
+    "perDay": "sažetaka tjedno",
     "noLimit": "Bez ograničenja",
     "aiModels": "AI modeli · OpenRouter",
     "ownKey": "Vlastiti ključ",

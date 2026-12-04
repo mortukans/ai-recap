@@ -15,7 +15,7 @@ export const ERROR_CODES = [
   'llm/invalid-json',
   'llm/missing-key',
   'quota/recording-limit',
-  'quota/daily-limit',
+  'quota/weekly-limit',
   'auth/failed',
   'network/offline',
   'unknown',

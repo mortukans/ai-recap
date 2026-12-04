@@ -57,7 +57,7 @@
     "privacy": "Zasebnost",
     "about": "O aplikaciji",
     "maxRecording": "Najdaljše snemanje",
-    "recapsPerDay": "Povzetkov na dan",
+    "recapsPerDay": "Povzetkov na teden",
     "byokSection": "OpenRouter (lasten ključ)",
     "byokSaved": "Ključ je shranjen na tej napravi (v Keychainu).",
     "byokPaste": "Prilepi svoj OpenRouter API ključ (sk-or-…). Ostane na napravi in se pošlje samo OpenRouterju.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Izvozi prepis"
   },
   "free": {
-    "recapsToday": "{{used}} od {{max}} povzetkov danes",
-    "limitTitle": "Dnevna omejitev dosežena",
-    "limitMsg": "Danes si porabil vseh {{max}} brezplačnih povzetkov.",
+    "recapsToday": "{{used}} od {{max}} povzetkov ta teden",
+    "limitTitle": "Tedenska omejitev dosežena",
+    "limitMsg": "Ta teden si porabil vseh {{max}} brezplačnih povzetkov.",
     "limitIn": "Brezplačna omejitev čez {{time}}",
     "stopped": "Omejitev brezplačne naročnine dosežena — posnetek shranjen.",
     "upgrade": "Oglej si naročnine"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Nadgradnja",
-    "lead": "Brezplačna naročnina vključuje 15-minutne posnetke in 5 povzetkov na dan. Odkleni več z eno od teh — plačila potekajo prek App Stora.",
+    "lead": "Brezplačna naročnina vključuje 15-minutne posnetke in 5 povzetkov na teden. Odkleni več z eno od teh — plačila potekajo prek App Stora.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Lasten ključ — doživljenjsko",
     "perMonth": "{{price}} / mesec",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Prepisovanje in povzetki vključeni — API ključ ni potreben",
       "sixty": "Posnetki do 90 minut",
-      "noCap": "Brez dnevne omejitve",
+      "noCap": "Brez tedenske omejitve",
       "export": "Izvoz povzetkov in prepisov",
       "byok": "Uporabi lasten OpenRouter ključ (plačaš neposredno ponudniku)",
       "templates": "Napredne predloge povzetkov"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "Dobrodošel v AI Recap",
-    "lead": "Posnemi sestanek enkrat — dobiš prepis in strukturiran povzetek, ki ga lahko iščeš, deliš in o njem postavljaš vprašanja. Latvijščina in angleščina, tudi mešano je v redu.",
+    "lead": "Posnemi sestanek ali preprost glasovni zapisek in dobiš prepis ter strukturiran povzetek: povzetek, odločitve, opravila in datume, ki jih omeni. Razume tvoj jezik, tudi ko ljudje sredi stavka preklopijo.",
     "step1": "Snemaj na svojem iPhonu ali Apple Watchu — zvok ostane na tvoji napravi.",
-    "step2": "Prepisovanje v latvijščini in angleščini, z govorci.",
-    "step3": "Povzetek: povzetek, odločitve, opravila, datumi — znova ustvari s katerim koli kontekstom.",
-    "step4": "Časovnik v živo v Dynamic Islandu; ura lahko kadar koli začne snemanje.",
+    "step2": "Prepis z govorci, v tvojem jeziku — tudi kadar je mešan.",
+    "step3": "Povzetek: povzetek, odločitve in opravila — znova ustvari s katerim koli kontekstom.",
+    "step4": "Omenjeni datumi pristanejo v koledarju, kamor jih dodaš z enim dotikom.",
+    "step5": "Časovnik v živo v Dynamic Islandu; ura lahko snema sama.",
     "chooseTitle": "Kako naj deluje AI?",
-    "byokTitle": "Uporabi lasten OpenRouter ključ",
-    "byokText": "Najboljše za latvijščino. Prilepi ključ z openrouter.ai — ostane na tej napravi in plačaš neposredno ponudniku.",
-    "saveKey": "Shrani ključ in začni",
-    "seePlans": "Oglej si naročnine (Unlimited — ključ ni potreben)",
+    "seePlans": "Oglej si naročnine",
     "continueFree": "Za zdaj nadaljuj brezplačno",
-    "freeNote": "Brezplačno: 15-minutni posnetki, 5 povzetkov na dan, prepisovanje na napravi (najbolje deluje v angleščini). Ključ ali nadgradnjo lahko dodaš pozneje v nastavitvah."
+    "freeNote": "Brezplačno: 15-minutni posnetki, 5 povzetkov na teden, prepisovanje na napravi. Nadgradiš lahko kadar koli v nastavitvah."
   },
   "recap": {
     "titlePlaceholder": "Naslov povzetka",
@@ -283,7 +281,7 @@
     "plan": "Naročnina",
     "planFree": "Free",
     "maxDuration": "najdaljše trajanje posnetka",
-    "perDay": "povzetkov na dan",
+    "perDay": "povzetkov na teden",
     "noLimit": "Brez omejitve",
     "aiModels": "AI modeli · OpenRouter",
     "ownKey": "Lasten ključ",

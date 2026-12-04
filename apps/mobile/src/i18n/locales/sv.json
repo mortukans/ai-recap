@@ -57,7 +57,7 @@
     "privacy": "Integritet",
     "about": "Om appen",
     "maxRecording": "Max inspelningstid",
-    "recapsPerDay": "Protokoll / dag",
+    "recapsPerDay": "Protokoll / vecka",
     "byokSection": "OpenRouter (egen nyckel)",
     "byokSaved": "En nyckel är sparad på den här enheten (i nyckelringen).",
     "byokPaste": "Klistra in din OpenRouter-API-nyckel (sk-or-…). Den stannar på enheten och skickas bara till OpenRouter.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Exportera transkription"
   },
   "free": {
-    "recapsToday": "{{used}} av {{max}} protokoll i dag",
-    "limitTitle": "Daglig gräns nådd",
-    "limitMsg": "Du har använt alla {{max}} gratisprotokoll i dag.",
+    "recapsToday": "{{used}} av {{max}} protokoll i veckan",
+    "limitTitle": "Veckogräns nådd",
+    "limitMsg": "Du har använt alla {{max}} gratisprotokoll den här veckan.",
     "limitIn": "Gratisgräns om {{time}}",
     "stopped": "Gräns för gratisabonnemanget nådd — inspelningen är sparad.",
     "upgrade": "Visa abonnemang"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Uppgradera",
-    "lead": "Gratis omfattar 15-minutersinspelningar och 5 protokoll per dag. Lås upp mer med något av dessa — betalningar sker via App Store.",
+    "lead": "Gratis omfattar 15-minutersinspelningar och 5 protokoll per vecka. Lås upp mer med något av dessa — betalningar sker via App Store.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Egen nyckel — livstid",
     "perMonth": "{{price}} / månad",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Transkription och protokoll ingår — ingen API-nyckel behövs",
       "sixty": "Inspelningar upp till 90 minuter",
-      "noCap": "Ingen daglig gräns",
+      "noCap": "Ingen veckogräns",
       "export": "Exportera protokoll och transkriptioner",
       "byok": "Använd din egen OpenRouter-nyckel (betala leverantören direkt)",
       "templates": "Avancerade protokollmallar"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "Välkommen till AI Recap",
-    "lead": "Spela in ett möte en gång — få en transkription och ett strukturerat protokoll som du kan söka i, dela och ställa frågor om. Lettiska och engelska, blandat går bra.",
+    "lead": "Spela in ett möte eller en enkel röstanteckning så får du en transkription och ett strukturerat protokoll: sammanfattning, beslut, åtgärdspunkter och de datum som nämns. Det förstår ditt språk, även när man byter mitt i en mening.",
     "step1": "Spela in på din iPhone eller Apple Watch — ljudet stannar på enheten.",
-    "step2": "Transkription på lettiska och engelska, med talare.",
-    "step3": "Ett protokoll: sammanfattning, beslut, åtgärdspunkter, datum — generera om med valfri kontext.",
-    "step4": "Live-timer i Dynamic Island; klockan kan starta en inspelning när som helst.",
+    "step2": "Transkriberat med talare, på ditt språk — även när det är blandat.",
+    "step3": "Ett protokoll: sammanfattning, beslut och åtgärdspunkter — generera om med valfri kontext.",
+    "step4": "Datum som nämns hamnar i en kalender som du kan lägga till med ett tryck.",
+    "step5": "Live-timer i Dynamic Island; klockan kan spela in på egen hand.",
     "chooseTitle": "Hur vill du att AI:n ska köras?",
-    "byokTitle": "Använd din egen OpenRouter-nyckel",
-    "byokText": "Bäst för lettiska. Klistra in en nyckel från openrouter.ai — den stannar på enheten och du betalar leverantören direkt.",
-    "saveKey": "Spara nyckel och börja",
-    "seePlans": "Visa abonnemang (Unlimited — ingen nyckel behövs)",
+    "seePlans": "Visa abonnemang",
     "continueFree": "Fortsätt gratis tills vidare",
-    "freeNote": "Gratis: 15-minutersinspelningar, 5 protokoll per dag, transkription på enheten (fungerar bäst på engelska). Du kan lägga till en nyckel eller uppgradera senare i Inställningar."
+    "freeNote": "Gratis: 15-minutersinspelningar, 5 protokoll i veckan, transkription på enheten. Du kan uppgradera när som helst i Inställningar."
   },
   "recap": {
     "titlePlaceholder": "Protokolltitel",
@@ -277,7 +275,7 @@
     "plan": "Abonnemang",
     "planFree": "Free",
     "maxDuration": "max inspelningstid",
-    "perDay": "protokoll per dag",
+    "perDay": "protokoll per vecka",
     "noLimit": "Ingen gräns",
     "aiModels": "AI-modeller · OpenRouter",
     "ownKey": "Egen nyckel",

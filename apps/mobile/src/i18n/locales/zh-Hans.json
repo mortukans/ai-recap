@@ -64,7 +64,7 @@
     "privacy": "隐私",
     "about": "关于",
     "maxRecording": "最长录音",
-    "recapsPerDay": "每天纪要数",
+    "recapsPerDay": "每周纪要数",
     "byokSection": "OpenRouter（你自己的密钥）",
     "byokSaved": "密钥已保存在本设备（Keychain 中）。",
     "byokPaste": "粘贴你的 OpenRouter API 密钥（sk-or-…）。它仅保存在设备上，且只发送给 OpenRouter。",
@@ -119,9 +119,9 @@
     "exportTranscript": "导出转录文本"
   },
   "free": {
-    "recapsToday": "今天 {{used}}/{{max}} 条纪要",
-    "limitTitle": "已达每日上限",
-    "limitMsg": "你今天已用完全部 {{max}} 条免费纪要。",
+    "recapsToday": "本周 {{used}}/{{max}} 条纪要",
+    "limitTitle": "已达每周上限",
+    "limitMsg": "你本周已用完全部 {{max}} 条免费纪要。",
     "limitIn": "{{time}} 后恢复免费额度",
     "stopped": "已达免费套餐上限——录音已保存。",
     "upgrade": "查看套餐"
@@ -133,7 +133,7 @@
   },
   "paywall": {
     "title": "升级",
-    "lead": "免费版包含 15 分钟录音和每天 5 条纪要。通过以下任一方式解锁更多——付款通过 App Store 进行。",
+    "lead": "免费版包含 15 分钟录音和每周 5 条纪要。通过以下任一方式解锁更多——付款通过 App Store 进行。",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "使用自己的密钥——永久",
     "perMonth": "{{price}} / 月",
@@ -152,7 +152,7 @@
     "f": {
       "hosted": "包含转录和纪要——无需 API 密钥",
       "sixty": "录音最长 90 分钟",
-      "noCap": "无每日上限",
+      "noCap": "无每周上限",
       "export": "导出纪要和转录文本",
       "byok": "使用你自己的 OpenRouter 密钥（直接向服务商付费）",
       "templates": "高级纪要模板"
@@ -160,18 +160,16 @@
   },
   "onboarding": {
     "title": "欢迎使用 AI Recap",
-    "lead": "录制一次会议——获得可搜索、分享和提问的转录文本与结构化纪要。支持拉脱维亚语和英语，混用也没问题。",
+    "lead": "录制一场会议或一段简单的语音备忘，你会得到转录文本和结构化纪要：摘要、决策、待办事项以及其中提到的日期。它能听懂你的语言，即使有人在句子中途切换语言。",
     "step1": "用 iPhone 或 Apple Watch 录制——音频保留在你的设备上。",
-    "step2": "拉脱维亚语和英语转录，并区分发言人。",
-    "step3": "纪要：摘要、决策、待办事项、日期——可用任意情境重新生成。",
-    "step4": "Dynamic Island 中的实时计时器；手表可随时开始录音。",
+    "step2": "以你的语言转录并区分发言人——即使语言混用。",
+    "step3": "一份纪要：摘要、决策和待办事项——可用任意情境重新生成。",
+    "step4": "其中提到的日期会进入日历，你可一键添加。",
+    "step5": "Dynamic Island 中的实时计时器；手表可独立录音。",
     "chooseTitle": "你希望 AI 如何运行？",
-    "byokTitle": "使用你自己的 OpenRouter 密钥",
-    "byokText": "最适合拉脱维亚语。粘贴来自 openrouter.ai 的密钥——它保留在本设备上，你直接向服务商付费。",
-    "saveKey": "保存密钥并开始",
-    "seePlans": "查看套餐（Unlimited——无需密钥）",
+    "seePlans": "查看套餐",
     "continueFree": "暂时继续使用免费版",
-    "freeNote": "免费版：15 分钟录音、每天 5 条纪要、设备端转录（英语效果最佳）。你之后可在设置中添加密钥或升级。"
+    "freeNote": "免费版：15 分钟录音、每周 5 条纪要、设备端转录。你可随时在设置中升级。"
   },
   "recap": {
     "titlePlaceholder": "纪要标题",
@@ -281,7 +279,7 @@
     "plan": "套餐",
     "planFree": "免费",
     "maxDuration": "最长录音时长",
-    "perDay": "每天纪要数",
+    "perDay": "每周纪要数",
     "noLimit": "无限制",
     "aiModels": "AI 模型 · OpenRouter",
     "ownKey": "你自己的密钥",

@@ -37,9 +37,9 @@ AI Recap ieraksta sanāksmes, sarunas un balss piezīmes, transkribē tās un uz
 **Privātums pēc noklusējuma.** Audio, transkripti un kopsavilkumi glabājas tikai tavā ierīcē, šifrētā datubāzē. Mūsu serveris neredz saturu — tikai anonīmu identifikatoru un plāna statusu. Nav reklāmu, nav izsekošanas.
 
 **Plāni.**
-• Bezmaksas — ieraksti līdz 15 min, 5 kopsavilkumi dienā, transkripcija ierīcē.
-• Unlimited (mēneša abonements) — bez dienas limita, garāki ieraksti, mūsu AI apstrāde, arī latviešu valodā.
-• Sava atslēga (vienreizējs pirkums) — bez dienas limita, izmanto savu OpenRouter kontu un izvēlies modeļus pats.
+• Bezmaksas — ieraksti līdz 15 min, 5 kopsavilkumi nedēļā, transkripcija ierīcē.
+• Unlimited (mēneša abonements) — bez nedēļas limita, garāki ieraksti, mūsu AI apstrāde, arī latviešu valodā.
+• Sava atslēga (vienreizējs pirkums) — bez nedēļas limita, izmanto savu OpenRouter kontu un izvēlies modeļus pats.
 
 Abonementi tiek apmaksāti caur App Store un atjaunojas automātiski, ja tos neatceļ vismaz 24 h pirms perioda beigām. Lietošanas noteikumi un privātuma politika: [URL].
 
@@ -62,9 +62,9 @@ AI Recap records meetings, conversations and voice notes, transcribes them and w
 **Private by default.** Audio, transcripts and recaps are stored only on your device, in an encrypted database. Our server never sees content — only an anonymous identifier and plan status. No ads, no tracking.
 
 **Plans.**
-• Free — recordings up to 15 min, 5 recaps a day, on-device transcription.
-• Unlimited (monthly subscription) — no daily limit, longer recordings, our AI processing including Latvian.
-• Bring your own key (one-time purchase) — no daily limit, use your own OpenRouter account and pick the models yourself.
+• Free — recordings up to 15 min, 5 recaps a week, on-device transcription.
+• Unlimited (monthly subscription) — no weekly limit, longer recordings, our AI processing including Latvian.
+• Bring your own key (one-time purchase) — no weekly limit, use your own OpenRouter account and pick the models yourself.
 
 Subscriptions are billed through the App Store and renew automatically unless cancelled at least 24 hours before the end of the period. Terms of use and privacy policy: [URL].
 

@@ -57,7 +57,7 @@
     "privacy": "Confidențialitate",
     "about": "Despre",
     "maxRecording": "Înregistrare maximă",
-    "recapsPerDay": "Rezumate / zi",
+    "recapsPerDay": "Rezumate / săptămână",
     "byokSection": "OpenRouter (cheia ta)",
     "byokSaved": "O cheie este salvată pe acest dispozitiv (în Keychain).",
     "byokPaste": "Lipește cheia ta API OpenRouter (sk-or-…). Rămâne pe dispozitiv și este trimisă doar către OpenRouter.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Exportă transcrierea"
   },
   "free": {
-    "recapsToday": "{{used}} din {{max}} rezumate astăzi",
-    "limitTitle": "Limita zilnică atinsă",
-    "limitMsg": "Ai folosit toate cele {{max}} rezumate gratuite de astăzi.",
+    "recapsToday": "{{used}} din {{max}} rezumate săptămâna aceasta",
+    "limitTitle": "Limita săptămânală atinsă",
+    "limitMsg": "Ai folosit toate cele {{max}} rezumate gratuite din această săptămână.",
     "limitIn": "Limita gratuită în {{time}}",
     "stopped": "Limita planului gratuit atinsă — înregistrare salvată.",
     "upgrade": "Vezi planurile"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Fă upgrade",
-    "lead": "Planul gratuit include înregistrări de 15 minute și 5 rezumate pe zi. Deblochează mai mult cu una dintre aceste opțiuni — plățile se fac prin App Store.",
+    "lead": "Planul gratuit include înregistrări de 15 minute și 5 rezumate pe săptămână. Deblochează mai mult cu una dintre aceste opțiuni — plățile se fac prin App Store.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Folosește-ți propria cheie — pe viață",
     "perMonth": "{{price}} / lună",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Transcriere și rezumate incluse — fără cheie API",
       "sixty": "Înregistrări de până la 90 de minute",
-      "noCap": "Fără limită zilnică",
+      "noCap": "Fără limită săptămânală",
       "export": "Exportă rezumate și transcrieri",
       "byok": "Folosește-ți propria cheie OpenRouter (plătești direct furnizorul)",
       "templates": "Șabloane avansate de rezumat"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "Bine ai venit în AI Recap",
-    "lead": "Înregistrează o întâlnire o dată — primești o transcriere și un rezumat structurat pe care îl poți căuta, partaja și despre care poți pune întrebări. În letonă și engleză, amestecate nu e nicio problemă.",
+    "lead": "Înregistrează o întâlnire sau o simplă notă vocală și primești o transcriere și un rezumat structurat: sinteză, decizii, sarcini și datele pe care le menționează. Îți înțelege limba, chiar și când oamenii o schimbă la mijlocul frazei.",
     "step1": "Înregistrează pe iPhone sau Apple Watch — audio rămâne pe dispozitivul tău.",
-    "step2": "Transcriere în letonă și engleză, cu vorbitori.",
-    "step3": "Un rezumat: sinteză, decizii, sarcini, date — regenerează-l cu orice context.",
-    "step4": "Cronometru live în Dynamic Island; ceasul poate porni o înregistrare oricând.",
+    "step2": "Transcriere cu vorbitori, în limba ta — chiar și când este amestecată.",
+    "step3": "Un rezumat: sinteză, decizii și sarcini — regenerează-l cu orice context.",
+    "step4": "Datele menționate ajung într-un calendar în care le adaugi dintr-o atingere.",
+    "step5": "Cronometru live în Dynamic Island; ceasul poate înregistra singur.",
     "chooseTitle": "Cum vrei să funcționeze AI?",
-    "byokTitle": "Folosește-ți propria cheie OpenRouter",
-    "byokText": "Cel mai bine pentru letonă. Lipește o cheie de pe openrouter.ai — rămâne pe acest dispozitiv și plătești direct furnizorul.",
-    "saveKey": "Salvează cheia și începe",
-    "seePlans": "Vezi planurile (Unlimited — fără cheie)",
+    "seePlans": "Vezi planurile",
     "continueFree": "Continuă gratuit deocamdată",
-    "freeNote": "Gratuit: înregistrări de 15 minute, 5 rezumate pe zi, transcriere pe dispozitiv (funcționează cel mai bine în engleză). Poți adăuga o cheie sau face upgrade mai târziu în Setări."
+    "freeNote": "Gratuit: înregistrări de 15 minute, 5 rezumate pe săptămână, transcriere pe dispozitiv. Poți face upgrade oricând în Setări."
   },
   "recap": {
     "titlePlaceholder": "Titlul rezumatului",
@@ -277,7 +275,7 @@
     "plan": "Plan",
     "planFree": "Gratuit",
     "maxDuration": "durata max. de înregistrare",
-    "perDay": "rezumate pe zi",
+    "perDay": "rezumate pe săptămână",
     "noLimit": "Fără limită",
     "aiModels": "Modele AI · OpenRouter",
     "ownKey": "Cheia ta",

@@ -57,7 +57,7 @@
     "privacy": "Datenschutz",
     "about": "Über die App",
     "maxRecording": "Max. Aufnahmedauer",
-    "recapsPerDay": "Protokolle / Tag",
+    "recapsPerDay": "Protokolle / Woche",
     "byokSection": "OpenRouter (eigener Schlüssel)",
     "byokSaved": "Ein Schlüssel ist auf diesem Gerät gespeichert (im Keychain).",
     "byokPaste": "Füge deinen OpenRouter-API-Schlüssel ein (sk-or-…). Er bleibt auf dem Gerät und wird nur an OpenRouter gesendet.",
@@ -112,9 +112,9 @@
     "exportTranscript": "Transkript exportieren"
   },
   "free": {
-    "recapsToday": "{{used}} von {{max}} Protokollen heute",
-    "limitTitle": "Tageslimit erreicht",
-    "limitMsg": "Du hast heute alle {{max}} kostenlosen Protokolle genutzt.",
+    "recapsToday": "{{used}} von {{max}} Protokollen diese Woche",
+    "limitTitle": "Wochenlimit erreicht",
+    "limitMsg": "Du hast diese Woche alle {{max}} kostenlosen Protokolle genutzt.",
     "limitIn": "Kostenloses Limit in {{time}}",
     "stopped": "Limit des kostenlosen Tarifs erreicht — Aufnahme gespeichert.",
     "upgrade": "Tarife ansehen"
@@ -126,7 +126,7 @@
   },
   "paywall": {
     "title": "Upgrade",
-    "lead": "Kostenlos umfasst 15-Minuten-Aufnahmen und 5 Protokolle pro Tag. Schalte mehr frei — Zahlungen laufen über den App Store.",
+    "lead": "Kostenlos umfasst 15-Minuten-Aufnahmen und 5 Protokolle pro Woche. Schalte mehr frei — Zahlungen laufen über den App Store.",
     "unlimitedTitle": "Unlimited",
     "byokTitle": "Eigener Schlüssel — lebenslang",
     "perMonth": "{{price}} / Monat",
@@ -145,7 +145,7 @@
     "f": {
       "hosted": "Transkription und Protokolle inklusive — kein API-Schlüssel nötig",
       "sixty": "Aufnahmen bis zu 90 Minuten",
-      "noCap": "Kein Tageslimit",
+      "noCap": "Kein Wochenlimit",
       "export": "Protokolle und Transkripte exportieren",
       "byok": "Eigenen OpenRouter-Schlüssel nutzen (direkt beim Anbieter zahlen)",
       "templates": "Erweiterte Protokollvorlagen"
@@ -153,18 +153,16 @@
   },
   "onboarding": {
     "title": "Willkommen bei AI Recap",
-    "lead": "Nimm eine Besprechung einmal auf — erhalte ein Transkript und ein strukturiertes Protokoll zum Durchsuchen, Teilen und Nachfragen. Lettisch und Englisch, auch gemischt.",
+    "lead": "Nimm eine Besprechung oder eine einfache Sprachnotiz auf und du erhältst ein Transkript und ein strukturiertes Protokoll: Zusammenfassung, Entscheidungen, Aufgaben und die genannten Termine. Es versteht deine Sprache, selbst wenn mitten im Satz gewechselt wird.",
     "step1": "Nimm mit iPhone oder Apple Watch auf — das Audio bleibt auf deinem Gerät.",
-    "step2": "Transkription auf Lettisch und Englisch, mit Sprechern.",
-    "step3": "Ein Protokoll: Zusammenfassung, Entscheidungen, Aufgaben, Termine — mit jedem Kontext neu erstellen.",
-    "step4": "Live-Timer in der Dynamic Island; die Watch kann jederzeit eine Aufnahme starten.",
+    "step2": "Transkription mit Sprechern, in deiner Sprache — auch wenn sie gemischt ist.",
+    "step3": "Ein Protokoll: Zusammenfassung, Entscheidungen und Aufgaben — mit jedem Kontext neu erstellen.",
+    "step4": "Genannte Termine landen in einem Kalender, den du mit einem Tippen ergänzt.",
+    "step5": "Live-Timer in der Dynamic Island; die Watch kann von allein aufnehmen.",
     "chooseTitle": "Wie soll die KI laufen?",
-    "byokTitle": "Eigenen OpenRouter-Schlüssel nutzen",
-    "byokText": "Am besten für Lettisch. Füge einen Schlüssel von openrouter.ai ein — er bleibt auf diesem Gerät und du zahlst direkt beim Anbieter.",
-    "saveKey": "Schlüssel speichern und starten",
-    "seePlans": "Tarife ansehen (Unlimited — kein Schlüssel nötig)",
+    "seePlans": "Tarife ansehen",
     "continueFree": "Vorerst kostenlos weiter",
-    "freeNote": "Kostenlos: 15-Minuten-Aufnahmen, 5 Protokolle pro Tag, Transkription auf dem Gerät (am besten auf Englisch). Schlüssel oder Upgrade kannst du später in den Einstellungen hinzufügen."
+    "freeNote": "Kostenlos: 15-Minuten-Aufnahmen, 5 Protokolle pro Woche, Transkription auf dem Gerät. Du kannst jederzeit in den Einstellungen upgraden."
   },
   "recap": {
     "titlePlaceholder": "Protokolltitel",
@@ -277,7 +275,7 @@
     "plan": "Tarif",
     "planFree": "Free",
     "maxDuration": "max. Aufnahmedauer",
-    "perDay": "Protokolle pro Tag",
+    "perDay": "Protokolle pro Woche",
     "noLimit": "Kein Limit",
     "aiModels": "KI-Modelle · OpenRouter",
     "ownKey": "Eigener Schlüssel",
