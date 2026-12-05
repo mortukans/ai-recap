@@ -31,6 +31,13 @@
     },
     "production": {
       "autoIncrement": true
+    },
+    "internal": {
+      "extends": "production",
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_DEV_TOOLS": "1"
+      }
     }
   },
   "submit": {
