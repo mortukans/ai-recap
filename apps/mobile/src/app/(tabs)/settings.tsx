@@ -26,6 +26,7 @@ import { Type } from '../../design/typography';
 import { useTheme } from '../../design/useTheme';
 import { LanguagePicker } from '../../features/settings/LanguagePicker';
 import { ModelPicker } from '../../features/settings/ModelPicker';
+import { WatchAdSheet } from '../../features/paywall/WatchAdSheet';
 import { applyAudioRetention, deleteAllRecordings, formatBytes, getAudioStorageBytes } from '../../features/storage/audioStorage';
 import i18n, { resolveLanguage } from '../../i18n';
 import { languageNativeName } from '../../i18n/languages';
@@ -82,6 +83,7 @@ export default function SettingsScreen() {
   const [appLanguage, setAppLanguageState] = useState<AppLanguage>('auto');
   const [hostedModel, setHostedModel] = useState<HostedModelChoice>('google');
   const [devTier, setDevTier] = useState<DevTierSeg>('off');
+  const [adPreview, setAdPreview] = useState(false);
 
   const refreshStorage = useCallback(async () => setAudioBytes(await getAudioStorageBytes()), []);
 
@@ -359,6 +361,8 @@ export default function SettingsScreen() {
               <Text style={[Type.caption, { color: th.text3 }]}>
                 {devTier === 'off' ? 'Using real entitlements.' : `Forcing ${devTier}. BYOK still needs a key for actual calls.`}
               </Text>
+              <Button label="Preview rewarded-ad sheet" variant="secondary" height={44} onPress={() => setAdPreview(true)} textStyle={Type.buttonSmall} />
+              <Text style={[Type.caption, { color: th.text3 }]}>Opens the watch-an-ad sheet and plays a test ad — no need to hit the weekly limit.</Text>
             </Card>
           </Rise>
         ) : null}
@@ -421,6 +425,22 @@ export default function SettingsScreen() {
         </View>
         {hasKey ? <Button label={t('ui.removeKey')} variant="destructive" height={44} onPress={() => void onRemoveKey()} /> : null}
       </Sheet>
+
+      {DEV_TOOLS_ENABLED ? (
+        <WatchAdSheet
+          visible={adPreview}
+          onClose={() => setAdPreview(false)}
+          onSeePlans={() => {
+            setAdPreview(false);
+            router.push('/paywall');
+          }}
+          onUnlock={async () => {
+            setAdPreview(false);
+            Alert.alert('Reward granted ✓', 'The rewarded-ad flow completed. (Dev preview — no recording started.)');
+            return true;
+          }}
+        />
+      ) : null}
     </SafeAreaView>
   );
 }

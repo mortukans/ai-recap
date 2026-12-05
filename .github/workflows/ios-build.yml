@@ -18,7 +18,9 @@ on:
         description: EAS build profile
         type: choice
         default: production
-        options: [production, preview, development]
+        # `internal` = a store-signed TestFlight build with dev tools on (EXPO_PUBLIC_DEV_TOOLS=1),
+        # for internal testing only — NEVER submit an `internal` build to App Review.
+        options: [production, internal, preview, development]
       submit:
         description: Submit to TestFlight after building (production only)
         type: boolean
@@ -71,7 +73,7 @@ jobs:
           retention-days: 14
 
       - name: Submit to TestFlight
-        if: ${{ inputs.submit && inputs.profile == 'production' }}
+        if: ${{ inputs.submit && (inputs.profile == 'production' || inputs.profile == 'internal') }}
         timeout-minutes: 25
         working-directory: apps/mobile
         env:
