@@ -1,20 +1,39 @@
-// Shared helpers for the hosted-AI Edge Functions (Unlimited plan, Arch §11 / §16).
+// Shared helpers for the hosted-AI Edge Functions (Free + Unlimited, Arch §11 / §16).
 // - resolve the caller from their Supabase JWT
-// - require an active `unlimited` entitlement (server truth, RLS-independent via service role)
 // - call OpenRouter with OUR key (never shipped to the client)
 // - meter usage into `usage_events`
+// Hosted AI is available to every signed-in user now (Free included); cost is bounded by the weekly
+// recap quota and the fair-use guards below. `requireUnlimited` is kept for any Unlimited-only feature.
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 
 export const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const ATTRIBUTION = { 'HTTP-Referer': 'https://airecap.lv', 'X-Title': 'AI Recap (hosted)' };
 
-/** Hosted tiers hide concrete models from the client; change here without an app release. */
+/**
+ * Recap/summary models, hidden from the client so they change without an app release.
+ * `fast`/`balanced`/`best` are the Unlimited tiers; `google`/`openai`/`anthropic` are the Free choice.
+ */
 export const LLM_TIERS: Record<string, string> = {
   fast: 'google/gemini-2.5-flash-lite',
   balanced: 'google/gemini-2.5-flash-lite',
   best: 'anthropic/claude-sonnet-4',
+  google: 'google/gemini-2.5-flash-lite',
+  openai: 'openai/gpt-4o-mini',
+  anthropic: 'anthropic/claude-3.5-haiku',
 };
-export const TRANSCRIPTION_MODEL = 'google/gemini-2.5-flash-lite';
+
+/**
+ * Transcription models per Free choice. Must be audio-capable: Google (Gemini) and OpenAI accept audio;
+ * Anthropic (Claude) does NOT, so the 'anthropic' choice transcribes with Gemini and only summarises
+ * with Claude. 'google' is the default for every plan.
+ */
+export const TRANSCRIPTION_MODELS: Record<string, string> = {
+  google: 'google/gemini-2.5-flash-lite',
+  openai: 'openai/gpt-4o-audio-preview',
+  anthropic: 'google/gemini-2.5-flash-lite',
+};
+/** Back-compat default (Gemini). */
+export const TRANSCRIPTION_MODEL = TRANSCRIPTION_MODELS.google;
 
 export function admin(): SupabaseClient {
   return createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {

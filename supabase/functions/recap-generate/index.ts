@@ -1,8 +1,8 @@
-// POST /recap-generate — hosted LLM completion for Unlimited users (Arch §11, MVP task M3-2).
-// Body: LlmRequest from the app { model: 'fast'|'balanced'|'best'|<ignored>, messages, temperature?,
-//       maxOutputTokens?, responseJsonSchema? } plus optional recapId for metering.
-// Returns LlmResult { text, model, usage }.
-import { LLM_TIERS, admin, callOpenRouter, costMicros, json, recordUsage, requireFairUse, requireUnlimited, requireUser } from '../_shared/hosted.ts';
+// POST /recap-generate — hosted LLM completion for every signed-in user (Free + Unlimited; Arch §11).
+// Body: LlmRequest from the app { model: 'fast'|'balanced'|'best'|'google'|'openai'|'anthropic'|<ignored>,
+//       messages, temperature?, maxOutputTokens?, responseJsonSchema? } plus optional recapId for metering.
+// Returns LlmResult { text, model, usage }. Unknown model keys fall back to Google (Gemini).
+import { LLM_TIERS, admin, callOpenRouter, costMicros, json, recordUsage, requireFairUse, requireUser } from '../_shared/hosted.ts';
 
 interface Body {
   model?: string;
@@ -18,8 +18,7 @@ Deno.serve(async (req) => {
   const who = await requireUser(req);
   if (who instanceof Response) return who;
   const db = admin();
-  const denied = await requireUnlimited(db, who.userId);
-  if (denied) return denied;
+  // Hosted recaps are open to Free + Unlimited; cost is bounded by the weekly recap quota and fair use.
   const throttled = await requireFairUse(db, who.userId, 'llm');
   if (throttled) return throttled;
 
@@ -31,7 +30,7 @@ Deno.serve(async (req) => {
   }
   if (!Array.isArray(body.messages) || body.messages.length === 0) return json({ error: 'messages_required' }, 400);
 
-  const model = LLM_TIERS[body.model ?? ''] ?? LLM_TIERS.balanced;
+  const model = LLM_TIERS[body.model ?? ''] ?? LLM_TIERS.google;
   const payload: Record<string, unknown> = { model, messages: body.messages };
   if (body.temperature !== undefined) payload.temperature = body.temperature;
   if (body.maxOutputTokens !== undefined) payload.max_tokens = body.maxOutputTokens;

@@ -71,6 +71,31 @@ export async function getSummaryModel(): Promise<string | null> {
   }
 }
 
+const HOSTED_MODEL_KEY = 'airecap.pref.hostedModel';
+/**
+ * Free-tier provider choice for the hosted path (our key). Google (Gemini) is the default; the user may
+ * switch to OpenAI or Anthropic as a fallback. Concrete model ids are resolved server-side so they can
+ * change without an app release. Not used by BYOK (own key → full catalog) or Unlimited (tiers).
+ */
+export type HostedModelChoice = 'google' | 'openai' | 'anthropic';
+
+export async function getHostedModelChoice(): Promise<HostedModelChoice> {
+  try {
+    const v = await AsyncStorage.getItem(HOSTED_MODEL_KEY);
+    return v === 'openai' || v === 'anthropic' ? v : 'google';
+  } catch {
+    return 'google';
+  }
+}
+
+export async function setHostedModelChoice(choice: HostedModelChoice): Promise<void> {
+  try {
+    await AsyncStorage.setItem(HOSTED_MODEL_KEY, choice);
+  } catch {
+    /* non-fatal */
+  }
+}
+
 export async function setSummaryModel(model: string): Promise<void> {
   try {
     await AsyncStorage.setItem(SUMMARY_MODEL_KEY, model.trim());

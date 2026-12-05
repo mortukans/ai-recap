@@ -1,8 +1,9 @@
-// POST /transcribe — hosted transcription of ONE audio chunk for Unlimited users (MVP task M2-1).
-// Body: { audioBase64, format: 'm4a', durationSeconds, recapId?, languageHint?: 'auto'|'lv'|'en' }
+// POST /transcribe — hosted transcription of ONE audio chunk, for every signed-in user (Free + Unlimited).
+// Body: { audioBase64, format: 'm4a', durationSeconds, recapId?, languageHint?: 'auto'|'lv'|'en',
+//         modelChoice?: 'google'|'openai'|'anthropic' } (Free provider choice; default Google/Gemini).
 // Returns { language: string|null, segments: [{ start, end, speaker, text }] } with times relative to the chunk.
 // The audio is processed in memory and never stored server-side (Arch §16: no user content at rest).
-import { TRANSCRIPTION_MODEL, admin, callOpenRouter, costMicros, json, recordUsage, requireFairUse, requireUnlimited, requireUser } from '../_shared/hosted.ts';
+import { TRANSCRIPTION_MODELS, admin, callOpenRouter, costMicros, json, recordUsage, requireFairUse, requireUser } from '../_shared/hosted.ts';
 
 const SYSTEM_PROMPT = `You are a precise speech-to-text engine. Transcribe the audio verbatim.
 The speech is usually Latvian, English, or a mix; keep each utterance in its original language with correct diacritics.
@@ -16,6 +17,7 @@ interface Body {
   durationSeconds?: number;
   recapId?: string;
   languageHint?: string;
+  modelChoice?: string;
 }
 
 const MAX_BASE64 = 12 * 1024 * 1024; // ~9 MB of audio — far above a 60 s AAC chunk
@@ -32,8 +34,7 @@ Deno.serve(async (req) => {
   const who = await requireUser(req);
   if (who instanceof Response) return who;
   const db = admin();
-  const denied = await requireUnlimited(db, who.userId);
-  if (denied) return denied;
+  // Hosted transcription is open to Free + Unlimited; cost is bounded by the weekly recap quota and fair use.
   const throttled = await requireFairUse(db, who.userId, 'transcription');
   if (throttled) return throttled;
 
@@ -48,9 +49,11 @@ Deno.serve(async (req) => {
   const duration = Math.max(0, Number(body.durationSeconds ?? 0));
   const hint = body.languageHint && body.languageHint !== 'auto' ? ` The speaker's primary language is "${body.languageHint}".` : '';
 
+  const model = TRANSCRIPTION_MODELS[body.modelChoice ?? 'google'] ?? TRANSCRIPTION_MODELS.google;
+
   try {
     const r = await callOpenRouter({
-      model: TRANSCRIPTION_MODEL,
+      model,
       temperature: 0,
       messages: [
         { role: 'system', content: SYSTEM_PROMPT },

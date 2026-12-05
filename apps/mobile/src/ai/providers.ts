@@ -1,10 +1,12 @@
 /**
  * Provider selection (Arch §11). Two ways to get an LLM:
- *   • BYOK — the user's OpenRouter key, called directly from the device (Free/BYOK plans)
- *   • Hosted — our Edge Function with our key, metered (Unlimited plan)
- * A user with both gets BYOK (their key, their model choice); Unlimited without a key gets hosted.
+ *   • BYOK — the user's OpenRouter key, called directly from the device (full model catalog)
+ *   • Hosted — our Edge Function with our key, metered (Free + Unlimited)
+ * A user with a key gets BYOK (their key, their model choice). Everyone else is hosted: Unlimited by
+ * tier (fast/balanced/best), Free by a simple Google/OpenAI/Anthropic choice (Google by default).
  */
 import { getEntitlements } from '../purchases/entitlements';
+import { getHostedModelChoice } from '../lib/prefs';
 import { getOpenRouterKey } from '../security/byok-store';
 import { HostedLLMProvider } from './llm/hosted';
 import { OpenRouterLLMProvider } from './llm/openrouter';
@@ -26,8 +28,9 @@ export function getHostedLLMProvider(): LLMProvider {
 export type LlmRoute = { provider: LLMProvider; kind: 'byok' | 'hosted'; model: string } | null;
 
 /**
- * Pick the LLM route for this user, or null when nothing can summarize yet (no key, not Unlimited).
- * `preferredModel` is the Settings choice; hosted routes map non-tier ids to the default tier.
+ * Pick the LLM route for this user. BYOK uses the key + `preferredModel` (Settings choice). Everyone
+ * else is hosted (our key): Unlimited maps to a tier, Free to its Google/OpenAI/Anthropic choice.
+ * Never returns null now that Free has hosted access — the `| null` stays for legacy callers.
  */
 export async function resolveLLMRoute(preferredModel: string): Promise<LlmRoute> {
   if ((await getOpenRouterKey()) !== null) {
@@ -37,5 +40,6 @@ export async function resolveLLMRoute(preferredModel: string): Promise<LlmRoute>
     const tier = ['fast', 'balanced', 'best'].includes(preferredModel) ? preferredModel : HOSTED_DEFAULT_TIER;
     return { provider: getHostedLLMProvider(), kind: 'hosted', model: tier };
   }
-  return null;
+  // Free: hosted on our key. The server resolves 'google' | 'openai' | 'anthropic' to a concrete model.
+  return { provider: getHostedLLMProvider(), kind: 'hosted', model: await getHostedModelChoice() };
 }

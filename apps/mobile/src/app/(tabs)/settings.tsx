@@ -31,12 +31,15 @@ import i18n, { resolveLanguage } from '../../i18n';
 import { languageNativeName } from '../../i18n/languages';
 import {
   type AppLanguage,
+  type HostedModelChoice,
   getAppLanguage,
   setAppLanguage,
   getAudioRetentionDays,
+  getHostedModelChoice,
   getSummaryModel,
   getTranscriptionModel,
   setAudioRetentionDays,
+  setHostedModelChoice,
   setSummaryModel,
   setTranscriptionModel,
 } from '../../lib/prefs';
@@ -71,6 +74,7 @@ export default function SettingsScreen() {
   const [usage, setUsage] = useState<UsageSummary | null>(null);
   const [retentionDays, setRetentionDays] = useState<number | null>(null);
   const [appLanguage, setAppLanguageState] = useState<AppLanguage>('auto');
+  const [hostedModel, setHostedModel] = useState<HostedModelChoice>('google');
 
   const refreshStorage = useCallback(async () => setAudioBytes(await getAudioStorageBytes()), []);
 
@@ -93,6 +97,7 @@ export default function SettingsScreen() {
       setTranscriptionModelState((await getTranscriptionModel()) ?? DEFAULT_TRANSCRIPTION_MODEL);
       setRetentionDays(await getAudioRetentionDays());
       setAppLanguageState(await getAppLanguage());
+      setHostedModel(await getHostedModelChoice());
       void refreshStorage();
       usageRepo.summarizeUsageSince(startOfMonth()).then(setUsage).catch(() => undefined);
       if (keyPresent) void loadModels();
@@ -221,6 +226,23 @@ export default function SettingsScreen() {
 
         <Rise index={rise++} style={{ gap: 8 }}>
           <SectionLabel>{t('ui.aiModels')}</SectionLabel>
+          {!hasKey && caps.maxRecapsPerWeek !== null ? (
+            <Card style={{ gap: 10 }}>
+              <Text style={[Type.meta, { color: th.text2 }]}>{t('ui.aiModelHint')}</Text>
+              <Segmented<HostedModelChoice>
+                value={hostedModel}
+                onChange={(v) => {
+                  setHostedModel(v);
+                  void setHostedModelChoice(v);
+                }}
+                options={[
+                  { value: 'google', label: 'Google' },
+                  { value: 'openai', label: 'OpenAI' },
+                  { value: 'anthropic', label: 'Anthropic' },
+                ]}
+              />
+            </Card>
+          ) : null}
           <Group>
             <Row
               title={t('ui.ownKey')}
