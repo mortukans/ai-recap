@@ -59,10 +59,10 @@ AI Recap records meetings, conversations and voice notes, transcribes them and w
 
 **Share it beautifully.** The recap lands in Apple Notes, Mail or Notion with headings, lists and checkbox tasks intact. Export .md or the transcript as .txt.
 
-**Private by default.** Audio, transcripts and recaps are stored only on your device, in an encrypted database. Our server never sees content — only an anonymous identifier and plan status. No ads, no tracking.
+**Private by design.** Audio, transcripts and recaps are stored only on your device, in an encrypted database. To transcribe and summarise, audio is sent to our AI provider for processing and is never stored on our servers — we keep only an anonymous identifier and your plan status. No ads, no tracking.
 
 **Plans.**
-• Free — recordings up to 15 min, 5 recaps a week, on-device transcription.
+• Free — recordings up to 15 min, 5 recaps a week, transcription and recaps included.
 • Unlimited (monthly subscription) — no weekly limit, longer recordings, our AI processing including Latvian.
 • Bring your own key (one-time purchase) — no weekly limit, use your own OpenRouter account and pick the models yourself.
 

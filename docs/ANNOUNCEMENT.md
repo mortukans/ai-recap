@@ -23,7 +23,7 @@ Drafts for **you to post** (nothing here is published automatically). App Store 
 >
 > • Record from iPhone (timer in the Dynamic Island) or straight from Apple Watch
 > • Ask the recording a question and jump to that moment in the audio
-> • Private by default — audio, transcripts and recaps stay on your device
+> • Private by design — your recordings are stored only on your device; no ads, no tracking
 > • Free to start; Unlimited subscription or bring your own API key
 >
 > Download: https://apps.apple.com/app/id6813450802
@@ -36,7 +36,7 @@ Drafts for **you to post** (nothing here is published automatically). App Store 
 >
 > • Ieraksti no iPhone (taimeris Dynamic Island) vai tieši no Apple Watch
 > • Uzdod ierakstam jautājumu un pārlec uz attiecīgo brīdi audio
-> • Privāti pēc noklusējuma — audio, transkripti un kopsavilkumi paliek tavā ierīcē
+> • Privāti pēc noklusējuma — ieraksti glabājas tikai tavā ierīcē; bez reklāmām un izsekošanas
 > • Bezmaksas sākums; Unlimited abonements vai sava API atslēga
 >
 > Lejupielādē: https://apps.apple.com/app/id6813450802
@@ -47,7 +47,7 @@ Drafts for **you to post** (nothing here is published automatically). App Store 
 
 > AI Recap is live on the App Store 🎙️
 >
-> Record → transcript + structured recap (summary, decisions, action items). Latvian + English, even mixed. iPhone + Apple Watch. Audio stays on your device.
+> Record → transcript + structured recap (summary, decisions, action items). Latvian + English, even mixed. iPhone + Apple Watch. Private by design, no tracking.
 >
 > https://apps.apple.com/app/id6813450802
 
