@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "Vitajte v AI Recap",
     "lead": "Nahrajte stretnutie alebo jednoduchú hlasovú poznámku a získate prepis a štruktúrovaný súhrn: zhrnutie, rozhodnutia, úlohy a dátumy, ktoré spomenie. Rozumie vášmu jazyku, aj keď ľudia prepínajú uprostred vety.",
-    "step1": "Nahrávajte na iPhone alebo Apple Watch — zvuk zostáva vo vašom zariadení.",
+    "step1": "Nahrávajte na iPhone alebo Apple Watch — jedným ťuknutím spustíte a zastavíte.",
     "step2": "Prepis s rečníkmi, vo vašom jazyku — aj keď je zmiešaný.",
     "step3": "Súhrn: zhrnutie, rozhodnutia a úlohy — znova vygenerujte s ľubovoľným kontextom.",
     "step4": "Spomenuté dátumy sa dostanú do kalendára, kam ich pridáte jedným klepnutím.",
@@ -162,7 +162,7 @@
     "chooseTitle": "Ako má AI fungovať?",
     "seePlans": "Zobraziť plány",
     "continueFree": "Zatiaľ pokračovať zadarmo",
-    "freeNote": "Zadarmo: 15-minútové nahrávky, 5 súhrnov týždenne, prepis v zariadení. Vylepšiť môžete kedykoľvek v nastaveniach."
+    "freeNote": "Zadarmo: 15-minútové nahrávky, 5 súhrnov týždenne, prepis a súhrny v cene. Vylepšiť môžete kedykoľvek v nastaveniach."
   },
   "recap": {
     "titlePlaceholder": "Názov súhrnu",
@@ -286,7 +286,7 @@
     "aiModels": "Modely AI · OpenRouter",
     "ownKey": "Vlastný kľúč",
     "keyInKeychain": "Uložený v Keychain · ••••••••",
-    "keyNotAdded": "Nepridaný · plán zadarmo prepisuje v zariadení",
+    "keyNotAdded": "Voliteľné · pridajte kľúč pre celý katalóg modelov",
     "connected": "Pripojené",
     "withAudio": "so zvukom",
     "optionalNotAdded": "Voliteľné · nepridané",

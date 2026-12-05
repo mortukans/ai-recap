@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "Chào mừng đến với AI Recap",
     "lead": "Ghi một cuộc họp hoặc một ghi chú thoại đơn giản, bạn sẽ nhận được bản ghi lời nói và bản tóm tắt có cấu trúc: tóm lược, quyết định, mục việc cần làm và những ngày được nhắc đến. Nó hiểu ngôn ngữ của bạn, ngay cả khi mọi người chuyển ngôn ngữ giữa câu.",
-    "step1": "Ghi trên iPhone hoặc Apple Watch của bạn — âm thanh được giữ trên thiết bị của bạn.",
+    "step1": "Ghi trên iPhone hoặc Apple Watch của bạn — một chạm để bắt đầu và dừng.",
     "step2": "Chuyển lời nói có nhận diện người nói, bằng ngôn ngữ của bạn — ngay cả khi lẫn lộn.",
     "step3": "Một bản tóm tắt: tóm lược, quyết định và mục việc cần làm — tạo lại với bất kỳ ngữ cảnh nào.",
     "step4": "Những ngày được nhắc đến sẽ vào một lịch mà bạn có thể thêm chỉ bằng một lần chạm.",
@@ -162,7 +162,7 @@
     "chooseTitle": "Bạn muốn AI chạy như thế nào?",
     "seePlans": "Xem các gói",
     "continueFree": "Tạm thời tiếp tục miễn phí",
-    "freeNote": "Miễn phí: ghi âm 15 phút, 5 bản tóm tắt mỗi tuần, chuyển lời nói trên thiết bị. Bạn có thể nâng cấp bất cứ lúc nào trong Cài đặt."
+    "freeNote": "Miễn phí: ghi âm 15 phút, 5 bản tóm tắt mỗi tuần, đã bao gồm chuyển lời nói và tóm tắt. Bạn có thể nâng cấp bất cứ lúc nào trong Cài đặt."
   },
   "recap": {
     "titlePlaceholder": "Tiêu đề bản tóm tắt",
@@ -277,7 +277,7 @@
     "aiModels": "Mô hình AI · OpenRouter",
     "ownKey": "Khóa của riêng bạn",
     "keyInKeychain": "Đã lưu trong Keychain · ••••••••",
-    "keyNotAdded": "Chưa thêm · Gói miễn phí chuyển lời nói trên thiết bị",
+    "keyNotAdded": "Tùy chọn · thêm khóa để dùng toàn bộ danh mục mô hình",
     "connected": "Đã kết nối",
     "withAudio": "có âm thanh",
     "optionalNotAdded": "Tùy chọn · chưa thêm",

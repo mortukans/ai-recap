@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "Velkommen til AI Recap",
     "lead": "Ta opp et møte eller et enkelt talenotat, så får du en transkripsjon og et strukturert referat: sammendrag, beslutninger, oppgaver og datoene som nevnes. Det forstår språket ditt, selv når folk bytter midt i en setning.",
-    "step1": "Ta opp på iPhone eller Apple Watch — lyden blir værende på enheten din.",
+    "step1": "Ta opp på iPhone eller Apple Watch — ett trykk for å starte og stoppe.",
     "step2": "Transkribert med talere, på språket ditt — selv når det er blandet.",
     "step3": "Et referat: sammendrag, beslutninger og oppgaver — generer på nytt med hvilken som helst kontekst.",
     "step4": "Datoer som nevnes, havner i en kalender du kan legge dem til i med ett trykk.",
@@ -162,7 +162,7 @@
     "chooseTitle": "Hvordan vil du at KI-en skal kjøre?",
     "seePlans": "Se abonnementer",
     "continueFree": "Fortsett gratis foreløpig",
-    "freeNote": "Gratis: 15-minutters opptak, 5 referater i uken, transkripsjon på enheten. Du kan oppgradere når som helst i Innstillinger."
+    "freeNote": "Gratis: 15-minutters opptak, 5 referater i uken, transkripsjon og referater inkludert. Du kan oppgradere når som helst i Innstillinger."
   },
   "recap": {
     "titlePlaceholder": "Referattittel",
@@ -280,7 +280,7 @@
     "aiModels": "KI-modeller · OpenRouter",
     "ownKey": "Egen nøkkel",
     "keyInKeychain": "Lagret i Keychain · ••••••••",
-    "keyNotAdded": "Ikke lagt til · gratisabonnementet transkriberer på enheten",
+    "keyNotAdded": "Valgfritt · legg til en nøkkel for hele modellkatalogen",
     "connected": "Tilkoblet",
     "withAudio": "med lyd",
     "optionalNotAdded": "Valgfritt · ikke lagt til",

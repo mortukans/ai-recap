@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "Dobro došao u AI Recap",
     "lead": "Snimi sastanak ili jednostavnu glasovnu bilješku i dobit ćeš transkript i strukturirani sažetak: sažetak, odluke, zadaci i spomenuti datumi. Razumije tvoj jezik, čak i kad ga ljudi mijenjaju usred rečenice.",
-    "step1": "Snimaj na svom iPhoneu ili Apple Watchu — zvuk ostaje na tvom uređaju.",
+    "step1": "Snimaj na svom iPhoneu ili Apple Watchu — jednim dodirom pokreni i zaustavi.",
     "step2": "Transkribirano s govornicima, na tvom jeziku — čak i kad je izmiješan.",
     "step3": "Sažetak: sažetak, odluke i zadaci — ponovno generiraj s bilo kojim kontekstom.",
     "step4": "Spomenuti datumi stižu u kalendar koji možeš dopuniti jednim dodirom.",
@@ -162,7 +162,7 @@
     "chooseTitle": "Kako želiš da AI radi?",
     "seePlans": "Pogledaj planove",
     "continueFree": "Zasad nastavi besplatno",
-    "freeNote": "Besplatno: snimke od 15 minuta, 5 sažetaka tjedno, transkripcija na uređaju. Nadogradnju možeš obaviti bilo kada u postavkama."
+    "freeNote": "Besplatno: snimke od 15 minuta, 5 sažetaka tjedno, transkripcija i sažeci uključeni. Nadogradnju možeš obaviti bilo kada u postavkama."
   },
   "recap": {
     "titlePlaceholder": "Naslov sažetka",
@@ -283,7 +283,7 @@
     "aiModels": "AI modeli · OpenRouter",
     "ownKey": "Vlastiti ključ",
     "keyInKeychain": "Spremljeno u Keychainu · ••••••••",
-    "keyNotAdded": "Nije dodan · besplatni plan transkribira na uređaju",
+    "keyNotAdded": "Neobavezno · dodaj ključ za cijeli katalog modela",
     "connected": "Povezano",
     "withAudio": "sa zvukom",
     "optionalNotAdded": "Opcionalno · nije dodano",

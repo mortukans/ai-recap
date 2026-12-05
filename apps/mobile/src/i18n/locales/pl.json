@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "Witamy w AI Recap",
     "lead": "Nagraj spotkanie lub zwykłą notatkę głosową, a otrzymasz transkrypcję i uporządkowane podsumowanie: streszczenie, decyzje, zadania i wspomniane daty. Rozumie Twój język, nawet gdy rozmówcy zmieniają go w połowie zdania.",
-    "step1": "Nagrywaj na iPhonie lub Apple Watch — dźwięk pozostaje na Twoim urządzeniu.",
+    "step1": "Nagrywaj na iPhonie lub Apple Watch — jedno dotknięcie, by zacząć i zatrzymać.",
     "step2": "Transkrypcja z mówcami, w Twoim języku — nawet gdy jest mieszany.",
     "step3": "Podsumowanie: streszczenie, decyzje i zadania — generuj ponownie z dowolnym kontekstem.",
     "step4": "Wspomniane daty trafiają do kalendarza, do którego dodasz je jednym dotknięciem.",
@@ -162,7 +162,7 @@
     "chooseTitle": "Jak ma działać AI?",
     "seePlans": "Zobacz plany",
     "continueFree": "Na razie kontynuuj za darmo",
-    "freeNote": "Za darmo: 15-minutowe nagrania, 5 podsumowań tygodniowo, transkrypcja na urządzeniu. Ulepszenie możesz dodać w każdej chwili w ustawieniach."
+    "freeNote": "Za darmo: 15-minutowe nagrania, 5 podsumowań tygodniowo, transkrypcja i podsumowania w zestawie. Ulepszenie możesz dodać w każdej chwili w ustawieniach."
   },
   "recap": {
     "titlePlaceholder": "Tytuł podsumowania",
@@ -286,7 +286,7 @@
     "aiModels": "Modele AI · OpenRouter",
     "ownKey": "Własny klucz",
     "keyInKeychain": "Zapisany w Keychain · ••••••••",
-    "keyNotAdded": "Nie dodano · plan darmowy transkrybuje na urządzeniu",
+    "keyNotAdded": "Opcjonalnie · dodaj klucz, aby uzyskać pełny katalog modeli",
     "connected": "Połączono",
     "withAudio": "z dźwiękiem",
     "optionalNotAdded": "Opcjonalnie · nie dodano",

@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "Bem-vindo ao AI Recap",
     "lead": "Grava uma reunião ou uma simples nota de voz e obténs uma transcrição e um resumo estruturado: síntese, decisões, tarefas e as datas que menciona. Percebe o teu idioma, mesmo quando as pessoas mudam a meio da frase.",
-    "step1": "Grava no teu iPhone ou Apple Watch — o áudio permanece no teu dispositivo.",
+    "step1": "Grava no teu iPhone ou Apple Watch — um toque para iniciar e parar.",
     "step2": "Transcrição com oradores, no teu idioma — mesmo quando está misturado.",
     "step3": "Um resumo: síntese, decisões e tarefas — regenera com qualquer contexto.",
     "step4": "As datas mencionadas vão para um calendário ao qual as adicionas com um toque.",
@@ -162,7 +162,7 @@
     "chooseTitle": "Como queres que a AI funcione?",
     "seePlans": "Ver planos",
     "continueFree": "Continuar grátis por agora",
-    "freeNote": "Grátis: gravações de 15 minutos, 5 resumos por semana, transcrição no dispositivo. Podes fazer upgrade a qualquer momento nas Definições."
+    "freeNote": "Grátis: gravações de 15 minutos, 5 resumos por semana, transcrição e resumos incluídos. Podes fazer upgrade a qualquer momento nas Definições."
   },
   "recap": {
     "titlePlaceholder": "Título do resumo",
@@ -280,7 +280,7 @@
     "aiModels": "Modelos de AI · OpenRouter",
     "ownKey": "A tua própria chave",
     "keyInKeychain": "Guardada no Keychain · ••••••••",
-    "keyNotAdded": "Não adicionada · o plano gratuito transcreve no dispositivo",
+    "keyNotAdded": "Opcional · adiciona uma chave para o catálogo completo de modelos",
     "connected": "Ligado",
     "withAudio": "com áudio",
     "optionalNotAdded": "Opcional · não adicionada",

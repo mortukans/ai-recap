@@ -156,7 +156,7 @@ export const lv: TranslationKeys = {
   onboarding: {
     title: 'Sveicināts AI Recap',
     lead: 'Ieraksti sanāksmi vai vienkāršu balss piezīmi, un saņemsi transkriptu un strukturētu kopsavilkumu: īss pārskats, lēmumi, uzdevumi un pieminētie datumi. Saprot tavu valodu, pat ja runā jaucas teikuma vidū.',
-    step1: 'Ieraksti ar iPhone vai Apple Watch — audio paliek tavā ierīcē.',
+    step1: 'Ieraksti ar iPhone vai Apple Watch — viens pieskāriens sāk un aptur.',
     step2: 'Transkripcija ar runātājiem, tavā valodā — arī tad, ja tā ir jaukta.',
     step3: 'Kopsavilkums: īss pārskats, lēmumi un uzdevumi — pārģenerē ar jebkuru kontekstu.',
     step4: 'Pieminētie datumi nonāk kalendārā, ko pievieno ar vienu pieskārienu.',

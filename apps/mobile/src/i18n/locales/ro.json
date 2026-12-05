@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "Bine ai venit în AI Recap",
     "lead": "Înregistrează o întâlnire sau o simplă notă vocală și primești o transcriere și un rezumat structurat: sinteză, decizii, sarcini și datele pe care le menționează. Îți înțelege limba, chiar și când oamenii o schimbă la mijlocul frazei.",
-    "step1": "Înregistrează pe iPhone sau Apple Watch — audio rămâne pe dispozitivul tău.",
+    "step1": "Înregistrează pe iPhone sau Apple Watch — o atingere pentru pornire și oprire.",
     "step2": "Transcriere cu vorbitori, în limba ta — chiar și când este amestecată.",
     "step3": "Un rezumat: sinteză, decizii și sarcini — regenerează-l cu orice context.",
     "step4": "Datele menționate ajung într-un calendar în care le adaugi dintr-o atingere.",
@@ -162,7 +162,7 @@
     "chooseTitle": "Cum vrei să funcționeze AI?",
     "seePlans": "Vezi planurile",
     "continueFree": "Continuă gratuit deocamdată",
-    "freeNote": "Gratuit: înregistrări de 15 minute, 5 rezumate pe săptămână, transcriere pe dispozitiv. Poți face upgrade oricând în Setări."
+    "freeNote": "Gratuit: înregistrări de 15 minute, 5 rezumate pe săptămână, transcriere și rezumate incluse. Poți face upgrade oricând în Setări."
   },
   "recap": {
     "titlePlaceholder": "Titlul rezumatului",
@@ -280,7 +280,7 @@
     "aiModels": "Modele AI · OpenRouter",
     "ownKey": "Cheia ta",
     "keyInKeychain": "Salvată în Keychain · ••••••••",
-    "keyNotAdded": "Neadăugată · planul gratuit transcrie pe dispozitiv",
+    "keyNotAdded": "Opțional · adaugă o cheie pentru întregul catalog de modele",
     "connected": "Conectat",
     "withAudio": "cu audio",
     "optionalNotAdded": "Opțional · neadăugată",
