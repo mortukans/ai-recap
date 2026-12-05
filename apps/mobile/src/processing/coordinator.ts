@@ -33,7 +33,7 @@ import { clearResume } from '../features/recap/transcriptResume';
 import { syncUsage } from '../features/usage/syncUsage';
 import { track } from '../analytics/track';
 import { newId } from '../lib/ids';
-import { getProcessingPaused, getRecapModels, getSummaryModel, setProcessingPaused, setTranscriptionCoverage } from '../lib/prefs';
+import { getProcessingPaused, getRecapModels, getRecordingLanguage, getSummaryModel, setProcessingPaused, setTranscriptionCoverage } from '../lib/prefs';
 import { withRetry } from './backoff';
 
 /**
@@ -453,6 +453,7 @@ export class ProcessingCoordinator {
       recapId: recap.id,
       audioUris: chunks.map((ch) => ch.relativePath),
       signal,
+      languageHint: await getRecordingLanguage(),
       onProgress: (done, total) => {
         this.heartbeat();
         this.progress = { id: recap.id, phase: 'transcribing', done, total };

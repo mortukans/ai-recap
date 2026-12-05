@@ -315,6 +315,13 @@
       "personalVoiceNote": "Una nota, idea o recordatori personal",
       "interview": "Entrevista de feina, de recerca o de premsa",
       "lecture": "Classe, lliçó o presentació"
+    },
+    "builtinName": {
+      "workMeeting": "Reunió de treball",
+      "salesCall": "Trucada de vendes",
+      "personalVoiceNote": "Nota de veu personal",
+      "interview": "Entrevista",
+      "lecture": "Classe"
     }
   },
   "processing": {

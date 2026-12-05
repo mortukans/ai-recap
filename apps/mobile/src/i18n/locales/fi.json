@@ -315,6 +315,13 @@
       "personalVoiceNote": "Henkilökohtainen muistio, idea tai muistutus",
       "interview": "Työ-, tutkimus- tai lehdistöhaastattelu",
       "lecture": "Luento, oppitunti tai esitys"
+    },
+    "builtinName": {
+      "workMeeting": "Työpalaveri",
+      "salesCall": "Myyntipuhelu",
+      "personalVoiceNote": "Henkilökohtainen äänimuistio",
+      "interview": "Haastattelu",
+      "lecture": "Luento"
     }
   },
   "processing": {

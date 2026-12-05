@@ -321,6 +321,13 @@
       "personalVoiceNote": "Osebni zapisek, ideja ali opomnik",
       "interview": "Zaposlitveni, raziskovalni ali novinarski intervju",
       "lecture": "Predavanje, učna ura ali predstavitev"
+    },
+    "builtinName": {
+      "workMeeting": "Delovni sestanek",
+      "salesCall": "Prodajni klic",
+      "personalVoiceNote": "Osebna glasovna opomba",
+      "interview": "Intervju",
+      "lecture": "Predavanje"
     }
   },
   "processing": {

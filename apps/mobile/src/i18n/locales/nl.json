@@ -315,6 +315,13 @@
       "personalVoiceNote": "Een persoonlijke memo, idee of herinnering",
       "interview": "Sollicitatie-, onderzoeks- of persinterview",
       "lecture": "College, les of presentatie"
+    },
+    "builtinName": {
+      "workMeeting": "Werkvergadering",
+      "salesCall": "Verkoopgesprek",
+      "personalVoiceNote": "Persoonlijke spraaknotitie",
+      "interview": "Interview",
+      "lecture": "College"
     }
   },
   "processing": {

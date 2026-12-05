@@ -321,6 +321,13 @@
       "personalVoiceNote": "Asmeninė pastaba, idėja ar priminimas",
       "interview": "Darbo, tyrimo ar spaudos interviu",
       "lecture": "Paskaita, pamoka ar pristatymas"
+    },
+    "builtinName": {
+      "workMeeting": "Darbo susitikimas",
+      "salesCall": "Pardavimų skambutis",
+      "personalVoiceNote": "Asmeninis balso įrašas",
+      "interview": "Interviu",
+      "lecture": "Paskaita"
     }
   },
   "processing": {

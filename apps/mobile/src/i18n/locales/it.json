@@ -315,6 +315,13 @@
       "personalVoiceNote": "Un promemoria, un'idea o un appunto personale",
       "interview": "Colloquio di lavoro, intervista di ricerca o stampa",
       "lecture": "Lezione, corso o presentazione"
+    },
+    "builtinName": {
+      "workMeeting": "Riunione di lavoro",
+      "salesCall": "Chiamata di vendita",
+      "personalVoiceNote": "Nota vocale personale",
+      "interview": "Colloquio",
+      "lecture": "Lezione"
     }
   },
   "processing": {

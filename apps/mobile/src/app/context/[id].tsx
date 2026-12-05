@@ -16,6 +16,7 @@ import { Icon } from '../../design/icons';
 import { Layout } from '../../design/tokens';
 import { Type } from '../../design/typography';
 import { useTheme } from '../../design/useTheme';
+import { builtinName } from '../../features/contexts/builtinMeta';
 import { newId } from '../../lib/ids';
 
 export default function ContextEditorScreen() {
@@ -114,7 +115,7 @@ export default function ContextEditorScreen() {
 
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive">
         <Rise index={rise++} style={{ gap: 6 }}>
-          <Text style={[Type.formTitle, { color: th.text }]}>{isNew ? t('ui.newContext') : existing?.isBuiltIn ? existing.name : t('ui.editContext')}</Text>
+          <Text style={[Type.formTitle, { color: th.text }]}>{isNew ? t('ui.newContext') : existing?.isBuiltIn ? builtinName(existing.id, t) || existing.name : t('ui.editContext')}</Text>
           <Text style={[Type.meta, { fontSize: 14, lineHeight: 20, color: th.text2 }]}>{t('ui.contextHelper')}</Text>
         </Rise>
 

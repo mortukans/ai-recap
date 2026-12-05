@@ -319,6 +319,13 @@
       "personalVoiceNote": "個人的なメモ・アイデア・リマインダー",
       "interview": "採用・調査・取材のインタビュー",
       "lecture": "講義・授業・プレゼンテーション"
+    },
+    "builtinName": {
+      "workMeeting": "業務ミーティング",
+      "salesCall": "営業電話",
+      "personalVoiceNote": "個人のボイスメモ",
+      "interview": "インタビュー",
+      "lecture": "講義"
     }
   },
   "processing": {

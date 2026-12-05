@@ -315,6 +315,13 @@
       "personalVoiceNote": "Személyes feljegyzés, ötlet vagy emlékeztető",
       "interview": "Állás-, kutatási vagy sajtóinterjú",
       "lecture": "Előadás, óra vagy prezentáció"
+    },
+    "builtinName": {
+      "workMeeting": "Munkamegbeszélés",
+      "salesCall": "Értékesítési hívás",
+      "personalVoiceNote": "Személyes hangjegyzet",
+      "interview": "Interjú",
+      "lecture": "Előadás"
     }
   },
   "processing": {

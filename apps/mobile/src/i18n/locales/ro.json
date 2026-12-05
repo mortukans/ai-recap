@@ -315,6 +315,13 @@
       "personalVoiceNote": "O notă, idee sau un memento personal",
       "interview": "Interviu de angajare, de cercetare sau de presă",
       "lecture": "Curs, lecție sau prezentare"
+    },
+    "builtinName": {
+      "workMeeting": "Ședință de lucru",
+      "salesCall": "Apel de vânzări",
+      "personalVoiceNote": "Notă vocală personală",
+      "interview": "Interviu",
+      "lecture": "Curs"
     }
   },
   "processing": {

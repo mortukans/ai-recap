@@ -318,6 +318,13 @@
       "personalVoiceNote": "Osobna bilješka, ideja ili podsjetnik",
       "interview": "Poslovni, istraživački ili novinarski intervju",
       "lecture": "Predavanje, nastava ili prezentacija"
+    },
+    "builtinName": {
+      "workMeeting": "Radni sastanak",
+      "salesCall": "Prodajni poziv",
+      "personalVoiceNote": "Osobna glasovna bilješka",
+      "interview": "Intervju",
+      "lecture": "Predavanje"
     }
   },
   "processing": {

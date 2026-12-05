@@ -315,6 +315,13 @@
       "personalVoiceNote": "Προσωπικό σημείωμα, ιδέα ή υπενθύμιση",
       "interview": "Συνέντευξη εργασίας, έρευνας ή Τύπου",
       "lecture": "Διάλεξη, μάθημα ή παρουσίαση"
+    },
+    "builtinName": {
+      "workMeeting": "Συνάντηση εργασίας",
+      "salesCall": "Κλήση πωλήσεων",
+      "personalVoiceNote": "Προσωπική φωνητική σημείωση",
+      "interview": "Συνέντευξη",
+      "lecture": "Διάλεξη"
     }
   },
   "processing": {

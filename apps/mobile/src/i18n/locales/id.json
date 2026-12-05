@@ -312,6 +312,13 @@
       "personalVoiceNote": "Memo, ide, atau pengingat pribadi",
       "interview": "Wawancara kerja, riset, atau pers",
       "lecture": "Kuliah, kelas, atau presentasi"
+    },
+    "builtinName": {
+      "workMeeting": "Rapat kerja",
+      "salesCall": "Panggilan penjualan",
+      "personalVoiceNote": "Catatan suara pribadi",
+      "interview": "Wawancara",
+      "lecture": "Kuliah"
     }
   },
   "processing": {

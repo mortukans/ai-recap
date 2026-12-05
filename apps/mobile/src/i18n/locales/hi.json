@@ -315,6 +315,13 @@
       "personalVoiceNote": "एक व्यक्तिगत मेमो, विचार या अनुस्मारक",
       "interview": "नौकरी, शोध या प्रेस साक्षात्कार",
       "lecture": "व्याख्यान, कक्षा या प्रस्तुति"
+    },
+    "builtinName": {
+      "workMeeting": "कार्य बैठक",
+      "salesCall": "बिक्री कॉल",
+      "personalVoiceNote": "व्यक्तिगत वॉइस नोट",
+      "interview": "साक्षात्कार",
+      "lecture": "व्याख्यान"
     }
   },
   "processing": {

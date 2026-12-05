@@ -17,9 +17,18 @@ import type {
   TranscriptionResultSegment,
 } from '../types';
 
+/** App language code → an Apple Speech locale id. Native falls back to en-US for anything unsupported. */
+const APPLE_LOCALES: Record<string, string> = {
+  en: 'en-US', lv: 'lv-LV', es: 'es-ES', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE', it: 'it-IT', nl: 'nl-NL',
+  ru: 'ru-RU', uk: 'uk-UA', pl: 'pl-PL', cs: 'cs-CZ', sk: 'sk-SK', ro: 'ro-RO', hu: 'hu-HU', bg: 'bg-BG',
+  el: 'el-GR', tr: 'tr-TR', sv: 'sv-SE', nb: 'nb-NO', da: 'da-DK', fi: 'fi-FI', et: 'et-EE', lt: 'lt-LT',
+  hr: 'hr-HR', sr: 'sr-RS', sl: 'sl-SI', ca: 'ca-ES', 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW', ja: 'ja-JP',
+  ko: 'ko-KR', th: 'th-TH', vi: 'vi-VN', id: 'id-ID', ms: 'ms-MY', hi: 'hi-IN',
+};
+
 function localeFor(hint: TranscriptionInput['languageHint']): string {
-  if (hint === 'en') return 'en-US';
-  return 'lv-LV'; // default; native falls back to en-US if unsupported
+  if (!hint || hint === 'auto') return 'lv-LV'; // default; native falls back to en-US if unsupported
+  return APPLE_LOCALES[hint] ?? 'en-US';
 }
 
 export class AppleSpeechTranscriber implements TranscriptionProvider {

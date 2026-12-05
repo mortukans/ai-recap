@@ -23,13 +23,15 @@ interface Props {
   visible: boolean;
   selectedCode: string; // 'auto' or a language code
   palette: Palette;
+  /** Header title; defaults to the app-language title. */
+  title?: string;
   onSelect: (code: string) => void;
   onClose: () => void;
 }
 
 const AUTO = '__auto__';
 
-export function LanguagePicker({ visible, selectedCode, palette: c, onSelect, onClose }: Props) {
+export function LanguagePicker({ visible, selectedCode, palette: c, title, onSelect, onClose }: Props) {
   const { t } = useTranslation();
   const [filter, setFilter] = useState('');
 
@@ -49,7 +51,7 @@ export function LanguagePicker({ visible, selectedCode, palette: c, onSelect, on
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
       <SafeAreaView style={[styles.fill, { backgroundColor: c.background }]} edges={['top', 'bottom']}>
         <View style={styles.header}>
-          <Text style={[styles.title, { color: c.text }]}>{t('ui.appLanguage')}</Text>
+          <Text style={[styles.title, { color: c.text }]}>{title ?? t('ui.appLanguage')}</Text>
           <Pressable onPress={onClose} hitSlop={8} accessibilityLabel={t('ui.close')}>
             <Ionicons name="close" size={24} color={c.text} />
           </Pressable>

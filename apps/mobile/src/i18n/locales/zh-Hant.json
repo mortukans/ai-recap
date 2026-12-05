@@ -319,6 +319,13 @@
       "personalVoiceNote": "個人備忘、想法或提醒",
       "interview": "求職、研究或媒體採訪",
       "lecture": "講座、課程或簡報"
+    },
+    "builtinName": {
+      "workMeeting": "工作會議",
+      "salesCall": "銷售電話",
+      "personalVoiceNote": "個人語音備忘",
+      "interview": "採訪",
+      "lecture": "講座"
     }
   },
   "processing": {

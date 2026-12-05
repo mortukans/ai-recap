@@ -81,7 +81,6 @@ export function WatchAdSheet({
         </View>
       </View>
       <Text style={[Type.body, { fontSize: 16, lineHeight: 22, color: th.text, textAlign: 'center' }]}>{t('ad.body')}</Text>
-      <Text style={[Type.meta, { color: th.text2, textAlign: 'center' }]}>{t('ad.sub')}</Text>
 
       {err ? <Text style={[Type.meta, { color: th.destructive, textAlign: 'center' }]}>{err}</Text> : null}
 

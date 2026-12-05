@@ -96,16 +96,9 @@ const config: ExpoConfig = {
     ],
     // Rewarded video ads: a Free user who hit the weekly cap can watch an ad to earn one extra recap.
     // v17 reads the App IDs from plugin props and writes GADApplicationIdentifier into Info.plist
-    // (the native SDK crashes on iOS without it).
+    // (the native SDK crashes on iOS without it). We only ever request non-personalized (contextual)
+    // ads, so there is NO App Tracking Transparency prompt and no IDFA use (no NSUserTrackingUsageDescription).
     ['react-native-google-mobile-ads', { iosAppId: ADMOB_IOS_APP_ID, androidAppId: ADMOB_ANDROID_APP_ID }],
-    // App Tracking Transparency prompt (personalized ads). Sets NSUserTrackingUsageDescription.
-    [
-      'expo-tracking-transparency',
-      {
-        userTrackingPermission:
-          'AI Recap uses this to show you relevant ads, so you can watch an ad to unlock extra free recaps.',
-      },
-    ],
   ],
   experiments: {
     typedRoutes: true,

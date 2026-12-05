@@ -312,6 +312,13 @@
       "personalVoiceNote": "Một ghi nhớ, ý tưởng hoặc lời nhắc cá nhân",
       "interview": "Phỏng vấn xin việc, nghiên cứu hoặc báo chí",
       "lecture": "Bài giảng, lớp học hoặc bài thuyết trình"
+    },
+    "builtinName": {
+      "workMeeting": "Cuộc họp công việc",
+      "salesCall": "Cuộc gọi bán hàng",
+      "personalVoiceNote": "Ghi chú giọng nói cá nhân",
+      "interview": "Phỏng vấn",
+      "lecture": "Bài giảng"
     }
   },
   "processing": {

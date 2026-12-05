@@ -99,8 +99,9 @@ export class OpenRouterSttTranscriber implements TranscriptionProvider {
       body.response_format = 'verbose_json';
       body.timestamp_granularities = ['segment'];
     }
-    // Only pin the language when the user asked for one; LV/EN mixes are better left to detection.
-    if (input.languageHint === 'lv' || input.languageHint === 'en') body.language = input.languageHint;
+    // Pin the language only when the user chose a specific one; 'auto' leaves detection on (best for
+    // LV/EN mixes). Whisper wants an ISO-639-1 code, so drop any script/region suffix (zh-Hans → zh).
+    if (input.languageHint && input.languageHint !== 'auto') body.language = input.languageHint.split('-')[0];
 
     const res = await fetch(`${BASE_URL}/audio/transcriptions`, {
       method: 'POST',

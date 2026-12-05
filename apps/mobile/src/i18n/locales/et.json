@@ -315,6 +315,13 @@
       "personalVoiceNote": "Isiklik memo, idee või meeldetuletus",
       "interview": "Töö-, uurimis- või pressiintervjuu",
       "lecture": "Loeng, tund või esitlus"
+    },
+    "builtinName": {
+      "workMeeting": "Töökoosolek",
+      "salesCall": "Müügikõne",
+      "personalVoiceNote": "Isiklik häälmärkus",
+      "interview": "Intervjuu",
+      "lecture": "Loeng"
     }
   },
   "processing": {

@@ -50,10 +50,11 @@ describe('toInstant', () => {
 });
 
 describe('asEventType', () => {
-  it('passes through known types and defaults the rest to event', () => {
+  it('passes through deadline and defaults everything else to event', () => {
     expect(asEventType('deadline')).toBe('deadline');
-    expect(asEventType('mention')).toBe('mention');
     expect(asEventType('event')).toBe('event');
+    // 'mention' is no longer produced (too loose) — it now collapses to 'event'.
+    expect(asEventType('mention')).toBe('event');
     expect(asEventType('party')).toBe('event');
     expect(asEventType(undefined)).toBe('event');
   });

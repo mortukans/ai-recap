@@ -312,6 +312,13 @@
       "personalVoiceNote": "Memo, idea atau peringatan peribadi",
       "interview": "Temu duga kerja, penyelidikan atau akhbar",
       "lecture": "Kuliah, kelas atau pembentangan"
+    },
+    "builtinName": {
+      "workMeeting": "Mesyuarat kerja",
+      "salesCall": "Panggilan jualan",
+      "personalVoiceNote": "Nota suara peribadi",
+      "interview": "Temu duga",
+      "lecture": "Kuliah"
     }
   },
   "processing": {

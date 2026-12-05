@@ -21,6 +21,8 @@ final class RecordingEngine {
   private var recapId: String = ""
   private var recapDir: URL?
   private var chunkSeconds: Double = 60
+  /// AAC encoder bitrate for chunk files. 64 kbps = "Standard"; a higher value = "High" (set per start()).
+  private var chunkBitRate: Int = 64000
 
   private var currentFile: AVAudioFile?
   private var tapFormat: AVAudioFormat?
@@ -84,10 +86,11 @@ final class RecordingEngine {
 
   // MARK: - Lifecycle
 
-  func start(recapId: String, chunkSeconds: Double, sampleRate: Double) throws {
+  func start(recapId: String, chunkSeconds: Double, sampleRate: Double, bitRate: Double) throws {
     guard state == .idle else { return }
     self.recapId = recapId
     self.chunkSeconds = max(5, chunkSeconds)
+    self.chunkBitRate = bitRate > 0 ? Int(bitRate) : 64000
     self.chunkIndex = 0
     self.accumulatedSeconds = 0
     self.lastEmittedSecond = -1
@@ -249,7 +252,7 @@ final class RecordingEngine {
       AVFormatIDKey: kAudioFormatMPEG4AAC,
       AVSampleRateKey: fileSampleRate,
       AVNumberOfChannelsKey: fileChannels,
-      AVEncoderBitRateKey: 64000,
+      AVEncoderBitRateKey: chunkBitRate,
     ]
   }
 

@@ -15,7 +15,7 @@ import type {
 interface NativeRecorder {
   requestPermission(): Promise<boolean>;
   getPermissionStatus(): Promise<'granted' | 'denied' | 'undetermined'>;
-  start(recapId: string, chunkSeconds: number, sampleRate: number): Promise<void>;
+  start(recapId: string, chunkSeconds: number, sampleRate: number, bitRate: number): Promise<void>;
   pause(): Promise<void>;
   resume(): Promise<void>;
   finish(): Promise<RecordResult>;
@@ -63,7 +63,7 @@ export const Recorder = {
   requestPermission: () => native.requestPermission(),
   getPermissionStatus: () => native.getPermissionStatus(),
   start: (recapId: string, opts: RecordOptions) =>
-    native.start(recapId, opts.chunkSeconds, opts.sampleRate ?? 16000),
+    native.start(recapId, opts.chunkSeconds, opts.sampleRate ?? 16000, opts.bitRate ?? 64000),
   pause: () => native.pause(),
   resume: () => native.resume(),
   finish: () => native.finish(),
