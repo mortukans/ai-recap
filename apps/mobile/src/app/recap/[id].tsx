@@ -35,6 +35,7 @@ import { Layout } from '../../design/tokens';
 import { Type } from '../../design/typography';
 import { useTheme } from '../../design/useTheme';
 import { ContextPicker } from '../../features/contexts/ContextPicker';
+import { builtinName } from '../../features/contexts/builtinMeta';
 import { maybeRequestReview } from '../../features/ratings/requestReview';
 import { RecordingPlayer, type SeekRequest } from '../../features/recap/RecordingPlayer';
 import { SummaryBody } from '../../features/recap/SummaryBody';
@@ -164,7 +165,8 @@ export default function RecapDetailScreen() {
     if (status === 'ready' && doc) void maybeRequestReview();
   }, [status, doc]);
 
-  const contextName = contexts.find((c) => c.id === (contextId ?? presetContextId('workMeeting')))?.name ?? '';
+  const ctxForName = contexts.find((c) => c.id === (contextId ?? presetContextId('workMeeting')));
+  const contextName = ctxForName ? builtinName(ctxForName.id, t) || ctxForName.name : '';
 
   const selectContext = useCallback(
     async (ctxId: string) => {
@@ -700,7 +702,9 @@ export default function RecapDetailScreen() {
        <ScrollView style={{ maxHeight: 520 }} contentContainerStyle={{ gap: 14 }} keyboardShouldPersistTaps="handled">
         <Text style={[Type.meta, { color: th.text2 }]}>{t('notes.label')}</Text>
         <Input value={notes} onChangeText={setNotes} placeholder={t('notes.placeholder')} multiline height={120} style={Type.bodyText} />
-        {hasKey ? (
+        {/* Per-recap model choice is a paid feature: Unlimited/BYOK only. Free users regenerate with the
+            standard model and never see the picker (even if a key is somehow still on the device). */}
+        {hasKey && (getEntitlements().unlimitedActive || getEntitlements().byokLifetime) ? (
           <>
         <Text style={[Type.sectionLabel, { color: th.text2 }]}>{t('ui.models')}</Text>
         <Group>

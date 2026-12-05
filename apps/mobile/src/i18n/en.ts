@@ -121,8 +121,7 @@ export const en = {
   },
   ad: {
     title: 'Out of free recaps',
-    body: 'Watch a short video to unlock another recap — transcript and recap included. Free.',
-    sub: 'You can do this as many times as you like.',
+    body: 'Watch a short video to unlock another one — with transcript and recap. Free.',
     watch: 'Watch ad for a free recap',
     seePlans: 'Or go unlimited',
     notNow: 'Not now',
@@ -306,6 +305,9 @@ export const en = {
     chunkLength: 'Chunk length',
     audioQuality: 'Audio quality',
     standard: 'Standard',
+    audioHigh: 'High',
+    audioQualityHint: 'Higher quality captures richer audio (larger files). Standard is tuned for speech.',
+    recordingLanguageTitle: 'Recording language',
     usage: 'Usage this month',
     minRecorded: 'min recorded',
     aiTokens: 'AI tokens',
@@ -329,6 +331,13 @@ export const en = {
       personalVoiceNote: 'A personal memo, idea or reminder',
       interview: 'Job, research or press interview',
       lecture: 'Lecture, class or presentation',
+    },
+    builtinName: {
+      workMeeting: 'Work Meeting',
+      salesCall: 'Sales Call',
+      personalVoiceNote: 'Personal Voice Note',
+      interview: 'Interview',
+      lecture: 'Lecture',
     },
   },
   processing: {

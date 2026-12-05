@@ -315,6 +315,13 @@
       "personalVoiceNote": "En personlig notering, idé eller påminnelse",
       "interview": "Anställnings-, forsknings- eller pressintervju",
       "lecture": "Föreläsning, lektion eller presentation"
+    },
+    "builtinName": {
+      "workMeeting": "Arbetsmöte",
+      "salesCall": "Säljsamtal",
+      "personalVoiceNote": "Personlig röstanteckning",
+      "interview": "Intervju",
+      "lecture": "Föreläsning"
     }
   },
   "processing": {

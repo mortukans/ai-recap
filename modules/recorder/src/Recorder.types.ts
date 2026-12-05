@@ -5,6 +5,8 @@ export interface RecordOptions {
   chunkSeconds: number;
   /** Capture sample rate; 16000 is enough for speech ASR. */
   sampleRate?: number;
+  /** AAC encoder bitrate in bits/s. 64000 = Standard; 128000 = High. Default 64000. */
+  bitRate?: number;
 }
 
 export interface RecordResult {

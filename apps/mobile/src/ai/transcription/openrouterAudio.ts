@@ -225,7 +225,12 @@ export class OpenRouterAudioTranscriber implements TranscriptionProvider {
           {
             role: 'user',
             content: [
-              { type: 'text', text: `Transcribe this ${Math.round(chunk.duration)} second recording.` },
+              {
+                type: 'text',
+                text: `Transcribe this ${Math.round(chunk.duration)} second recording.${
+                  input.languageHint && input.languageHint !== 'auto' ? ` The speaker's primary language is "${input.languageHint}".` : ''
+                }`,
+              },
               { type: 'input_audio', input_audio: { data, format: 'm4a' } },
             ],
           },

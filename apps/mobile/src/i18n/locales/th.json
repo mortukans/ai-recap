@@ -312,6 +312,13 @@
       "personalVoiceNote": "บันทึกส่วนตัว ไอเดีย หรือการเตือนความจำ",
       "interview": "การสัมภาษณ์งาน การวิจัย หรือสื่อ",
       "lecture": "การบรรยาย ชั้นเรียน หรือการนำเสนอ"
+    },
+    "builtinName": {
+      "workMeeting": "การประชุมงาน",
+      "salesCall": "การโทรขาย",
+      "personalVoiceNote": "บันทึกเสียงส่วนตัว",
+      "interview": "การสัมภาษณ์",
+      "lecture": "การบรรยาย"
     }
   },
   "processing": {

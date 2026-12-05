@@ -17,16 +17,22 @@ import { getSummaryModel } from '../../lib/prefs';
 import { asEventType, toInstant } from './resolveDate';
 
 const EXTRACT_SYSTEM = [
-  'You extract calendar events from a meeting recap for a personal calendar.',
-  'You are given the date the meeting was RECORDED. Resolve every relative date to an absolute',
-  'calendar date against that recording date: "today" = the recording date, "tomorrow" = +1 day,',
-  '"next Tuesday", "this Friday", "in two weeks", "end of the month", "the 15th" — all become a',
-  'concrete YYYY-MM-DD. Prefer the nearest sensible future date when a weekday is named without a year.',
-  'Include only CONCRETE dated things: appointments, meetings, calls, trips, deadlines, due dates,',
-  'birthdays, renewals, payments, and explicit dated references. Skip vague mentions with no resolvable',
-  'date ("sometime soon", "later"), and skip durations that are not a point in time.',
-  'Classify each as "event" (something happening at a time), "deadline" (something due by a date), or',
-  '"mention" (a date referenced but not an appointment or deadline).',
+  'You extract real calendar events from a meeting recap for a personal calendar.',
+  'You are given the date the meeting was RECORDED. Resolve relative dates to an absolute calendar date',
+  'against that recording date: "tomorrow" = +1 day, "next Tuesday", "this Friday", "in two weeks",',
+  '"end of the month", "the 15th" — all become a concrete YYYY-MM-DD. Prefer the nearest sensible future',
+  'date when a weekday is named without a year.',
+  'Create an event ONLY when the recap gives an EXPLICIT date, or a relative date reference that clearly',
+  'resolves to one: appointments, meetings, calls, trips, deadlines, due dates, birthdays, renewals, or',
+  'payments with a stated date.',
+  'Do NOT create an event for a task, to-do, intention or reminder that has no stated date — an undated',
+  'to-do is NOT a calendar event. NEVER assign the recording date to an item just because it has none; if',
+  'no date was actually said, leave it out.',
+  'Do NOT create events for recurring or habitual routines ("every morning", "daily", "each week") — a',
+  'habit is not a single calendar date.',
+  'When unsure, OMIT. An empty list is the correct answer when nothing has an explicit date; never pad the',
+  'list, and never output the same item twice.',
+  'Classify each as "event" (something happening at a time) or "deadline" (something due by a date).',
   'Each title is a short noun phrase (max 8 words) in the language it was said in — e.g. "Dentist',
   'appointment", "Projekta deadline", "Flight to Riga". Never invent events that were not mentioned.',
   'Respond with ONLY a JSON object matching the provided schema. No markdown, no prose outside JSON.',
@@ -47,7 +53,7 @@ const EXTRACT_SCHEMA = {
           title: { type: 'string' },
           date: { type: 'string', description: 'Absolute date, YYYY-MM-DD' },
           time: { type: ['string', 'null'], description: '24h HH:MM when a specific time was said, else null' },
-          type: { type: 'string', enum: ['event', 'deadline', 'mention'] },
+          type: { type: 'string', enum: ['event', 'deadline'] },
           note: { type: 'string', description: 'Optional short detail, may be empty' },
           timestampRef: { type: ['number', 'null'], description: 'Transcript second where mentioned, else null' },
         },
@@ -194,8 +200,11 @@ export async function extractCalendarEvents(recapId: string, opts?: { signal?: A
     if (!title) continue;
     const instant = toInstant(raw.date, raw.time);
     if (!instant) continue;
-    const key = `${title.toLowerCase()}|${instant.startAt}`;
-    if (seen.has(key)) continue; // de-dupe repeated mentions of the same thing
+    // De-dupe on normalised title (case + whitespace folded) + instant, so near-identical repeats of the
+    // same thing on the same day collapse to one row.
+    const normTitle = title.toLowerCase().replace(/\s+/g, ' ').trim();
+    const key = `${normTitle}|${instant.startAt}`;
+    if (seen.has(key)) continue;
     seen.add(key);
     events.push({
       id: newId(),

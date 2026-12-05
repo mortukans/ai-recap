@@ -6,7 +6,7 @@
 import type { Context, TranscriptSegment } from '@ai-recap/core';
 import { RECAP_DOCUMENT_JSON_SCHEMA, formatTimestamp } from '@ai-recap/core';
 
-export const RECAP_PROMPT_VERSION = 'recap/2026-12-04.1';
+export const RECAP_PROMPT_VERSION = 'recap/2026-12-05.1';
 export const CHAT_PROMPT_VERSION = 'chat/2026-09-10.1';
 
 export interface LlmMessage {
@@ -57,6 +57,9 @@ const RECAP_SYSTEM = [
   'Tuesday, this Friday, in two weeks, the 15th — to an absolute YYYY-MM-DD against that date, and use',
   'that for every "date" and "deadline" field. Never output a date in a different year than the',
   'recording unless the text explicitly says so.',
+  'Put an entry in important dates ONLY when the transcript actually states a date for it. Never invent a',
+  'date for an undated task, never stamp an item with the recording date just because it has no date, and',
+  'never treat a recurring habit ("every morning", "every week") as a dated item. No duplicate dates.',
   'Respond with ONLY a JSON object matching the provided schema. No markdown, no prose outside JSON.',
 ].join(' ');
 

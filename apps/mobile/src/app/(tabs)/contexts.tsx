@@ -15,7 +15,7 @@ import { Icon } from '../../design/icons';
 import { Layout } from '../../design/tokens';
 import { Type } from '../../design/typography';
 import { useTheme } from '../../design/useTheme';
-import { builtinDescription, builtinIcon, builtinOrder } from '../../features/contexts/builtinMeta';
+import { builtinDescription, builtinIcon, builtinName, builtinOrder } from '../../features/contexts/builtinMeta';
 
 export default function ContextsScreen() {
   const { t } = useTranslation();
@@ -105,7 +105,7 @@ export default function ContextsScreen() {
                 style={({ pressed }) => [styles.row, { borderBottomColor: th.line, borderBottomWidth: i === builtIn.length - 1 ? 0 : 1, opacity: pressed ? 0.6 : 1 }]}>
                 <IconTile name={builtinIcon(c.id)} />
                 <View style={{ flex: 1, gap: 2 }}>
-                  <Text style={[Type.body, { color: th.text }]}>{c.name}</Text>
+                  <Text style={[Type.body, { color: th.text }]}>{builtinName(c.id, t) || c.name}</Text>
                   <Text style={[Type.meta, { color: th.text2 }]} numberOfLines={1}>
                     {builtinDescription(c.id, t) || c.summary}
                   </Text>

@@ -315,6 +315,13 @@
       "personalVoiceNote": "Kişisel not, fikir veya hatırlatıcı",
       "interview": "İş, araştırma veya basın görüşmesi",
       "lecture": "Ders, sınıf veya sunum"
+    },
+    "builtinName": {
+      "workMeeting": "İş toplantısı",
+      "salesCall": "Satış görüşmesi",
+      "personalVoiceNote": "Kişisel sesli not",
+      "interview": "Mülakat",
+      "lecture": "Ders"
     }
   },
   "processing": {

@@ -7,8 +7,8 @@
  * provided via env (config.admobIosRewardedUnit), so TestFlight/dev builds always fill. Swap in the
  * real unit id for the public release.
  *
- * TRACKING: personalized ads — we request App Tracking Transparency the first time, with context
- * (the user tapped "watch an ad"). If denied, AdMob automatically serves non-personalized ads.
+ * TRACKING: none. We request non-personalized (contextual) ads only, so there is no IDFA use and no
+ * App Tracking Transparency prompt — nothing about the user is shared with the ad network.
  */
 import { Platform } from 'react-native';
 
@@ -29,15 +29,6 @@ function ads(): any | null {
   }
 }
 
-function att(): any | null {
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    return require('expo-tracking-transparency');
-  } catch {
-    return null;
-  }
-}
-
 function rewardedUnitId(mod: any): string {
   const envUnit = Platform.OS === 'ios' ? config.admobIosRewardedUnit : config.admobAndroidRewardedUnit;
   return envUnit || mod.TestIds.REWARDED;
@@ -48,21 +39,12 @@ export function adsAvailable(): boolean {
   return ads() !== null;
 }
 
-/** Initialize the SDK once, requesting ATT first (for personalized ads). Best-effort. */
+/** Initialize the SDK once. No tracking prompt — we only ever request non-personalized ads. Best-effort. */
 export async function initAds(): Promise<void> {
   if (initialized) return;
   const mod = ads();
   if (!mod) return;
   initialized = true;
-  try {
-    const tt = att();
-    if (tt) {
-      const { status } = await tt.getTrackingPermissionsAsync();
-      if (status === 'undetermined') await tt.requestTrackingPermissionsAsync();
-    }
-  } catch {
-    /* ATT unavailable → non-personalized fallback, still fine */
-  }
   try {
     await mod.default().initialize();
   } catch (e) {
@@ -101,7 +83,7 @@ export async function showRewardedAd(): Promise<RewardOutcome> {
       resolve(o);
     };
     try {
-      const rewarded = RewardedAd.createForAdRequest(rewardedUnitId(mod), { requestNonPersonalizedAdsOnly: false });
+      const rewarded = RewardedAd.createForAdRequest(rewardedUnitId(mod), { requestNonPersonalizedAdsOnly: true });
       unsubs.push(
         rewarded.addAdEventListener(RewardedAdEventType.LOADED, () => {
           try {

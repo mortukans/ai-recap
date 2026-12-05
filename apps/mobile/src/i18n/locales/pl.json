@@ -321,6 +321,13 @@
       "personalVoiceNote": "Osobista notatka, pomysł lub przypomnienie",
       "interview": "Rozmowa kwalifikacyjna, badawcza lub prasowa",
       "lecture": "Wykład, zajęcia lub prezentacja"
+    },
+    "builtinName": {
+      "workMeeting": "Spotkanie robocze",
+      "salesCall": "Rozmowa sprzedażowa",
+      "personalVoiceNote": "Osobista notatka głosowa",
+      "interview": "Wywiad",
+      "lecture": "Wykład"
     }
   },
   "processing": {

@@ -321,6 +321,13 @@
       "personalVoiceNote": "Osobní poznámka, nápad nebo připomínka",
       "interview": "Pracovní, výzkumný nebo tiskový rozhovor",
       "lecture": "Přednáška, výuka nebo prezentace"
+    },
+    "builtinName": {
+      "workMeeting": "Pracovní schůzka",
+      "salesCall": "Prodejní hovor",
+      "personalVoiceNote": "Osobní hlasová poznámka",
+      "interview": "Rozhovor",
+      "lecture": "Přednáška"
     }
   },
   "processing": {

@@ -281,3 +281,47 @@ export async function setAppLanguage(lang: AppLanguage): Promise<void> {
     /* non-fatal */
   }
 }
+
+const AUDIO_QUALITY_KEY = 'airecap.pref.audioQuality';
+/** Recording audio quality. 'standard' = 64 kbps AAC (smaller); 'high' = 128 kbps (richer). */
+export type AudioQuality = 'standard' | 'high';
+/** Maps a quality to the AAC encoder bitrate (bits/s) passed to the native recorder. */
+export const AUDIO_QUALITY_BITRATE: Record<AudioQuality, number> = { standard: 64000, high: 128000 };
+
+export async function getAudioQuality(): Promise<AudioQuality> {
+  try {
+    return (await AsyncStorage.getItem(AUDIO_QUALITY_KEY)) === 'high' ? 'high' : 'standard';
+  } catch {
+    return 'standard';
+  }
+}
+
+export async function setAudioQuality(q: AudioQuality): Promise<void> {
+  try {
+    await AsyncStorage.setItem(AUDIO_QUALITY_KEY, q);
+  } catch {
+    /* non-fatal */
+  }
+}
+
+const RECORDING_LANGUAGE_KEY = 'airecap.pref.recordingLanguage';
+/** Transcription language hint for new recordings. 'auto' = let the model detect (default). Otherwise a
+ * supported language code (same codes as the UI languages); passed to transcription as the language hint. */
+export type RecordingLanguage = 'auto' | (string & {});
+
+export async function getRecordingLanguage(): Promise<RecordingLanguage> {
+  try {
+    const v = await AsyncStorage.getItem(RECORDING_LANGUAGE_KEY);
+    return v && v.length > 0 ? v : 'auto';
+  } catch {
+    return 'auto';
+  }
+}
+
+export async function setRecordingLanguage(lang: RecordingLanguage): Promise<void> {
+  try {
+    await AsyncStorage.setItem(RECORDING_LANGUAGE_KEY, lang);
+  } catch {
+    /* non-fatal */
+  }
+}

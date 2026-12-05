@@ -44,5 +44,7 @@ export function toInstant(date: unknown, time: unknown, now = Date.now()): { sta
 }
 
 export function asEventType(v: unknown): CalendarEventType {
-  return v === 'deadline' || v === 'mention' ? v : 'event';
+  // 'mention' is no longer produced (too loose — it surfaced spurious, undated references); kept in the
+  // union only so pre-existing stored rows still type-check until they're rescanned.
+  return v === 'deadline' ? 'deadline' : 'event';
 }

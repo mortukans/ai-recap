@@ -10,7 +10,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { track } from '../../analytics/track';
 import { chunksRepo, recapsRepo, usageRepo } from '../../db';
 import { newId } from '../../lib/ids';
-import { getDefaultContextId, setDefaultContextId } from '../../lib/prefs';
+import { AUDIO_QUALITY_BITRATE, getAudioQuality, getDefaultContextId, setDefaultContextId } from '../../lib/prefs';
 import { deleteRecapCompletely } from '../recap/deleteRecap';
 import { reconcileChunksFromManifest } from '../recap/manifest';
 import {
@@ -109,7 +109,8 @@ export function useRecording() {
         }),
       );
 
-      await Recorder.start(id, { chunkSeconds: DEFAULT_SETTINGS.chunkDurationSeconds });
+      const quality = await getAudioQuality();
+      await Recorder.start(id, { chunkSeconds: DEFAULT_SETTINGS.chunkDurationSeconds, bitRate: AUDIO_QUALITY_BITRATE[quality] });
       setStatus('recording');
       track('recording_started', { source: 'phone' });
       void startRecordingActivity(maxSeconds); // Lock Screen / Dynamic Island timer (iOS, best-effort)

@@ -77,8 +77,8 @@ public class RecorderModule: Module {
       return RecordingEngine.permissionStatus()
     }
 
-    AsyncFunction("start") { (recapId: String, chunkSeconds: Double, sampleRate: Double) in
-      try self.engine.start(recapId: recapId, chunkSeconds: chunkSeconds, sampleRate: sampleRate)
+    AsyncFunction("start") { (recapId: String, chunkSeconds: Double, sampleRate: Double, bitRate: Double) in
+      try self.engine.start(recapId: recapId, chunkSeconds: chunkSeconds, sampleRate: sampleRate, bitRate: bitRate)
     }
 
     AsyncFunction("pause") {

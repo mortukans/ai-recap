@@ -29,6 +29,12 @@ export function builtinDescription(contextId: string, t: TFunction): string {
   return key ? t(`ui.builtinDesc.${key}`) : '';
 }
 
+/** Localized display name for a built-in context; '' for custom contexts (caller falls back to c.name). */
+export function builtinName(contextId: string, t: TFunction): string {
+  const key = presetKeyOf(contextId);
+  return key ? t(`ui.builtinName.${key}`) : '';
+}
+
 /** Display order for the built-in section. */
 export function builtinOrder(contextId: string): number {
   const key = presetKeyOf(contextId);

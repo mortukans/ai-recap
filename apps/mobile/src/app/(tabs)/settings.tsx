@@ -33,18 +33,24 @@ import { languageNativeName } from '../../i18n/languages';
 import { DEV_TOOLS_ENABLED } from '../../lib/devtools';
 import {
   type AppLanguage,
+  type AudioQuality,
   type DevTierOverride,
   type HostedModelChoice,
+  type RecordingLanguage,
   getAppLanguage,
   setAppLanguage,
+  getAudioQuality,
   getAudioRetentionDays,
   getDevTierOverride,
   getHostedModelChoice,
+  getRecordingLanguage,
   getSummaryModel,
   getTranscriptionModel,
+  setAudioQuality,
   setAudioRetentionDays,
   setDevTierOverride,
   setHostedModelChoice,
+  setRecordingLanguage,
   setSummaryModel,
   setTranscriptionModel,
 } from '../../lib/prefs';
@@ -84,6 +90,9 @@ export default function SettingsScreen() {
   const [hostedModel, setHostedModel] = useState<HostedModelChoice>('google');
   const [devTier, setDevTier] = useState<DevTierSeg>('off');
   const [adPreview, setAdPreview] = useState(false);
+  const [audioQuality, setAudioQualityState] = useState<AudioQuality>('standard');
+  const [recordingLanguage, setRecordingLanguageState] = useState<RecordingLanguage>('auto');
+  const [recLangPicker, setRecLangPicker] = useState(false);
 
   const refreshStorage = useCallback(async () => setAudioBytes(await getAudioStorageBytes()), []);
 
@@ -107,6 +116,8 @@ export default function SettingsScreen() {
       setRetentionDays(await getAudioRetentionDays());
       setAppLanguageState(await getAppLanguage());
       setHostedModel(await getHostedModelChoice());
+      setAudioQualityState(await getAudioQuality());
+      setRecordingLanguageState(await getRecordingLanguage());
       if (DEV_TOOLS_ENABLED) setDevTier((await getDevTierOverride()) ?? 'off');
       void refreshStorage();
       usageRepo.summarizeUsageSince(startOfMonth()).then(setUsage).catch(() => undefined);
@@ -184,8 +195,18 @@ export default function SettingsScreen() {
     applyDevTierOverride(tier); // caps update live via the entitlements subscription
   };
 
+  const onAudioQuality = async (v: AudioQuality) => {
+    setAudioQualityState(v);
+    await setAudioQuality(v);
+  };
+
   const retentionValue: Retention = retentionDays === null ? 'always' : (String(retentionDays) as Retention);
   const costEur = usage ? usage.estimatedCostMicros / 1_000_000 : 0;
+  // BYOK key + model management is for the BYOK tier (or anyone who already saved a key, so they can still
+  // manage/remove it); Free & Unlimited users without a key never see the "own key" rows. The hosted
+  // provider choice (Google/OpenAI/Anthropic) stays for Free.
+  const showHostedChoice = !hasKey && caps.maxRecapsPerWeek !== null;
+  const showByokKey = caps.byokEnabled || hasKey;
   let rise = 0;
 
   return (
@@ -241,61 +262,81 @@ export default function SettingsScreen() {
           </Group>
         </Rise>
 
-        <Rise index={rise++} style={{ gap: 8 }}>
-          <SectionLabel>{t('ui.aiModels')}</SectionLabel>
-          {!hasKey && caps.maxRecapsPerWeek !== null ? (
-            <Card style={{ gap: 10 }}>
-              <Text style={[Type.meta, { color: th.text2 }]}>{t('ui.aiModelHint')}</Text>
-              <Segmented<HostedModelChoice>
-                value={hostedModel}
-                onChange={(v) => {
-                  setHostedModel(v);
-                  void setHostedModelChoice(v);
-                }}
-                options={[
-                  { value: 'google', label: 'Google' },
-                  { value: 'openai', label: 'OpenAI' },
-                  { value: 'anthropic', label: 'Anthropic' },
-                ]}
-              />
-            </Card>
-          ) : null}
-          <Group>
-            <Row
-              title={t('ui.ownKey')}
-              subtitle={hasKey ? t('ui.keyInKeychain') : t('ui.keyNotAdded')}
-              onPress={() => setSheet('key')}
-              right={
-                hasKey && keyVerified ? (
-                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                    <Icon name="check" size={14} color={th.success} strokeWidth={2.5} />
-                    <Text style={[Type.metaStrong, { color: th.success }]}>{t('ui.connected')}</Text>
-                  </View>
-                ) : !hasKey ? (
-                  <Text style={[Type.buttonMini, { color: th.accentText }]}>{t('ui.add')}</Text>
-                ) : undefined
-              }
-              chevron={hasKey && !keyVerified}
-            />
-            <Row title={t('ui.summary')} subtitle={model} onPress={() => (hasKey ? setPicker('summary') : setSheet('key'))} chevron />
-            <Row
-              title={t('settings.transcriptionModel').split(' (')[0] ?? 'Transcription'}
-              subtitle={`${transcriptionModel} · ${t('ui.withAudio')}`}
-              onPress={() => (hasKey ? setPicker('transcription') : setSheet('key'))}
-              chevron
-              last
-            />
-          </Group>
-        </Rise>
+        {showHostedChoice || showByokKey ? (
+          <Rise index={rise++} style={{ gap: 8 }}>
+            <SectionLabel>{t('ui.aiModels')}</SectionLabel>
+            {showHostedChoice ? (
+              <Card style={{ gap: 10 }}>
+                <Text style={[Type.meta, { color: th.text2 }]}>{t('ui.aiModelHint')}</Text>
+                <Segmented<HostedModelChoice>
+                  value={hostedModel}
+                  onChange={(v) => {
+                    setHostedModel(v);
+                    void setHostedModelChoice(v);
+                  }}
+                  options={[
+                    { value: 'google', label: 'Google' },
+                    { value: 'openai', label: 'OpenAI' },
+                    { value: 'anthropic', label: 'Anthropic' },
+                  ]}
+                />
+              </Card>
+            ) : null}
+            {showByokKey ? (
+              <Group>
+                <Row
+                  title={t('ui.ownKey')}
+                  subtitle={hasKey ? t('ui.keyInKeychain') : t('ui.keyNotAdded')}
+                  onPress={() => setSheet('key')}
+                  right={
+                    hasKey && keyVerified ? (
+                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                        <Icon name="check" size={14} color={th.success} strokeWidth={2.5} />
+                        <Text style={[Type.metaStrong, { color: th.success }]}>{t('ui.connected')}</Text>
+                      </View>
+                    ) : !hasKey ? (
+                      <Text style={[Type.buttonMini, { color: th.accentText }]}>{t('ui.add')}</Text>
+                    ) : undefined
+                  }
+                  chevron={hasKey && !keyVerified}
+                />
+                <Row title={t('ui.summary')} subtitle={model} onPress={() => (hasKey ? setPicker('summary') : setSheet('key'))} chevron />
+                <Row
+                  title={t('settings.transcriptionModel').split(' (')[0] ?? 'Transcription'}
+                  subtitle={`${transcriptionModel} · ${t('ui.withAudio')}`}
+                  onPress={() => (hasKey ? setPicker('transcription') : setSheet('key'))}
+                  chevron
+                  last
+                />
+              </Group>
+            ) : null}
+          </Rise>
+        ) : null}
 
         <Rise index={rise++} style={{ gap: 8 }}>
           <SectionLabel>{t('ui.recordingSection')}</SectionLabel>
           <Group>
-            {/* Read-only status rows — no chevron, since there's nothing to open (a stray chevron reads as tappable to VoiceOver and sighted users alike). */}
-            <Row title={t('ui.language')} value={t('ui.languageAuto')} />
-            <Row title={t('ui.chunkLength')} value={`${DEFAULT_SETTINGS.chunkDurationSeconds} s`} />
-            <Row title={t('ui.audioQuality')} value={t('ui.standard')} last />
+            <Row
+              title={t('ui.language')}
+              value={recordingLanguage === 'auto' ? t('ui.languageAuto') : languageNativeName(recordingLanguage)}
+              onPress={() => setRecLangPicker(true)}
+              chevron
+            />
+            {/* Chunk length is a fixed pipeline constant — read-only, no chevron. */}
+            <Row title={t('ui.chunkLength')} value={`${DEFAULT_SETTINGS.chunkDurationSeconds} s`} last />
           </Group>
+          <Card style={{ gap: 10 }}>
+            <Text style={[Type.body, { fontSize: 16, lineHeight: 20, color: th.text }]}>{t('ui.audioQuality')}</Text>
+            <Segmented<AudioQuality>
+              value={audioQuality}
+              onChange={(v) => void onAudioQuality(v)}
+              options={[
+                { value: 'standard', label: t('ui.standard') },
+                { value: 'high', label: t('ui.audioHigh') },
+              ]}
+            />
+            <Text style={[Type.caption, { color: th.text2 }]}>{t('ui.audioQualityHint')}</Text>
+          </Card>
         </Rise>
 
         <Rise index={rise++} style={{ gap: 8 }}>
@@ -402,6 +443,18 @@ export default function SettingsScreen() {
           void i18n.changeLanguage(resolveLanguage(code));
         }}
         onClose={() => setLangPicker(false)}
+      />
+
+      <LanguagePicker
+        visible={recLangPicker}
+        selectedCode={recordingLanguage}
+        palette={legacy}
+        title={t('ui.recordingLanguageTitle')}
+        onSelect={(code) => {
+          setRecordingLanguageState(code);
+          void setRecordingLanguage(code);
+        }}
+        onClose={() => setRecLangPicker(false)}
       />
 
       <Sheet visible={sheet === 'key'} onClose={() => setSheet(null)} title={t('ui.keySheetTitle')}>

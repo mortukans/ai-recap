@@ -9,7 +9,7 @@ import { Icon } from '../../design/icons';
 import { Sheet } from '../../design/Sheet';
 import { Type } from '../../design/typography';
 import { useTheme } from '../../design/useTheme';
-import { builtinDescription } from './builtinMeta';
+import { builtinDescription, builtinName } from './builtinMeta';
 
 export function ContextPicker({
   visible,
@@ -48,7 +48,7 @@ export function ContextPicker({
               }}
               style={({ pressed }) => [styles.row, { borderBottomColor: t.line, opacity: pressed ? 0.6 : 1 }]}>
               <View style={{ flex: 1, gap: 2 }}>
-                <Text style={[Type.body, { color: t.text }]}>{c.name}</Text>
+                <Text style={[Type.body, { color: t.text }]}>{builtinName(c.id, tr) || c.name}</Text>
                 <Text style={[Type.meta, { color: t.text2 }]} numberOfLines={1}>
                   {c.isBuiltIn ? builtinDescription(c.id, tr) : c.summary}
                 </Text>

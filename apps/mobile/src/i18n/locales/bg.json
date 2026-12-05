@@ -315,6 +315,13 @@
       "personalVoiceNote": "Лична бележка, идея или напомняне",
       "interview": "Интервю за работа, изследване или пресата",
       "lecture": "Лекция, час или презентация"
+    },
+    "builtinName": {
+      "workMeeting": "Работна среща",
+      "salesCall": "Търговски разговор",
+      "personalVoiceNote": "Лична гласова бележка",
+      "interview": "Интервю",
+      "lecture": "Лекция"
     }
   },
   "processing": {

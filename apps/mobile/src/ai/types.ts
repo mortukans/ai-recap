@@ -9,7 +9,8 @@ export interface TranscriptionInput {
   recapId: string;
   /** Local file URIs of the recap's audio chunks (or one concatenated file). */
   audioUris: string[];
-  languageHint?: 'auto' | 'lv' | 'en';
+  /** Transcription language: 'auto' (detect) or a specific language code (e.g. 'lv', 'en', 'de'). */
+  languageHint?: 'auto' | (string & {});
   /** Cancels in-flight network calls when the user force-stops processing. */
   signal?: AbortSignal;
   /** Called after each chunk (done = processed so far, total = chunk count): resets the stall watchdog and drives the progress UI. */

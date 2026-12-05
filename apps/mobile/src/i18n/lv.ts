@@ -123,8 +123,7 @@ export const lv: TranslationKeys = {
   },
   ad: {
     title: 'Bezmaksas kopsavilkumi beigušies',
-    body: 'Noskaties īsu video, lai atbloķētu vēl vienu kopsavilkumu — ar transkriptu un kopsavilkumu. Bez maksas.',
-    sub: 'To vari darīt tik reižu, cik vēlies.',
+    body: 'Noskaties īsu video un atbloķē vēl vienu — ar transkriptu un kopsavilkumu. Bez maksas.',
     watch: 'Skatīties reklāmu par bezmaksas kopsavilkumu',
     seePlans: 'Vai iegūt neierobežotu',
     notNow: 'Ne tagad',
@@ -308,6 +307,9 @@ export const lv: TranslationKeys = {
     chunkLength: 'Fragmenta ilgums',
     audioQuality: 'Audio kvalitāte',
     standard: 'Standarta',
+    audioHigh: 'Augsta',
+    audioQualityHint: 'Augstāka kvalitāte ieraksta bagātāku skaņu (lielāki faili). Standarta ir optimizēta runai.',
+    recordingLanguageTitle: 'Ieraksta valoda',
     usage: 'Lietojums šomēnes',
     minRecorded: 'min ierakstīts',
     aiTokens: 'AI tokeni',
@@ -331,6 +333,13 @@ export const lv: TranslationKeys = {
       personalVoiceNote: 'Personīga piezīme, ideja vai atgādinājums',
       interview: 'Darba, pētījuma vai preses intervija',
       lecture: 'Lekcija, nodarbība vai prezentācija',
+    },
+    builtinName: {
+      workMeeting: 'Darba sanāksme',
+      salesCall: 'Pārdošanas zvans',
+      personalVoiceNote: 'Personīga balss piezīme',
+      interview: 'Intervija',
+      lecture: 'Lekcija',
     },
   },
   processing: {
