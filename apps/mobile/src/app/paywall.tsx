@@ -15,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { TFunction } from 'i18next';
 
 import { Colors, Spacing } from '@/constants/theme';
+import { track } from '../analytics/track';
 import { PRIVACY_POLICY_URL, TERMS_OF_USE_URL } from '../constants/legal';
 import { useTheme } from '../design/useTheme';
 import { applyEntitlements, refreshEntitlements } from '../purchases/entitlements';
@@ -99,6 +100,7 @@ export default function PaywallScreen() {
   const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => {
+    track('paywall_viewed');
     (async () => {
       const offering = await getCurrentOffering();
       setPackages(offering?.availablePackages ?? []);
@@ -116,9 +118,12 @@ export default function PaywallScreen() {
     try {
       const result = await purchase(pkg);
       if (result) {
+        track('purchase_succeeded', { product: pkg.product.identifier });
         applyEntitlements(result);
         void refreshEntitlements();
         setMessage(t('paywall.thanks'));
+      } else {
+        track('purchase_cancelled', { product: pkg.product.identifier });
       }
     } catch (e) {
       setMessage(e instanceof Error ? e.message : String(e));

@@ -29,25 +29,31 @@ import { ModelPicker } from '../../features/settings/ModelPicker';
 import { applyAudioRetention, deleteAllRecordings, formatBytes, getAudioStorageBytes } from '../../features/storage/audioStorage';
 import i18n, { resolveLanguage } from '../../i18n';
 import { languageNativeName } from '../../i18n/languages';
+import { DEV_TOOLS_ENABLED } from '../../lib/devtools';
 import {
   type AppLanguage,
+  type DevTierOverride,
   type HostedModelChoice,
   getAppLanguage,
   setAppLanguage,
   getAudioRetentionDays,
+  getDevTierOverride,
   getHostedModelChoice,
   getSummaryModel,
   getTranscriptionModel,
   setAudioRetentionDays,
+  setDevTierOverride,
   setHostedModelChoice,
   setSummaryModel,
   setTranscriptionModel,
 } from '../../lib/prefs';
 import { processingCoordinator } from '../../processing/coordinator';
+import { applyDevTierOverride } from '../../purchases/entitlements';
 import { useCapabilities } from '../../purchases/useCapabilities';
 import { clearOpenRouterKey, getOpenRouterKey, setOpenRouterKey } from '../../security/byok-store';
 
 type Retention = '7' | '30' | '90' | 'always';
+type DevTierSeg = 'off' | 'free' | 'unlimited' | 'byok';
 
 export default function SettingsScreen() {
   const { t } = useTranslation();
@@ -75,6 +81,7 @@ export default function SettingsScreen() {
   const [retentionDays, setRetentionDays] = useState<number | null>(null);
   const [appLanguage, setAppLanguageState] = useState<AppLanguage>('auto');
   const [hostedModel, setHostedModel] = useState<HostedModelChoice>('google');
+  const [devTier, setDevTier] = useState<DevTierSeg>('off');
 
   const refreshStorage = useCallback(async () => setAudioBytes(await getAudioStorageBytes()), []);
 
@@ -98,6 +105,7 @@ export default function SettingsScreen() {
       setRetentionDays(await getAudioRetentionDays());
       setAppLanguageState(await getAppLanguage());
       setHostedModel(await getHostedModelChoice());
+      if (DEV_TOOLS_ENABLED) setDevTier((await getDevTierOverride()) ?? 'off');
       void refreshStorage();
       usageRepo.summarizeUsageSince(startOfMonth()).then(setUsage).catch(() => undefined);
       if (keyPresent) void loadModels();
@@ -165,6 +173,13 @@ export default function SettingsScreen() {
       setModel(id);
       await setSummaryModel(id);
     }
+  };
+
+  const onDevTier = async (v: DevTierSeg) => {
+    const tier: DevTierOverride = v === 'off' ? null : v;
+    setDevTier(v);
+    await setDevTierOverride(tier);
+    applyDevTierOverride(tier); // caps update live via the entitlements subscription
   };
 
   const retentionValue: Retention = retentionDays === null ? 'always' : (String(retentionDays) as Retention);
@@ -322,6 +337,31 @@ export default function SettingsScreen() {
           </Card>
           <Button label={t('ui.deleteAll')} variant="destructive" height={48} onPress={onDeleteAll} textStyle={Type.buttonSmall} />
         </Rise>
+
+        {DEV_TOOLS_ENABLED ? (
+          <Rise index={rise++} style={{ gap: 8 }}>
+            {/* Developer-only; English, never user-facing. Absent from the public App Store binary. */}
+            <SectionLabel>Developer</SectionLabel>
+            <Card style={{ gap: 10 }}>
+              <Text style={[Type.meta, { color: th.text2 }]}>
+                Force a plan for testing gating. Internal/dev builds only — not in the App Store release.
+              </Text>
+              <Segmented<DevTierSeg>
+                value={devTier}
+                onChange={(v) => void onDevTier(v)}
+                options={[
+                  { value: 'off', label: 'Off' },
+                  { value: 'free', label: 'Free' },
+                  { value: 'unlimited', label: 'Unltd' },
+                  { value: 'byok', label: 'BYOK' },
+                ]}
+              />
+              <Text style={[Type.caption, { color: th.text3 }]}>
+                {devTier === 'off' ? 'Using real entitlements.' : `Forcing ${devTier}. BYOK still needs a key for actual calls.`}
+              </Text>
+            </Card>
+          </Rise>
+        ) : null}
 
         <Rise index={rise++} style={{ gap: 8 }}>
           <SectionLabel>{t('ui.about')}</SectionLabel>

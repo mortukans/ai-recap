@@ -121,6 +121,16 @@ export const lv: TranslationKeys = {
     stopped: 'Sasniegts bezmaksas plāna limits — ieraksts saglabāts.',
     upgrade: 'Skatīt plānus',
   },
+  ad: {
+    title: 'Bezmaksas kopsavilkumi beigušies',
+    body: 'Noskaties īsu video, lai atbloķētu vēl vienu kopsavilkumu — ar transkriptu un kopsavilkumu. Bez maksas.',
+    sub: 'To vari darīt tik reižu, cik vēlies.',
+    watch: 'Skatīties reklāmu par bezmaksas kopsavilkumu',
+    seePlans: 'Vai iegūt neierobežotu',
+    notNow: 'Ne tagad',
+    loadFailed: 'Pašlaik neizdevās ielādēt reklāmu. Lūdzu, mēģini vēlreiz pēc brīža.',
+    notEarned: 'Noskaties video līdz galam, lai atbloķētu bezmaksas kopsavilkumu.',
+  },
   notes: {
     label: 'Piezīmes AI',
     placeholder: 'Darba kārtība, dalībnieki, projektu nosaukumi — viss, ko kopsavilkumam vajadzētu zināt…',

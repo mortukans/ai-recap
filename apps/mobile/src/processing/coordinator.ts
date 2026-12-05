@@ -31,9 +31,25 @@ import {
 } from '../features/recap/processingLiveActivity';
 import { clearResume } from '../features/recap/transcriptResume';
 import { syncUsage } from '../features/usage/syncUsage';
+import { track } from '../analytics/track';
 import { newId } from '../lib/ids';
 import { getProcessingPaused, getRecapModels, getSummaryModel, setProcessingPaused, setTranscriptionCoverage } from '../lib/prefs';
 import { withRetry } from './backoff';
+
+/**
+ * Map an error to a low-cardinality bucket for analytics `reason` props. NEVER the raw message
+ * (which can contain content/urls); only a stable enum of failure classes.
+ */
+function failureBucket(e: unknown): string {
+  if (isAiRecapError(e)) return e.code; // already a stable code like 'transcription/failed'
+  const msg = e instanceof Error ? `${e.name} ${e.message}` : String(e);
+  if (/stall/i.test(msg)) return 'stalled';
+  if (/network|fetch|timeout|timed out|offline/i.test(msg)) return 'network';
+  if (/401|403|unauthor|forbidden|key/i.test(msg)) return 'auth';
+  if (/429|rate/i.test(msg)) return 'rate_limit';
+  if (/5\d\d|server/i.test(msg)) return 'server';
+  return 'other';
+}
 
 // The watchdog fires only after this long WITHOUT progress (a heartbeat per chunk resets it), so a
 // legitimately long recording — a 1h40m watch file is ~100 chunks — is never killed for taking time;
@@ -78,6 +94,10 @@ export class ProcessingCoordinator {
     const message = e instanceof Error ? e.message : String(e);
     this.lastErrors.set(recapId, message);
     console.warn(`[processing] ${stage} failed for ${recapId}:`, message);
+    // Funnel: a single choke point for every real failure (missing-key rests earlier, never here).
+    const reason = failureBucket(e);
+    if (stage === 'transcription') track('transcript_failed', { reason });
+    else track('recap_failed', { reason });
   }
 
   start(): void {
@@ -353,6 +373,7 @@ export class ProcessingCoordinator {
             await this.setStatus(id, 'waitingForNetwork');
             return;
           }
+          track('recap_started');
           await this.setStatus(id, 'transcribing');
           break;
         }
@@ -360,6 +381,7 @@ export class ProcessingCoordinator {
           try {
             await this.doTranscription(recap, signal);
             if (signal.aborted) return;
+            track('transcript_succeeded', { durationSec: Math.round(recap.durationSeconds) });
             await this.setStatus(id, 'transcribed');
           } catch (e) {
             if (signal.aborted) return; // force-stopped: forceStop() already rewound to `recorded`
@@ -389,6 +411,7 @@ export class ProcessingCoordinator {
           try {
             await this.doSummary(recap, signal);
             if (signal.aborted) return;
+            track('recap_succeeded', { durationSec: Math.round(recap.durationSeconds) });
             await this.setStatus(id, 'ready');
             // Reached a terminal state → free the resume cache even for a partially-transcribed recap
             // (it is kept across transcription retries, but a `ready` recap never re-transcribes, so it

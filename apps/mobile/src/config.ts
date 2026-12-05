@@ -9,6 +9,9 @@ interface Extra {
   supabaseAnonKey?: string;
   revenueCatIosKey?: string;
   revenueCatAndroidKey?: string;
+  devTools?: boolean;
+  admobIosRewardedUnit?: string;
+  admobAndroidRewardedUnit?: string;
 }
 
 const extra = (Constants.expoConfig?.extra ?? {}) as Extra;
@@ -18,6 +21,9 @@ export const config = {
   supabaseAnonKey: extra.supabaseAnonKey ?? '',
   revenueCatIosKey: extra.revenueCatIosKey ?? '',
   revenueCatAndroidKey: extra.revenueCatAndroidKey ?? '',
+  devTools: extra.devTools === true,
+  admobIosRewardedUnit: extra.admobIosRewardedUnit ?? '',
+  admobAndroidRewardedUnit: extra.admobAndroidRewardedUnit ?? '',
 } as const;
 
 export function isBackendConfigured(): boolean {

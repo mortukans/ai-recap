@@ -119,6 +119,16 @@ export const en = {
     stopped: 'Free plan limit reached — recording saved.',
     upgrade: 'See plans',
   },
+  ad: {
+    title: 'Out of free recaps',
+    body: 'Watch a short video to unlock another recap — transcript and recap included. Free.',
+    sub: 'You can do this as many times as you like.',
+    watch: 'Watch ad for a free recap',
+    seePlans: 'Or go unlimited',
+    notNow: 'Not now',
+    loadFailed: "Couldn't load an ad right now. Please try again in a moment.",
+    notEarned: 'Watch the full video to unlock your free recap.',
+  },
   notes: {
     label: 'Notes for the AI',
     placeholder: 'Agenda, participants, project names, anything the recap should know…',

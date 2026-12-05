@@ -239,6 +239,28 @@ export async function setProcessingPaused(paused: boolean): Promise<void> {
   }
 }
 
+const DEV_TIER_OVERRIDE_KEY = 'airecap.pref.devTierOverride';
+/** Developer-only forced plan for testing gating. null = no override (use real entitlements). */
+export type DevTierOverride = 'free' | 'unlimited' | 'byok' | null;
+
+export async function getDevTierOverride(): Promise<DevTierOverride> {
+  try {
+    const v = await AsyncStorage.getItem(DEV_TIER_OVERRIDE_KEY);
+    return v === 'free' || v === 'unlimited' || v === 'byok' ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function setDevTierOverride(tier: DevTierOverride): Promise<void> {
+  try {
+    if (tier === null) await AsyncStorage.removeItem(DEV_TIER_OVERRIDE_KEY);
+    else await AsyncStorage.setItem(DEV_TIER_OVERRIDE_KEY, tier);
+  } catch {
+    /* non-fatal */
+  }
+}
+
 const APP_LANGUAGE_KEY = 'airecap.pref.appLanguage';
 /** 'auto' follows the device; otherwise a supported language code (validated in resolveLanguage). */
 export type AppLanguage = 'auto' | (string & {});

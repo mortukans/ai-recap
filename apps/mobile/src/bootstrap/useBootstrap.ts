@@ -1,5 +1,6 @@
 import { builtInContexts } from '@ai-recap/prompts';
 import { useEffect, useState } from 'react';
+import { installAnalytics, track } from '../analytics/track';
 import { ensureSession, supabase } from '../api/supabase';
 import { contextsRepo, initDatabase } from '../db';
 import { scanAllRecapsForDates } from '../features/calendar/scanAllRecaps';
@@ -25,6 +26,8 @@ export function useBootstrap() {
     const failSafe = setTimeout(() => {
       if (!cancelled) setReady(true);
     }, 4000);
+    installAnalytics(); // flush funnel events on background
+    track('app_open');
     (async () => {
       try {
         await initDatabase();
