@@ -1,7 +1,8 @@
 /**
- * Hosted transcription (Unlimited plan, MVP task M2-1). Each recorded chunk is sent base64-encoded to
+ * Hosted transcription (Free + Unlimited, MVP task M2-1). Each recorded chunk is sent base64-encoded to
  * the `transcribe` Edge Function, which calls the provider with OUR key and meters usage; nothing is
- * stored server-side. Segment times are offset onto the recap timeline here.
+ * stored server-side. Segment times are offset onto the recap timeline here. The free Google/OpenAI
+ * choice is passed as `modelChoice`; the server maps it to a concrete audio model (Gemini by default).
  */
 import { AiRecapError } from '@ai-recap/core';
 import { File } from 'expo-file-system';
@@ -9,6 +10,7 @@ import { File } from 'expo-file-system';
 import { supabase } from '../../api/supabase';
 import { chunksRepo } from '../../db';
 import { chunkUri } from '../../features/recap/audioUri';
+import { getHostedModelChoice } from '../../lib/prefs';
 import type { TranscriptionInput, TranscriptionProvider, TranscriptionResult, TranscriptionResultSegment } from '../types';
 
 interface TranscribeResponse {
@@ -23,6 +25,7 @@ export class HostedTranscriber implements TranscriptionProvider {
 
   async transcribe(input: TranscriptionInput): Promise<TranscriptionResult> {
     const chunks = await chunksRepo.listChunks(input.recapId);
+    const modelChoice = await getHostedModelChoice();
     const segments: TranscriptionResultSegment[] = [];
     const languages = new Set<string>();
     let durationSeconds = 0;
@@ -38,17 +41,15 @@ export class HostedTranscriber implements TranscriptionProvider {
           durationSeconds: chunk.duration,
           recapId: input.recapId,
           languageHint: input.languageHint ?? 'auto',
+          modelChoice,
         },
       });
 
       if (error || !data || data.error) {
         const status = (error as { context?: { status?: number } } | null)?.context?.status;
         throw new AiRecapError({
-          code: status === 402 ? 'llm/missing-key' : 'transcription/failed',
-          message:
-            status === 402
-              ? 'Hosted transcription requires the Unlimited plan.'
-              : `Hosted transcription failed: ${data?.error ?? error?.message ?? 'no data'}`,
+          code: 'transcription/failed',
+          message: `Hosted transcription failed: ${data?.error ?? error?.message ?? 'no data'}`,
           retryable: status === undefined || status >= 500,
         });
       }
