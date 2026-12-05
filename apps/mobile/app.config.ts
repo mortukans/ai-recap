@@ -1,5 +1,10 @@
 import type { ExpoConfig } from 'expo/config';
 
+// AdMob App IDs. Default to Google's public TEST App IDs so TestFlight/dev builds show test ads
+// without a real AdMob account; the production App IDs are injected via EAS env for the public release.
+const ADMOB_IOS_APP_ID = process.env.EXPO_PUBLIC_ADMOB_IOS_APP_ID || 'ca-app-pub-3940256099942544~1458002511';
+const ADMOB_ANDROID_APP_ID = process.env.EXPO_PUBLIC_ADMOB_ANDROID_APP_ID || 'ca-app-pub-3940256099942544~3347511713';
+
 /**
  * Dynamic Expo config. Identity + native capabilities the app needs:
  *  - iOS `UIBackgroundModes: audio` for locked/background recording (§7.2)
@@ -10,7 +15,7 @@ import type { ExpoConfig } from 'expo/config';
 const config: ExpoConfig = {
   name: 'AI Recap',
   slug: 'ai-recap',
-  version: '1.3.0',
+  version: '1.4.0',
   orientation: 'portrait',
   icon: './assets/images/icon.png',
   scheme: 'airecap',
@@ -89,6 +94,18 @@ const config: ExpoConfig = {
         dark: { backgroundColor: '#15171B', image: './assets/images/splash-icon.png' },
       },
     ],
+    // Rewarded video ads: a Free user who hit the weekly cap can watch an ad to earn one extra recap.
+    // v17 reads the App IDs from plugin props and writes GADApplicationIdentifier into Info.plist
+    // (the native SDK crashes on iOS without it).
+    ['react-native-google-mobile-ads', { iosAppId: ADMOB_IOS_APP_ID, androidAppId: ADMOB_ANDROID_APP_ID }],
+    // App Tracking Transparency prompt (personalized ads). Sets NSUserTrackingUsageDescription.
+    [
+      'expo-tracking-transparency',
+      {
+        userTrackingPermission:
+          'AI Recap uses this to show you relevant ads, so you can watch an ad to unlock extra free recaps.',
+      },
+    ],
   ],
   experiments: {
     typedRoutes: true,
@@ -99,6 +116,13 @@ const config: ExpoConfig = {
     supabaseAnonKey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '',
     revenueCatIosKey: process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY ?? '',
     revenueCatAndroidKey: process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '',
+    // Developer tools (tier override, etc.). Set to '1' ONLY in internal/preview EAS profiles; the
+    // `production` profile never sets it, so the public App Store binary has dev tools off.
+    devTools: process.env.EXPO_PUBLIC_DEV_TOOLS === '1',
+    // Rewarded-ad unit ids. Empty → the ad service falls back to AdMob's TestIds.REWARDED (test ads).
+    // Set the real unit ids via EAS env for the public release.
+    admobIosRewardedUnit: process.env.EXPO_PUBLIC_ADMOB_IOS_REWARDED ?? '',
+    admobAndroidRewardedUnit: process.env.EXPO_PUBLIC_ADMOB_ANDROID_REWARDED ?? '',
     // EAS project link (public UUID, set by `eas init`).
     eas: {
       projectId: '77676bfa-f0e5-43f7-8f61-a1c7696ccefb',

@@ -7,6 +7,7 @@ import { DEFAULT_SETTINGS, FREE_CAPABILITIES, checkRecordingIntegrity } from '@a
 import { Recorder } from '@ai-recap/recorder';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { track } from '../../analytics/track';
 import { chunksRepo, recapsRepo, usageRepo } from '../../db';
 import { newId } from '../../lib/ids';
 import { getDefaultContextId, setDefaultContextId } from '../../lib/prefs';
@@ -110,6 +111,7 @@ export function useRecording() {
 
       await Recorder.start(id, { chunkSeconds: DEFAULT_SETTINGS.chunkDurationSeconds });
       setStatus('recording');
+      track('recording_started', { source: 'phone' });
       void startRecordingActivity(maxSeconds); // Lock Screen / Dynamic Island timer (iOS, best-effort)
       publishWatchState('recording', 0);
     } catch (e) {

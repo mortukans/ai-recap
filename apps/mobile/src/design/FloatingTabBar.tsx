@@ -7,6 +7,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useStartRecording } from '../features/recording/useStartRecording';
+import { WatchAdSheet } from '../features/paywall/WatchAdSheet';
 import { PulseRing } from './components';
 import { Icon, type IconName } from './icons';
 import { Layout } from './tokens';
@@ -31,7 +32,7 @@ export function FloatingTabBar({ state, navigation }: TabBarProps) {
   const t = useTheme();
   const { t: tr } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { start } = useStartRecording();
+  const { start, limit } = useStartRecording();
   const activeBg = t.scheme === 'light' ? t.primaryBtn : t.surface2;
   const bottom = Math.max(Layout.tabBarBottom, insets.bottom + 8);
 
@@ -68,6 +69,7 @@ export function FloatingTabBar({ state, navigation }: TabBarProps) {
         <PulseRing size={Layout.tabBarHeight} color={t.record} />
         <Icon name="mic" size={26} color="#FFFFFF" strokeWidth={2} />
       </Pressable>
+      <WatchAdSheet visible={limit.visible} onClose={limit.close} onSeePlans={limit.seePlans} onUnlock={limit.unlock} />
     </View>
   );
 }

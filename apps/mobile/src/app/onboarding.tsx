@@ -11,6 +11,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View, useColorScheme } from 'r
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Colors, Spacing } from '@/constants/theme';
+import { track } from '../analytics/track';
 import { useTheme } from '../design/useTheme';
 import { setOnboarded } from '../lib/prefs';
 
@@ -31,7 +32,8 @@ export default function OnboardingScreen() {
   const c = Colors[scheme === 'dark' ? 'dark' : 'light'];
   const th = useTheme();
 
-  const finish = async (then?: () => void) => {
+  const finish = async (choice: 'free' | 'plans', then?: () => void) => {
+    track('onboarding_complete', { choice });
     await setOnboarded();
     router.back();
     then?.();
@@ -54,12 +56,12 @@ export default function OnboardingScreen() {
         <Text style={[styles.h2, { color: c.text }]}>{t('onboarding.chooseTitle')}</Text>
 
         <Pressable
-          onPress={() => void finish(() => router.push('/paywall'))}
+          onPress={() => void finish('plans', () => router.push('/paywall'))}
           style={[styles.button, { backgroundColor: th.primaryBtn }]}>
           <Text style={[styles.buttonText, { color: th.onPrimaryBtn }]}>{t('onboarding.seePlans')}</Text>
         </Pressable>
 
-        <Pressable onPress={() => void finish()} style={styles.link}>
+        <Pressable onPress={() => void finish('free')} style={styles.link}>
           <Text style={[styles.linkText, { color: c.textSecondary }]}>{t('onboarding.continueFree')}</Text>
         </Pressable>
         <Text style={[styles.note, { color: c.textSecondary }]}>{t('onboarding.freeNote')}</Text>

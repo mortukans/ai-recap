@@ -15,6 +15,9 @@ const h = vi.hoisted(() => ({
 
 vi.mock('../i18n/recapLang', () => ({ preferredRecapLanguage: async () => 'English' }));
 
+// Analytics pulls in expo-constants/expo-device (and __DEV__); stub it so the coordinator's track() calls are no-ops.
+vi.mock('../analytics/track', () => ({ track: () => undefined, installAnalytics: () => undefined, flush: async () => undefined }));
+
 vi.mock('@react-native-community/netinfo', () => ({
   default: {
     fetch: async () => ({ isConnected: h.state.online }),
