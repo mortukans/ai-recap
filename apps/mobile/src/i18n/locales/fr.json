@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "Bienvenue dans AI Recap",
     "lead": "Enregistrez une réunion ou une simple note vocale et vous obtenez une transcription et un compte rendu structuré : résumé, décisions, actions et les dates mentionnées. Il comprend votre langue, même lorsque les interlocuteurs en changent en milieu de phrase.",
-    "step1": "Enregistrez sur votre iPhone ou votre Apple Watch — l'audio reste sur votre appareil.",
+    "step1": "Enregistrez sur votre iPhone ou votre Apple Watch — une touche pour démarrer et arrêter.",
     "step2": "Transcrit avec les intervenants, dans votre langue — même lorsqu'elle est mélangée.",
     "step3": "Un compte rendu : résumé, décisions et actions — régénérez-le avec n'importe quel contexte.",
     "step4": "Les dates mentionnées arrivent dans un calendrier que vous pouvez compléter d'une simple touche.",
@@ -162,7 +162,7 @@
     "chooseTitle": "Comment voulez-vous faire fonctionner l'AI ?",
     "seePlans": "Voir les formules",
     "continueFree": "Continuer gratuitement pour l'instant",
-    "freeNote": "Gratuit : enregistrements de 15 minutes, 5 comptes rendus par semaine, transcription sur l'appareil. Vous pouvez passer à une formule supérieure à tout moment dans les Réglages."
+    "freeNote": "Gratuit : enregistrements de 15 minutes, 5 comptes rendus par semaine, transcription et comptes rendus inclus. Vous pouvez passer à une formule supérieure à tout moment dans les Réglages."
   },
   "recap": {
     "titlePlaceholder": "Titre du compte rendu",
@@ -280,7 +280,7 @@
     "aiModels": "Modèles AI · OpenRouter",
     "ownKey": "Votre propre clé",
     "keyInKeychain": "Enregistrée dans le Keychain · ••••••••",
-    "keyNotAdded": "Non ajoutée · la formule gratuite transcrit sur l'appareil",
+    "keyNotAdded": "Facultatif · ajoutez une clé pour tout le catalogue de modèles",
     "connected": "Connecté",
     "withAudio": "avec audio",
     "optionalNotAdded": "Facultatif · non ajoutée",

@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "Üdvözöl az AI Recap",
     "lead": "Rögzíts egy megbeszélést vagy egy egyszerű hangjegyzetet, és kapsz egy átiratot és egy strukturált összefoglalót: összegzés, döntések, feladatok és az említett dátumok. Érti a nyelvedet, akkor is, ha a résztvevők mondat közben váltanak.",
-    "step1": "Rögzíts iPhone-oddal vagy Apple Watchoddal — a hang az eszközödön marad.",
+    "step1": "Rögzíts iPhone-oddal vagy Apple Watchoddal — egy koppintás indít és leállít.",
     "step2": "Átírva a beszélőkkel, a saját nyelveden — akkor is, ha kevert.",
     "step3": "Összefoglaló: összegzés, döntések és feladatok — generáld újra bármilyen kontextussal.",
     "step4": "Az említett dátumok egy naptárba kerülnek, amelyhez egyetlen koppintással hozzáadhatod őket.",
@@ -162,7 +162,7 @@
     "chooseTitle": "Hogyan szeretnéd, hogy az AI működjön?",
     "seePlans": "Csomagok megtekintése",
     "continueFree": "Folytatás ingyen egyelőre",
-    "freeNote": "Ingyenes: 15 perces felvételek, heti 5 összefoglaló, eszközön történő átírás. Bármikor válthatsz csomagot a Beállításokban."
+    "freeNote": "Ingyenes: 15 perces felvételek, heti 5 összefoglaló, az átírás és az összefoglalók benne vannak. Bármikor válthatsz csomagot a Beállításokban."
   },
   "recap": {
     "titlePlaceholder": "Összefoglaló címe",
@@ -280,7 +280,7 @@
     "aiModels": "AI-modellek · OpenRouter",
     "ownKey": "Saját kulcs",
     "keyInKeychain": "Mentve a Keychainben · ••••••••",
-    "keyNotAdded": "Nincs hozzáadva · az ingyenes csomag az eszközön ír át",
+    "keyNotAdded": "Opcionális · adj hozzá kulcsot a teljes modellkatalógushoz",
     "connected": "Csatlakoztatva",
     "withAudio": "hanggal",
     "optionalNotAdded": "Opcionális · nincs hozzáadva",

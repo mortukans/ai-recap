@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "Dobrodošel v AI Recap",
     "lead": "Posnemi sestanek ali preprost glasovni zapisek in dobiš prepis ter strukturiran povzetek: povzetek, odločitve, opravila in datume, ki jih omeni. Razume tvoj jezik, tudi ko ljudje sredi stavka preklopijo.",
-    "step1": "Snemaj na svojem iPhonu ali Apple Watchu — zvok ostane na tvoji napravi.",
+    "step1": "Snemaj na svojem iPhonu ali Apple Watchu — en dotik za začetek in konec.",
     "step2": "Prepis z govorci, v tvojem jeziku — tudi kadar je mešan.",
     "step3": "Povzetek: povzetek, odločitve in opravila — znova ustvari s katerim koli kontekstom.",
     "step4": "Omenjeni datumi pristanejo v koledarju, kamor jih dodaš z enim dotikom.",
@@ -162,7 +162,7 @@
     "chooseTitle": "Kako naj deluje AI?",
     "seePlans": "Oglej si naročnine",
     "continueFree": "Za zdaj nadaljuj brezplačno",
-    "freeNote": "Brezplačno: 15-minutni posnetki, 5 povzetkov na teden, prepisovanje na napravi. Nadgradiš lahko kadar koli v nastavitvah."
+    "freeNote": "Brezplačno: 15-minutni posnetki, 5 povzetkov na teden, prepisovanje in povzetki vključeni. Nadgradiš lahko kadar koli v nastavitvah."
   },
   "recap": {
     "titlePlaceholder": "Naslov povzetka",
@@ -286,7 +286,7 @@
     "aiModels": "AI modeli · OpenRouter",
     "ownKey": "Lasten ključ",
     "keyInKeychain": "Shranjeno v Keychainu · ••••••••",
-    "keyNotAdded": "Ni dodan · brezplačna naročnina prepisuje na napravi",
+    "keyNotAdded": "Izbirno · dodaj ključ za celoten katalog modelov",
     "connected": "Povezano",
     "withAudio": "z zvokom",
     "optionalNotAdded": "Izbirno · ni dodano",

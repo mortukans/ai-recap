@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "Sveiki atvykę į AI Recap",
     "lead": "Įrašyk susitikimą arba paprastą balso pastabą ir gausi transkripciją bei struktūruotą santrauką: santrauką, sprendimus, užduotis ir paminėtas datas. Jis supranta tavo kalbą, net kai žmonės ją keičia sakinio viduryje.",
-    "step1": "Įrašyk savo iPhone ar Apple Watch — garsas lieka tavo įrenginyje.",
+    "step1": "Įrašyk savo iPhone ar Apple Watch — vienu palietimu pradėk ir sustabdyk.",
     "step2": "Transkribuojama su kalbėtojais, tavo kalba — net kai ji maišoma.",
     "step3": "Santrauka: santrauka, sprendimai ir užduotys — generuok iš naujo su bet kuriuo kontekstu.",
     "step4": "Paminėtos datos atsiduria kalendoriuje, į kurį gali jas pridėti vienu bakstelėjimu.",
@@ -162,7 +162,7 @@
     "chooseTitle": "Kaip nori, kad veiktų AI?",
     "seePlans": "Žiūrėti planus",
     "continueFree": "Kol kas tęsti nemokamai",
-    "freeNote": "Nemokamai: 15 minučių įrašai, 5 santraukos per savaitę, transkripcija įrenginyje. Atnaujinti gali bet kada nustatymuose."
+    "freeNote": "Nemokamai: 15 minučių įrašai, 5 santraukos per savaitę, transkripcija ir santraukos įskaičiuotos. Atnaujinti gali bet kada nustatymuose."
   },
   "recap": {
     "titlePlaceholder": "Santraukos pavadinimas",
@@ -286,7 +286,7 @@
     "aiModels": "AI modeliai · OpenRouter",
     "ownKey": "Savas raktas",
     "keyInKeychain": "Išsaugota Keychain · ••••••••",
-    "keyNotAdded": "Nepridėtas · nemokamas planas transkribuoja įrenginyje",
+    "keyNotAdded": "Pasirinktinai · pridėk raktą visam modelių katalogui",
     "connected": "Prisijungta",
     "withAudio": "su garsu",
     "optionalNotAdded": "Pasirinktinai · nepridėta",

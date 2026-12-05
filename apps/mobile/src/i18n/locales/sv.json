@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "Välkommen till AI Recap",
     "lead": "Spela in ett möte eller en enkel röstanteckning så får du en transkription och ett strukturerat protokoll: sammanfattning, beslut, åtgärdspunkter och de datum som nämns. Det förstår ditt språk, även när man byter mitt i en mening.",
-    "step1": "Spela in på din iPhone eller Apple Watch — ljudet stannar på enheten.",
+    "step1": "Spela in på din iPhone eller Apple Watch — en tryckning startar och stoppar.",
     "step2": "Transkriberat med talare, på ditt språk — även när det är blandat.",
     "step3": "Ett protokoll: sammanfattning, beslut och åtgärdspunkter — generera om med valfri kontext.",
     "step4": "Datum som nämns hamnar i en kalender som du kan lägga till med ett tryck.",
@@ -162,7 +162,7 @@
     "chooseTitle": "Hur vill du att AI:n ska köras?",
     "seePlans": "Visa abonnemang",
     "continueFree": "Fortsätt gratis tills vidare",
-    "freeNote": "Gratis: 15-minutersinspelningar, 5 protokoll i veckan, transkription på enheten. Du kan uppgradera när som helst i Inställningar."
+    "freeNote": "Gratis: 15-minutersinspelningar, 5 protokoll i veckan, transkription och protokoll ingår. Du kan uppgradera när som helst i Inställningar."
   },
   "recap": {
     "titlePlaceholder": "Protokolltitel",
@@ -280,7 +280,7 @@
     "aiModels": "AI-modeller · OpenRouter",
     "ownKey": "Egen nyckel",
     "keyInKeychain": "Sparad i Keychain · ••••••••",
-    "keyNotAdded": "Inte tillagd · gratisabonnemanget transkriberar på enheten",
+    "keyNotAdded": "Valfritt · lägg till en nyckel för hela modellkatalogen",
     "connected": "Ansluten",
     "withAudio": "med ljud",
     "optionalNotAdded": "Valfritt · inte tillagd",

@@ -1,7 +1,7 @@
 /**
  * First-launch onboarding (Product Plan §36 / MVP task M5-4 "guided setup"). Shows what the app does
  * (record → transcribe → recap → calendar → watch), then two honest choices: see the paid plans, or
- * continue Free (15-min recordings, 5 recaps a week, on-device transcription). Shown once; Settings
+ * continue Free (15-min recordings, 5 recaps a week, transcription and recaps included). Shown once; Settings
  * covers everything later, including bringing your own OpenRouter key.
  */
 import { Ionicons } from '@expo/vector-icons';

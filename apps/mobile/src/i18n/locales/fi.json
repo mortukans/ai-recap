@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "Tervetuloa AI Recapiin",
     "lead": "Tallenna kokous tai pelkkä ääniviesti, niin saat litteroinnin ja jäsennellyn koosteen: yhteenveto, päätökset, tehtävät ja mainitut päivämäärät. Se ymmärtää kieltäsi, vaikka puhujat vaihtaisivat sitä kesken lauseen.",
-    "step1": "Tallenna iPhonella tai Apple Watchilla — ääni pysyy laitteellasi.",
+    "step1": "Tallenna iPhonella tai Apple Watchilla — yksi napautus aloittaa ja lopettaa.",
     "step2": "Litteroitu puhujien kanssa, omalla kielelläsi — myös silloin kun se on sekaisin.",
     "step3": "Kooste: yhteenveto, päätökset ja tehtävät — luo uudelleen millä tahansa kontekstilla.",
     "step4": "Mainitut päivämäärät päätyvät kalenteriin, johon voit lisätä ne yhdellä napautuksella.",
@@ -162,7 +162,7 @@
     "chooseTitle": "Miten haluat tekoälyn toimivan?",
     "seePlans": "Katso tilaukset",
     "continueFree": "Jatka toistaiseksi ilmaiseksi",
-    "freeNote": "Ilmainen: 15 minuutin tallenteet, 5 koostetta viikossa, litterointi laitteella. Voit päivittää milloin tahansa Asetuksissa."
+    "freeNote": "Ilmainen: 15 minuutin tallenteet, 5 koostetta viikossa, litterointi ja koosteet sisältyvät. Voit päivittää milloin tahansa Asetuksissa."
   },
   "recap": {
     "titlePlaceholder": "Koosteen otsikko",
@@ -280,7 +280,7 @@
     "aiModels": "Tekoälymallit · OpenRouter",
     "ownKey": "Oma avain",
     "keyInKeychain": "Tallennettu Keychainiin · ••••••••",
-    "keyNotAdded": "Ei lisätty · ilmainen tilaus litteroi laitteella",
+    "keyNotAdded": "Valinnainen · lisää avain koko mallivalikoimaan",
     "connected": "Yhdistetty",
     "withAudio": "äänen kanssa",
     "optionalNotAdded": "Valinnainen · ei lisätty",

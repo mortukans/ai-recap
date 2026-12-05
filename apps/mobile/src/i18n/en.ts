@@ -154,7 +154,7 @@ export const en = {
   onboarding: {
     title: 'Welcome to AI Recap',
     lead: "Record a meeting or a simple voice note and you'll get a transcript and a structured recap: summary, decisions, action items and the dates it mentions. It understands your language, even when people switch mid-sentence.",
-    step1: 'Record on your iPhone or Apple Watch — audio stays on your device.',
+    step1: 'Record on your iPhone or Apple Watch — a single tap to start and stop.',
     step2: 'Transcribed with speakers, in your language — even when it is mixed.',
     step3: 'A recap: summary, decisions and action items — regenerate with any context.',
     step4: 'Dates it mentions land on a calendar you can add to in a tap.',

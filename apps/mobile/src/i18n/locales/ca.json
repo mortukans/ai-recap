@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "Et donem la benvinguda a AI Recap",
     "lead": "Grava una reunió o una simple nota de veu i obtindràs una transcripció i un resum estructurat: síntesi, decisions, tasques i les dates que s'hi esmenten. Entén el teu idioma, fins i tot quan la gent el canvia a mitja frase.",
-    "step1": "Grava a l'iPhone o l'Apple Watch — l'àudio es queda al teu dispositiu.",
+    "step1": "Grava a l'iPhone o l'Apple Watch — un sol toc per iniciar i aturar.",
     "step2": "Transcripció amb parlants, en el teu idioma — fins i tot quan està barrejat.",
     "step3": "Un resum: síntesi, decisions i tasques — regenera'l amb qualsevol context.",
     "step4": "Les dates que s'hi esmenten van a parar a un calendari que pots ampliar amb un sol toc.",
@@ -162,7 +162,7 @@
     "chooseTitle": "Com vols que funcioni l'AI?",
     "seePlans": "Mostra els plans",
     "continueFree": "Continua gratis de moment",
-    "freeNote": "Gratis: gravacions de 15 minuts, 5 resums per setmana, transcripció al dispositiu. Pots millorar el pla quan vulguis a Configuració."
+    "freeNote": "Gratis: gravacions de 15 minuts, 5 resums per setmana, transcripció i resums inclosos. Pots millorar el pla quan vulguis a Configuració."
   },
   "recap": {
     "titlePlaceholder": "Títol del resum",
@@ -280,7 +280,7 @@
     "aiModels": "Models d'AI · OpenRouter",
     "ownKey": "La teva pròpia clau",
     "keyInKeychain": "Desada al Keychain · ••••••••",
-    "keyNotAdded": "No afegida · el pla gratuït transcriu al dispositiu",
+    "keyNotAdded": "Opcional · afegeix una clau per al catàleg complet de models",
     "connected": "Connectat",
     "withAudio": "amb àudio",
     "optionalNotAdded": "Opcional · no afegida",

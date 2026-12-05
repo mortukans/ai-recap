@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "Welkom bij AI Recap",
     "lead": "Neem een vergadering of een eenvoudige voicememo op en je krijgt een transcript en een gestructureerd verslag: samenvatting, besluiten, actiepunten en de datums die worden genoemd. Het begrijpt je taal, zelfs wanneer mensen midden in een zin wisselen.",
-    "step1": "Neem op met je iPhone of Apple Watch — de audio blijft op je apparaat.",
+    "step1": "Neem op met je iPhone of Apple Watch — één tik om te starten en stoppen.",
     "step2": "Getranscribeerd met sprekers, in je taal — ook als die gemengd is.",
     "step3": "Een verslag: samenvatting, besluiten en actiepunten — opnieuw genereren met elke context.",
     "step4": "Genoemde datums komen op een kalender waaraan je ze met één tik kunt toevoegen.",
@@ -162,7 +162,7 @@
     "chooseTitle": "Hoe wil je de AI laten werken?",
     "seePlans": "Abonnementen bekijken",
     "continueFree": "Voorlopig gratis doorgaan",
-    "freeNote": "Gratis: opnames van 15 minuten, 5 verslagen per week, transcriptie op het apparaat. Je kunt op elk moment upgraden bij Instellingen."
+    "freeNote": "Gratis: opnames van 15 minuten, 5 verslagen per week, transcriptie en verslagen inbegrepen. Je kunt op elk moment upgraden bij Instellingen."
   },
   "recap": {
     "titlePlaceholder": "Verslagtitel",
@@ -280,7 +280,7 @@
     "aiModels": "AI-modellen · OpenRouter",
     "ownKey": "Eigen sleutel",
     "keyInKeychain": "Opgeslagen in Keychain · ••••••••",
-    "keyNotAdded": "Niet toegevoegd · gratis abonnement transcribeert op het apparaat",
+    "keyNotAdded": "Optioneel · voeg een sleutel toe voor de volledige modelcatalogus",
     "connected": "Verbonden",
     "withAudio": "met audio",
     "optionalNotAdded": "Optioneel · niet toegevoegd",

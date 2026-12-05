@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "AI Recap'e hoş geldiniz",
     "lead": "Bir toplantıyı veya basit bir sesli notu kaydedin; bir döküm ve yapılandırılmış bir özet alın: özet, kararlar, yapılacaklar ve bahsedilen tarihler. Dilinizi anlar, insanlar cümle ortasında dil değiştirse bile.",
-    "step1": "iPhone veya Apple Watch'unuzla kaydedin — ses cihazınızda kalır.",
+    "step1": "iPhone veya Apple Watch'unuzla kaydedin — başlatmak ve durdurmak için tek dokunuş.",
     "step2": "Konuşmacılarla birlikte, dilinizde döküme alınır — diller karışık olsa bile.",
     "step3": "Bir özet: özet, kararlar ve yapılacaklar — herhangi bir bağlamla yeniden oluşturun.",
     "step4": "Bahsedilen tarihler, tek dokunuşla ekleyebileceğiniz bir takvime düşer.",
@@ -162,7 +162,7 @@
     "chooseTitle": "AI'nın nasıl çalışmasını istersiniz?",
     "seePlans": "Planları gör",
     "continueFree": "Şimdilik ücretsiz devam et",
-    "freeNote": "Ücretsiz: 15 dakikalık kayıtlar, haftada 5 özet, cihazda döküm. Ayarlar'dan istediğiniz zaman yükseltebilirsiniz."
+    "freeNote": "Ücretsiz: 15 dakikalık kayıtlar, haftada 5 özet, döküm ve özetler dahil. Ayarlar'dan istediğiniz zaman yükseltebilirsiniz."
   },
   "recap": {
     "titlePlaceholder": "Özet başlığı",
@@ -280,7 +280,7 @@
     "aiModels": "AI modelleri · OpenRouter",
     "ownKey": "Kendi anahtarınız",
     "keyInKeychain": "Keychain'de kayıtlı · ••••••••",
-    "keyNotAdded": "Eklenmedi · Ücretsiz plan cihazda döküme alır",
+    "keyNotAdded": "İsteğe bağlı · tüm model kataloğu için bir anahtar ekleyin",
     "connected": "Bağlandı",
     "withAudio": "sesli",
     "optionalNotAdded": "İsteğe bağlı · eklenmedi",

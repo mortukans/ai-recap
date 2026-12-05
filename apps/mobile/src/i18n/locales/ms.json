@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "Selamat datang ke AI Recap",
     "lead": "Rakam mesyuarat atau nota suara ringkas dan anda akan mendapat transkrip serta ringkasan berstruktur: rumusan, keputusan, item tindakan dan tarikh yang disebut. Ia memahami bahasa anda, walaupun orang bertukar bahasa di tengah ayat.",
-    "step1": "Rakam pada iPhone atau Apple Watch anda — audio kekal pada peranti anda.",
+    "step1": "Rakam pada iPhone atau Apple Watch anda — satu ketikan untuk mula dan henti.",
     "step2": "Ditranskripsi dengan penutur, dalam bahasa anda — walaupun bercampur.",
     "step3": "Satu ringkasan: rumusan, keputusan dan item tindakan — jana semula dengan apa-apa konteks.",
     "step4": "Tarikh yang disebut muncul pada kalendar yang boleh anda tambah dengan satu ketikan.",
@@ -162,7 +162,7 @@
     "chooseTitle": "Bagaimanakah anda mahu AI berjalan?",
     "seePlans": "Lihat pelan",
     "continueFree": "Teruskan percuma buat masa ini",
-    "freeNote": "Percuma: rakaman 15 minit, 5 ringkasan seminggu, transkripsi pada peranti. Anda boleh naik taraf bila-bila masa dalam Tetapan."
+    "freeNote": "Percuma: rakaman 15 minit, 5 ringkasan seminggu, transkripsi dan ringkasan disertakan. Anda boleh naik taraf bila-bila masa dalam Tetapan."
   },
   "recap": {
     "titlePlaceholder": "Tajuk ringkasan",
@@ -277,7 +277,7 @@
     "aiModels": "Model AI · OpenRouter",
     "ownKey": "Kunci anda sendiri",
     "keyInKeychain": "Disimpan dalam Keychain · ••••••••",
-    "keyNotAdded": "Belum ditambah · Pelan percuma mentranskripsi pada peranti",
+    "keyNotAdded": "Pilihan · tambah kunci untuk katalog model penuh",
     "connected": "Disambungkan",
     "withAudio": "dengan audio",
     "optionalNotAdded": "Pilihan · belum ditambah",

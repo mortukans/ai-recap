@@ -161,7 +161,7 @@
   "onboarding": {
     "title": "欢迎使用 AI Recap",
     "lead": "录制一场会议或一段简单的语音备忘，你会得到转录文本和结构化纪要：摘要、决策、待办事项以及其中提到的日期。它能听懂你的语言，即使有人在句子中途切换语言。",
-    "step1": "用 iPhone 或 Apple Watch 录制——音频保留在你的设备上。",
+    "step1": "用 iPhone 或 Apple Watch 录制——轻点一次即可开始和停止。",
     "step2": "以你的语言转录并区分发言人——即使语言混用。",
     "step3": "一份纪要：摘要、决策和待办事项——可用任意情境重新生成。",
     "step4": "其中提到的日期会进入日历，你可一键添加。",
@@ -169,7 +169,7 @@
     "chooseTitle": "你希望 AI 如何运行？",
     "seePlans": "查看套餐",
     "continueFree": "暂时继续使用免费版",
-    "freeNote": "免费版：15 分钟录音、每周 5 条纪要、设备端转录。你可随时在设置中升级。"
+    "freeNote": "免费版：15 分钟录音、每周 5 条纪要、含转录与纪要。你可随时在设置中升级。"
   },
   "recap": {
     "titlePlaceholder": "纪要标题",
@@ -284,7 +284,7 @@
     "aiModels": "AI 模型 · OpenRouter",
     "ownKey": "你自己的密钥",
     "keyInKeychain": "已保存在 Keychain · ••••••••",
-    "keyNotAdded": "未添加 · 免费套餐在设备端转录",
+    "keyNotAdded": "可选 · 添加密钥以使用完整模型目录",
     "connected": "已连接",
     "withAudio": "支持音频",
     "optionalNotAdded": "可选 · 未添加",

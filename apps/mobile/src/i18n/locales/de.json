@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "Willkommen bei AI Recap",
     "lead": "Nimm eine Besprechung oder eine einfache Sprachnotiz auf und du erhältst ein Transkript und ein strukturiertes Protokoll: Zusammenfassung, Entscheidungen, Aufgaben und die genannten Termine. Es versteht deine Sprache, selbst wenn mitten im Satz gewechselt wird.",
-    "step1": "Nimm mit iPhone oder Apple Watch auf — das Audio bleibt auf deinem Gerät.",
+    "step1": "Nimm mit iPhone oder Apple Watch auf — ein Tippen startet und stoppt.",
     "step2": "Transkription mit Sprechern, in deiner Sprache — auch wenn sie gemischt ist.",
     "step3": "Ein Protokoll: Zusammenfassung, Entscheidungen und Aufgaben — mit jedem Kontext neu erstellen.",
     "step4": "Genannte Termine landen in einem Kalender, den du mit einem Tippen ergänzt.",
@@ -162,7 +162,7 @@
     "chooseTitle": "Wie soll die KI laufen?",
     "seePlans": "Tarife ansehen",
     "continueFree": "Vorerst kostenlos weiter",
-    "freeNote": "Kostenlos: 15-Minuten-Aufnahmen, 5 Protokolle pro Woche, Transkription auf dem Gerät. Du kannst jederzeit in den Einstellungen upgraden."
+    "freeNote": "Kostenlos: 15-Minuten-Aufnahmen, 5 Protokolle pro Woche, Transkription und Protokolle inklusive. Du kannst jederzeit in den Einstellungen upgraden."
   },
   "recap": {
     "titlePlaceholder": "Protokolltitel",
@@ -280,7 +280,7 @@
     "aiModels": "KI-Modelle · OpenRouter",
     "ownKey": "Eigener Schlüssel",
     "keyInKeychain": "Im Keychain gespeichert · ••••••••",
-    "keyNotAdded": "Nicht hinzugefügt · Kostenloser Tarif transkribiert auf dem Gerät",
+    "keyNotAdded": "Optional · Schlüssel für den vollständigen Modellkatalog hinzufügen",
     "connected": "Verbunden",
     "withAudio": "mit Audio",
     "optionalNotAdded": "Optional · nicht hinzugefügt",

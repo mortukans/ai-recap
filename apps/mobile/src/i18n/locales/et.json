@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "Tere tulemast AI Recapisse",
     "lead": "Salvesta koosolek või lihtne häälmemo ja saad transkriptsiooni ning struktureeritud kokkuvõtte: kokkuvõte, otsused, ülesanded ja mainitud kuupäevad. See mõistab sinu keelt, isegi kui inimesed vahetavad seda keset lauset.",
-    "step1": "Salvesta oma iPhone'i või Apple Watchiga — heli jääb sinu seadmesse.",
+    "step1": "Salvesta oma iPhone'i või Apple Watchiga — üks puudutus alustab ja peatab.",
     "step2": "Transkribeeritud koos kõnelejatega, sinu keeles — isegi kui see on segamini.",
     "step3": "Kokkuvõte: kokkuvõte, otsused ja ülesanded — genereeri uuesti mis tahes kontekstiga.",
     "step4": "Mainitud kuupäevad jõuavad kalendrisse, mille saad ühe puudutusega lisada.",
@@ -162,7 +162,7 @@
     "chooseTitle": "Kuidas soovid, et AI töötaks?",
     "seePlans": "Vaata pakette",
     "continueFree": "Jätka praegu tasuta",
-    "freeNote": "Tasuta: 15-minutilised salvestused, 5 kokkuvõtet nädalas, transkriptsioon seadmes. Saad igal ajal Seadetes paketti uuendada."
+    "freeNote": "Tasuta: 15-minutilised salvestused, 5 kokkuvõtet nädalas, transkriptsioon ja kokkuvõtted sisalduvad. Saad igal ajal Seadetes paketti uuendada."
   },
   "recap": {
     "titlePlaceholder": "Kokkuvõtte pealkiri",
@@ -280,7 +280,7 @@
     "aiModels": "AI mudelid · OpenRouter",
     "ownKey": "Sinu oma võti",
     "keyInKeychain": "Salvestatud Keychaini · ••••••••",
-    "keyNotAdded": "Pole lisatud · tasuta pakett transkribeerib seadmes",
+    "keyNotAdded": "Valikuline · lisa võti kogu mudelikataloogi jaoks",
     "connected": "Ühendatud",
     "withAudio": "heliga",
     "optionalNotAdded": "Valikuline · pole lisatud",

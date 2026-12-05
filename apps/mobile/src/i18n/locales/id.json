@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "Selamat datang di AI Recap",
     "lead": "Rekam rapat atau catatan suara sederhana, dan Anda akan mendapatkan transkrip dan ringkasan terstruktur: rangkuman, keputusan, item tindakan, dan tanggal yang disebutkan. Ini memahami bahasa Anda, bahkan saat orang berganti bahasa di tengah kalimat.",
-    "step1": "Rekam di iPhone atau Apple Watch Anda — audio tetap di perangkat Anda.",
+    "step1": "Rekam di iPhone atau Apple Watch Anda — satu ketukan untuk mulai dan berhenti.",
     "step2": "Ditranskripsikan dengan pembicara, dalam bahasa Anda — bahkan saat bercampur.",
     "step3": "Sebuah ringkasan: rangkuman, keputusan, dan item tindakan — buat ulang dengan konteks apa pun.",
     "step4": "Tanggal yang disebutkan masuk ke kalender yang dapat Anda tambahkan hanya dengan satu ketukan.",
@@ -162,7 +162,7 @@
     "chooseTitle": "Bagaimana Anda ingin AI berjalan?",
     "seePlans": "Lihat paket",
     "continueFree": "Lanjutkan gratis untuk saat ini",
-    "freeNote": "Gratis: rekaman 15 menit, 5 ringkasan per minggu, transkripsi di perangkat. Anda dapat meningkatkan kapan saja di Setelan."
+    "freeNote": "Gratis: rekaman 15 menit, 5 ringkasan per minggu, transkripsi dan ringkasan termasuk. Anda dapat meningkatkan kapan saja di Setelan."
   },
   "recap": {
     "titlePlaceholder": "Judul ringkasan",
@@ -277,7 +277,7 @@
     "aiModels": "Model AI · OpenRouter",
     "ownKey": "Kunci Anda sendiri",
     "keyInKeychain": "Tersimpan di Keychain · ••••••••",
-    "keyNotAdded": "Belum ditambahkan · Paket gratis mentranskripsi di perangkat",
+    "keyNotAdded": "Opsional · tambahkan kunci untuk katalog model lengkap",
     "connected": "Terhubung",
     "withAudio": "dengan audio",
     "optionalNotAdded": "Opsional · belum ditambahkan",

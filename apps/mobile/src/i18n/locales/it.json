@@ -154,7 +154,7 @@
   "onboarding": {
     "title": "Ti diamo il benvenuto in AI Recap",
     "lead": "Registra una riunione o una semplice nota vocale e otterrai una trascrizione e un resoconto strutturato: riepilogo, decisioni, attività e le date che vengono menzionate. Comprende la tua lingua, anche quando le persone la cambiano a metà frase.",
-    "step1": "Registra su iPhone o Apple Watch — l'audio resta sul tuo dispositivo.",
+    "step1": "Registra su iPhone o Apple Watch — un tocco per avviare e fermare.",
     "step2": "Trascrizione con gli interlocutori, nella tua lingua — anche quando è mista.",
     "step3": "Un resoconto: riepilogo, decisioni e attività — rigeneralo con qualsiasi contesto.",
     "step4": "Le date menzionate finiscono su un calendario a cui puoi aggiungerle con un tocco.",
@@ -162,7 +162,7 @@
     "chooseTitle": "Come vuoi far funzionare l'AI?",
     "seePlans": "Vedi i piani",
     "continueFree": "Continua gratis per ora",
-    "freeNote": "Gratis: registrazioni di 15 minuti, 5 resoconti a settimana, trascrizione sul dispositivo. Puoi passare a un piano superiore in qualsiasi momento nelle Impostazioni."
+    "freeNote": "Gratis: registrazioni di 15 minuti, 5 resoconti a settimana, trascrizione e resoconti inclusi. Puoi passare a un piano superiore in qualsiasi momento nelle Impostazioni."
   },
   "recap": {
     "titlePlaceholder": "Titolo del resoconto",
@@ -280,7 +280,7 @@
     "aiModels": "Modelli AI · OpenRouter",
     "ownKey": "La tua chiave",
     "keyInKeychain": "Salvata nel Keychain · ••••••••",
-    "keyNotAdded": "Non aggiunta · il piano gratuito trascrive sul dispositivo",
+    "keyNotAdded": "Facoltativo · aggiungi una chiave per l'intero catalogo di modelli",
     "connected": "Connesso",
     "withAudio": "con audio",
     "optionalNotAdded": "Facoltativa · non aggiunta",
