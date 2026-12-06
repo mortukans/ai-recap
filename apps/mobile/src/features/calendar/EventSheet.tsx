@@ -111,7 +111,7 @@ export function EventSheet({
             icon="calendarPlus"
             iconColor={th.onPrimaryBtn}
             onPress={() =>
-              void addEventToDeviceCalendar({ ...ev, reminderMinutes: reminder }, recapTitle).then((r) => {
+              void addEventToDeviceCalendar({ ...ev, reminderMinutes: reminder }).then((r) => {
                 if (r === 'added') onClose();
               })
             }

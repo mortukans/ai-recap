@@ -365,8 +365,8 @@ export default function RecapDetailScreen() {
 
   // Add every date this recap found to the device calendar (Apple's editor opens per event).
   const onAddAllToCalendar = useCallback(async () => {
-    for (const ev of calEvents) await addEventToDeviceCalendar(ev, title).catch(() => undefined);
-  }, [calEvents, title]);
+    for (const ev of calEvents) await addEventToDeviceCalendar(ev).catch(() => undefined);
+  }, [calEvents]);
 
   const onRemoveDate = useCallback(
     (ev: CalendarEvent) => {
