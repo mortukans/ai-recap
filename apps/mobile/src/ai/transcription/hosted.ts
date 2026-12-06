@@ -10,7 +10,7 @@ import { File } from 'expo-file-system';
 import { supabase } from '../../api/supabase';
 import { chunksRepo } from '../../db';
 import { chunkUri } from '../../features/recap/audioUri';
-import { getHostedModelChoice } from '../../lib/prefs';
+import { getHostedTranscriptionChoice } from '../../lib/prefs';
 import type { TranscriptionInput, TranscriptionProvider, TranscriptionResult, TranscriptionResultSegment } from '../types';
 
 interface TranscribeResponse {
@@ -25,7 +25,7 @@ export class HostedTranscriber implements TranscriptionProvider {
 
   async transcribe(input: TranscriptionInput): Promise<TranscriptionResult> {
     const chunks = await chunksRepo.listChunks(input.recapId);
-    const modelChoice = await getHostedModelChoice();
+    const modelChoice = await getHostedTranscriptionChoice();
     const segments: TranscriptionResultSegment[] = [];
     const languages = new Set<string>();
     let durationSeconds = 0;

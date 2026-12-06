@@ -3,7 +3,7 @@
 //         modelChoice?: 'google'|'openai'|'anthropic' } (Free provider choice; default Google/Gemini).
 // Returns { language: string|null, segments: [{ start, end, speaker, text }] } with times relative to the chunk.
 // The audio is processed in memory and never stored server-side (Arch §16: no user content at rest).
-import { TRANSCRIPTION_MODELS, admin, callOpenRouter, costMicros, json, recordUsage, requireFairUse, requireUser } from '../_shared/hosted.ts';
+import { STT_CHOICES, TRANSCRIPTION_MODELS, admin, callOpenRouter, callOpenRouterSTT, costMicros, json, recordUsage, requireFairUse, requireUser } from '../_shared/hosted.ts';
 
 const SYSTEM_PROMPT = `You are a precise speech-to-text engine. Transcribe the audio verbatim.
 The speech is usually Latvian, English, or a mix; keep each utterance in its original language with correct diacritics.
@@ -49,7 +49,29 @@ Deno.serve(async (req) => {
   const duration = Math.max(0, Number(body.durationSeconds ?? 0));
   const hint = body.languageHint && body.languageHint !== 'auto' ? ` The speaker's primary language is "${body.languageHint}".` : '';
 
-  const model = TRANSCRIPTION_MODELS[body.modelChoice ?? 'google'] ?? TRANSCRIPTION_MODELS.google;
+  const choice = body.modelChoice ?? 'google';
+
+  // OpenAI → Whisper via the dedicated speech-to-text endpoint (not chat-audio).
+  if (STT_CHOICES.has(choice)) {
+    try {
+      const stt = await callOpenRouterSTT(TRANSCRIPTION_MODELS[choice], body.audioBase64, body.format ?? 'm4a');
+      await recordUsage(db, {
+        user_id: who.userId,
+        recap_client_id: body.recapId ?? null,
+        transcription_seconds: duration,
+        model: TRANSCRIPTION_MODELS[choice],
+        provider: 'openrouter-hosted',
+      });
+      return json({
+        language: stt.language,
+        segments: stt.segments.map((s) => ({ start: s.start, end: s.end > 0 ? s.end : duration, speaker: null, text: s.text })),
+      });
+    } catch (e) {
+      return json({ error: String(e) }, 502);
+    }
+  }
+
+  const model = TRANSCRIPTION_MODELS[choice] ?? TRANSCRIPTION_MODELS.google;
 
   try {
     const r = await callOpenRouter({

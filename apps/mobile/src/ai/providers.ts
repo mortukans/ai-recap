@@ -6,7 +6,7 @@
  * tier (fast/balanced/best), Free by a simple Google/OpenAI/Anthropic choice (Google by default).
  */
 import { getEntitlements } from '../purchases/entitlements';
-import { getHostedModelChoice } from '../lib/prefs';
+import { getHostedSummaryChoice } from '../lib/prefs';
 import { getOpenRouterKey } from '../security/byok-store';
 import { HostedLLMProvider } from './llm/hosted';
 import { OpenRouterLLMProvider } from './llm/openrouter';
@@ -40,6 +40,6 @@ export async function resolveLLMRoute(preferredModel: string): Promise<LlmRoute>
     const tier = ['fast', 'balanced', 'best'].includes(preferredModel) ? preferredModel : HOSTED_DEFAULT_TIER;
     return { provider: getHostedLLMProvider(), kind: 'hosted', model: tier };
   }
-  // Free: hosted on our key. The server resolves 'google' | 'openai' | 'anthropic' to a concrete model.
-  return { provider: getHostedLLMProvider(), kind: 'hosted', model: await getHostedModelChoice() };
+  // Free: hosted on our key. The server resolves the summary choice 'google'|'anthropic'|'openai' to a model.
+  return { provider: getHostedLLMProvider(), kind: 'hosted', model: await getHostedSummaryChoice() };
 }
