@@ -28,7 +28,7 @@ export function useStartRecording() {
 
   const refresh = useCallback(async () => {
     try {
-      setStartedThisWeek(await recapsRepo.countStartedSince(startOfWeek(Date.now())));
+      setStartedThisWeek(await recapsRepo.countNonFailedSince(startOfWeek(Date.now())));
     } catch {
       setStartedThisWeek(0);
     }
@@ -54,20 +54,16 @@ export function useStartRecording() {
     ]);
   }, [t, caps.maxRecapsPerWeek, router]);
 
-  const start = useCallback(async () => {
+  const start = useCallback(() => {
+    // The gate is the count of non-failed recaps this week (cancels are deleted, failures excluded, a
+    // regenerate adds no row) — so only recordings that actually produce a recap spend a slot. No slot is
+    // consumed on tap; the count updates when the recap row lands (coordinator change → refresh).
     if (!quota.canStart) {
       showLimit();
       return;
     }
-    // Server-side slot (anti-tamper) when the backend is configured; the local count is the UX.
-    const decision = await consumeQuota(caps.maxRecapsPerWeek);
-    if (!decision.allowed) {
-      if (decision.startedThisWeek !== null) setStartedThisWeek(decision.startedThisWeek);
-      showLimit();
-      return;
-    }
     router.push('/recording');
-  }, [quota.canStart, caps.maxRecapsPerWeek, router, showLimit]);
+  }, [quota.canStart, router, showLimit]);
 
   // After a rewarded ad grants a bonus credit: ask the server to spend it (quota check now passes) and
   // proceed. Returns whether the recording was allowed through.

@@ -3,7 +3,7 @@
  * engine stays swappable (AI_RECAP_TECHNICAL_ARCHITECTURE.md §5.1).
  */
 import type { Recap, RecapStatus } from '@ai-recap/core';
-import { count, desc, eq, gte, inArray, like } from 'drizzle-orm';
+import { and, count, desc, eq, gte, inArray, like, notInArray } from 'drizzle-orm';
 import { getDatabase } from '../client';
 import { recaps } from '../schema';
 
@@ -62,6 +62,23 @@ export async function countStartedSince(since: number): Promise<number> {
     .select({ n: count() })
     .from(recaps)
     .where(gte(recaps.startedAt, since));
+  return rows.at(0)?.n ?? 0;
+}
+
+/** Recap statuses that do NOT count against the Free weekly quota (a run that failed is "free"). */
+const QUOTA_FAILED_STATUSES: RecapStatus[] = ['transcriptionFailed', 'summaryFailed', 'uploadFailed'];
+
+/**
+ * Count recaps started at or after `since` that haven't failed — the Free weekly quota. In-progress and
+ * completed recaps count; FAILED recaps are excluded and CANCELED recordings are already deleted, so a
+ * slot is only spent on a recording that actually produces (or is producing) a recap. Regenerating an
+ * existing recap doesn't add a row, so it never costs a slot.
+ */
+export async function countNonFailedSince(since: number): Promise<number> {
+  const rows = await getDatabase()
+    .select({ n: count() })
+    .from(recaps)
+    .where(and(gte(recaps.startedAt, since), notInArray(recaps.status, QUOTA_FAILED_STATUSES)));
   return rows.at(0)?.n ?? 0;
 }
 
