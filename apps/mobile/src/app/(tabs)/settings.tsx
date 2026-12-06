@@ -3,7 +3,7 @@
  * "Ierakstīšana" group, usage tiles, storage card with retention segmented control, destructive
  * delete, and About. Key management lives in sheets behind the key rows.
  */
-import { DEFAULT_SETTINGS } from '@ai-recap/core';
+import { DEFAULT_SETTINGS, startOfWeek, weeklyQuotaState } from '@ai-recap/core';
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
@@ -14,7 +14,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors } from '@/constants/theme';
 import { DEFAULT_SUMMARY_MODEL, DEFAULT_TRANSCRIPTION_MODEL, type LlmModel, getByokLLMProvider } from '../../ai';
 import { supabase } from '../../api/supabase';
-import { usageRepo } from '../../db';
+import { recapsRepo, usageRepo } from '../../db';
 import type { UsageSummary } from '../../db/repositories/usage';
 import { Button, Card, Group, Input, Rise, Row, SectionLabel, Segmented } from '../../design/components';
 import { startOfMonth } from '../../design/format';
@@ -35,21 +35,24 @@ import {
   type AppLanguage,
   type AudioQuality,
   type DevTierOverride,
-  type HostedModelChoice,
+  type HostedSummaryChoice,
+  type HostedTranscriptionChoice,
   type RecordingLanguage,
   getAppLanguage,
   setAppLanguage,
   getAudioQuality,
   getAudioRetentionDays,
   getDevTierOverride,
-  getHostedModelChoice,
+  getHostedSummaryChoice,
+  getHostedTranscriptionChoice,
   getRecordingLanguage,
   getSummaryModel,
   getTranscriptionModel,
   setAudioQuality,
   setAudioRetentionDays,
   setDevTierOverride,
-  setHostedModelChoice,
+  setHostedSummaryChoice,
+  setHostedTranscriptionChoice,
   setRecordingLanguage,
   setSummaryModel,
   setTranscriptionModel,
@@ -87,7 +90,9 @@ export default function SettingsScreen() {
   const [usage, setUsage] = useState<UsageSummary | null>(null);
   const [retentionDays, setRetentionDays] = useState<number | null>(null);
   const [appLanguage, setAppLanguageState] = useState<AppLanguage>('auto');
-  const [hostedModel, setHostedModel] = useState<HostedModelChoice>('google');
+  const [summaryChoice, setSummaryChoice] = useState<HostedSummaryChoice>('google');
+  const [transcriptionChoice, setTranscriptionChoice] = useState<HostedTranscriptionChoice>('google');
+  const [startedThisWeek, setStartedThisWeek] = useState(0);
   const [devTier, setDevTier] = useState<DevTierSeg>('off');
   const [adPreview, setAdPreview] = useState(false);
   const [audioQuality, setAudioQualityState] = useState<AudioQuality>('standard');
@@ -115,7 +120,9 @@ export default function SettingsScreen() {
       setTranscriptionModelState((await getTranscriptionModel()) ?? DEFAULT_TRANSCRIPTION_MODEL);
       setRetentionDays(await getAudioRetentionDays());
       setAppLanguageState(await getAppLanguage());
-      setHostedModel(await getHostedModelChoice());
+      setSummaryChoice(await getHostedSummaryChoice());
+      setTranscriptionChoice(await getHostedTranscriptionChoice());
+      setStartedThisWeek(await recapsRepo.countStartedSince(startOfWeek(Date.now())));
       setAudioQualityState(await getAudioQuality());
       setRecordingLanguageState(await getRecordingLanguage());
       if (DEV_TOOLS_ENABLED) setDevTier((await getDevTierOverride()) ?? 'off');
@@ -202,11 +209,12 @@ export default function SettingsScreen() {
 
   const retentionValue: Retention = retentionDays === null ? 'always' : (String(retentionDays) as Retention);
   const costEur = usage ? usage.estimatedCostMicros / 1_000_000 : 0;
-  // BYOK key + model management is for the BYOK tier (or anyone who already saved a key, so they can still
-  // manage/remove it); Free & Unlimited users without a key never see the "own key" rows. The hosted
-  // provider choice (Google/OpenAI/Anthropic) stays for Free.
-  const showHostedChoice = !hasKey && caps.maxRecapsPerWeek !== null;
-  const showByokKey = caps.byokEnabled || hasKey;
+  // Free tier gets the hosted model pickers (Gemini/Claude/OpenAI) and never the own-key row; BYOK (and
+  // Unlimited users who added a key) get the key + full OpenRouter model management.
+  const isFreeTier = !caps.byokEnabled && caps.maxRecapsPerWeek !== null;
+  const showFreePickers = isFreeTier;
+  const showByokKey = !isFreeTier && (caps.byokEnabled || hasKey);
+  const quota = weeklyQuotaState(startedThisWeek, caps.maxRecapsPerWeek);
   let rise = 0;
 
   return (
@@ -235,9 +243,9 @@ export default function SettingsScreen() {
               </View>
               <View style={styles.planTile}>
                 <Text style={[Type.body, { fontSize: 20, lineHeight: 24, fontFamily: 'HankenGrotesk_600SemiBold', color: BRAND.bone }]}>
-                  {caps.maxRecapsPerWeek === null ? t('ui.noLimit') : String(caps.maxRecapsPerWeek)}
+                  {caps.maxRecapsPerWeek === null ? t('ui.noLimit') : String(quota.remaining ?? caps.maxRecapsPerWeek)}
                 </Text>
-                <Text style={[Type.caption, { color: '#A6A29B' }]}>{t('ui.perDay')}</Text>
+                <Text style={[Type.caption, { color: '#A6A29B' }]}>{t('ui.recapsLeft')}</Text>
               </View>
             </View>
           </Pressable>
@@ -262,24 +270,41 @@ export default function SettingsScreen() {
           </Group>
         </Rise>
 
-        {showHostedChoice || showByokKey ? (
+        {showFreePickers || showByokKey ? (
           <Rise index={rise++} style={{ gap: 8 }}>
             <SectionLabel>{t('ui.aiModels')}</SectionLabel>
-            {showHostedChoice ? (
-              <Card style={{ gap: 10 }}>
-                <Text style={[Type.meta, { color: th.text2 }]}>{t('ui.aiModelHint')}</Text>
-                <Segmented<HostedModelChoice>
-                  value={hostedModel}
-                  onChange={(v) => {
-                    setHostedModel(v);
-                    void setHostedModelChoice(v);
-                  }}
-                  options={[
-                    { value: 'google', label: 'Google' },
-                    { value: 'openai', label: 'OpenAI' },
-                    { value: 'anthropic', label: 'Anthropic' },
-                  ]}
-                />
+            {showFreePickers ? (
+              <Card style={{ gap: 16 }}>
+                <View style={{ gap: 8 }}>
+                  <Text style={[Type.metaStrong, { color: th.text }]}>{t('ui.summaryModelRow')}</Text>
+                  <Segmented<HostedSummaryChoice>
+                    value={summaryChoice}
+                    onChange={(v) => {
+                      setSummaryChoice(v);
+                      void setHostedSummaryChoice(v);
+                    }}
+                    options={[
+                      { value: 'google', label: 'Gemini' },
+                      { value: 'anthropic', label: 'Claude' },
+                      { value: 'openai', label: 'OpenAI' },
+                    ]}
+                  />
+                </View>
+                <View style={{ gap: 8 }}>
+                  <Text style={[Type.metaStrong, { color: th.text }]}>{t('ui.transcriptionModelRow')}</Text>
+                  <Segmented<HostedTranscriptionChoice>
+                    value={transcriptionChoice}
+                    onChange={(v) => {
+                      setTranscriptionChoice(v);
+                      void setHostedTranscriptionChoice(v);
+                    }}
+                    options={[
+                      { value: 'google', label: 'Gemini' },
+                      { value: 'openai', label: 'OpenAI' },
+                    ]}
+                  />
+                </View>
+                <Text style={[Type.caption, { color: th.text2 }]}>{t('ui.aiModelHint')}</Text>
               </Card>
             ) : null}
             {showByokKey ? (
@@ -300,7 +325,7 @@ export default function SettingsScreen() {
                   }
                   chevron={hasKey && !keyVerified}
                 />
-                <Row title={t('ui.summary')} subtitle={model} onPress={() => (hasKey ? setPicker('summary') : setSheet('key'))} chevron />
+                <Row title={t('ui.summaryModelRow')} subtitle={model} onPress={() => (hasKey ? setPicker('summary') : setSheet('key'))} chevron />
                 <Row
                   title={t('settings.transcriptionModel').split(' (')[0] ?? 'Transcription'}
                   subtitle={`${transcriptionModel} · ${t('ui.withAudio')}`}

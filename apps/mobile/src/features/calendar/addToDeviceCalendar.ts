@@ -19,6 +19,14 @@ function alarmsFor(reminderMinutes: number | null): { relativeOffset: number }[]
   return [{ relativeOffset: -Math.abs(reminderMinutes) }];
 }
 
+/**
+ * Default alert when adding a *timed* event to the device calendar and it has no reminder of its own:
+ * 10 minutes before. This only pre-fills Apple's event editor (the user can still change it) and never
+ * touches the in-app calendar, which stays "none". All-day events keep "none" — a minutes-before alarm
+ * is meaningless for them (it would fire just before midnight).
+ */
+const DEVICE_TIMED_ALARM_MINUTES = 10;
+
 export async function addEventToDeviceCalendar(ev: CalendarEvent): Promise<AddToCalendarResult> {
   try {
     // Lazy, typed require (same pattern as the Live Activity facade): only a native build that bundled
@@ -31,7 +39,7 @@ export async function addEventToDeviceCalendar(ev: CalendarEvent): Promise<AddTo
       endDate: new Date(ev.allDay ? ev.startAt + 86_400_000 : ev.startAt + 60 * 60_000),
       allDay: ev.allDay,
       notes: ev.note || undefined,
-      alarms: alarmsFor(ev.reminderMinutes),
+      alarms: alarmsFor(ev.reminderMinutes ?? (ev.allDay ? null : DEVICE_TIMED_ALARM_MINUTES)),
     });
     if (result?.action === 'saved' || result?.id != null) return 'added';
     return 'canceled'; // 'canceled' or iOS 'done' (closed without saving)

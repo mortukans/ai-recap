@@ -16,7 +16,8 @@ function toIcs(ev: CalendarEvent): IcsEvent {
     startAt: ev.startAt,
     allDay: ev.allDay,
     description: ev.note || undefined,
-    reminderMinutes: ev.reminderMinutes,
+    // Match the native path: default a timed event with no reminder to a 10-min-before alert.
+    reminderMinutes: ev.reminderMinutes ?? (ev.allDay ? null : 10),
   };
 }
 

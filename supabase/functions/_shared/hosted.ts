@@ -23,15 +23,17 @@ export const LLM_TIERS: Record<string, string> = {
 };
 
 /**
- * Transcription models per Free choice. Must be audio-capable: Google (Gemini) and OpenAI accept audio;
- * Anthropic (Claude) does NOT, so the 'anthropic' choice transcribes with Gemini and only summarises
- * with Claude. 'google' is the default for every plan.
+ * Transcription models per Free choice. Google (Gemini) runs on the chat-audio endpoint; OpenAI uses
+ * Whisper via the /audio/transcriptions endpoint (callOpenRouterSTT) — cheap + accurate. Claude can't do
+ * speech-to-text, so it isn't offered for transcription at all. 'google' is the default for every plan.
  */
 export const TRANSCRIPTION_MODELS: Record<string, string> = {
   google: 'google/gemini-2.5-flash-lite',
-  openai: 'openai/gpt-4o-audio-preview',
+  openai: 'openai/whisper-1',
   anthropic: 'google/gemini-2.5-flash-lite',
 };
+/** Transcription choices that go through the dedicated speech-to-text endpoint (not chat-audio). */
+export const STT_CHOICES = new Set(['openai']);
 /** Back-compat default (Gemini). */
 export const TRANSCRIPTION_MODEL = TRANSCRIPTION_MODELS.google;
 
@@ -145,6 +147,49 @@ export async function callOpenRouter(body: Record<string, unknown>): Promise<{
   const content = j.choices?.[0]?.message?.content;
   const text = typeof content === 'string' ? content : Array.isArray(content) ? content.map((p) => p.text ?? '').join('') : '';
   return { text, model: j.model ?? String(body.model), usage: j.usage ?? null };
+}
+
+export const OPENROUTER_STT_URL = 'https://openrouter.ai/api/v1/audio/transcriptions';
+
+/**
+ * Speech-to-text via OpenRouter's /audio/transcriptions endpoint (Whisper etc.), with OUR key. Returns
+ * segments with per-segment times when the model provides them, else one segment for the whole clip.
+ */
+export async function callOpenRouterSTT(
+  model: string,
+  audioBase64: string,
+  format: string,
+): Promise<{ language: string | null; segments: { start: number; end: number; text: string }[] }> {
+  const key = Deno.env.get('OPENROUTER_API_KEY');
+  if (!key) throw new Error('OPENROUTER_API_KEY secret is not set');
+  const res = await fetch(OPENROUTER_STT_URL, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json', ...ATTRIBUTION },
+    body: JSON.stringify({
+      model,
+      input_audio: { data: audioBase64, format },
+      response_format: 'verbose_json',
+      timestamp_granularities: ['segment'],
+    }),
+  });
+  if (!res.ok) {
+    const detail = (await res.text().catch(() => '')).slice(0, 300);
+    throw new Error(`OpenRouter STT ${res.status}: ${detail}`);
+  }
+  const j = (await res.json()) as {
+    text?: string;
+    language?: string | null;
+    segments?: { start?: number; end?: number; text?: string }[];
+  };
+  const segs = Array.isArray(j.segments) ? j.segments : [];
+  const segments = segs.length
+    ? segs
+        .map((s) => ({ start: Number(s.start ?? 0), end: Number(s.end ?? 0), text: (s.text ?? '').trim() }))
+        .filter((s) => s.text.length > 0)
+    : j.text && j.text.trim()
+      ? [{ start: 0, end: 0, text: j.text.trim() }]
+      : [];
+  return { language: j.language ?? null, segments };
 }
 
 /** Fire-and-forget metering; never fails the request. */

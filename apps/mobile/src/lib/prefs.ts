@@ -96,6 +96,49 @@ export async function setHostedModelChoice(choice: HostedModelChoice): Promise<v
   }
 }
 
+const HOSTED_SUMMARY_KEY = 'airecap.pref.hostedSummaryChoice';
+const HOSTED_TRANSCRIPTION_KEY = 'airecap.pref.hostedTranscriptionChoice';
+/** Free-tier recap/summary provider. Displayed as Gemini (google, default) / Claude (anthropic) / OpenAI.
+ * The server resolves each to a concrete model (changeable without an app release). */
+export type HostedSummaryChoice = 'google' | 'anthropic' | 'openai';
+/** Free-tier transcription provider. Displayed as Gemini (google, default) / OpenAI (Whisper).
+ * Claude is NOT offered here — it can't do speech-to-text. */
+export type HostedTranscriptionChoice = 'google' | 'openai';
+
+export async function getHostedSummaryChoice(): Promise<HostedSummaryChoice> {
+  try {
+    const v = await AsyncStorage.getItem(HOSTED_SUMMARY_KEY);
+    return v === 'anthropic' || v === 'openai' ? v : 'google';
+  } catch {
+    return 'google';
+  }
+}
+
+export async function setHostedSummaryChoice(choice: HostedSummaryChoice): Promise<void> {
+  try {
+    await AsyncStorage.setItem(HOSTED_SUMMARY_KEY, choice);
+  } catch {
+    /* non-fatal */
+  }
+}
+
+export async function getHostedTranscriptionChoice(): Promise<HostedTranscriptionChoice> {
+  try {
+    const v = await AsyncStorage.getItem(HOSTED_TRANSCRIPTION_KEY);
+    return v === 'openai' ? 'openai' : 'google';
+  } catch {
+    return 'google';
+  }
+}
+
+export async function setHostedTranscriptionChoice(choice: HostedTranscriptionChoice): Promise<void> {
+  try {
+    await AsyncStorage.setItem(HOSTED_TRANSCRIPTION_KEY, choice);
+  } catch {
+    /* non-fatal */
+  }
+}
+
 export async function setSummaryModel(model: string): Promise<void> {
   try {
     await AsyncStorage.setItem(SUMMARY_MODEL_KEY, model.trim());
