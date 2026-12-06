@@ -19,26 +19,25 @@ function alarmsFor(reminderMinutes: number | null): { relativeOffset: number }[]
   return [{ relativeOffset: -Math.abs(reminderMinutes) }];
 }
 
-export async function addEventToDeviceCalendar(ev: CalendarEvent, recapTitle?: string): Promise<AddToCalendarResult> {
+export async function addEventToDeviceCalendar(ev: CalendarEvent): Promise<AddToCalendarResult> {
   try {
     // Lazy, typed require (same pattern as the Live Activity facade): only a native build that bundled
     // expo-calendar has this; otherwise the require/throws and we fall back below.
     const Calendar = require('expo-calendar/legacy') as typeof import('expo-calendar/legacy');
-    const description = [ev.note, recapTitle ? `From recap: ${recapTitle}` : ''].filter(Boolean).join('\n');
     const result = await Calendar.createEventInCalendarAsync({
       title: ev.title,
       startDate: new Date(ev.startAt),
       // All-day spans one day; timed events default to a 1-hour block in the editor (the user can adjust).
       endDate: new Date(ev.allDay ? ev.startAt + 86_400_000 : ev.startAt + 60 * 60_000),
       allDay: ev.allDay,
-      notes: description || undefined,
+      notes: ev.note || undefined,
       alarms: alarmsFor(ev.reminderMinutes),
     });
     if (result?.action === 'saved' || result?.id != null) return 'added';
     return 'canceled'; // 'canceled' or iOS 'done' (closed without saving)
   } catch {
     // No native module (older build) or the editor failed — share an .ics as a fallback.
-    await shareEventToCalendar(ev, recapTitle).catch(() => undefined);
+    await shareEventToCalendar(ev).catch(() => undefined);
     return 'shared';
   }
 }
