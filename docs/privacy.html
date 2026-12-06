@@ -65,7 +65,7 @@
   <hr>
 
   <h1 id="en">Privacy Policy</h1>
-  <p class="muted">Effective: 2026-12-05 · Controller: Mārtiņš Mortukāns, Latvia · Contact: mortukans@gmail.com</p>
+  <p class="muted">Effective: 2026-12-06 · Controller: Mārtiņš Mortukāns, Latvia · Contact: mortukans@gmail.com</p>
   <div class="lang"><a href="#lv">Latviski ↑</a></div>
 
   <h2>1. What AI Recap does</h2>
@@ -75,10 +75,13 @@
   <p>Audio recordings, transcripts, recaps, chat history, notes, contexts and speaker names are stored only in the app's encrypted database on your device. We keep no copy of this content on our servers (see §4 for how transcription and recaps are processed). Your own API key, if you add one, is stored in the iOS Keychain and is sent only to the provider you chose (OpenRouter). Deleting a recap in the app deletes its audio, transcript and recap; deleting the app deletes everything.</p>
 
   <h2>3. Data we process on our servers</h2>
-  <p>Our backend runs on Supabase (EU, Ireland). It stores <strong>no audio, transcripts or recap content</strong>. It stores: an anonymous account identifier created on first launch (no email, name or phone number); your plan status (Free, Unlimited, Bring-your-own-key); usage counters (seconds processed, AI tokens, recaps per day) needed to enforce plan limits and fair use. We keep these for as long as the anonymous account exists; uninstalling abandons the account — contact us to have it deleted.</p>
+  <p>Our backend runs on Supabase (EU, Ireland). It stores <strong>no audio, transcripts or recap content</strong>. It stores: an anonymous account identifier created on first launch (no email, name or phone number); your plan status (Free, Unlimited, Bring-your-own-key); usage counters (seconds processed, AI tokens, recaps per week) needed to enforce plan limits and fair use. We keep these for as long as the anonymous account exists; uninstalling abandons the account — contact us to have it deleted.</p>
 
   <h2>3.a Crash diagnostics</h2>
   <p>When the app hits an error, it sends an anonymous crash report to our server (EU): the technical description of the error (name, message, call stack), the app version, your device model, and the screen where it happened. The report contains <strong>no</strong> audio, transcripts, recaps or other content. We use it only to fix bugs; it is not linked to advertising or tracking and is deleted after 90 days.</p>
+
+  <h2>3.b Usage analytics</h2>
+  <p>To understand how the app is used and where to improve it, we record a small set of anonymous product events (for example "recording started", "recap finished", "paywall viewed") to our own server (EU). Each event carries only the app version, your device model, operating-system version and a random per-launch session identifier, tied at most to the same anonymous account identifier in section 3 (no name, email or phone) — <strong>never</strong> any audio, transcript, recap or other content. It is first-party only (no third-party analytics SDK), is never used for advertising or cross-app tracking, and is deleted after 180 days.</p>
 
   <h2>4. AI processing (all plans)</h2>
   <p>Audio segments and transcript text are sent over an encrypted connection to an AI provider for processing, held in memory, then discarded — nothing is stored. On <strong>Free and Unlimited</strong>, they go to our server function, which forwards them to <strong>OpenRouter</strong> (and the model vendor) using our account and returns the result, <strong>storing nothing</strong>. With <strong>your own key</strong>, they go directly from your device to OpenRouter and the model vendor you selected, under your own account. AI Recap no longer transcribes on-device.</p>
@@ -87,7 +90,7 @@
   <p>In-app purchases are made through Apple. Subscription status is handled by <strong>RevenueCat</strong>, which receives your anonymous account identifier and Apple receipts. We do not receive your payment details.</p>
 
   <h2>6. Analytics and tracking</h2>
-  <p>No advertising, no third-party analytics and no cross-app tracking. The only thing we collect is anonymous crash diagnostics (see 3.a), which are never used for tracking.</p>
+  <p>No advertising, no third-party analytics and no cross-app tracking. The only data we collect is anonymous crash diagnostics (see 3.a) and anonymous first-party usage analytics (see 3.b), neither of which is ever used for advertising or tracking.</p>
 
   <h2>7. Permissions</h2>
   <p>Microphone — to record. Apple Watch — the watch records or controls the recorder; audio moves to your iPhone over Apple's encrypted device link. Live Activity — the recording timer on the Lock Screen.</p>
