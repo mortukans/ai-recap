@@ -48,7 +48,11 @@ tracking" claims remain true and need no copy change for this release.
 
 ## Deferred to 1.4.1 (ads release)
 
-- Real AdMob account + iOS app + rewarded ad unit → `EXPO_PUBLIC_ADMOB_IOS_APP_ID` / `EXPO_PUBLIC_ADMOB_IOS_REWARDED` as EAS secrets
+- ✅ **AdMob account + iOS app + rewarded ad unit created** (2026-12-06, on the user's AdSense account `pub-8093231342012061`, EUR payouts already configured). The real IDs (public, baked into the binary — not secrets):
+  - `EXPO_PUBLIC_ADMOB_IOS_APP_ID` = `ca-app-pub-8093231342012061~3127423769`
+  - `EXPO_PUBLIC_ADMOB_IOS_REWARDED` = `ca-app-pub-8093231342012061/8749230192`
+  - Wire these into the production build env (eas.json production `env`, or EAS secrets) as part of the ads release — NOT before SSV is in place.
+- **app-ads.txt verification** — publish `google.com, pub-8093231342012061, DIRECT, f08c47fec0942fa0` at the root of the app's developer/marketing-URL domain. Until verified the app is in "limited ad serving."
 - AdMob **SSV** (server-side reward verification) before unlimited free recaps are exploitable
-- Flip `EXPO_PUBLIC_ADS_ENABLED=1` in the production profile
+- Flip `EXPO_PUBLIC_ADS_ENABLED=1` in the production profile (+ plug in the IDs above)
 - Privacy/landing copy: add the ads disclosure; App Privacy label: add the AdMob SDK's data categories
