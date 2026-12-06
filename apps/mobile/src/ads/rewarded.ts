@@ -34,9 +34,9 @@ function rewardedUnitId(mod: any): string {
   return envUnit || mod.TestIds.REWARDED;
 }
 
-/** True when the ad SDK is present in this build (native module linked). */
+/** True when rewarded ads are enabled for this build (master switch on) AND the native SDK is linked. */
 export function adsAvailable(): boolean {
-  return ads() !== null;
+  return config.adsEnabled && ads() !== null;
 }
 
 /** Initialize the SDK once. No tracking prompt — we only ever request non-personalized ads. Best-effort. */

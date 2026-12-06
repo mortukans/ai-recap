@@ -10,6 +10,7 @@ interface Extra {
   revenueCatIosKey?: string;
   revenueCatAndroidKey?: string;
   devTools?: boolean;
+  adsEnabled?: boolean;
   admobIosRewardedUnit?: string;
   admobAndroidRewardedUnit?: string;
 }
@@ -22,6 +23,10 @@ export const config = {
   revenueCatIosKey: extra.revenueCatIosKey ?? '',
   revenueCatAndroidKey: extra.revenueCatAndroidKey ?? '',
   devTools: extra.devTools === true,
+  // Rewarded ads are OFF in the public build (no real AdMob account yet). Enabled only in dev/preview/
+  // internal profiles so the ad flow stays testable; a Free user who hits the cap gets the normal
+  // upgrade prompt when this is false, and the AdMob SDK is never initialized.
+  adsEnabled: extra.adsEnabled === true,
   admobIosRewardedUnit: extra.admobIosRewardedUnit ?? '',
   admobAndroidRewardedUnit: extra.admobAndroidRewardedUnit ?? '',
 } as const;

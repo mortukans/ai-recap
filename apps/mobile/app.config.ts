@@ -112,6 +112,10 @@ const config: ExpoConfig = {
     // Developer tools (tier override, etc.). Set to '1' ONLY in internal/preview EAS profiles; the
     // `production` profile never sets it, so the public App Store binary has dev tools off.
     devTools: process.env.EXPO_PUBLIC_DEV_TOOLS === '1',
+    // Rewarded-ads master switch. OFF in the public build (no real AdMob account yet) → Free users who hit
+    // the cap get the normal upgrade prompt and the AdMob SDK is never initialized. Set to '1' in the
+    // dev/preview/internal EAS profiles so the ad flow stays testable before ads go live in a later release.
+    adsEnabled: process.env.EXPO_PUBLIC_ADS_ENABLED === '1',
     // Rewarded-ad unit ids. Empty → the ad service falls back to AdMob's TestIds.REWARDED (test ads).
     // Set the real unit ids via EAS env for the public release.
     admobIosRewardedUnit: process.env.EXPO_PUBLIC_ADMOB_IOS_REWARDED ?? '',
