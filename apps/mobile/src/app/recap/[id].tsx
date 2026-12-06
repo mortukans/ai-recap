@@ -26,6 +26,7 @@ import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, Text
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DEFAULT_SUMMARY_MODEL, generateRecap, resolveLLMRoute } from '../../ai';
+import { isBackendConfigured } from '../../config';
 import { type CalendarEvent, artifactsRepo, attachmentsRepo, calendarRepo, chunksRepo, contextsRepo, recapsRepo, segmentsRepo } from '../../db';
 import { Button, Chip, Dot, Group, IconButton, Input, ProcessingBars, Rise, Row, Segmented } from '../../design/components';
 import { dayAndClock, shortDuration , clock } from '../../design/format';
@@ -400,8 +401,9 @@ export default function RecapDetailScreen() {
   const isEmptyTranscript = status === 'transcribed' && segmentCount === 0 && durationSeconds >= 5 && !isActive;
   const isBusy = isActive;
   const canGenerate = segmentCount > 0;
-  // Calendar scan works via BYOK key or hosted (Unlimited); show the section once there's something to scan.
-  const canScan = hasKey || getEntitlements().unlimitedActive;
+  // Calendar scan works for everyone: a BYOK key, or our hosted AI (all plans incl. Free, since Free now
+  // routes through the hosted recap endpoint). Only needs a reachable LLM route — a key or the backend.
+  const canScan = hasKey || isBackendConfigured();
   const showCalendar = (doc !== null || segmentCount > 0) && !isBusy;
   let rise = 0;
 
