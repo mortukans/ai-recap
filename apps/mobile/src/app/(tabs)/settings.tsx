@@ -122,7 +122,7 @@ export default function SettingsScreen() {
       setAppLanguageState(await getAppLanguage());
       setSummaryChoice(await getHostedSummaryChoice());
       setTranscriptionChoice(await getHostedTranscriptionChoice());
-      setStartedThisWeek(await recapsRepo.countStartedSince(startOfWeek(Date.now())));
+      setStartedThisWeek(await recapsRepo.countNonFailedSince(startOfWeek(Date.now())));
       setAudioQualityState(await getAudioQuality());
       setRecordingLanguageState(await getRecordingLanguage());
       if (DEV_TOOLS_ENABLED) setDevTier((await getDevTierOverride()) ?? 'off');
@@ -301,6 +301,7 @@ export default function SettingsScreen() {
                     options={[
                       { value: 'google', label: 'Gemini' },
                       { value: 'openai', label: 'OpenAI' },
+                      { value: 'microsoft', label: 'Microsoft' },
                     ]}
                   />
                 </View>

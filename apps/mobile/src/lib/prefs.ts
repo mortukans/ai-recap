@@ -101,9 +101,9 @@ const HOSTED_TRANSCRIPTION_KEY = 'airecap.pref.hostedTranscriptionChoice';
 /** Free-tier recap/summary provider. Displayed as Gemini (google, default) / Claude (anthropic) / OpenAI.
  * The server resolves each to a concrete model (changeable without an app release). */
 export type HostedSummaryChoice = 'google' | 'anthropic' | 'openai';
-/** Free-tier transcription provider. Displayed as Gemini (google, default) / OpenAI (Whisper).
- * Claude is NOT offered here — it can't do speech-to-text. */
-export type HostedTranscriptionChoice = 'google' | 'openai';
+/** Free-tier transcription provider. Displayed as Gemini (google, default) / OpenAI (Whisper) /
+ * Microsoft (MAI-Transcribe, fast multilingual). Claude is NOT offered — it can't do speech-to-text. */
+export type HostedTranscriptionChoice = 'google' | 'openai' | 'microsoft';
 
 export async function getHostedSummaryChoice(): Promise<HostedSummaryChoice> {
   try {
@@ -125,7 +125,7 @@ export async function setHostedSummaryChoice(choice: HostedSummaryChoice): Promi
 export async function getHostedTranscriptionChoice(): Promise<HostedTranscriptionChoice> {
   try {
     const v = await AsyncStorage.getItem(HOSTED_TRANSCRIPTION_KEY);
-    return v === 'openai' ? 'openai' : 'google';
+    return v === 'openai' || v === 'microsoft' ? v : 'google';
   } catch {
     return 'google';
   }

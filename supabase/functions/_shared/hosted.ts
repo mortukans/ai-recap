@@ -30,10 +30,11 @@ export const LLM_TIERS: Record<string, string> = {
 export const TRANSCRIPTION_MODELS: Record<string, string> = {
   google: 'google/gemini-2.5-flash-lite',
   openai: 'openai/whisper-1',
+  microsoft: 'microsoft/mai-transcribe-2.5',
   anthropic: 'google/gemini-2.5-flash-lite',
 };
 /** Transcription choices that go through the dedicated speech-to-text endpoint (not chat-audio). */
-export const STT_CHOICES = new Set(['openai']);
+export const STT_CHOICES = new Set(['openai', 'microsoft']);
 /** Back-compat default (Gemini). */
 export const TRANSCRIPTION_MODEL = TRANSCRIPTION_MODELS.google;
 
@@ -162,16 +163,25 @@ export async function callOpenRouterSTT(
 ): Promise<{ language: string | null; segments: { start: number; end: number; text: string }[] }> {
   const key = Deno.env.get('OPENROUTER_API_KEY');
   if (!key) throw new Error('OPENROUTER_API_KEY secret is not set');
-  const res = await fetch(OPENROUTER_STT_URL, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json', ...ATTRIBUTION },
-    body: JSON.stringify({
-      model,
-      input_audio: { data: audioBase64, format },
-      response_format: 'verbose_json',
-      timestamp_granularities: ['segment'],
-    }),
-  });
+  const post = (verbose: boolean) => {
+    const body: Record<string, unknown> = { model, input_audio: { data: audioBase64, format } };
+    if (verbose) {
+      body.response_format = 'verbose_json';
+      body.timestamp_granularities = ['segment'];
+    }
+    return fetch(OPENROUTER_STT_URL, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json', ...ATTRIBUTION },
+      body: JSON.stringify(body),
+    });
+  };
+  let res = await post(true);
+  // Some STT models reject verbose_json / segment timestamps — fall back to a plain transcription.
+  if (!res.ok && res.status === 400) {
+    const detail = (await res.text().catch(() => '')).slice(0, 300);
+    if (/response_format|verbose|timestamp|format|granular/i.test(detail)) res = await post(false);
+    else throw new Error(`OpenRouter STT 400: ${detail}`);
+  }
   if (!res.ok) {
     const detail = (await res.text().catch(() => '')).slice(0, 300);
     throw new Error(`OpenRouter STT ${res.status}: ${detail}`);
