@@ -8,7 +8,8 @@
       "developmentClient": true,
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_DEV_TOOLS": "1"
+        "EXPO_PUBLIC_DEV_TOOLS": "1",
+        "EXPO_PUBLIC_ADS_ENABLED": "1"
       },
       "ios": {
         "simulator": false
@@ -20,7 +21,8 @@
     "preview": {
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_DEV_TOOLS": "1"
+        "EXPO_PUBLIC_DEV_TOOLS": "1",
+        "EXPO_PUBLIC_ADS_ENABLED": "1"
       },
       "ios": {
         "simulator": false
@@ -36,7 +38,8 @@
       "extends": "production",
       "autoIncrement": true,
       "env": {
-        "EXPO_PUBLIC_DEV_TOOLS": "1"
+        "EXPO_PUBLIC_DEV_TOOLS": "1",
+        "EXPO_PUBLIC_ADS_ENABLED": "1"
       }
     }
   },
