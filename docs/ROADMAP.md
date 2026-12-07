@@ -53,6 +53,12 @@ lost the whole recap. Fixed:
 - **Higher recording caps** (3 h / 6 h for Unlimited) once the above is in; revisit fair use then.
 - Same parallel/backoff treatment for the BYOK transcribers (they already resume + report progress).
 
+## Next — UX
+- **Redesign the recap / transcript screen to be more efficient** (`app/recap/[id].tsx`: player on
+  top, then Summary / Transcript / Ask AI tabs). Goal from the user: get to what matters faster with
+  less scrolling and tapping. Scope to define before building (e.g. what sits above the fold, how the
+  player and tabs share space, how long transcripts are navigated).
+
 ## Track B — product analytics (next, in parallel)
 Currently flying blind on activation, paywall view→purchase, and failed-transcription rate. Plan:
 a privacy-respecting, anonymous event layer keyed to the existing anonymous account id — a small
