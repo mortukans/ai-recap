@@ -1,9 +1,23 @@
 // POST /transcribe — hosted transcription of ONE audio chunk, for every signed-in user (Free + Unlimited).
 // Body: { audioBase64, format: 'm4a', durationSeconds, recapId?, languageHint?: 'auto'|'lv'|'en',
-//         modelChoice?: 'google'|'openai'|'anthropic' } (Free provider choice; default Google/Gemini).
+//         modelChoice?: 'google'|'openai'|'microsoft' } (hosted provider choice; default Google/Gemini).
 // Returns { language: string|null, segments: [{ start, end, speaker, text }] } with times relative to the chunk.
+// Errors: 429 fair_use_exceeded (stop the pass), 504 provider_timeout / 502 provider error (retry the chunk).
 // The audio is processed in memory and never stored server-side (Arch §16: no user content at rest).
-import { STT_CHOICES, TRANSCRIPTION_MODELS, admin, callOpenRouter, callOpenRouterSTT, costMicros, json, recordUsage, requireFairUse, requireUser } from '../_shared/hosted.ts';
+import {
+  PROVIDER_TIMEOUT_MS,
+  STT_CHOICES,
+  TRANSCRIPTION_MODELS,
+  admin,
+  callOpenRouter,
+  callOpenRouterSTT,
+  costMicros,
+  isProviderTimeout,
+  json,
+  recordUsage,
+  requireFairUse,
+  requireUser,
+} from '../_shared/hosted.ts';
 
 const SYSTEM_PROMPT = `You are a precise speech-to-text engine. Transcribe the audio verbatim.
 The speech is usually Latvian, English, or a mix; keep each utterance in its original language with correct diacritics.
@@ -21,6 +35,20 @@ interface Body {
 }
 
 const MAX_BASE64 = 12 * 1024 * 1024; // ~9 MB of audio — far above a 60 s AAC chunk
+
+/**
+ * Shorter than this there is no speech to transcribe — e.g. the sliver of a fragment left when a
+ * recording auto-stops at its limit. Providers can reject near-empty audio outright, which used to fail
+ * the whole recap, so answer "no speech" without calling them. (0 = duration unknown → still transcribed.)
+ */
+const MIN_AUDIO_SECONDS = 0.5;
+
+/** Provider failure → response. Timeouts are 504 (retryable); the reason is logged without any content. */
+function providerFailure(choice: string, model: string, e: unknown): Response {
+  const timeout = isProviderTimeout(e);
+  console.error(`[transcribe] ${choice} (${model}) ${timeout ? 'timed out' : 'failed'}: ${String(e).slice(0, 300)}`);
+  return timeout ? json({ error: 'provider_timeout' }, 504) : json({ error: String(e).slice(0, 300) }, 502);
+}
 
 /** Normalize model speaker labels to "Speaker N" (rough per-chunk diarization, MVP task M2-5). */
 function normalizeSpeaker(raw: unknown): string | null {
@@ -47,14 +75,16 @@ Deno.serve(async (req) => {
   if (!body.audioBase64 || body.audioBase64.length > MAX_BASE64) return json({ error: 'audio_invalid' }, 400);
 
   const duration = Math.max(0, Number(body.durationSeconds ?? 0));
+  if (duration > 0 && duration < MIN_AUDIO_SECONDS) return json({ language: null, segments: [] });
   const hint = body.languageHint && body.languageHint !== 'auto' ? ` The speaker's primary language is "${body.languageHint}".` : '';
 
   const choice = body.modelChoice ?? 'google';
+  const deadline = AbortSignal.timeout(PROVIDER_TIMEOUT_MS);
 
   // OpenAI → Whisper via the dedicated speech-to-text endpoint (not chat-audio).
   if (STT_CHOICES.has(choice)) {
     try {
-      const stt = await callOpenRouterSTT(TRANSCRIPTION_MODELS[choice], body.audioBase64, body.format ?? 'm4a');
+      const stt = await callOpenRouterSTT(TRANSCRIPTION_MODELS[choice], body.audioBase64, body.format ?? 'm4a', deadline);
       await recordUsage(db, {
         user_id: who.userId,
         recap_client_id: body.recapId ?? null,
@@ -67,7 +97,7 @@ Deno.serve(async (req) => {
         segments: stt.segments.map((s) => ({ start: s.start, end: s.end > 0 ? s.end : duration, speaker: null, text: s.text })),
       });
     } catch (e) {
-      return json({ error: String(e) }, 502);
+      return providerFailure(choice, TRANSCRIPTION_MODELS[choice], e);
     }
   }
 
@@ -87,7 +117,7 @@ Deno.serve(async (req) => {
           ],
         },
       ],
-    });
+    }, deadline);
 
     await recordUsage(db, {
       user_id: who.userId,
@@ -120,6 +150,6 @@ Deno.serve(async (req) => {
       return json({ language: null, segments: trimmed ? [{ start: 0, end: duration, speaker: null, text: trimmed }] : [] });
     }
   } catch (e) {
-    return json({ error: String(e) }, 502);
+    return providerFailure(choice, model, e);
   }
 });

@@ -73,10 +73,13 @@ export async function requireUnlimited(db: SupabaseClient, userId: string): Prom
   return active ? null : json({ error: 'unlimited_required' }, 402);
 }
 
-/** Fair-use guards for hosted AI (Arch §18): generous for real meetings, hostile to abuse. */
+/**
+ * Fair-use guards for hosted AI (Arch §18): generous for real meetings, hostile to abuse.
+ * Documented in docs/AI_RECAP_TECHNICAL_ARCHITECTURE.md (Free enforcement) — keep the two in sync.
+ */
 export const FAIR_USE = {
-  /** Transcription minutes per user per rolling 24 h (Unlimited = 60-min recordings; ~10 meetings/day). */
-  transcriptionMinutesPerDay: 600,
+  /** Transcription minutes per user per rolling 24 h (~11 full 90-min Unlimited recordings a day). */
+  transcriptionMinutesPerDay: 1000,
   /** Hosted LLM calls per user per rolling 24 h (recaps + chat). */
   llmCallsPerDay: 400,
 };
@@ -124,7 +127,19 @@ export function costMicros(u: OpenRouterUsage | null): number {
   return u?.cost ? Math.round(u.cost * 1_000_000) : 0;
 }
 
-export async function callOpenRouter(body: Record<string, unknown>): Promise<{
+/**
+ * Deadline for one provider call made inside an Edge Function. Supabase kills a function at its
+ * wall-clock limit (150 s on our plan) with an opaque 546; giving up first returns a clean, retryable
+ * 504 the app can retry instead. Leaves headroom for auth, fair-use and metering around the call.
+ */
+export const PROVIDER_TIMEOUT_MS = 110_000;
+
+/** True when `e` came from a PROVIDER_TIMEOUT_MS deadline (AbortSignal.timeout → TimeoutError). */
+export function isProviderTimeout(e: unknown): boolean {
+  return e instanceof Error && (e.name === 'TimeoutError' || e.name === 'AbortError');
+}
+
+export async function callOpenRouter(body: Record<string, unknown>, signal?: AbortSignal): Promise<{
   text: string;
   model: string;
   usage: OpenRouterUsage | null;
@@ -135,6 +150,7 @@ export async function callOpenRouter(body: Record<string, unknown>): Promise<{
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json', ...ATTRIBUTION },
     body: JSON.stringify({ ...body, usage: { include: true } }),
+    signal,
   });
   if (!res.ok) {
     const detail = (await res.text().catch(() => '')).slice(0, 300);
@@ -160,6 +176,8 @@ export async function callOpenRouterSTT(
   model: string,
   audioBase64: string,
   format: string,
+  /** One deadline for the whole call, including the plain-json fallback attempt. */
+  signal?: AbortSignal,
 ): Promise<{ language: string | null; segments: { start: number; end: number; text: string }[] }> {
   const key = Deno.env.get('OPENROUTER_API_KEY');
   if (!key) throw new Error('OPENROUTER_API_KEY secret is not set');
@@ -173,6 +191,7 @@ export async function callOpenRouterSTT(
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json', ...ATTRIBUTION },
       body: JSON.stringify(body),
+      signal,
     });
   };
   let res = await post(true);
