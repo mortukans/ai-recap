@@ -18,6 +18,7 @@ import { Layout } from '../../design/tokens';
 import { Type } from '../../design/typography';
 import { useTheme } from '../../design/useTheme';
 import { startOfDay } from '../../features/calendar/agendaDates';
+import { builtinName } from '../../features/contexts/builtinMeta';
 import { monthShort, relativeDay } from '../../features/calendar/agendaLabels';
 import { deleteRecapCompletely } from '../../features/recap/deleteRecap';
 import { isOnboarded } from '../../lib/prefs';
@@ -221,7 +222,8 @@ export default function RecapsScreen() {
             </Rise>
             {section.rows.map((row, i) => {
               const r = row.recap;
-              const ctxName = r.contextId ? contextNames[r.contextId] : undefined;
+              // Built-in contexts are stored with their English names; show the UI-language name.
+              const ctxName = r.contextId ? builtinName(r.contextId, t) || contextNames[r.contextId] : undefined;
               const pipeline = PROCESSING.has(r.status) || r.status === 'recording';
               // Resting mid-pipeline (stopped, or waiting for network/key) is not the same as being worked on.
               const active = pipeline && (currentId === r.id || r.status === 'transcribing' || r.status === 'summarizing' || r.status === 'recording');
