@@ -1,10 +1,12 @@
 // POST /transcribe — hosted transcription of ONE audio chunk, for every signed-in user (Free + Unlimited).
 // Body: { audioBase64, format: 'm4a', durationSeconds, recapId?, languageHint?: 'auto'|'lv'|'en',
-//         modelChoice?: 'google'|'openai'|'microsoft' } (hosted provider choice; default Google/Gemini).
+//         modelChoice?: 'elevenlabs'|'google'|'openai'|'microsoft' } (hosted provider choice; the app
+//         defaults to ElevenLabs Scribe v2 since 1.4.1, a request without one gets Google/Gemini).
 // Returns { language: string|null, segments: [{ start, end, speaker, text }] } with times relative to the chunk.
 // Errors: 429 fair_use_exceeded (stop the pass), 504 provider_timeout / 502 provider error (retry the chunk).
 // The audio is processed in memory and never stored server-side (Arch §16: no user content at rest).
 import {
+  DIARIZE_CHOICES,
   PROVIDER_TIMEOUT_MS,
   STT_CHOICES,
   TRANSCRIPTION_MODELS,
@@ -81,10 +83,15 @@ Deno.serve(async (req) => {
   const choice = body.modelChoice ?? 'google';
   const deadline = AbortSignal.timeout(PROVIDER_TIMEOUT_MS);
 
-  // OpenAI → Whisper via the dedicated speech-to-text endpoint (not chat-audio).
+  // ElevenLabs Scribe / Whisper / MAI-Transcribe via the dedicated speech-to-text endpoint (not chat-audio).
   if (STT_CHOICES.has(choice)) {
     try {
-      const stt = await callOpenRouterSTT(TRANSCRIPTION_MODELS[choice], body.audioBase64, body.format ?? 'm4a', deadline);
+      const stt = await callOpenRouterSTT(TRANSCRIPTION_MODELS[choice], body.audioBase64, body.format ?? 'm4a', {
+        signal: deadline,
+        // Pinned recording language → ISO-639-1 (zh-Hans → zh); 'auto' keeps detection on for LV/EN mixes.
+        language: body.languageHint && body.languageHint !== 'auto' ? body.languageHint.split('-')[0] : undefined,
+        diarize: DIARIZE_CHOICES.has(choice),
+      });
       await recordUsage(db, {
         user_id: who.userId,
         recap_client_id: body.recapId ?? null,
@@ -94,7 +101,7 @@ Deno.serve(async (req) => {
       });
       return json({
         language: stt.language,
-        segments: stt.segments.map((s) => ({ start: s.start, end: s.end > 0 ? s.end : duration, speaker: null, text: s.text })),
+        segments: stt.segments.map((s) => ({ start: s.start, end: s.end > 0 ? s.end : duration, speaker: s.speaker, text: s.text })),
       });
     } catch (e) {
       return providerFailure(choice, TRANSCRIPTION_MODELS[choice], e);

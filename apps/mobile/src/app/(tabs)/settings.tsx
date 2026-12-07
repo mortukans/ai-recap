@@ -91,7 +91,7 @@ export default function SettingsScreen() {
   const [retentionDays, setRetentionDays] = useState<number | null>(null);
   const [appLanguage, setAppLanguageState] = useState<AppLanguage>('auto');
   const [summaryChoice, setSummaryChoice] = useState<HostedSummaryChoice>('google');
-  const [transcriptionChoice, setTranscriptionChoice] = useState<HostedTranscriptionChoice>('google');
+  const [transcriptionChoice, setTranscriptionChoice] = useState<HostedTranscriptionChoice>('elevenlabs');
   const [startedThisWeek, setStartedThisWeek] = useState(0);
   const [devTier, setDevTier] = useState<DevTierSeg>('off');
   const [adPreview, setAdPreview] = useState(false);
@@ -299,6 +299,7 @@ export default function SettingsScreen() {
                       void setHostedTranscriptionChoice(v);
                     }}
                     options={[
+                      { value: 'elevenlabs', label: 'ElevenLabs' },
                       { value: 'google', label: 'Gemini' },
                       { value: 'openai', label: 'OpenAI' },
                       { value: 'microsoft', label: 'Microsoft' },
