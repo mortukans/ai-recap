@@ -57,13 +57,26 @@ final class RecordingEngine {
 
   // MARK: - Session
 
-  private func configureSession() throws {
+  /// Configure + activate the capture session.
+  /// `.mixWithOthers` is the important bit: it makes our session *non-exclusive*, so activation no
+  /// longer has to interrupt whatever already owns audio (iOS Screen Recording / ReplayKit, a VoIP or
+  /// Teams call, another recorder). Without it, `setActive(true)`/`AVAudioEngine.start()` fails with a
+  /// "can't interrupt others / busy" error whenever another session is live — the mic is actually free
+  /// (other apps like ChatGPT record fine) but our exclusive request loses. See start()'s retry ladder.
+  /// `minimal` is the last-ditch category: `.record` only, the lightest session that still captures the
+  /// mic, used when even a mixable `.playAndRecord` won't activate.
+  private func configureSession(minimal: Bool = false) throws {
     let session = AVAudioSession.sharedInstance()
-    try session.setCategory(
-      .playAndRecord,
-      mode: .default,
-      options: [.allowBluetooth, .allowBluetoothA2DP, .defaultToSpeaker]
-    )
+    if minimal {
+      // `.record` can't take `.defaultToSpeaker` (playback-only option); keep it to input routing.
+      try session.setCategory(.record, mode: .default, options: [.mixWithOthers, .allowBluetooth])
+    } else {
+      try session.setCategory(
+        .playAndRecord,
+        mode: .default,
+        options: [.mixWithOthers, .allowBluetooth, .allowBluetoothA2DP, .defaultToSpeaker]
+      )
+    }
     try session.setActive(true)
     if !observersRegistered {
       registerInterruptionObservers()
@@ -95,22 +108,37 @@ final class RecordingEngine {
     self.accumulatedSeconds = 0
     self.lastEmittedSecond = -1
 
-    do {
-      try beginCapture()
-    } catch {
-      // The audio session/engine can be left in a bad state by prior playback, a system interruption,
-      // or another app briefly holding the mic — setActive/AVAudioEngine.start() then throws an avfaudio
-      // error (e.g. 560226676). Fully reset the stack and retry once; most of these clear on a fresh
-      // session. If the retry still fails the error propagates to JS, which shows a friendly message.
-      resetAudioStack()
-      self.chunkIndex = 0
-      self.accumulatedSeconds = 0
-      try beginCapture()
+    // Retry ladder. The audio session/engine can be left contended by prior playback, a system
+    // interruption, iOS Screen Recording, or another app holding the mic — setActive/AVAudioEngine.start()
+    // then throws an avfaudio error (e.g. 560226676, or a "can't interrupt / busy" code). Each rung fully
+    // resets the stack first; a short sleep lets the previous setActive(false) settle before we reactivate
+    // (back-to-back activate/deactivate is itself a common failure). The final rung drops to a minimal
+    // `.record` session, the most likely to activate alongside a session that refuses to yield.
+    //   1) mixable .playAndRecord            (clean attempt)
+    //   2) reset + mixable .playAndRecord    (clears leftover/contended state)
+    //   3) reset + minimal .record           (coexists with Screen Recording / VoIP)
+    let attempts: [(minimal: Bool, resetFirst: Bool)] = [(false, false), (false, true), (true, true)]
+    var lastError: Error?
+    for attempt in attempts {
+      do {
+        if attempt.resetFirst {
+          resetAudioStack()
+          self.chunkIndex = 0
+          self.accumulatedSeconds = 0
+          Thread.sleep(forTimeInterval: 0.2) // start() runs off the main thread; brief settle, no UI jank
+        }
+        try beginCapture(minimal: attempt.minimal)
+        return
+      } catch {
+        lastError = error
+      }
     }
+    // Every rung failed — surface it to JS, which shows the friendly "audio busy" message.
+    if let lastError { throw lastError }
   }
 
-  private func beginCapture() throws {
-    try configureSession()
+  private func beginCapture(minimal: Bool = false) throws {
+    try configureSession(minimal: minimal)
     self.recapDir = try RecapStorage.chunkDirectory(for: recapId)
 
     // Read the input format only after the session is active; each chunk file is opened in that
