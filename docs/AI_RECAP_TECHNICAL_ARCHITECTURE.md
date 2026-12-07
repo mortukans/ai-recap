@@ -550,9 +550,10 @@ Cross-platform IAP is the reason to use **RevenueCat** rather than hand-rolling 
   (3 attempts with backoff), skips one that keeps failing (noted on the recap, re-attempted by Retry), and
   reports progress per fragment so the 8-min *stall* watchdog never kills a pass that is still moving.
   Every provider call inside an Edge Function has a 110 s deadline (Supabase kills functions at 150 s).
-  **Live transcription:** while recording, every 10 min of audio (`getLiveTranscriptionMinutes`) the
-  finished fragments are transcribed in the background into the resume cache, so after Finish only the
-  remainder is sent.
+  **Live transcription:** while recording, every 1 min of audio (`getLiveTranscriptionMinutes`, default
+  1 = each 60 s fragment as soon as it closes) the finished fragments are transcribed in the background
+  into the resume cache, so after Finish only the last minute is sent. No extra tokens: every fragment is
+  transcribed once; only a recording discarded afterwards costs what was already transcribed.
 - Apple IAP / Google Play Billing are required for these digital unlocks; **no custom license flow**.
   Re-verify store policies before submission.
 
