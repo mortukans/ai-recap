@@ -36,17 +36,18 @@ lost the whole recap. Fixed:
   or relaunch, 3 retries per fragment then skip-with-note, 3 fragments in parallel, cancellable, empty
   auto-stop slivers never sent, and the real server reason shown instead of "non-2xx".
 - Server: 110 s deadline on provider calls (clean retryable 504 instead of a 546), failure reasons logged.
-- **Live transcription while recording** — every 10 min of audio the finished fragments are transcribed
-  in the background; after Finish only the last part is left. No audio is ever at risk (fragments are on
-  disk every minute regardless); this makes long recaps ready sooner and keeps transcribed minutes if a
-  session is interrupted.
+- **Live transcription while recording** — every 1 min of audio (each fragment as soon as it closes;
+  user's call: best result, and it costs no extra tokens since each fragment is transcribed once) the
+  finished fragments are transcribed in the background; after Finish only the last minute is left. No
+  audio is ever at risk (fragments are on disk every minute regardless); this makes recaps ready almost
+  immediately and keeps transcribed minutes if a session is interrupted.
 - Fair use raised to **1000 transcription minutes / 24 h** (was 600).
 - Also in 1.4.1: recording "busy" fix (non-exclusive audio session), quota counts only non-failed
   recaps, Microsoft MAI-Transcribe option.
 
 ### Next for long recordings
-- **Settings: live-transcription interval** — let the user pick 3 / 5 / 10 / 30 min (or off). The pref
-  and setter already exist (`get/setLiveTranscriptionMinutes`, default 10); only the Settings row is missing.
+- **Settings: live-transcription interval** — let the user pick 1 / 3 / 5 / 10 / 30 min (or off). The pref
+  and setter already exist (`get/setLiveTranscriptionMinutes`, default 1); only the Settings row is missing.
 - **Section-by-section summaries** for recordings beyond ~2–3 h (summarize each 30–45 min, then merge)
   — needed before raising caps: one-pass summaries of 6 h overflow gpt-4o-mini's 128k context.
 - **Higher recording caps** (3 h / 6 h for Unlimited) once the above is in; revisit fair use then.

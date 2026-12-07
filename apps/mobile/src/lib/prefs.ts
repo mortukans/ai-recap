@@ -140,12 +140,17 @@ export async function setHostedTranscriptionChoice(choice: HostedTranscriptionCh
 }
 
 const LIVE_TRANSCRIPTION_KEY = 'airecap.pref.liveTranscriptionMinutes';
-/** Default live-transcription batch while recording (minutes of audio). 0 = off (transcribe after Finish). */
-export const DEFAULT_LIVE_TRANSCRIPTION_MINUTES = 10;
+/**
+ * Default live-transcription batch while recording (minutes of audio). 0 = off (transcribe after Finish).
+ * 1 = every fragment as soon as it closes (fragments are 60 s), so after Finish only the last minute is
+ * left. Costs no extra tokens — each fragment is still transcribed exactly once (resume cache); the only
+ * extra spend is on recordings that are later discarded.
+ */
+export const DEFAULT_LIVE_TRANSCRIPTION_MINUTES = 1;
 
 /**
  * How often (in minutes of recorded audio) the recording is transcribed in the background while it is
- * still being recorded. No Settings UI yet — on the roadmap (3 / 5 / 10 / 30 min); the setter is ready.
+ * still being recorded. No Settings UI yet — on the roadmap (1 / 3 / 5 / 10 / 30 min); the setter is ready.
  */
 export async function getLiveTranscriptionMinutes(): Promise<number> {
   try {
