@@ -139,6 +139,32 @@ export async function setHostedTranscriptionChoice(choice: HostedTranscriptionCh
   }
 }
 
+const LIVE_TRANSCRIPTION_KEY = 'airecap.pref.liveTranscriptionMinutes';
+/** Default live-transcription batch while recording (minutes of audio). 0 = off (transcribe after Finish). */
+export const DEFAULT_LIVE_TRANSCRIPTION_MINUTES = 10;
+
+/**
+ * How often (in minutes of recorded audio) the recording is transcribed in the background while it is
+ * still being recorded. No Settings UI yet — on the roadmap (3 / 5 / 10 / 30 min); the setter is ready.
+ */
+export async function getLiveTranscriptionMinutes(): Promise<number> {
+  try {
+    const raw = await AsyncStorage.getItem(LIVE_TRANSCRIPTION_KEY);
+    const v = raw === null ? NaN : Number(raw);
+    return Number.isFinite(v) && v >= 0 && v <= 120 ? v : DEFAULT_LIVE_TRANSCRIPTION_MINUTES;
+  } catch {
+    return DEFAULT_LIVE_TRANSCRIPTION_MINUTES;
+  }
+}
+
+export async function setLiveTranscriptionMinutes(minutes: number): Promise<void> {
+  try {
+    await AsyncStorage.setItem(LIVE_TRANSCRIPTION_KEY, String(Math.max(0, Math.round(minutes))));
+  } catch {
+    /* non-fatal */
+  }
+}
+
 export async function setSummaryModel(model: string): Promise<void> {
   try {
     await AsyncStorage.setItem(SUMMARY_MODEL_KEY, model.trim());

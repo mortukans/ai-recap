@@ -10,7 +10,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { track } from '../../analytics/track';
 import { chunksRepo, recapsRepo, usageRepo } from '../../db';
 import { newId } from '../../lib/ids';
-import { AUDIO_QUALITY_BITRATE, getAudioQuality, getDefaultContextId, setDefaultContextId } from '../../lib/prefs';
+import {
+  AUDIO_QUALITY_BITRATE,
+  getAudioQuality,
+  getDefaultContextId,
+  getLiveTranscriptionMinutes,
+  setDefaultContextId,
+} from '../../lib/prefs';
+import { processingCoordinator } from '../../processing/coordinator';
 import { deleteRecapCompletely } from '../recap/deleteRecap';
 import { reconcileChunksFromManifest } from '../recap/manifest';
 import {
@@ -53,6 +60,8 @@ export function useRecording() {
 
       const id = newId();
       const now = Date.now();
+      // Live transcription: every N minutes of recorded audio, transcribe what's finished so far.
+      const liveEverySeconds = (await getLiveTranscriptionMinutes()) * 60;
       const initialContext = await getDefaultContextId();
       setContextIdState(initialContext);
       setChunkCount(0);
@@ -89,6 +98,15 @@ export function useRecording() {
               duration: chunk.duration,
               byteSize: chunk.byteSize,
               uploadStatus: 'local',
+            })
+            .then(() => {
+              // This fragment crossed an N-minute mark → transcribe everything finished so far in the
+              // background (already-transcribed fragments are cached and skipped). Works with any
+              // fragment length, including the short ones a pause leaves behind.
+              const end = chunk.startOffset + chunk.duration;
+              if (liveEverySeconds > 0 && Math.floor(end / liveEverySeconds) > Math.floor(chunk.startOffset / liveEverySeconds)) {
+                processingCoordinator.transcribeAhead(id);
+              }
             })
             .catch((e) => console.warn('[recording] live chunk insert failed:', String(e)));
         }),
@@ -209,7 +227,11 @@ export function useRecording() {
     setStatus('finishing');
     try {
       await Recorder.finish().catch(() => undefined);
-      if (id) await deleteRecapCompletely(id).catch(() => undefined);
+      if (id) {
+        // Stop its live transcription first, so nothing writes the cache after it is deleted.
+        await processingCoordinator.cancelLiveTranscription(id);
+        await deleteRecapCompletely(id).catch(() => undefined);
+      }
     } finally {
       cleanup();
       void endRecordingActivity();

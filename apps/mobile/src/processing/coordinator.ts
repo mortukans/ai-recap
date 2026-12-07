@@ -85,6 +85,53 @@ export class ProcessingCoordinator {
 
   constructor(private readonly transcriber: TranscriptionProvider) {}
 
+  /** Live (rolling) transcription passes for recordings still in progress — see transcribeAhead(). */
+  private live = new Map<string, { controller: AbortController; again: boolean; run: Promise<void> }>();
+
+  /**
+   * Transcribe a recording's finished fragments in the background WHILE it is still recording (called
+   * by useRecording every N minutes of audio). Each transcribed fragment lands in the resume cache, so
+   * the pass after Finish only sends what is left: the recap is ready sooner, and if the session is
+   * interrupted every transcribed minute is kept. Recording is never touched — only closed fragment
+   * files are read. Best-effort: anything that fails here is simply re-attempted by the normal pass.
+   * One live pass per recap; a trigger while one is running queues exactly one follow-up pass.
+   */
+  transcribeAhead(recapId: string): void {
+    if (this.paused) return; // the user force-stopped processing — no AI calls until they resume
+    const existing = this.live.get(recapId);
+    if (existing) {
+      existing.again = true;
+      return;
+    }
+    const entry = { controller: new AbortController(), again: true, run: Promise.resolve() };
+    this.live.set(recapId, entry);
+    entry.run = (async () => {
+      try {
+        while (entry.again && !entry.controller.signal.aborted && !this.paused) {
+          entry.again = false;
+          await this.transcriber.transcribe({
+            recapId,
+            audioUris: [],
+            signal: entry.controller.signal,
+            languageHint: await getRecordingLanguage(),
+          });
+        }
+      } catch (e) {
+        if (!entry.controller.signal.aborted) console.warn('[processing] live transcription pass failed:', e instanceof Error ? e.message : String(e));
+      } finally {
+        this.live.delete(recapId);
+      }
+    })();
+  }
+
+  /** Stop a recording's live pass (discarded recording) and wait until it has stopped writing. */
+  async cancelLiveTranscription(recapId: string): Promise<void> {
+    const entry = this.live.get(recapId);
+    if (!entry) return;
+    entry.controller.abort();
+    await entry.run.catch(() => undefined);
+  }
+
   /** Human-readable reason for the most recent failure of this recap, if any. */
   getLastError(recapId: string): string | null {
     return this.lastErrors.get(recapId) ?? null;
@@ -178,6 +225,7 @@ export class ProcessingCoordinator {
     // hung native call), so don't wait for it: rewind the resting state here and detach (pump() races
     // the pass against its abort signal, and an orphaned pass never writes once its signal is aborted).
     stopped?.controller.abort();
+    for (const entry of this.live.values()) entry.controller.abort(); // live passes stop too
     await this.rewindBusy();
     this.notify();
   }
@@ -440,8 +488,11 @@ export class ProcessingCoordinator {
     // Watch recordings arrive as one long file; transcribe in ≤ 60 s pieces like phone recordings.
     // Splitting a 100-minute file is a single opaque native call (one chunk ⇒ onProgress fires only
     // once), so keep the stall watchdog armed with a periodic heartbeat for the whole split phase.
+    // The same heartbeat covers waiting for a live pass (transcribeAhead) that is still running for this
+    // recording: let it finish first, so both passes never send — or cache — the same fragments twice.
     const splitBeat = setInterval(() => this.heartbeat(), 60_000);
     try {
+      await this.live.get(recap.id)?.run.catch(() => undefined);
       await ensureShortChunks(recap.id, undefined, () => this.heartbeat()).catch((e) => console.warn('[processing] chunk split skipped:', String(e)));
     } finally {
       clearInterval(splitBeat);

@@ -539,8 +539,20 @@ Cross-platform IAP is the reason to use **RevenueCat** rather than hand-rolling 
   user's own provider key (app→OpenRouter direct), so we bear no inference cost. They differ in hosted AI:
   Unlimited includes our hosted LLM/transcription; BYOK does not.
 - **Free enforcement (Product Plan §21/§22):** warn 13:00, strong warn 14:00, **auto-stop 15:00, still
-  save + process**; 5 recaps/week enforced client + server (`/quota/consume`); Unlimited 60-min cap +
+  save + process**; 5 recaps/week enforced client + server (`/quota/consume`); Unlimited 90-min cap +
   server fair-use guards.
+- **Hosted-AI fair use (per user, rolling 24 h — `FAIR_USE` in `supabase/functions/_shared/hosted.ts`):**
+  **1000 transcription minutes** (raised from 600 in 1.4.1 — ~11 full 90-min recordings a day) and
+  **400 hosted LLM calls** (recaps + Ask AI). Over the limit the function answers `429 fair_use_exceeded`;
+  the app stops that pass and shows "Daily fair-use limit reached", and a later Retry resumes where it
+  stopped (transcribed fragments are cached). Change both places together.
+- **Long-recording processing (1.4.1):** hosted transcription sends 3 fragments in parallel, retries each
+  (3 attempts with backoff), skips one that keeps failing (noted on the recap, re-attempted by Retry), and
+  reports progress per fragment so the 8-min *stall* watchdog never kills a pass that is still moving.
+  Every provider call inside an Edge Function has a 110 s deadline (Supabase kills functions at 150 s).
+  **Live transcription:** while recording, every 10 min of audio (`getLiveTranscriptionMinutes`) the
+  finished fragments are transcribed in the background into the resume cache, so after Finish only the
+  remainder is sent.
 - Apple IAP / Google Play Billing are required for these digital unlocks; **no custom license flow**.
   Re-verify store policies before submission.
 
