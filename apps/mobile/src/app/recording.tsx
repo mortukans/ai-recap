@@ -16,6 +16,7 @@ import { LiveWaveform, VoiceHalo } from '../design/LiveWaveform';
 import { Layout } from '../design/tokens';
 import { Type } from '../design/typography';
 import { useTheme } from '../design/useTheme';
+import { builtinName } from '../features/contexts/builtinMeta';
 import { ContextPicker } from '../features/contexts/ContextPicker';
 import { useRecording } from '../features/recording/useRecording';
 import { registerRecordingControls } from '../features/recording/watchBridge';
@@ -49,9 +50,10 @@ export default function RecordingScreen() {
     }
     contextsRepo
       .getContext(contextId)
-      .then((c) => setContextName(c?.name ?? ''))
+      // Built-in contexts are stored with their English names; show the UI-language name.
+      .then((c) => setContextName(c ? builtinName(c.id, t) || c.name : ''))
       .catch(() => setContextName(''));
-  }, [contextId]);
+  }, [contextId, t]);
 
   const isPaused = status === 'paused';
   const isActive = status === 'recording' || status === 'paused';

@@ -577,7 +577,8 @@ export default function RecapDetailScreen() {
           <View style={{ gap: 24 }}>
             {versions.map((v, i) => {
               const d = parseArtifactContent(v.content);
-              const ctxName = contexts.find((ctx) => ctx.id === v.contextVersion)?.name;
+              const ctx = contexts.find((c) => c.id === v.contextVersion);
+              const ctxName = ctx ? builtinName(ctx.id, t) || ctx.name : undefined;
               return (
                 <View key={v.id} style={[styles.compareCard, { borderColor: th.line, backgroundColor: th.surface }]}>
                   <Text style={[Type.metaStrong, { color: th.accentText }]}>
