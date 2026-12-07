@@ -13,7 +13,7 @@ public class RecorderModule: Module {
   public func definition() -> ModuleDefinition {
     Name("AiRecapRecorder")
 
-    Events("duration", "chunkClosed", "interrupted", "resumed", "error", "level", "watchCommand", "watchRecordingReceived")
+    Events("duration", "chunkClosed", "interrupted", "resumed", "error", "level", "watchCommand", "watchRecordingReceived", "continuedProcessing")
 
     OnCreate {
       self.engine.onEvent = { [weak self] name, payload in
@@ -30,7 +30,25 @@ public class RecorderModule: Module {
         self?.sendEvent("watchRecordingReceived", payload)
       }
       WatchBridge.shared.activate()
+      // iOS 26+: processing keeps running after the user leaves the app (system progress card).
+      DispatchQueue.main.async {
+        ContinuedProcessing.shared.onChange = { [weak self] running in
+          self?.sendEvent("continuedProcessing", ["running": running])
+        }
+        ContinuedProcessing.shared.observe()
+      }
     }
+
+    /// Work pending in the processing queue (true) or drained (false); title/subtitle are shown on the
+    /// system progress card. No-op below iOS 26 (the classic background task still applies).
+    AsyncFunction("setBackgroundProcessing") { (active: Bool, title: String, subtitle: String) in
+      ContinuedProcessing.shared.update(active: active, title: title, subtitle: subtitle)
+    }.runOnQueue(.main)
+
+    /// Overall progress 0…1 of the current processing pass (monotonic).
+    AsyncFunction("setBackgroundProgress") { (fraction: Double) in
+      ContinuedProcessing.shared.setProgress(fraction)
+    }.runOnQueue(.main)
 
     /// Mirror recorder state (+ whether the app is foregrounded) to the watch.
     AsyncFunction("setWatchState") { (state: String, startedAt: Double, pausedElapsed: Double, phoneActive: Bool) in

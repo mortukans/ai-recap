@@ -23,6 +23,9 @@ import {
 } from '../ai';
 import { attachmentsRepo, chunksRepo, contextsRepo, recapsRepo, segmentsRepo, usageRepo } from '../db';
 import { preferredRecapLanguage } from '../i18n/recapLang';
+// The i18next singleton (initialised by ../i18n at app start) — not ../i18n itself, which loads native
+// localization and every locale file.
+import { t as translate } from 'i18next';
 import { ensureShortChunks } from '../features/recap/normalizeChunks';
 import {
   endProcessingActivity,
@@ -162,6 +165,12 @@ export class ProcessingCoordinator {
     this.appStateSub = AppState.addEventListener('change', (state) => {
       if (state === 'active' && !this.paused && !this.processing) void this.resumeResting().catch(() => undefined);
     });
+    // iOS 26: while the system's continued-processing card shows progress, our own processing Live
+    // Activity steps aside (two progress islands for one job would be noise).
+    this.systemCardSub = Recorder.addListener('continuedProcessing', ({ running }) => {
+      this.systemCard = running;
+      if (running) void endProcessingActivity();
+    });
   }
 
   stop(): void {
@@ -169,6 +178,25 @@ export class ProcessingCoordinator {
     this.netUnsub = null;
     this.appStateSub?.remove();
     this.appStateSub = null;
+    this.systemCardSub?.remove();
+    this.systemCardSub = null;
+  }
+
+  /** The system continued-processing card is showing (iOS 26+, app in the background). */
+  private systemCard = false;
+  private systemCardSub: { remove: () => void } | null = null;
+
+  /**
+   * Report a processing phase + overall progress: to the system card (iOS 26 — keeps the work running
+   * after the user leaves the app) and to our own Live Activity unless the system card is showing.
+   */
+  private reportProgress(
+    activity: Parameters<typeof syncProcessingActivity>[0],
+    fraction: number,
+  ): void {
+    void Recorder.setBackgroundProcessing(true, 'AI Recap', translate(`processing.${activity.phase}`));
+    void Recorder.setBackgroundProgress(fraction);
+    if (!this.systemCard) void syncProcessingActivity(activity);
   }
 
   /** Subscribe to status changes (UI can refresh). Returns an unsubscribe function. */
@@ -335,6 +363,9 @@ export class ProcessingCoordinator {
     // Hold background time so a pass keeps running for the extra minutes iOS grants after the app is
     // backgrounded; released as soon as the queue drains. Resumable transcription covers the rest.
     void Recorder.beginBackgroundTask();
+    // iOS 26+: work is pending — leaving the app now hands it to a system continued-processing task
+    // (progress card) so transcription + recap keep running until done; only a force-quit stops it.
+    void Recorder.setBackgroundProcessing(true, 'AI Recap', translate('processing.transcribing'));
     // Clear any island left behind by a crash/kill before showing progress for this run.
     void endStaleProcessingActivities();
     try {
@@ -362,6 +393,7 @@ export class ProcessingCoordinator {
       }
     } finally {
       this.processing = false;
+      void Recorder.setBackgroundProcessing(false, '', ''); // queue drained → the system card completes
       void Recorder.endBackgroundTask();
     }
   }
@@ -508,7 +540,8 @@ export class ProcessingCoordinator {
       onProgress: (done, total) => {
         this.heartbeat();
         this.progress = { id: recap.id, phase: 'transcribing', done, total };
-        void syncProcessingActivity({ id: recap.id, phase: 'transcribing', done, total, title: recap.title });
+        // Transcription fills 5–85 % of the system progress bar; the recap call takes the rest.
+        this.reportProgress({ id: recap.id, phase: 'transcribing', done, total, title: recap.title }, 0.05 + (0.8 * done) / Math.max(1, total));
         this.notify();
       },
     });
@@ -566,7 +599,8 @@ export class ProcessingCoordinator {
     // and surface it as active work (Dynamic Island + in-app progress).
     this.heartbeat();
     this.progress = { id: recap.id, phase: 'summarizing', done: 0, total: 0 };
-    void syncProcessingActivity({ id: recap.id, phase: 'summarizing', done: 0, total: 0, title: recap.title });
+    // One long AI call with no intermediate progress — the native side creeps the bar while it runs.
+    this.reportProgress({ id: recap.id, phase: 'summarizing', done: 0, total: 0, title: recap.title }, 0.88);
     this.notify();
     const segments = await segmentsRepo.listSegments(recap.id);
     const context =

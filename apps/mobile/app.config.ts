@@ -28,6 +28,9 @@ const config: ExpoConfig = {
     icon: './assets/expo.icon',
     infoPlist: {
       UIBackgroundModes: ['audio'],
+      // iOS 26 continued processing (transcription + recap keep running after leaving the app): each
+      // request uses `lv.airecap.app.continued.<UUID>` — see modules/recorder/ios/ContinuedProcessing.swift.
+      BGTaskSchedulerPermittedIdentifiers: ['lv.airecap.app.continued.*'],
       NSMicrophoneUsageDescription:
         'AI Recap records your meetings and conversations so you can transcribe and recap them.',
       NSSpeechRecognitionUsageDescription:

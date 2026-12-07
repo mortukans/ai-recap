@@ -550,6 +550,18 @@ Cross-platform IAP is the reason to use **RevenueCat** rather than hand-rolling 
   (3 attempts with backoff), skips one that keeps failing (noted on the recap, re-attempted by Retry), and
   reports progress per fragment so the 8-min *stall* watchdog never kills a pass that is still moving.
   Every provider call inside an Edge Function has a 110 s deadline (Supabase kills functions at 150 s).
+  **Default hosted transcription (1.4.1): ElevenLabs Scribe v2** (`elevenlabs/scribe-v2` via OpenRouter
+  STT, ~$0.22/h, 90+ languages) with `diarize: true` → per-chunk "Speaker N" labels
+  (`supabase/functions/_shared/stt.ts`); Free users can switch to Gemini / Whisper / MAI-Transcribe 2.5
+  (also diarized); Unlimited has no picker and gets the default. A pinned recording language is passed
+  as `language`; requests step down (diarize → verbose_json → plain json) if a provider rejects an option.
+  **Background continuation (iOS 26+):** while the queue has work, leaving the app submits a
+  `BGContinuedProcessingTask` (`modules/recorder/ios/ContinuedProcessing.swift`, Info.plist
+  `BGTaskSchedulerPermittedIdentifiers: lv.airecap.app.continued.*`): the app keeps running, the system
+  shows a progress card (our own processing Live Activity steps aside meanwhile), the user can stop it
+  there; returning to the app ends the card and the work continues in the foreground; force-quit stops it
+  and the queue resumes on the next launch. Below iOS 26 (or if the system declines) the ~30 s
+  background grace applies as before.
   **Live transcription:** while recording, every 1 min of audio (`getLiveTranscriptionMinutes`, default
   1 = each 60 s fragment as soon as it closes) the finished fragments are transcribed in the background
   into the resume cache, so after Finish only the last minute is sent. No extra tokens: every fragment is

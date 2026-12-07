@@ -42,6 +42,10 @@ lost the whole recap. Fixed:
   audio is ever at risk (fragments are on disk every minute regardless); this makes recaps ready almost
   immediately and keeps transcribed minutes if a session is interrupted.
 - Fair use raised to **1000 transcription minutes / 24 h** (was 600).
+- **Processing keeps going after leaving the app (iOS 26+)** — a system continued-processing task with
+  its own progress card; only a force-quit stops it, and the queue resumes on the next launch.
+- **Default transcription: ElevenLabs Scribe v2** (user-tested, very good) with speaker labels; Gemini /
+  Whisper / MAI-Transcribe stay selectable for Free users.
 - Also in 1.4.1: recording "busy" fix (non-exclusive audio session), quota counts only non-failed
   recaps, Microsoft MAI-Transcribe option.
 
@@ -52,6 +56,11 @@ lost the whole recap. Fixed:
   — needed before raising caps: one-pass summaries of 6 h overflow gpt-4o-mini's 128k context.
 - **Higher recording caps** (3 h / 6 h for Unlimited) once the above is in; revisit fair use then.
 - Same parallel/backoff treatment for the BYOK transcribers (they already resume + report progress).
+- **Context vocabulary → Scribe `keyterms`** — pass the context's names/acronyms to the transcription
+  model (Scribe v2 supports `keyterms`, up to 1000) for better spelling of names and product terms.
+- **Finishing from the Lock Screen**: the iOS continued-processing task can only start from the app in
+  the foreground, so a recording finished from the Lock Screen still pauses after ~30 s (live
+  transcription has done most of it by then); it resumes when the app is opened.
 
 ## Next — UX
 - **Redesign the recap / transcript screen to be more efficient** (`app/recap/[id].tsx`: player on
