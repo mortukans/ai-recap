@@ -58,7 +58,9 @@ const config: ExpoConfig = {
     ],
   },
   web: {
-    output: 'static',
+    // The screenshot build (scripts/screens) is a client-only SPA: static pre-rendering would run the
+    // app in Node, where browser-only storage (Supabase session, AsyncStorage) doesn't exist.
+    output: process.env.EXPO_PUBLIC_SCREENSHOT_MODE === '1' ? 'single' : 'static',
     favicon: './assets/images/favicon.png',
   },
   plugins: [

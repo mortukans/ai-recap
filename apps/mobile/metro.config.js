@@ -19,4 +19,16 @@ config.resolver.nodeModulesPaths = [
 // Drizzle bundles migrations as imported .sql files.
 config.resolver.sourceExts.push('sql');
 
+// Web only (the screenshot build, scripts/screens): packages whose web entry needs something this app
+// doesn't ship are redirected to small stubs. Never applies to iOS/Android bundles.
+const WEB_STUBS = {
+  '@lottiefiles/dotlottie-react': path.resolve(projectRoot, 'scripts/screens/stubs/dotlottie-react.js'),
+  'react-native-google-mobile-ads': path.resolve(projectRoot, 'scripts/screens/stubs/unavailable.js'),
+};
+const upstreamResolveRequest = config.resolver.resolveRequest;
+config.resolver.resolveRequest = (context, moduleName, platform) => {
+  if (platform === 'web' && WEB_STUBS[moduleName]) return { type: 'sourceFile', filePath: WEB_STUBS[moduleName] };
+  return (upstreamResolveRequest ?? context.resolveRequest)(context, moduleName, platform);
+};
+
 module.exports = config;
