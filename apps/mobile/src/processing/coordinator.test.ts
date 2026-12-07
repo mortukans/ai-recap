@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Shared mutable state, hoisted so the vi.mock factories can safely reference it.
 const h = vi.hoisted(() => ({
+  /** Recorder.setBackgroundProcessing(active) calls, in order (iOS 26 continued processing). */
+  bgCalls: [] as boolean[],
   store: new Map<string, { id: string; status: string; [k: string]: unknown }>(),
   state: {
     online: true,
@@ -41,7 +43,17 @@ vi.mock('../features/recap/processingLiveActivity', () => ({
   endStaleProcessingActivities: async () => undefined,
 }));
 
-vi.mock('@ai-recap/recorder', () => ({ Recorder: { beginBackgroundTask: async () => undefined, endBackgroundTask: async () => undefined } }));
+vi.mock('@ai-recap/recorder', () => ({
+  Recorder: {
+    beginBackgroundTask: async () => undefined,
+    endBackgroundTask: async () => undefined,
+    setBackgroundProcessing: async (active: boolean) => {
+      h.bgCalls.push(active);
+    },
+    setBackgroundProgress: async () => undefined,
+    addListener: () => ({ remove: () => undefined }),
+  },
+}));
 
 vi.mock('../db', () => ({
   recapsRepo: {
@@ -193,6 +205,18 @@ describe('ProcessingCoordinator', () => {
     const c = new ProcessingCoordinator(makeTranscriber());
     await c.enqueue('c');
     expect(h.store.get('c')?.status).toBe('ready');
+  });
+
+  it('marks work pending for iOS background continuation while the queue runs, and clears it when drained', async () => {
+    h.state.key = 'sk-or-xxx';
+    h.state.generate = async () => ({ artifact: {}, doc: {} });
+    h.bgCalls.length = 0;
+    seed('bg', 'recorded');
+    const c = new ProcessingCoordinator(makeTranscriber());
+    await c.enqueue('bg');
+    expect(h.store.get('bg')?.status).toBe('ready');
+    expect(h.bgCalls[0]).toBe(true); // pending as soon as the pass starts
+    expect(h.bgCalls.at(-1)).toBe(false); // released once the queue is empty
   });
 
   it('lands in transcriptionFailed after retries are exhausted', async () => {

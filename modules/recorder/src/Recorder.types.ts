@@ -75,6 +75,8 @@ export interface RecorderEvents {
   error: RecorderErrorEvent;
   watchCommand: WatchCommandEvent;
   watchRecordingReceived: WatchRecordingReceivedEvent;
+  /** iOS 26+: the system's continued-processing task (progress card) started / ended. */
+  continuedProcessing: { running: boolean };
 }
 
 export type RecorderEventName = keyof RecorderEvents;

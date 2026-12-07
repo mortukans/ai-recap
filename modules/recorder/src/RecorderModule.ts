@@ -28,6 +28,8 @@ interface NativeRecorder {
   setWatchState?(state: WatchRecorderState, startedAt: number, pausedElapsed: number, phoneActive: boolean): Promise<void>;
   setWatchLastRecap?(title: string, status: string, startedAt: number): Promise<void>;
   shareRichText?(html: string, plain: string): Promise<void>;
+  setBackgroundProcessing?(active: boolean, title: string, subtitle: string): Promise<void>;
+  setBackgroundProgress?(fraction: number): Promise<void>;
   addListener<E extends RecorderEventName>(
     event: E,
     listener: (payload: RecorderEvents[E]) => void,
@@ -86,6 +88,15 @@ export const Recorder = {
   /** Rich-text share sheet (Notes/Mail get formatted text). Rejects on builds without the function. */
   shareRichText: (html: string, plain: string) =>
     native.shareRichText ? native.shareRichText(html, plain) : Promise.reject(new Error('shareRichText unavailable')),
+  /**
+   * iOS 26+: processing is pending (true) / drained (false). While pending, leaving the app hands the
+   * work to a system continued-processing task (progress card) instead of suspending it. No-op elsewhere.
+   */
+  setBackgroundProcessing: (active: boolean, title: string, subtitle: string): Promise<void> =>
+    native.setBackgroundProcessing ? native.setBackgroundProcessing(active, title, subtitle).catch(() => undefined) : Promise.resolve(),
+  /** Overall progress 0…1 for the system progress card (monotonic). No-op elsewhere. */
+  setBackgroundProgress: (fraction: number): Promise<void> =>
+    native.setBackgroundProgress ? native.setBackgroundProgress(fraction).catch(() => undefined) : Promise.resolve(),
   /** Latest recap for the watch home card (title, pipeline status, start ms). No-op on old builds. */
   setWatchLastRecap: (title: string, status: string, startedAt: number) =>
     native.setWatchLastRecap ? native.setWatchLastRecap(title, status, startedAt).catch(() => undefined) : Promise.resolve(),
