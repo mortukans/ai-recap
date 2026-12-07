@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { installAnalytics, track } from '../analytics/track';
 import { ensureSession, supabase } from '../api/supabase';
 import { contextsRepo, initDatabase } from '../db';
+import { seedDemoData } from '../dev/demoSeed';
 import { scanAllRecapsForDates } from '../features/calendar/scanAllRecaps';
 import { importPendingWatchRecordings } from '../features/recording/importWatchRecording';
 import { applyAudioRetention } from '../features/storage/audioStorage';
@@ -32,6 +33,7 @@ export function useBootstrap() {
       try {
         await initDatabase();
         await contextsRepo.ensureBuiltInContexts(builtInContexts(Date.now()));
+        await seedDemoData(); // screenshot web build only (demoSeed.web.ts); a no-op on iOS/Android
         processingCoordinator.start();
         // Repairs interrupted recaps then resumes processing in the background. Never awaited: the
         // queue can hold minutes of transcription/AI work and must not hold the splash screen.

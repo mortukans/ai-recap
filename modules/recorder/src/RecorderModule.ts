@@ -11,6 +11,7 @@ import type {
   RecorderEvents,
   WatchRecorderState,
 } from './Recorder.types';
+import { createDemoRecorder } from './demoRecorder';
 
 interface NativeRecorder {
   requestPermission(): Promise<boolean>;
@@ -55,8 +56,10 @@ let native: NativeRecorder;
 try {
   native = requireNativeModule<NativeRecorder>('AiRecapRecorder');
 } catch {
-  // Not present in Expo Go / web / before a dev build. Methods reject with a clear message on use.
-  native = createUnavailableStub();
+  // Not present in Expo Go / web / before a dev build. Methods reject with a clear message on use —
+  // except in the screenshot web build, which gets a fake live recording (demoRecorder.web.ts).
+  const demo = process.env.EXPO_PUBLIC_SCREENSHOT_MODE === '1' ? createDemoRecorder() : null;
+  native = (demo as NativeRecorder | null) ?? createUnavailableStub();
 }
 
 export const Recorder = {
