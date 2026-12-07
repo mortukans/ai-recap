@@ -6,6 +6,8 @@
 // recap quota and the fair-use guards below. `requireUnlimited` is kept for any Unlimited-only feature.
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 
+import { type SttJson, type Utterance, sttUtterances } from './stt.ts';
+
 export const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const ATTRIBUTION = { 'HTTP-Referer': 'https://airecap.lv', 'X-Title': 'AI Recap (hosted)' };
 
@@ -23,18 +25,22 @@ export const LLM_TIERS: Record<string, string> = {
 };
 
 /**
- * Transcription models per Free choice. Google (Gemini) runs on the chat-audio endpoint; OpenAI uses
- * Whisper via the /audio/transcriptions endpoint (callOpenRouterSTT) — cheap + accurate. Claude can't do
- * speech-to-text, so it isn't offered for transcription at all. 'google' is the default for every plan.
+ * Transcription models per hosted choice. Google (Gemini) runs on the chat-audio endpoint; the others use
+ * OpenRouter's /audio/transcriptions endpoint (callOpenRouterSTT). Claude can't do speech-to-text, so it
+ * isn't offered for transcription. The app's default (1.4.1+) is ElevenLabs Scribe v2 (~$0.22/h, 90+
+ * languages, speaker diarization); requests without a choice (older apps always send one) fall back to Gemini.
  */
 export const TRANSCRIPTION_MODELS: Record<string, string> = {
+  elevenlabs: 'elevenlabs/scribe-v2',
   google: 'google/gemini-2.5-flash-lite',
   openai: 'openai/whisper-1',
   microsoft: 'microsoft/mai-transcribe-2.5',
   anthropic: 'google/gemini-2.5-flash-lite',
 };
 /** Transcription choices that go through the dedicated speech-to-text endpoint (not chat-audio). */
-export const STT_CHOICES = new Set(['openai', 'microsoft']);
+export const STT_CHOICES = new Set(['elevenlabs', 'openai', 'microsoft']);
+/** STT choices whose model supports OpenRouter's `diarize` (per /audio/transcriptions/models). */
+export const DIARIZE_CHOICES = new Set(['elevenlabs', 'microsoft']);
 /** Back-compat default (Gemini). */
 export const TRANSCRIPTION_MODEL = TRANSCRIPTION_MODELS.google;
 
@@ -169,56 +175,56 @@ export async function callOpenRouter(body: Record<string, unknown>, signal?: Abo
 export const OPENROUTER_STT_URL = 'https://openrouter.ai/api/v1/audio/transcriptions';
 
 /**
- * Speech-to-text via OpenRouter's /audio/transcriptions endpoint (Whisper etc.), with OUR key. Returns
- * segments with per-segment times when the model provides them, else one segment for the whole clip.
+ * Speech-to-text via OpenRouter's /audio/transcriptions endpoint (Scribe, Whisper, MAI-Transcribe…), with
+ * OUR key. Returns utterances with times and — when `diarize` is on and the model supports it — "Speaker N"
+ * labels. Asks for the richest response first and steps down if the provider rejects an option:
+ *   verbose_json + diarize  →  verbose_json  →  plain json (one utterance for the whole chunk).
  */
 export async function callOpenRouterSTT(
   model: string,
   audioBase64: string,
   format: string,
-  /** One deadline for the whole call, including the plain-json fallback attempt. */
-  signal?: AbortSignal,
-): Promise<{ language: string | null; segments: { start: number; end: number; text: string }[] }> {
+  opts: {
+    /** One deadline for the whole call, including any fallback attempts. */
+    signal?: AbortSignal;
+    /** ISO-639-1 code when the user pinned the recording language; omit for auto-detect (LV/EN mixes). */
+    language?: string;
+    /** Request speaker labels (models in DIARIZE_CHOICES). */
+    diarize?: boolean;
+  } = {},
+): Promise<{ language: string | null; segments: Utterance[] }> {
   const key = Deno.env.get('OPENROUTER_API_KEY');
   if (!key) throw new Error('OPENROUTER_API_KEY secret is not set');
-  const post = (verbose: boolean) => {
+  const attempts = [
+    ...(opts.diarize ? [{ verbose: true, diarize: true }] : []),
+    { verbose: true, diarize: false },
+    { verbose: false, diarize: false },
+  ];
+  let last = '';
+  for (const [i, a] of attempts.entries()) {
     const body: Record<string, unknown> = { model, input_audio: { data: audioBase64, format } };
-    if (verbose) {
+    if (opts.language) body.language = opts.language;
+    if (a.verbose) {
       body.response_format = 'verbose_json';
-      body.timestamp_granularities = ['segment'];
+      body.timestamp_granularities = a.diarize ? ['segment', 'word'] : ['segment'];
     }
-    return fetch(OPENROUTER_STT_URL, {
+    if (a.diarize) body.diarize = true;
+    const res = await fetch(OPENROUTER_STT_URL, {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json', ...ATTRIBUTION },
       body: JSON.stringify(body),
-      signal,
+      signal: opts.signal,
     });
-  };
-  let res = await post(true);
-  // Some STT models reject verbose_json / segment timestamps — fall back to a plain transcription.
-  if (!res.ok && res.status === 400) {
-    const detail = (await res.text().catch(() => '')).slice(0, 300);
-    if (/response_format|verbose|timestamp|format|granular/i.test(detail)) res = await post(false);
-    else throw new Error(`OpenRouter STT 400: ${detail}`);
+    if (res.ok) {
+      const j = (await res.json()) as SttJson;
+      return { language: j.language ?? null, segments: sttUtterances(j) };
+    }
+    last = (await res.text().catch(() => '')).slice(0, 300);
+    // A 400 about an option this model doesn't take → try the next, simpler request.
+    const optionRejected = res.status === 400 && /diariz|response_format|verbose|timestamp|granular|format|unsupported/i.test(last);
+    if (!optionRejected || i === attempts.length - 1) throw new Error(`OpenRouter STT ${res.status}: ${last}`);
   }
-  if (!res.ok) {
-    const detail = (await res.text().catch(() => '')).slice(0, 300);
-    throw new Error(`OpenRouter STT ${res.status}: ${detail}`);
-  }
-  const j = (await res.json()) as {
-    text?: string;
-    language?: string | null;
-    segments?: { start?: number; end?: number; text?: string }[];
-  };
-  const segs = Array.isArray(j.segments) ? j.segments : [];
-  const segments = segs.length
-    ? segs
-        .map((s) => ({ start: Number(s.start ?? 0), end: Number(s.end ?? 0), text: (s.text ?? '').trim() }))
-        .filter((s) => s.text.length > 0)
-    : j.text && j.text.trim()
-      ? [{ start: 0, end: 0, text: j.text.trim() }]
-      : [];
-  return { language: j.language ?? null, segments };
+  throw new Error(`OpenRouter STT failed: ${last}`);
 }
 
 /** Fire-and-forget metering; never fails the request. */

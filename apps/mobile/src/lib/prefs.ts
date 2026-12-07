@@ -101,9 +101,10 @@ const HOSTED_TRANSCRIPTION_KEY = 'airecap.pref.hostedTranscriptionChoice';
 /** Free-tier recap/summary provider. Displayed as Gemini (google, default) / Claude (anthropic) / OpenAI.
  * The server resolves each to a concrete model (changeable without an app release). */
 export type HostedSummaryChoice = 'google' | 'anthropic' | 'openai';
-/** Free-tier transcription provider. Displayed as Gemini (google, default) / OpenAI (Whisper) /
- * Microsoft (MAI-Transcribe, fast multilingual). Claude is NOT offered — it can't do speech-to-text. */
-export type HostedTranscriptionChoice = 'google' | 'openai' | 'microsoft';
+/** Hosted transcription provider. Displayed as ElevenLabs (Scribe v2 — the default since 1.4.1: best
+ * quality, speaker labels) / Gemini / OpenAI (Whisper) / Microsoft (MAI-Transcribe). Claude is NOT offered
+ * — it can't do speech-to-text. Unlimited has no picker and always gets the default. */
+export type HostedTranscriptionChoice = 'elevenlabs' | 'google' | 'openai' | 'microsoft';
 
 export async function getHostedSummaryChoice(): Promise<HostedSummaryChoice> {
   try {
@@ -125,9 +126,9 @@ export async function setHostedSummaryChoice(choice: HostedSummaryChoice): Promi
 export async function getHostedTranscriptionChoice(): Promise<HostedTranscriptionChoice> {
   try {
     const v = await AsyncStorage.getItem(HOSTED_TRANSCRIPTION_KEY);
-    return v === 'openai' || v === 'microsoft' ? v : 'google';
+    return v === 'google' || v === 'openai' || v === 'microsoft' ? v : 'elevenlabs';
   } catch {
-    return 'google';
+    return 'elevenlabs';
   }
 }
 

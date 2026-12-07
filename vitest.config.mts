@@ -5,6 +5,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     environment: 'node',
-    include: ['packages/**/src/**/*.test.ts', 'apps/mobile/src/**/*.test.ts'],
+    // supabase/functions/_shared: only the Deno-free pure helpers have tests (e.g. stt.ts).
+    include: ['packages/**/src/**/*.test.ts', 'apps/mobile/src/**/*.test.ts', 'supabase/functions/_shared/**/*.test.ts'],
   },
 });
