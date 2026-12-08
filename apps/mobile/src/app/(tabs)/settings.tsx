@@ -212,7 +212,9 @@ export default function SettingsScreen() {
   // Free tier gets the hosted model pickers (Gemini/Claude/OpenAI) and never the own-key row; BYOK (and
   // Unlimited users who added a key) get the key + full OpenRouter model management.
   const isFreeTier = !caps.byokEnabled && caps.maxRecapsPerWeek !== null;
-  const showFreePickers = isFreeTier;
+  // A BYOK user without a key on this device runs on our hosted models (same route as Free — see
+  // resolveLLMRoute), so they get the same hosted pickers instead of catalogue rows that demand a key.
+  const showFreePickers = isFreeTier || (caps.byokEnabled && !hasKey);
   const showByokKey = !isFreeTier && (caps.byokEnabled || hasKey);
   const quota = weeklyQuotaState(startedThisWeek, caps.maxRecapsPerWeek);
   let rise = 0;
@@ -326,15 +328,22 @@ export default function SettingsScreen() {
                     ) : undefined
                   }
                   chevron={hasKey && !keyVerified}
+                  last={!hasKey}
                 />
-                <Row title={t('ui.summaryModelRow')} subtitle={model} onPress={() => (hasKey ? setPicker('summary') : setSheet('key'))} chevron />
-                <Row
-                  title={t('settings.transcriptionModel').split(' (')[0] ?? 'Transcription'}
-                  subtitle={`${transcriptionModel} · ${t('ui.withAudio')}`}
-                  onPress={() => (hasKey ? setPicker('transcription') : setSheet('key'))}
-                  chevron
-                  last
-                />
+                {/* The full-catalogue model rows only make sense with a key; without one the hosted
+                    pickers above apply, so never show a model row that just asks for a key. */}
+                {hasKey ? (
+                  <>
+                    <Row title={t('ui.summaryModelRow')} subtitle={model} onPress={() => setPicker('summary')} chevron />
+                    <Row
+                      title={t('settings.transcriptionModel').split(' (')[0] ?? 'Transcription'}
+                      subtitle={`${transcriptionModel} · ${t('ui.withAudio')}`}
+                      onPress={() => setPicker('transcription')}
+                      chevron
+                      last
+                    />
+                  </>
+                ) : null}
               </Group>
             ) : null}
           </Rise>
