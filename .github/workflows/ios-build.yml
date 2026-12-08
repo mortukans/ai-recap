@@ -39,6 +39,10 @@ jobs:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       # Faster, deterministic installs on the runner.
       CI: 1
+      # A slow runner can take >24 s for `xcodebuild -showBuildSettings`; fastlane's default 3 s base
+      # timeout (4 retries) then fails the whole build (run 48170150411). Give it room.
+      FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT: 60
+      FASTLANE_XCODEBUILD_SETTINGS_RETRIES: 3
     steps:
       - uses: actions/checkout@v4
 
