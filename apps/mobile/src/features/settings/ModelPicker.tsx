@@ -37,6 +37,8 @@ export function ModelPicker({ visible, title, models, selectedId, requireModalit
     const q = filter.trim().toLowerCase();
     return models
       .filter((m) => !requireModality || (m.inputModalities ?? []).includes(requireModality))
+      // Text tasks (summary, Ask AI, dates) need a chat model: a speech-to-text model can't write a recap.
+      .filter((m) => !!requireModality || m.kind !== 'stt')
       .filter((m) => q.length === 0 || m.id.toLowerCase().includes(q) || m.name.toLowerCase().includes(q))
       .sort((a, b) => a.id.localeCompare(b.id));
   }, [models, filter, requireModality]);

@@ -26,7 +26,7 @@ export interface SttSegment {
  * that list yet (first launch, list fetch failed).
  */
 export function looksLikeSttModel(id: string): boolean {
-  return /(^|\/)(whisper|gpt-4o(-mini)?-transcribe|gpt-transcribe|mai-transcribe|chirp|nova-\d|parakeet|nemotron[^/]*asr|qwen3-asr|voxtral[^/]*(transcribe|stt)|grok-stt|universal-\d|transcribe-\d|muse-voice-transcribe)/i.test(id);
+  return /(^|\/)(whisper|gpt-4o(-mini)?-transcribe|gpt-transcribe|mai-transcribe|chirp|nova-\d|parakeet|nemotron[^/]*asr|qwen3-asr|voxtral[^/]*(transcribe|stt)|grok-stt|universal-\d|transcribe-\d|muse-voice-transcribe|scribe(-v\d+)?$)/i.test(id);
 }
 
 const LANGUAGE_NAMES: Record<string, string> = {
