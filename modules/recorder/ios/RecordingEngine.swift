@@ -60,12 +60,18 @@ final class RecordingEngine {
   // MARK: - Session
 
   /// How one start attempt claims the audio system (see start()'s ladder).
+  ///
+  /// No rung asks for a Bluetooth *microphone* (`.allowBluetooth` = HFP). Requesting it switches a
+  /// connected car or headset from music (A2DP) into hands-free "call" mode, which takes a second or two —
+  /// the input isn't ready meanwhile and start() failed ("couldn't start recording" in the car while music
+  /// played; fine out of the car). HFP is also phone-call quality and only hears the wearer/driver, while
+  /// a meeting recorder wants the room: we record with the iPhone microphone (or a wired/USB mic, which
+  /// iOS picks automatically) and leave Bluetooth to output only (`.allowBluetoothA2DP`, no mode switch).
   enum Claim: String {
     /// Exclusive `.playAndRecord` — takes over like Voice Memos: other apps' playback (music, podcasts,
-    /// video) is interrupted and resumes when we finish (`notifyOthersOnDeactivation`). Headset/car mics OK.
+    /// video) is interrupted and resumes when we finish (`notifyOthersOnDeactivation`).
     case takeOver
-    /// Exclusive, iPhone microphone only — a Bluetooth headset or car that is connected but not delivering
-    /// audio makes the engine fail to start.
+    /// Exclusive, iPhone microphone explicitly preferred — in case another input route misbehaves.
     case builtInMic
     /// Mixable `.playAndRecord` — coexists with a session that won't yield (iOS Screen Recording/ReplayKit).
     case coexist
@@ -77,13 +83,13 @@ final class RecordingEngine {
     let session = AVAudioSession.sharedInstance()
     switch claim {
     case .takeOver:
-      try session.setCategory(.playAndRecord, mode: .default, options: [.allowBluetooth, .allowBluetoothA2DP, .defaultToSpeaker])
+      try session.setCategory(.playAndRecord, mode: .default, options: [.allowBluetoothA2DP, .defaultToSpeaker])
     case .builtInMic:
-      try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
+      try session.setCategory(.playAndRecord, mode: .default, options: [.allowBluetoothA2DP, .defaultToSpeaker])
     case .coexist:
-      try session.setCategory(.playAndRecord, mode: .default, options: [.mixWithOthers, .allowBluetooth, .allowBluetoothA2DP, .defaultToSpeaker])
+      try session.setCategory(.playAndRecord, mode: .default, options: [.mixWithOthers, .allowBluetoothA2DP, .defaultToSpeaker])
     case .minimal:
-      try session.setCategory(.record, mode: .default, options: [.mixWithOthers, .allowBluetooth])
+      try session.setCategory(.record, mode: .default, options: [.mixWithOthers])
     }
     try session.setActive(true)
     if claim == .builtInMic, let mic = session.availableInputs?.first(where: { $0.portType == .builtInMic }) {
@@ -144,7 +150,7 @@ final class RecordingEngine {
     // instead of giving up. Every rung after the first fully resets the stack (fresh engine, session
     // deactivated) and waits a little: back-to-back deactivate/activate is itself a common failure.
     //   1–2) take over (exclusive; pauses other apps' audio)       — the normal case
-    //   3)   take over, iPhone microphone only                     — a Bluetooth/car route that won't deliver
+    //   3)   take over, iPhone microphone explicitly preferred    — another input route misbehaving
     //   4)   coexist (mixable)                                     — iOS Screen Recording / ReplayKit
     //   5)   minimal mixable `.record`                             — last resort
     let attempts: [(claim: Claim, settle: TimeInterval)] = [
