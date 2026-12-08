@@ -9,7 +9,7 @@ import { getEntitlements } from '../purchases/entitlements';
 import { getHostedSummaryChoice } from '../lib/prefs';
 import { getOpenRouterKey } from '../security/byok-store';
 import { HostedLLMProvider } from './llm/hosted';
-import { OpenRouterLLMProvider } from './llm/openrouter';
+import { OpenRouterLLMProvider, isSttModel } from './llm/openrouter';
 import type { LLMProvider } from './types';
 
 /** A sensible, cheap, JSON-capable default for recap generation (user-overridable in Settings). */
@@ -34,7 +34,10 @@ export type LlmRoute = { provider: LLMProvider; kind: 'byok' | 'hosted'; model: 
  */
 export async function resolveLLMRoute(preferredModel: string): Promise<LlmRoute> {
   if ((await getOpenRouterKey()) !== null) {
-    return { provider: getByokLLMProvider(), kind: 'byok', model: preferredModel };
+    // A speech-to-text model (e.g. elevenlabs/scribe-v2) picked as the summary model can't do text
+    // tasks — every recap/date/chat call would fail. Fall back to the default chat model instead.
+    const model = isSttModel(preferredModel) ? DEFAULT_SUMMARY_MODEL : preferredModel;
+    return { provider: getByokLLMProvider(), kind: 'byok', model };
   }
   if (getEntitlements().unlimitedActive) {
     const tier = ['fast', 'balanced', 'best'].includes(preferredModel) ? preferredModel : HOSTED_DEFAULT_TIER;

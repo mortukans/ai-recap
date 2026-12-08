@@ -19,6 +19,8 @@ describe('looksLikeSttModel', () => {
       'mistralai/voxtral-small-24b-2507-stt',
       'assemblyai/universal-3-5-pro',
       'fish-audio/transcribe-1',
+      'elevenlabs/scribe-v2',
+      'elevenlabs/scribe-v1',
     ]) {
       expect(looksLikeSttModel(id), id).toBe(true);
     }
