@@ -354,7 +354,8 @@ export default function RecapDetailScreen() {
       const res = await extractCalendarEvents(id);
       const next = await calendarRepo.listEventsForRecap(id);
       setCalEvents(next);
-      if (!res.scanned) setCalMsg(t('calendar.needsKey'));
+      if (res.failed) setCalMsg(t('calendar.scanFailed'));
+      else if (!res.scanned) setCalMsg(t('calendar.needsKey'));
       else if (next.length === 0) setCalMsg(t('calendar.noDatesFound'));
       else setCalMsg(t('calendar.addedCount', { count: next.length }));
     } catch {

@@ -392,6 +392,7 @@ export const lv: TranslationKeys = {
     addedCount_zero: 'Kalendāram pievienoti {{count}} datumi.',
     addedCount_one: 'Kalendāram pievienots {{count}} datums.',
     addedCount_other: 'Kalendāram pievienoti {{count}} datumi.',
+    scanFailed: 'Datumus šobrīd neizdevās noskenēt. Mēģini vēlreiz pēc brīža.',
     needsKey: 'Pievieno OpenRouter atslēgu vai Unlimited, lai skenētu datumus.',
     remove: 'Noņemt',
     removeTitle: 'Noņemt no kalendāra?',

@@ -390,6 +390,7 @@ export const en = {
     addedCount_zero: 'No dates added to your calendar.',
     addedCount_one: '{{count}} date added to your calendar.',
     addedCount_other: '{{count}} dates added to your calendar.',
+    scanFailed: "Couldn't scan for dates right now. Try again in a moment.",
     needsKey: 'Add an OpenRouter key or Unlimited to scan recaps for dates.',
     remove: 'Remove',
     removeTitle: 'Remove from calendar?',
