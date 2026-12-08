@@ -14,6 +14,7 @@ import { artifactsRepo, calendarRepo, recapsRepo, segmentsRepo } from '../../db'
 import type { CalendarEvent } from '../../db';
 import { newId } from '../../lib/ids';
 import { getSummaryModel } from '../../lib/prefs';
+import { consolidateEvents } from './consolidateEvents';
 import { asEventType, toInstant } from './resolveDate';
 
 const EXTRACT_SYSTEM = [
@@ -30,6 +31,12 @@ const EXTRACT_SYSTEM = [
   'no date was actually said, leave it out.',
   'Do NOT create events for recurring or habitual routines ("every morning", "daily", "each week") — a',
   'habit is not a single calendar date.',
+  'ONE event per real-world occasion. When several tasks or items belong to the same occasion — e.g. a',
+  'shopping list for one store visit ("today at 21:00 go to Depo, buy toilet paper, dog food and coffee")',
+  '— create ONE event for the occasion (the visit, with its time) and list the items in its note. Never',
+  'create one event per action item. Action items are given only as context: an action item becomes an',
+  'event only when it has its own, separate deadline that is not already covered by another event.',
+  'An errand or to-do that merely has to happen "today" with no time is not a calendar event.',
   'When unsure, OMIT. An empty list is the correct answer when nothing has an explicit date; never pad the',
   'list, and never output the same item twice.',
   'Classify each as "event" (something happening at a time) or "deadline" (something due by a date).',
@@ -84,7 +91,7 @@ function renderDocInput(doc: RecapDocument): string {
   }
   if (doc.actionItems.length > 0) {
     parts.push(
-      `Action items (may carry deadlines):\n${doc.actionItems
+      `Action items (context only — NOT events by themselves; see the rules):\n${doc.actionItems
         .map((a) => `- ${a.task}${a.owner ? ` (${a.owner})` : ''}${a.deadline ? ` — due ${a.deadline}` : ''}${a.timestampRefs[0] != null ? ` [@${Math.round(a.timestampRefs[0])}s]` : ''}`)
         .join('\n')}`,
     );
@@ -220,7 +227,10 @@ export async function extractCalendarEvents(recapId: string, opts?: { signal?: A
     });
   }
 
-  await calendarRepo.replaceEventsForRecap(recapId, events);
+  // Safety net for models that still list every to-do: fold same-day all-day items into the day's
+  // timed occasion (see consolidateEvents).
+  const finalEvents = consolidateEvents(events);
+  await calendarRepo.replaceEventsForRecap(recapId, finalEvents);
   await calendarRepo.markScanned(recapId);
-  return { count: events.length, scanned: true };
+  return { count: finalEvents.length, scanned: true };
 }

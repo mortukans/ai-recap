@@ -60,6 +60,9 @@ const RECAP_SYSTEM = [
   'Put an entry in important dates ONLY when the transcript actually states a date for it. Never invent a',
   'date for an undated task, never stamp an item with the recording date just because it has no date, and',
   'never treat a recurring habit ("every morning", "every week") as a dated item. No duplicate dates.',
+  'Important dates are OCCASIONS, not tasks: one entry per appointment, visit, call, trip or deadline.',
+  'When several action items belong to one occasion (e.g. a shopping list for one store visit at 21:00),',
+  'that is ONE important date (the visit), never one per item.',
   'Respond with ONLY a JSON object matching the provided schema. No markdown, no prose outside JSON.',
 ].join(' ');
 
