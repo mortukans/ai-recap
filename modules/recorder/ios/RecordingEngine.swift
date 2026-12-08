@@ -1,4 +1,5 @@
 import AVFoundation
+import ExpoModulesCore
 import Foundation
 
 /// Core capture engine: AVAudioEngine input-node tap → rotating AAC (.m4a) chunk files, with an
@@ -14,7 +15,8 @@ final class RecordingEngine {
   /// (eventName, payload) — bridged to JS by RecorderModule.
   var onEvent: ((String, [String: Any]) -> Void)?
 
-  private let audioEngine = AVAudioEngine()
+  /// Replaced with a fresh instance on every start and route rebuild (see beginCapture).
+  private var audioEngine = AVAudioEngine()
   private let writeQueue = DispatchQueue(label: "lv.airecap.recorder.write")
 
   private var state: State = .idle
@@ -57,27 +59,38 @@ final class RecordingEngine {
 
   // MARK: - Session
 
-  /// Configure + activate the capture session.
-  /// `.mixWithOthers` is the important bit: it makes our session *non-exclusive*, so activation no
-  /// longer has to interrupt whatever already owns audio (iOS Screen Recording / ReplayKit, a VoIP or
-  /// Teams call, another recorder). Without it, `setActive(true)`/`AVAudioEngine.start()` fails with a
-  /// "can't interrupt others / busy" error whenever another session is live — the mic is actually free
-  /// (other apps like ChatGPT record fine) but our exclusive request loses. See start()'s retry ladder.
-  /// `minimal` is the last-ditch category: `.record` only, the lightest session that still captures the
-  /// mic, used when even a mixable `.playAndRecord` won't activate.
-  private func configureSession(minimal: Bool = false) throws {
+  /// How one start attempt claims the audio system (see start()'s ladder).
+  enum Claim: String {
+    /// Exclusive `.playAndRecord` — takes over like Voice Memos: other apps' playback (music, podcasts,
+    /// video) is interrupted and resumes when we finish (`notifyOthersOnDeactivation`). Headset/car mics OK.
+    case takeOver
+    /// Exclusive, iPhone microphone only — a Bluetooth headset or car that is connected but not delivering
+    /// audio makes the engine fail to start.
+    case builtInMic
+    /// Mixable `.playAndRecord` — coexists with a session that won't yield (iOS Screen Recording/ReplayKit).
+    case coexist
+    /// Mixable `.record` — the lightest session that still captures the mic. Last resort.
+    case minimal
+  }
+
+  private func configureSession(_ claim: Claim) throws {
     let session = AVAudioSession.sharedInstance()
-    if minimal {
-      // `.record` can't take `.defaultToSpeaker` (playback-only option); keep it to input routing.
+    switch claim {
+    case .takeOver:
+      try session.setCategory(.playAndRecord, mode: .default, options: [.allowBluetooth, .allowBluetoothA2DP, .defaultToSpeaker])
+    case .builtInMic:
+      try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
+    case .coexist:
+      try session.setCategory(.playAndRecord, mode: .default, options: [.mixWithOthers, .allowBluetooth, .allowBluetoothA2DP, .defaultToSpeaker])
+    case .minimal:
       try session.setCategory(.record, mode: .default, options: [.mixWithOthers, .allowBluetooth])
-    } else {
-      try session.setCategory(
-        .playAndRecord,
-        mode: .default,
-        options: [.mixWithOthers, .allowBluetooth, .allowBluetoothA2DP, .defaultToSpeaker]
-      )
     }
     try session.setActive(true)
+    if claim == .builtInMic, let mic = session.availableInputs?.first(where: { $0.portType == .builtInMic }) {
+      try session.setPreferredInput(mic)
+    } else {
+      try? session.setPreferredInput(nil) // let iOS pick again (clears an earlier built-in-only rung)
+    }
     if !observersRegistered {
       registerInterruptionObservers()
       observersRegistered = true
@@ -85,22 +98,41 @@ final class RecordingEngine {
   }
 
   /// (Re)install the input tap using the input node's *current* format. Called on start and after any
-  /// route change / media-services reset, since the hardware format can change underneath us.
-  private func installTap() {
+  /// route change / media-services reset, since the hardware format can change underneath us. Throws
+  /// (instead of AVFoundation raising an uncatchable exception) when the input has no usable format.
+  private func installTap() throws {
     let input = audioEngine.inputNode
     let format = input.outputFormat(forBus: 0)
+    guard format.sampleRate > 0, format.channelCount > 0 else { throw RecorderError.inputUnavailable }
     self.tapFormat = format
-    self.fileSampleRate = format.sampleRate > 0 ? format.sampleRate : 48000
-    self.fileChannels = max(1, format.channelCount)
+    self.fileSampleRate = format.sampleRate
+    self.fileChannels = format.channelCount
     input.installTap(onBus: 0, bufferSize: 4096, format: format) { [weak self] buffer, _ in
       self?.writeQueue.async { self?.appendBuffer(buffer) }
     }
   }
 
+  /// Compact, content-free description of the audio route for diagnostics (port types only — never port
+  /// names, which can contain people's device names).
+  private func routeSummary() -> String {
+    let s = AVAudioSession.sharedInstance()
+    let ins = s.currentRoute.inputs.map { $0.portType.rawValue }.joined(separator: "+")
+    let outs = s.currentRoute.outputs.map { $0.portType.rawValue }.joined(separator: "+")
+    return "in=\(ins.isEmpty ? "none" : ins) out=\(outs) otherAudio=\(s.isOtherAudioPlaying) category=\(s.category.rawValue)"
+  }
+
+  private static func describe(_ error: Error) -> String {
+    let ns = error as NSError
+    return "\(ns.domain) \(ns.code)"
+  }
+
   // MARK: - Lifecycle
 
-  func start(recapId: String, chunkSeconds: Double, sampleRate: Double, bitRate: Double) throws {
-    guard state == .idle else { return }
+  /// Starts capture. Returns "" on a clean first attempt, or a content-free summary of the attempts that
+  /// failed before one succeeded (reported by JS for diagnosis). Throws when every attempt failed.
+  @discardableResult
+  func start(recapId: String, chunkSeconds: Double, sampleRate: Double, bitRate: Double) throws -> String {
+    guard state == .idle else { return "" }
     self.recapId = recapId
     self.chunkSeconds = max(5, chunkSeconds)
     self.chunkBitRate = bitRate > 0 ? Int(bitRate) : 64000
@@ -108,42 +140,49 @@ final class RecordingEngine {
     self.accumulatedSeconds = 0
     self.lastEmittedSecond = -1
 
-    // Retry ladder. The audio session/engine can be left contended by prior playback, a system
-    // interruption, iOS Screen Recording, or another app holding the mic — setActive/AVAudioEngine.start()
-    // then throws an avfaudio error (e.g. 560226676, or a "can't interrupt / busy" code). Each rung fully
-    // resets the stack first; a short sleep lets the previous setActive(false) settle before we reactivate
-    // (back-to-back activate/deactivate is itself a common failure). The final rung drops to a minimal
-    // `.record` session, the most likely to activate alongside a session that refuses to yield.
-    //   1) mixable .playAndRecord            (clean attempt)
-    //   2) reset + mixable .playAndRecord    (clears leftover/contended state)
-    //   3) reset + minimal .record           (coexists with Screen Recording / VoIP)
-    let attempts: [(minimal: Bool, resetFirst: Bool)] = [(false, false), (false, true), (true, true)]
-    var lastError: Error?
-    for attempt in attempts {
+    // Retry ladder — pressing Record should just work, so we claim the audio system progressively harder
+    // instead of giving up. Every rung after the first fully resets the stack (fresh engine, session
+    // deactivated) and waits a little: back-to-back deactivate/activate is itself a common failure.
+    //   1–2) take over (exclusive; pauses other apps' audio)       — the normal case
+    //   3)   take over, iPhone microphone only                     — a Bluetooth/car route that won't deliver
+    //   4)   coexist (mixable)                                     — iOS Screen Recording / ReplayKit
+    //   5)   minimal mixable `.record`                             — last resort
+    let attempts: [(claim: Claim, settle: TimeInterval)] = [
+      (.takeOver, 0), (.takeOver, 0.3), (.builtInMic, 0.5), (.coexist, 0.5), (.minimal, 0.8),
+    ]
+    var failures: [String] = []
+    for (i, attempt) in attempts.enumerated() {
       do {
-        if attempt.resetFirst {
+        if i > 0 {
           resetAudioStack()
           self.chunkIndex = 0
           self.accumulatedSeconds = 0
-          Thread.sleep(forTimeInterval: 0.2) // start() runs off the main thread; brief settle, no UI jank
+          Thread.sleep(forTimeInterval: attempt.settle) // start() runs off the main thread: no UI jank
         }
-        try beginCapture(minimal: attempt.minimal)
-        return
+        try beginCapture(attempt.claim)
+        return failures.isEmpty ? "" : "recovered on \(attempt.claim.rawValue) after: \(failures.joined(separator: "; ")) [\(routeSummary())]"
       } catch {
-        lastError = error
+        failures.append("\(attempt.claim.rawValue)=\(Self.describe(error))")
       }
     }
-    // Every rung failed — surface it to JS, which shows the friendly "audio busy" message.
-    if let lastError { throw lastError }
+    let route = routeSummary()
+    resetAudioStack()
+    // Every rung failed — JS shows the friendly message (matched by "AVAudioEngine") and reports this.
+    throw RecorderStartException("\(failures.joined(separator: "; ")) [\(route)]")
   }
 
-  private func beginCapture(minimal: Bool = false) throws {
-    try configureSession(minimal: minimal)
+  private func beginCapture(_ claim: Claim) throws {
+    try configureSession(claim)
     self.recapDir = try RecapStorage.chunkDirectory(for: recapId)
+
+    // A fresh engine for every start: an AVAudioEngine binds its input node to the route/format it first
+    // saw. Reusing one created earlier (at app launch, before a Bluetooth device connected or after our own
+    // playback switched the session to playback-only) is the classic cause of intermittent start failures.
+    audioEngine = AVAudioEngine()
 
     // Read the input format only after the session is active; each chunk file is opened in that
     // format, so the tap must be installed before the first chunk is opened.
-    installTap()
+    try installTap()
     try openNextChunk()
 
     audioEngine.prepare()
@@ -190,7 +229,9 @@ final class RecordingEngine {
     writeQueue.sync { closeCurrentChunk() }
     do {
       try AVAudioSession.sharedInstance().setActive(true)
-      installTap()
+      // New hardware/format → a fresh engine bound to the current route (see beginCapture).
+      audioEngine = AVAudioEngine()
+      try installTap()
       try writeQueue.sync { try openNextChunk() }
       audioEngine.prepare()
       try audioEngine.start()
@@ -389,13 +430,27 @@ final class RecordingEngine {
       if wasRecording {
         self.restartCapture(reason: "mediaServicesReset")
       } else {
-        // Paused: just make sure the engine is sane for the eventual resume.
+        // Paused: every audio object is invalid now — build a fresh engine + tap for the eventual resume.
         self.audioEngine.stop()
-        try? self.configureSession()
+        try? self.configureSession(.takeOver)
+        self.audioEngine = AVAudioEngine()
+        try? self.installTap()
         self.state = .paused
       }
     }
   }
 }
 
-enum RecorderError: Error { case notStarted }
+enum RecorderError: Error {
+  case notStarted
+  /// The input node reports no usable format (no microphone route right now).
+  case inputUnavailable
+}
+
+/// Every start attempt failed. The message names AVAudioEngine so JS shows the friendly "couldn't start"
+/// text; the attempt codes + route summary (content-free) are reported for diagnosis.
+final class RecorderStartException: GenericException<String> {
+  override var reason: String {
+    "AVAudioEngine could not start after all attempts: \(param)"
+  }
+}
