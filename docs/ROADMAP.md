@@ -79,8 +79,11 @@ roadmap decisions data-driven instead of guesses.
 ## Strategic bets (pick after A/B)
 - **Server-side background processing** for Unlimited — long recordings finish while the app is closed
   (push/notify on completion). The biggest paid-tier value + removes the "resume all" friction. Large.
-- **Watch-face complication** — ready on `feat/watch-complication` (one `eas credentials` step). One-tap
-  record from the watch face: differentiation + a marketing angle. Low effort.
+- **Watch-face record button (complication)** — parked by the user on 2026-12-08. Code is ready on
+  `feat/watch-face-record` (rebased onto main; LV/EN, amber, waits for the phone link before starting so
+  it never double-records). To ship: user runs `eas credentials -p ios` (production) on that branch to
+  create the profile for `lv.airecap.app.watchkitapp.recordwidget`, then merge + build. One-tap record
+  from the watch face: differentiation + a marketing angle.
 
 ## Backlog (from the audit)
 - Expo SDK patch bumps (deliberate: bump `overrides.expo` + lockfile, native-build test).
