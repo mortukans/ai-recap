@@ -3,6 +3,18 @@ import WidgetKit
 
 /// Static "Record" complication. WidgetKit accessory widgets on watchOS cannot run code on tap; the
 /// `widgetURL` opens the watch app, which starts a recording immediately (see AIRecapWatchApp.onOpenURL).
+/// Latvian when the watch language is Latvian, English otherwise (same rule as the watch app's `L`).
+private enum WL {
+  static var lv: Bool { Locale.current.language.languageCode?.identifier == "lv" }
+  static var record: String { lv ? "Ierakstīt" : "Record" }
+  static var tapToRecord: String { lv ? "Pieskaries, lai ierakstītu" : "Tap to record" }
+  static var recordRecap: String { lv ? "Ierakstīt AI Recap" : "Record AI Recap" }
+  static var description: String { lv ? "Sāc ierakstu ar vienu pieskārienu." : "Start a recording with one tap." }
+}
+
+/// Brand amber (#E9A24A), as in the watch app's WatchPalette.
+private let amber = Color(red: 0.914, green: 0.635, blue: 0.290)
+
 struct RecordEntry: TimelineEntry {
   let date: Date
 }
@@ -27,22 +39,24 @@ struct RecordComplicationView: View {
       case .accessoryCorner:
         Image(systemName: "mic.fill")
           .font(.title3)
-          .widgetLabel { Text("Record") }
+          .foregroundStyle(amber)
+          .widgetAccentable()
+          .widgetLabel { Text(WL.record) }
       case .accessoryRectangular:
         HStack(spacing: 8) {
-          Image(systemName: "mic.fill").font(.title2)
+          Image(systemName: "mic.fill").font(.title2).foregroundStyle(amber).widgetAccentable()
           VStack(alignment: .leading, spacing: 2) {
             Text("AI Recap").font(.headline)
-            Text("Tap to record").font(.caption2).foregroundStyle(.secondary)
+            Text(WL.tapToRecord).font(.caption2).foregroundStyle(.secondary)
           }
           Spacer(minLength: 0)
         }
       case .accessoryInline:
-        Label("Record recap", systemImage: "mic.fill")
+        Label(WL.recordRecap, systemImage: "mic.fill")
       default: // .accessoryCircular
         ZStack {
           AccessoryWidgetBackground()
-          Image(systemName: "mic.fill").font(.title2)
+          Image(systemName: "mic.fill").font(.title2).foregroundStyle(amber).widgetAccentable()
         }
       }
     }
@@ -57,8 +71,8 @@ struct RecordComplication: Widget {
     StaticConfiguration(kind: "lv.airecap.record", provider: RecordProvider()) { entry in
       RecordComplicationView(entry: entry)
     }
-    .configurationDisplayName("Record")
-    .description("Start a recording with one tap.")
+    .configurationDisplayName(WL.record)
+    .description(WL.description)
     .supportedFamilies([.accessoryCircular, .accessoryCorner, .accessoryRectangular, .accessoryInline])
   }
 }
