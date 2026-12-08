@@ -9,11 +9,14 @@ import {
   type RecapDocument,
   parseRecapDocument,
 } from '@ai-recap/core';
-import { DEFAULT_SUMMARY_MODEL, resolveLLMRoute } from '../../ai';
+import { DEFAULT_SUMMARY_MODEL, HOSTED_DEFAULT_TIER, getHostedLLMProvider, resolveLLMRoute } from '../../ai';
+import type { LLMProvider } from '../../ai/types';
 import { artifactsRepo, calendarRepo, recapsRepo, segmentsRepo } from '../../db';
 import type { CalendarEvent } from '../../db';
 import { newId } from '../../lib/ids';
-import { getSummaryModel } from '../../lib/prefs';
+import { reportHandledError } from '../../lib/crash';
+import { getHostedSummaryChoice, getRecapModels, getSummaryModel } from '../../lib/prefs';
+import { getEntitlements } from '../../purchases/entitlements';
 import { consolidateEvents } from './consolidateEvents';
 import { asEventType, toInstant } from './resolveDate';
 
@@ -117,8 +120,10 @@ function latestDoc(contents: string[]): RecapDocument | null {
 export interface ExtractResult {
   /** Number of events written. */
   count: number;
-  /** False when no LLM route was available (recap left unscanned so it retries later). */
+  /** False when no LLM route was available or every attempt failed (recap left unscanned → retried later). */
   scanned: boolean;
+  /** Set when the AI call itself failed (not a missing key) — the UI says "try again", not "add a key". */
+  failed?: boolean;
 }
 
 /**
@@ -130,7 +135,9 @@ export async function extractCalendarEvents(recapId: string, opts?: { signal?: A
   const recap = await recapsRepo.getRecap(recapId);
   if (!recap) return { count: 0, scanned: false };
 
-  const route = await resolveLLMRoute((await getSummaryModel()) ?? DEFAULT_SUMMARY_MODEL);
+  // Same model the recap itself uses: the per-recap override first, then the Settings choice.
+  const override = (await getRecapModels(recapId)).summaryModel;
+  const route = await resolveLLMRoute(override ?? (await getSummaryModel()) ?? DEFAULT_SUMMARY_MODEL);
   if (!route) return { count: 0, scanned: false }; // no key / not Unlimited — leave unscanned, retry later
 
   // Prefer the already-distilled recap document; fall back to the raw transcript when there's no summary.
@@ -167,21 +174,44 @@ export async function extractCalendarEvents(recapId: string, opts?: { signal?: A
     .filter((l) => l !== null && l !== undefined)
     .join('\n');
 
-  let text: string;
-  try {
-    const result = await route.provider.generate({
-      model: route.model,
-      messages: [
-        { role: 'system', content: EXTRACT_SYSTEM },
-        { role: 'user', content: userMsg },
-      ],
-      responseJsonSchema: EXTRACT_SCHEMA,
-      temperature: 0.1,
-      signal: opts?.signal,
-    });
-    text = result.text;
-  } catch {
-    return { count: 0, scanned: false }; // network/model error — retry on a later launch
+  // Attempts, in order: the user's route with the strict JSON schema; the same model without it (some
+  // OpenRouter models reject `response_format: json_schema` — the prompt already demands JSON and the
+  // parser below tolerates prose around it); and for BYOK, our hosted model as a last resort so a
+  // provider-side problem with the user's model never blocks date scanning.
+  const attempts: { provider: LLMProvider; model: string; schema: boolean }[] = [
+    { provider: route.provider, model: route.model, schema: true },
+    { provider: route.provider, model: route.model, schema: false },
+  ];
+  if (route.kind === 'byok') {
+    const hostedModel = getEntitlements().unlimitedActive ? HOSTED_DEFAULT_TIER : await getHostedSummaryChoice();
+    attempts.push({ provider: getHostedLLMProvider(), model: hostedModel, schema: true });
+  }
+
+  let text: string | null = null;
+  let lastError: unknown = null;
+  for (const a of attempts) {
+    if (opts?.signal?.aborted) break;
+    try {
+      const result = await a.provider.generate({
+        model: a.model,
+        messages: [
+          { role: 'system', content: EXTRACT_SYSTEM },
+          { role: 'user', content: userMsg },
+        ],
+        ...(a.schema ? { responseJsonSchema: EXTRACT_SCHEMA } : {}),
+        temperature: 0.1,
+        signal: opts?.signal,
+      });
+      text = result.text;
+      break;
+    } catch (e) {
+      lastError = e;
+    }
+  }
+  if (text === null) {
+    // Content-free: provider error text + model id only, so the real reason shows up in error_events.
+    if (lastError && !opts?.signal?.aborted) reportHandledError(lastError, `calendar-scan ${route.kind} ${route.model}`);
+    return { count: 0, scanned: false, failed: true }; // network/model error — retry on a later launch
   }
 
   let rawEvents: RawEvent[] = [];
