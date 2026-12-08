@@ -135,7 +135,11 @@ export default function RecordingScreen() {
         {error === 'permission' ? (
           <Text style={[Type.meta, { color: th.record, textAlign: 'center' }]}>{t('recording.permissionNeeded')}</Text>
         ) : error === 'audio' ? (
-          <Text style={[Type.caption, { color: th.record, textAlign: 'center', paddingHorizontal: 24 }]}>{t('recording.audioBusy')}</Text>
+          <View style={{ alignItems: 'center', gap: 14 }}>
+            <Text style={[Type.caption, { color: th.record, textAlign: 'center', paddingHorizontal: 24 }]}>{t('recording.audioBusy')}</Text>
+            {/* The failed attempt left nothing behind — try again right here instead of going back. */}
+            <Button label={t('processing.retry')} variant="secondary" height={44} onPress={() => void start(caps.maxRecordingMinutes * 60)} />
+          </View>
         ) : error ? (
           <Text style={[Type.caption, { color: th.record, textAlign: 'center', paddingHorizontal: 24 }]}>{error}</Text>
         ) : null}

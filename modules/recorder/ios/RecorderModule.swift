@@ -95,8 +95,10 @@ public class RecorderModule: Module {
       return RecordingEngine.permissionStatus()
     }
 
-    AsyncFunction("start") { (recapId: String, chunkSeconds: Double, sampleRate: Double, bitRate: Double) in
-      try self.engine.start(recapId: recapId, chunkSeconds: chunkSeconds, sampleRate: sampleRate, bitRate: bitRate)
+    /// Resolves "" on a clean start, or a content-free summary of failed attempts before one succeeded
+    /// (JS reports it for diagnosis). Rejects with RecorderStartException when every attempt failed.
+    AsyncFunction("start") { (recapId: String, chunkSeconds: Double, sampleRate: Double, bitRate: Double) -> String in
+      return try self.engine.start(recapId: recapId, chunkSeconds: chunkSeconds, sampleRate: sampleRate, bitRate: bitRate)
     }
 
     AsyncFunction("pause") {

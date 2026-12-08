@@ -8,6 +8,7 @@ import { Recorder } from '@ai-recap/recorder';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { track } from '../../analytics/track';
+import { reportHandledError } from '../../lib/crash';
 import { chunksRepo, recapsRepo, usageRepo } from '../../db';
 import { newId } from '../../lib/ids';
 import {
@@ -50,6 +51,7 @@ export function useRecording() {
   const start = useCallback(async (maxSeconds: number = FREE_CAPABILITIES.maxRecordingMinutes * 60) => {
     setError(null);
     setStatus('requesting');
+    let createdId: string | null = null;
     try {
       const granted = await Recorder.requestPermission();
       if (!granted) {
@@ -79,6 +81,7 @@ export function useRecording() {
         updatedAt: now,
       });
       recapIdRef.current = id;
+      createdId = id;
 
       subsRef.current.push(
         Recorder.addListener('duration', ({ seconds: s }) => {
@@ -128,7 +131,10 @@ export function useRecording() {
       );
 
       const quality = await getAudioQuality();
-      await Recorder.start(id, { chunkSeconds: DEFAULT_SETTINGS.chunkDurationSeconds, bitRate: AUDIO_QUALITY_BITRATE[quality] });
+      const recovered = await Recorder.start(id, { chunkSeconds: DEFAULT_SETTINGS.chunkDurationSeconds, bitRate: AUDIO_QUALITY_BITRATE[quality] });
+      // The native ladder had to try harder before the mic started: worth knowing why (content-free:
+      // attempt names, iOS error codes, audio port types).
+      if (typeof recovered === 'string' && recovered) reportHandledError(new Error(`recorder start ${recovered}`), 'recorder-start');
       setStatus('recording');
       track('recording_started', { source: 'phone' });
       void startRecordingActivity(maxSeconds); // Lock Screen / Dynamic Island timer (iOS, best-effort)
@@ -136,15 +142,21 @@ export function useRecording() {
     } catch (e) {
       setStatus('idle');
       const msg = e instanceof Error ? e.message : String(e);
-      // The native recorder already resets the audio stack and retries once; a start() that still
-      // rejects is almost always the audio session/engine failing to acquire the mic (an avfaudio /
-      // AVAudioEngine error such as 560226676). Show a friendly, actionable message instead of the raw
-      // CoreAudio exception, and keep the detail in the log for diagnosis.
+      // The native recorder has already tried every way to claim the mic (take over, iPhone mic only,
+      // coexist, minimal — each with a fresh engine). What's left is something that truly owns the mic
+      // (a phone/VoIP call). Show a friendly, actionable message instead of the raw CoreAudio error and
+      // report the attempt codes + route (content-free) so we can see the cause.
       const isAudio = /avfaudio|avaudio|coreaudio|audio ?engine|AsyncFunctionDefinition|UnexpectedException/i.test(msg);
-      if (isAudio) console.warn('[recording] start failed (audio):', msg);
+      if (isAudio) reportHandledError(e, 'recorder-start');
+      // Nothing was recorded: drop the empty recap (no "0 s" leftover on Home) and let "Try again" start clean.
+      cleanup();
+      if (createdId) {
+        recapIdRef.current = null;
+        await deleteRecapCompletely(createdId).catch(() => undefined);
+      }
       setError(isAudio ? 'audio' : msg);
     }
-  }, []);
+  }, [cleanup]);
 
   const pause = useCallback(async () => {
     await Recorder.pause();

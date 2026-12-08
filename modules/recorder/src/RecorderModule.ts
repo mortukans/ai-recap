@@ -16,7 +16,9 @@ import { createDemoRecorder } from './demoRecorder';
 interface NativeRecorder {
   requestPermission(): Promise<boolean>;
   getPermissionStatus(): Promise<'granted' | 'denied' | 'undetermined'>;
-  start(recapId: string, chunkSeconds: number, sampleRate: number, bitRate: number): Promise<void>;
+  /** Resolves "" (clean start) or a content-free summary of attempts that failed before one worked;
+   *  older native builds resolve undefined. */
+  start(recapId: string, chunkSeconds: number, sampleRate: number, bitRate: number): Promise<string | void>;
   pause(): Promise<void>;
   resume(): Promise<void>;
   finish(): Promise<RecordResult>;
