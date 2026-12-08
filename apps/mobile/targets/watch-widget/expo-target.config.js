@@ -8,5 +8,5 @@ module.exports = (config) => ({
   deploymentTarget: '10.0',
   // Must be prefixed by the watch app's bundle id: lv.airecap.app.watchkitapp.recordwidget
   bundleIdentifier: '.watchkitapp.recordwidget',
-  colors: { $accent: '#208AEF' },
+  colors: { $accent: '#E9A24A' },
 });

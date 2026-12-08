@@ -126,8 +126,30 @@ final class PhoneLink: NSObject, ObservableObject, WCSessionDelegate {
     }
   }
 
+  /// Set once WCSession activation has completed and the phone's last state has been applied.
+  private var sessionActivated = false
+  private var pendingComplicationStart = false
+
   /// Complication tap: start unless something is already running (never double-start or toggle).
+  /// On a cold launch the phone's state isn't known yet, so wait for WCSession activation (max ~1.5 s)
+  /// before deciding — otherwise a tap while the iPhone is already recording would start a second,
+  /// local recording on the watch.
   func startIfIdle() {
+    if sessionActivated || !WCSession.isSupported() {
+      guard displayState == .idle else { return }
+      start()
+      return
+    }
+    guard !pendingComplicationStart else { return }
+    pendingComplicationStart = true
+    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+      self?.flushComplicationStart()
+    }
+  }
+
+  private func flushComplicationStart() {
+    guard pendingComplicationStart else { return }
+    pendingComplicationStart = false
     guard displayState == .idle else { return }
     start()
   }
@@ -254,6 +276,8 @@ final class PhoneLink: NSObject, ObservableObject, WCSessionDelegate {
       self.reachable = session.isReachable
       self.apply(session.receivedApplicationContext)
       self.uploading = !session.outstandingFileTransfers.isEmpty
+      self.sessionActivated = true
+      self.flushComplicationStart()
     }
   }
 
