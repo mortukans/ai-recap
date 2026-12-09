@@ -53,6 +53,18 @@ export const calendarEvents = sqliteTable('calendar_events', {
   /** Reminder lead time in minutes before the event (null = no reminder). Used as the VALARM when the
    * event is exported to the device calendar; 0 = at the time of the event. */
   reminderMinutes: integer('reminder_minutes'),
+  /** v5 dates picker. 'suggested' = found by the scan, waiting for the user; 'added' = the user (or
+   * auto-add) put it in a calendar; 'dismissed' = the user rejected it (kept so a rescan won't
+   * resurrect it). Existing rows default to 'added' + inApp so nobody's calendar empties on update. */
+  status: text('status').notNull().default('added'),
+  /** Shown in the in-app Calendar tab. */
+  inApp: integer('in_app', { mode: 'boolean' }).notNull().default(true),
+  /** EventKit identifier once saved to the iPhone calendar (prevents duplicate writes). */
+  iosEventId: text('ios_event_id'),
+  /** 'exact' = a concrete day was said; 'vague' = no concrete day (start_at is 0 until the user picks one). */
+  confidence: text('confidence').notNull().default('exact'),
+  /** The quoted phrase from the recording, e.g. „Q1 sākumā”. */
+  sourceText: text('source_text').notNull().default(''),
   createdAt: integer('created_at').notNull(),
 }, (t) => ({
   byRecap: index('idx_calendar_recap').on(t.recapId),

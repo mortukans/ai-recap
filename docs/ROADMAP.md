@@ -62,6 +62,29 @@ lost the whole recap. Fixed:
   the foreground, so a recording finished from the Lock Screen still pauses after ~30 s (live
   transcription has done most of it by then); it resumes when the app is opened.
 
+## 1.5.0 — dates picker + recap settings (designer v5) ✅ built (TestFlight)
+From the designer's v5 hand-off (`AI-Recap-dates-picker-2026-12-08`: DATES-PICKER-PLAN.md + BUTTONS.md):
+- **Found dates are suggestions** (`calendar_events.status` suggested/added/dismissed, `in_app`,
+  `ios_event_id`, `confidence` exact/vague, `source_text`; migration 0004 keeps every existing date
+  `added` + in-app). The Calendar tab lists only in-app added dates.
+- **Recap "Svarīgi datumi"**: max 3 rows with + quick-add / ✓, "Visi datumi · N" footer, caption.
+- **All dates sheet**: tick dates, "Kur pievienot" AI Recap / iOS kalendārs / Abi (remembered), one
+  button; vague dates ("Bez precīza datuma") need a day picked (inline date picker).
+- **iPhone calendar without the editor** for several dates (expo-calendar write-only API, default
+  calendar); the write waits for the 5 s Undo toast; duplicates blocked via `ios_event_id`. A single
+  date from the Event sheet still uses Apple's editor.
+- **Event sheet**: "Kur pievienot", "✓ Kalendārā" (remove from AI Recap / iOS), "Noraidīt datumu".
+- **Calendar settings** (sliders button in the Calendar tab only): iPhone switch + access state,
+  auto-add Nē / AI Recap / Abi (exact upcoming dates only), default reminder, which kinds to scan.
+- **Recap settings** (round sliders button on the recap): default context, length Īss/Standarta/
+  Detalizēts (prompt), recap language (default "Kā ierakstā" — previously recaps followed the app
+  language), section switches (hide/show + share/export; timestamps too).
+- **Extraction**: only plans count, vague instead of invented days, reference date + weekday + time
+  zone, new response shape; safety net demotes >3 untimed same-day dates to vague.
+- Not yet: the other 35 UI languages fall back to English for the new strings; removing an event
+  from the iPhone calendar may not be possible under write-only access (user is told to delete it in
+  the Calendar app).
+
 ## Next — UX
 - **Redesign the recap / transcript screen to be more efficient** (`app/recap/[id].tsx`: player on
   top, then Summary / Transcript / Ask AI tabs). Goal from the user: get to what matters faster with

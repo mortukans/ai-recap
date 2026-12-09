@@ -22,7 +22,7 @@ import {
   resolveLLMRoute,
 } from '../ai';
 import { attachmentsRepo, chunksRepo, contextsRepo, recapsRepo, segmentsRepo, usageRepo } from '../db';
-import { preferredRecapLanguage } from '../i18n/recapLang';
+import { preferredRecapLanguage, preferredRecapLength } from '../i18n/recapLang';
 // The i18next singleton (initialised by ../i18n at app start) — not ../i18n itself, which loads native
 // localization and every locale file.
 import { t as translate } from 'i18next';
@@ -610,6 +610,7 @@ export class ProcessingCoordinator {
     if (!route) throw new AiRecapError({ code: 'llm/missing-key', message: 'No LLM available (no key, not Unlimited).' });
     const extraContext = await attachmentsRepo.collectExtraContext(recap.id).catch(() => undefined);
     const recapLanguage = await preferredRecapLanguage().catch(() => undefined);
+      const recapLength = await preferredRecapLength();
     const generated = await withRetry(
       () =>
         generateRecap({
@@ -620,6 +621,7 @@ export class ProcessingCoordinator {
             durationSeconds: recap.durationSeconds,
             recordedAt: recap.startedAt,
             recapLanguage,
+            recapLength,
           },
           context,
           transcript: segments,

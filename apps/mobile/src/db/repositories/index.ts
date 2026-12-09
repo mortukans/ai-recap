@@ -11,4 +11,4 @@ export * as searchRepo from './search';
 export * as attachmentsRepo from './attachments';
 export * as calendarRepo from './calendar';
 export type { RecapSearchHit, SearchMatchSource } from './search';
-export type { CalendarEvent, CalendarEventType } from './calendar';
+export type { CalendarConfidence, CalendarEvent, CalendarEventStatus, CalendarEventType } from './calendar';

@@ -44,23 +44,25 @@ import { chunkUri } from '../../features/recap/audioUri';
 import { deleteRecapCompletely } from '../../features/recap/deleteRecap';
 import { ensureTranscript } from '../../features/recap/ensureTranscript';
 import { MARKDOWN, exportTextFile, safeFilename, shareRichText } from '../../features/share/shareService';
-import { preferredRecapLanguage } from '../../i18n/recapLang';
+import { preferredRecapLanguage, preferredRecapLength } from '../../i18n/recapLang';
 import { newId } from '../../lib/ids';
-import { type RecapModels, getDoneTasks, getRecapModels, getSummaryModel, getTranscriptionCoverage, setDefaultContextId, setRecapModels } from '../../lib/prefs';
+import { type RecapModels, getDefaultContextId, getDoneTasks, getRecapModels, getSummaryModel, getTranscriptionCoverage, setDefaultContextId, setRecapModels } from '../../lib/prefs';
 import { getOpenRouterKey } from '../../security/byok-store';
 import { Colors } from '@/constants/theme';
 import { DEFAULT_TRANSCRIPTION_MODEL, type LlmModel, getByokLLMProvider } from '../../ai';
 import { ModelPicker } from '../../features/settings/ModelPicker';
 import { retranscribe, shortModel } from '../../features/recap/retranscribe';
 import { extractCalendarEvents } from '../../features/calendar/extractCalendarEvents';
-import { addEventToDeviceCalendar } from '../../features/calendar/addToDeviceCalendar';
 import { EventSheet } from '../../features/calendar/EventSheet';
-import { cap, fmt, monthShort } from '../../features/calendar/agendaLabels';
+import { AllDatesSheet } from '../../features/calendar/AllDatesSheet';
+import { RecapDatesCard } from '../../features/calendar/RecapDatesCard';
+import { onCalendarDataChange } from '../../features/calendar/addDates';
+import { UndoToast } from '../../features/calendar/datesUi';
+import { useDateActions } from '../../features/calendar/useDateActions';
+import { RecapSettingsSheet } from '../../features/recap/RecapSettingsSheet';
+import { DEFAULT_RECAP_PREFS, type RecapSections, getRecapPrefs, onRecapPrefsChange, visibleDoc } from '../../lib/recapPrefs';
 import { getEntitlements } from '../../purchases/entitlements';
 import { processingCoordinator } from '../../processing/coordinator';
-
-/** Weekday name for a date row, e.g. "Friday" / "Piektdiena" (the plate already shows day + month). */
-const calWeekday = (ms: number) => cap(fmt(ms, { weekday: 'long' }));
 
 type Tab = 'summary' | 'transcript' | 'chat';
 
@@ -117,6 +119,26 @@ export default function RecapDetailScreen() {
   const [calScanning, setCalScanning] = useState(false);
   const [calMsg, setCalMsg] = useState<string | null>(null);
   const [calSelected, setCalSelected] = useState<CalendarEvent | null>(null);
+  const [allDatesOpen, setAllDatesOpen] = useState(false);
+  const dates = useDateActions();
+  // Recap settings (all recaps): which sections show, opened from the round sliders button.
+  const [sections, setSections] = useState<RecapSections>(DEFAULT_RECAP_PREFS.sections);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [defaultCtxId, setDefaultCtxId] = useState<string | null>(null);
+  const [pickerFor, setPickerFor] = useState<'recap' | 'default'>('recap');
+  useEffect(() => {
+    void getRecapPrefs().then((p) => setSections(p.sections));
+    return onRecapPrefsChange((p) => setSections(p.sections));
+  }, []);
+  useEffect(() => {
+    if (!id) return;
+    return onCalendarDataChange(() => {
+      void calendarRepo.listEventsForRecap(id).then((list) => {
+        setCalEvents(list);
+        setCalSelected((cur) => (cur ? (list.find((e) => e.id === cur.id && e.status !== 'dismissed') ?? null) : null));
+      });
+    });
+  }, [id]);
 
   const load = useCallback(async () => {
     if (!id) return;
@@ -148,6 +170,7 @@ export default function RecapDetailScreen() {
       const shown = summaries.find((a) => a.id === selectedVersionId) ?? summaries[0] ?? null;
       setDoc(shown ? parseArtifactContent(shown.content) : null);
       setCalEvents(await calendarRepo.listEventsForRecap(id));
+      setDefaultCtxId(await getDefaultContextId());
     } catch {
       /* db not ready */
     }
@@ -199,19 +222,32 @@ export default function RecapDetailScreen() {
       topics: t('recapDoc.topics'),
     };
     const doneTasks = await getDoneTasks(id);
-    await shareRichText(formatRecapHtml(doc, { title, labels, doneTasks }), formatRecapMarkdown(doc, { title, timestamps: false }), title || undefined);
-  }, [doc, id, title, t]);
+    const shown = visibleDoc(doc, sections);
+    await shareRichText(formatRecapHtml(shown, { title, labels, doneTasks }), formatRecapMarkdown(shown, { title, timestamps: false }), title || undefined);
+  }, [doc, id, title, t, sections]);
 
   // iOS shows only one Modal at a time: close the notes sheet before opening the context picker,
   // and bring the sheet back once a context was picked (or the picker was dismissed).
   const [reopenNotes, setReopenNotes] = useState(false);
+  const [reopenSettings, setReopenSettings] = useState(false);
+  const openPickerFromSettings = () => {
+    setSettingsOpen(false);
+    setReopenSettings(true);
+    setPickerFor('default');
+    setTimeout(() => setPickerOpen(true), 350);
+  };
   const openPickerFromNotes = () => {
+    setPickerFor('recap');
     setNotesOpen(false);
     setReopenNotes(true);
     setTimeout(() => setPickerOpen(true), 350);
   };
   const closePicker = () => {
     setPickerOpen(false);
+    if (reopenSettings) {
+      setReopenSettings(false);
+      setTimeout(() => setSettingsOpen(true), 350);
+    }
     if (reopenNotes) {
       setReopenNotes(false);
       setTimeout(() => setNotesOpen(true), 350);
@@ -219,8 +255,8 @@ export default function RecapDetailScreen() {
   };
 
   const onExportMd = useCallback(async () => {
-    if (doc) await exportTextFile(`${safeFilename(title)}.md`, formatRecapMarkdown(doc, { title }), MARKDOWN.mime, MARKDOWN.uti);
-  }, [doc, title]);
+    if (doc) await exportTextFile(`${safeFilename(title)}.md`, formatRecapMarkdown(visibleDoc(doc, sections), { title, timestamps: sections.timestamps }), MARKDOWN.mime, MARKDOWN.uti);
+  }, [doc, title, sections]);
 
   const onMore = () => {
     Alert.alert(title || t('recap.untitled'), undefined, [
@@ -291,6 +327,7 @@ export default function RecapDetailScreen() {
       await attachmentsRepo.setNotes(id, notes, newId);
       const extraContext = await attachmentsRepo.collectExtraContext(id);
       const recapLanguage = await preferredRecapLanguage().catch(() => undefined);
+      const recapLength = await preferredRecapLength();
       await recapsRepo.updateRecapStatus(id, 'summarizing');
       const { doc: generated } = await generateRecap({
         recapId: id,
@@ -301,6 +338,7 @@ export default function RecapDetailScreen() {
           speakers: [...new Set(segments.map((s) => s.speakerLabel).filter(Boolean))] as string[],
           recordedAt: startedAt,
           recapLanguage,
+            recapLength,
         },
         context,
         transcript: segments,
@@ -344,8 +382,8 @@ export default function RecapDetailScreen() {
     }
   }, [id, recapModels.transcriptionModel, t, load, onGenerate]);
 
-  // Calendar (beta): scan this recap for dates and add them to the in-app calendar. Idempotent — a
-  // rescan replaces the recap's events. Uses the recap document when present, else the transcript.
+  // Dates: scan this recap for dates. Found dates are suggestions; a rescan keeps what was already
+  // added or dismissed and only brings in new ones.
   const onScanCalendar = useCallback(async () => {
     if (!id || calScanning) return;
     setCalScanning(true);
@@ -356,37 +394,13 @@ export default function RecapDetailScreen() {
       setCalEvents(next);
       if (res.failed) setCalMsg(t('calendar.scanFailed'));
       else if (!res.scanned) setCalMsg(t('calendar.needsKey'));
-      else if (next.length === 0) setCalMsg(t('calendar.noDatesFound'));
-      else setCalMsg(t('calendar.addedCount', { count: next.length }));
+      else if (next.filter((e) => e.status !== 'dismissed').length === 0) setCalMsg(t('calendar.noDatesFound'));
     } catch {
       setCalMsg(t('calendar.noDatesFound'));
     } finally {
       setCalScanning(false);
     }
   }, [id, calScanning, t]);
-
-  // Add every date this recap found to the device calendar (Apple's editor opens per event).
-  const onAddAllToCalendar = useCallback(async () => {
-    for (const ev of calEvents) await addEventToDeviceCalendar(ev).catch(() => undefined);
-  }, [calEvents]);
-
-  const onRemoveDate = useCallback(
-    (ev: CalendarEvent) => {
-      Alert.alert(t('calendar.removeTitle'), ev.title, [
-        { text: t('ui.cancel'), style: 'cancel' },
-        {
-          text: t('calendar.remove'),
-          style: 'destructive',
-          onPress: () =>
-            void calendarRepo.deleteEvent(ev.id).then(() => {
-              setCalSelected(null);
-              return load();
-            }),
-        },
-      ]);
-    },
-    [t, load],
-  );
 
   const onTab = (tab: Tab) => {
     if (!id || tab === 'summary') return;
@@ -405,14 +419,27 @@ export default function RecapDetailScreen() {
   // Calendar scan works for everyone: a BYOK key, or our hosted AI (all plans incl. Free, since Free now
   // routes through the hosted recap endpoint). Only needs a reachable LLM route — a key or the backend.
   const canScan = hasKey || isBackendConfigured();
-  const showCalendar = (doc !== null || segmentCount > 0) && !isBusy;
+  const showCalendar = (doc !== null || segmentCount > 0) && !isBusy && sections.dates;
+  const liveDates = calEvents.filter((e) => e.status !== 'dismissed');
+  const shownDoc = doc ? visibleDoc(doc, sections) : null;
+  const defaultCtx = contexts.find((c) => c.id === (defaultCtxId ?? presetContextId('workMeeting')));
+  const defaultCtxName = defaultCtx ? builtinName(defaultCtx.id, t) || defaultCtx.name : '';
   let rise = 0;
 
   return (
     <SafeAreaView style={[styles.fill, { backgroundColor: th.bg }]} edges={['top']}>
       <View style={styles.nav}>
         <IconButton name="chevronLeft" iconSize={24} accessibilityLabel={t('ui.back')} onPress={() => router.back()} style={{ marginLeft: -10 }} strokeWidth={2} />
-        <View style={{ flexDirection: 'row', gap: 4, marginRight: -10 }}>
+        <View style={{ flexDirection: 'row', gap: 4, marginRight: -10, alignItems: 'center' }}>
+          <Pressable
+            onPress={() => setSettingsOpen(true)}
+            accessibilityRole="button"
+            accessibilityLabel={t('recapSettings.title')}
+            style={styles.settingsHit}>
+            <View style={[styles.settingsBtn, { backgroundColor: th.surface, borderColor: th.line }]}>
+              <Icon name="settings" size={17} color={th.text} />
+            </View>
+          </Pressable>
           {doc ? <IconButton name="share" accessibilityLabel={t('ui.share')} onPress={() => void onShare()} /> : null}
           <IconButton name="more" accessibilityLabel={t('ui.more')} onPress={onMore} />
         </View>
@@ -591,7 +618,7 @@ export default function RecapDetailScreen() {
             })}
           </View>
         ) : doc && id ? (
-          <SummaryBody doc={doc} recapId={id} onSeek={(s) => setSeek({ seconds: s, nonce: Date.now() })} />
+          <SummaryBody doc={shownDoc ?? doc} recapId={id} onSeek={(s) => setSeek({ seconds: s, nonce: Date.now() })} />
         ) : !isBusy ? (
           <Rise index={rise++} style={{ gap: 14 }}>
             <Text style={[Type.bodyText15, { color: th.text2 }]}>{canGenerate ? t('recap.empty') : t('ui.noSummaryYet')}</Text>
@@ -609,74 +636,17 @@ export default function RecapDetailScreen() {
         ) : null}
 
         {showCalendar ? (
-          <Rise index={rise++} style={{ gap: 8 }}>
-            <View style={styles.calHeader}>
-              <Text style={[Type.sectionLabel, { color: th.text2 }]}>
-                {t('recapDoc.dates')}
-                {calEvents.length > 0 ? ` · ${calEvents.length}` : ''}
-              </Text>
-              {canScan ? (
-                <Pressable onPress={() => void onScanCalendar()} accessibilityRole="button" hitSlop={8} disabled={calScanning} style={styles.calLink}>
-                  <Icon name="refresh" size={14} color={th.accentText} strokeWidth={2.2} />
-                  <Text style={[Type.captionStrong, { color: th.accentText }]}>{t('calendar.rescan')}</Text>
-                </Pressable>
-              ) : null}
-            </View>
-            {calEvents.length > 0 ? (
-              <View style={[styles.calCard, { backgroundColor: th.surface, borderColor: th.line }]}>
-                {calEvents.map((ev, i) => (
-                  <Pressable
-                    key={ev.id}
-                    onPress={() => setCalSelected(ev)}
-                    accessibilityRole="button"
-                    style={({ pressed }) => [styles.calEventRow, { borderTopColor: th.line, borderTopWidth: i === 0 ? 0 : 1, opacity: pressed ? 0.6 : 1 }]}>
-                    <View style={[styles.calPlate, { backgroundColor: th.accentTint }]}>
-                      <Text style={[Type.caption, { color: th.accentText, fontFamily: Type.captionStrong.fontFamily }]}>{monthShort(ev.startAt)}</Text>
-                      <Text style={[Type.tileNumber, { color: th.text, fontSize: 24, lineHeight: 24 }]}>{new Date(ev.startAt).getDate()}</Text>
-                    </View>
-                    <View style={{ flex: 1, gap: 2 }}>
-                      <Text style={[Type.metaStrong, { color: th.text, fontSize: 16 }]} numberOfLines={1}>
-                        {ev.title}
-                      </Text>
-                      <Text style={[Type.meta, { color: th.text2 }]} numberOfLines={1}>
-                        {calWeekday(ev.startAt)}
-                        {!ev.allDay ? ` · ${clock(ev.startAt)}` : ''}
-                      </Text>
-                      {ev.note ? (
-                        <Text style={[Type.meta, { color: th.text2 }]} numberOfLines={1}>
-                          {ev.note}
-                        </Text>
-                      ) : null}
-                    </View>
-                    <Icon name="chevronRight" size={16} color={th.text3} />
-                  </Pressable>
-                ))}
-                <Pressable
-                  onPress={() => void onAddAllToCalendar()}
-                  accessibilityRole="button"
-                  style={({ pressed }) => [styles.calAddRow, { borderTopColor: th.line, opacity: pressed ? 0.6 : 1 }]}>
-                  <Icon name="calendarPlus" size={18} color={th.accentText} />
-                  <Text style={[Type.buttonSmall, { color: th.accentText }]}>{t('calendar.addToDeviceCalendar')}</Text>
-                </Pressable>
-              </View>
-            ) : canScan ? (
-              <Button
-                label={t('calendar.addToCalendar')}
-                variant="secondary"
-                height={44}
-                icon="calendar"
-                iconColor={th.accentText}
-                disabled={calScanning}
-                onPress={() => void onScanCalendar()}
-              />
-            ) : (
-              <Text style={[Type.meta, { color: th.text2 }]}>{t('calendar.needsKey')}</Text>
-            )}
-            {calScanning ? (
-              <Text style={[Type.caption, { color: th.text2 }]}>{t('calendar.scanningThis')}</Text>
-            ) : calMsg ? (
-              <Text style={[Type.caption, { color: th.text2 }]}>{calMsg}</Text>
-            ) : null}
+          <Rise index={rise++}>
+            <RecapDatesCard
+              events={liveDates}
+              canScan={canScan}
+              scanning={calScanning}
+              message={calMsg}
+              onScan={() => void onScanCalendar()}
+              onOpen={setCalSelected}
+              onQuickAdd={(ev) => void dates.add([ev])}
+              onOpenAll={() => setAllDatesOpen(true)}
+            />
           </Rise>
         ) : null}
 
@@ -758,7 +728,17 @@ export default function RecapDetailScreen() {
        </ScrollView>
       </Sheet>
 
-      <ContextPicker visible={pickerOpen} onClose={closePicker} selectedId={contextId} onSelect={(cid) => void selectContext(cid)} />
+      <ContextPicker
+        visible={pickerOpen}
+        onClose={closePicker}
+        selectedId={pickerFor === 'default' ? defaultCtxId ?? presetContextId('workMeeting') : contextId}
+        onSelect={(cid) => {
+          if (pickerFor === 'default') {
+            setDefaultCtxId(cid);
+            void setDefaultContextId(cid);
+          } else void selectContext(cid);
+        }}
+      />
       <ModelPicker
         visible={picker !== null}
         title={picker === 'transcription' ? t('ui.transcriptionModelRow') : t('ui.summaryModelRow')}
@@ -773,11 +753,35 @@ export default function RecapDetailScreen() {
         key={calSelected?.id}
         event={calSelected}
         recapTitle={title}
+        fromRecap
+        iosEnabled={dates.prefs.iosEnabled}
+        destination={dates.destination}
+        onDestination={dates.setDestination}
         onClose={() => setCalSelected(null)}
         onChanged={() => void load()}
         onOpenRecap={() => setCalSelected(null)}
-        onRemove={onRemoveDate}
+        onAdd={(ev, d) => void dates.addOne(ev, d).then((ok) => ok && setCalSelected(null))}
+        onDismiss={(ev) => {
+          setCalSelected(null);
+          void dates.dismiss(ev);
+        }}
+        onRemoveFromApp={(ev) => void dates.removeApp(ev)}
+        onRemoveFromIos={(ev) => void dates.removeIos(ev)}
       />
+      <AllDatesSheet
+        visible={allDatesOpen}
+        events={liveDates}
+        iosEnabled={dates.prefs.iosEnabled}
+        destination={dates.destination}
+        onDestination={dates.setDestination}
+        onClose={() => setAllDatesOpen(false)}
+        onAdd={(items, d) => {
+          setAllDatesOpen(false);
+          void dates.add(items, d);
+        }}
+      />
+      <RecapSettingsSheet visible={settingsOpen} contextLabel={defaultCtxName} onPickContext={openPickerFromSettings} onClose={() => setSettingsOpen(false)} />
+      <UndoToast toast={dates.toast} bottom={(canGenerate ? 48 + 14 + 12 : 14) + Math.max(insets.bottom, 20)} onHide={dates.hideToast} />
     </SafeAreaView>
   );
 }
@@ -792,10 +796,6 @@ const styles = StyleSheet.create({
   compareCard: { gap: 12, padding: 14, borderRadius: 16, borderWidth: 1 },
   floating: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center', paddingTop: 40 },
   pill: { height: 48, paddingHorizontal: 20, borderRadius: 24, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  calHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 2 },
-  calLink: { flexDirection: 'row', alignItems: 'center', gap: 5, height: 32 },
-  calCard: { borderRadius: 18, borderWidth: 1, overflow: 'hidden' },
-  calEventRow: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14 },
-  calPlate: { width: 48, alignItems: 'center', gap: 1, paddingVertical: 7, borderRadius: 12 },
-  calAddRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, height: 48, borderTopWidth: 1 },
+  settingsHit: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  settingsBtn: { width: 34, height: 34, borderRadius: 17, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
 });

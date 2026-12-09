@@ -6,7 +6,7 @@
 import type { Context, TranscriptSegment } from '@ai-recap/core';
 import { RECAP_DOCUMENT_JSON_SCHEMA, formatTimestamp } from '@ai-recap/core';
 
-export const RECAP_PROMPT_VERSION = 'recap/2026-12-05.1';
+export const RECAP_PROMPT_VERSION = 'recap/2026-12-10.1';
 export const CHAT_PROMPT_VERSION = 'chat/2026-09-10.1';
 
 export interface LlmMessage {
@@ -24,6 +24,8 @@ export interface MeetingMeta {
   /** Preferred recap output language, as an English name (e.g. "German"). The model still understands
    * any spoken language; this only controls the language the recap is written in. */
   recapLanguage?: string;
+  /** Recap length from the user's recap settings; 'standard' (or absent) = the default behaviour. */
+  recapLength?: 'short' | 'standard' | 'detailed';
 }
 
 export interface RecapPromptInput {
@@ -63,6 +65,9 @@ const RECAP_SYSTEM = [
   'Important dates are OCCASIONS, not tasks: one entry per appointment, visit, call, trip or deadline.',
   'When several action items belong to one occasion (e.g. a shopping list for one store visit at 21:00),',
   'that is ONE important date (the visit), never one per item.',
+  'When the metadata gives a "Recap length": short = a 2–3 sentence summary and only the decisions and',
+  'action items that matter (fewer, tighter items; keep openQuestions and topics brief); standard = the',
+  'normal recap; detailed = a longer summary (a few paragraphs) and more detail in every item.',
   'Respond with ONLY a JSON object matching the provided schema. No markdown, no prose outside JSON.',
 ].join(' ');
 
@@ -105,10 +110,11 @@ export function buildRecapMessages(input: RecapPromptInput): LlmMessage[] {
   if (input.extraContext && input.extraContext.trim()) parts.push(`# Additional context\n${input.extraContext.trim()}`);
 
   const recapLang = input.meta.recapLanguage ? `\nRecap language: ${input.meta.recapLanguage}` : '';
+  const recapLength = input.meta.recapLength && input.meta.recapLength !== 'standard' ? `\nRecap length: ${input.meta.recapLength}` : '';
   parts.push(
     `# Meeting metadata\nTitle: ${input.meta.title ?? '(untitled)'}\nLanguages: ${langs}\nDuration (s): ${Math.round(
       input.meta.durationSeconds,
-    )}${renderRecordedAt(input.meta.recordedAt)}${recapLang}`,
+    )}${renderRecordedAt(input.meta.recordedAt)}${recapLang}${recapLength}`,
   );
   if (input.meta.speakers && input.meta.speakers.length > 0) {
     parts.push(`Speakers: ${input.meta.speakers.join(', ')}`);

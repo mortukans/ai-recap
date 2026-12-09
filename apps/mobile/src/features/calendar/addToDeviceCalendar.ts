@@ -13,6 +13,15 @@ import { shareEventToCalendar } from './shareToCalendar';
 
 export type AddToCalendarResult = 'added' | 'canceled' | 'shared';
 
+/** Same as addEventToDeviceCalendar, plus the EventKit id of the saved event (when iOS returns one). */
+export async function addEventToDeviceCalendarWithId(ev: CalendarEvent): Promise<{ result: AddToCalendarResult; id: string | null }> {
+  let id: string | null = null;
+  const result = await addEventToDeviceCalendar(ev, (savedId) => {
+    id = savedId;
+  });
+  return { result, id };
+}
+
 /** Minutes-before (our model) → an EventKit alarm offset (negative = before the start). */
 function alarmsFor(reminderMinutes: number | null): { relativeOffset: number }[] | undefined {
   if (reminderMinutes === null || reminderMinutes === undefined) return undefined;
@@ -27,7 +36,7 @@ function alarmsFor(reminderMinutes: number | null): { relativeOffset: number }[]
  */
 const DEVICE_TIMED_ALARM_MINUTES = 10;
 
-export async function addEventToDeviceCalendar(ev: CalendarEvent): Promise<AddToCalendarResult> {
+export async function addEventToDeviceCalendar(ev: CalendarEvent, onSavedId?: (id: string) => void): Promise<AddToCalendarResult> {
   try {
     // Lazy, typed require (same pattern as the Live Activity facade): only a native build that bundled
     // expo-calendar has this; otherwise the require/throws and we fall back below.
@@ -41,6 +50,7 @@ export async function addEventToDeviceCalendar(ev: CalendarEvent): Promise<AddTo
       notes: ev.note || undefined,
       alarms: alarmsFor(ev.reminderMinutes ?? (ev.allDay ? null : DEVICE_TIMED_ALARM_MINUTES)),
     });
+    if (result?.id != null) onSavedId?.(String(result.id));
     if (result?.action === 'saved' || result?.id != null) return 'added';
     return 'canceled'; // 'canceled' or iOS 'done' (closed without saving)
   } catch {

@@ -15,7 +15,7 @@ const h = vi.hoisted(() => ({
   },
 }));
 
-vi.mock('../i18n/recapLang', () => ({ preferredRecapLanguage: async () => 'English' }));
+vi.mock('../i18n/recapLang', () => ({ preferredRecapLanguage: async () => 'English', preferredRecapLength: async () => 'standard' }));
 
 // Analytics pulls in expo-constants/expo-device (and __DEV__); stub it so the coordinator's track() calls are no-ops.
 vi.mock('../analytics/track', () => ({ track: () => undefined, installAnalytics: () => undefined, flush: async () => undefined }));
