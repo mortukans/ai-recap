@@ -5,10 +5,10 @@
  * by the launch-time backfill (scanAllRecaps) and the per-recap scan; re-scans on open when empty.
  */
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { type CalendarEvent, type CalendarEventType, calendarRepo, recapsRepo } from '../../db';
 import { Card, Dot, ProcessingBars, Rise, SectionLabel } from '../../design/components';
@@ -20,6 +20,10 @@ import { useTheme } from '../../design/useTheme';
 import { startOfDay } from '../../features/calendar/agendaDates';
 import { cap, fmt, fullWeekday, monthShort, relativeDay, weekdayShort } from '../../features/calendar/agendaLabels';
 import { EventSheet } from '../../features/calendar/EventSheet';
+import { CalendarSettingsSheet } from '../../features/calendar/CalendarSettingsSheet';
+import { onCalendarDataChange } from '../../features/calendar/addDates';
+import { UndoToast } from '../../features/calendar/datesUi';
+import { useDateActions } from '../../features/calendar/useDateActions';
 import { scanAllRecapsForDates } from '../../features/calendar/scanAllRecaps';
 
 type TypeFilter = 'all' | CalendarEventType;
@@ -58,6 +62,9 @@ export default function CalendarTab() {
   const [view, setView] = useState<'month' | 'list'>('month');
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('all');
   const [selected, setSelected] = useState<CalendarEvent | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const dates = useDateActions();
+  const insets = useSafeAreaInsets();
   const [monthAnchor, setMonthAnchor] = useState(() => startOfMonth(Date.now()));
   const [selectedDay, setSelectedDay] = useState(() => startOfDay(Date.now()));
 
@@ -87,6 +94,8 @@ export default function CalendarTab() {
   }, [scanning, load]);
 
   // On open: refresh the clock, load, select the best day, and scan once if empty but recaps exist.
+  useEffect(() => onCalendarDataChange(() => void load()), [load]);
+
   useFocusEffect(
     useCallback(() => {
       let active = true;
@@ -126,15 +135,14 @@ export default function CalendarTab() {
         {
           text: t('calendar.remove'),
           style: 'destructive',
-          onPress: () =>
-            void calendarRepo.deleteEvent(ev.id).then(() => {
-              setSelected(null);
-              return load();
-            }),
+          onPress: () => {
+            setSelected(null);
+            void dates.removeApp(ev);
+          },
         },
       ]);
     },
-    [t, load],
+    [t, dates],
   );
 
   const openRecap = useCallback(
@@ -280,6 +288,14 @@ export default function CalendarTab() {
         </Text>
         <Text style={[Type.screenTitle, { color: th.text }]}>{t('calendar.title')}</Text>
       </View>
+      <View style={styles.headerBtns}>
+      <Pressable
+        onPress={() => setSettingsOpen(true)}
+        accessibilityRole="button"
+        accessibilityLabel={t('calSettings.title')}
+        style={[styles.settingsBtn, { backgroundColor: th.surface, borderColor: settingsOpen ? th.accent : th.line, borderWidth: settingsOpen ? 1.5 : 1 }]}>
+        <Icon name="settings" size={18} color={settingsOpen ? th.accentText : th.text2} />
+      </Pressable>
       <View style={[styles.switcher, { backgroundColor: th.surface, borderColor: th.line }]}>
         {(['month', 'list'] as const).map((v) => {
           const on = view === v;
@@ -295,6 +311,7 @@ export default function CalendarTab() {
             </Pressable>
           );
         })}
+      </View>
       </View>
     </Rise>
   );
@@ -499,8 +516,22 @@ export default function CalendarTab() {
         onClose={() => setSelected(null)}
         onChanged={() => void load()}
         onOpenRecap={openRecap}
-        onRemove={onRemove}
+        iosEnabled={dates.prefs.iosEnabled}
+        destination={dates.destination}
+        onDestination={dates.setDestination}
+        onAdd={(ev, d) => void dates.addOne(ev, d).then((ok) => ok && setSelected(null))}
+        onDismiss={(ev) => {
+          setSelected(null);
+          void dates.dismiss(ev);
+        }}
+        onRemoveFromApp={(ev) => {
+          setSelected(null);
+          void dates.removeApp(ev);
+        }}
+        onRemoveFromIos={(ev) => void dates.removeIos(ev)}
       />
+      <CalendarSettingsSheet visible={settingsOpen} prefs={dates.prefs} onClose={() => setSettingsOpen(false)} />
+      <UndoToast toast={dates.toast} bottom={Math.max(insets.bottom, 20) + 84} onHide={dates.hideToast} />
     </SafeAreaView>
   );
 }
@@ -517,6 +548,8 @@ function Legend({ color, label, th }: { color: string; label: string; th: Return
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   content: { paddingHorizontal: Layout.screenPadding, paddingTop: 8, paddingBottom: Layout.tabBarClearance, gap: 16 },
+  headerBtns: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  settingsBtn: { width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   headerRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 },
   switcher: { flexDirection: 'row', height: 36, padding: 3, borderRadius: 12, borderWidth: 1, marginBottom: 2 },
   switchBtn: { width: 40, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },

@@ -54,7 +54,7 @@ interface DemoRecap {
   doc: RecapDocument;
   /** An earlier recap version (shows version chips + Compare). */
   previousDoc?: RecapDocument;
-  events?: Omit<CalendarEvent, 'id' | 'recapId' | 'createdAt'>[];
+  events?: (Omit<CalendarEvent, 'id' | 'recapId' | 'createdAt' | 'status' | 'inApp' | 'iosEventId' | 'confidence' | 'sourceText'> & Partial<Pick<CalendarEvent, 'status' | 'inApp' | 'confidence' | 'sourceText'>>)[];
   chat?: { role: 'user' | 'assistant'; content: string; citations?: number[] }[];
   doneTasks?: number[];
 }
@@ -140,7 +140,10 @@ function demoRecaps(): DemoRecap[] {
       events: [
         { title: 'Sanāksme ar Ziemeļblāzmu par jauno katalogu', startAt: friday, allDay: false, type: 'event', note: 'Laura nosūtīs ielūgumu.', timestampRef: 389, reminderMinutes: 10 },
         { title: 'Kataloga dizaina iesaldēšana', startAt: midnight(designFreeze), allDay: true, type: 'deadline', note: '', timestampRef: 102, reminderMinutes: null },
-        { title: 'Iekšējā izlaišana', startAt: midnight(launch), allDay: true, type: 'event', note: 'Pēc nedēļas — visiem klientiem.', timestampRef: 296, reminderMinutes: null },
+        { title: 'Iekšējā izlaišana', startAt: midnight(launch), allDay: true, type: 'event', note: 'Pēc nedēļas — visiem klientiem.', timestampRef: 296, reminderMinutes: null, status: 'suggested', inApp: false },
+        { title: 'Budžeta pieprasījums finansēm', startAt: midnight(at(7, 0)), allDay: true, type: 'deadline', note: 'Laura sagatavos analītikas rīka budžetu un nosūtīs finansēm.', timestampRef: 742, reminderMinutes: null, status: 'suggested', inApp: false },
+        { title: 'Retrospektīva ar komandu', startAt: at(9, 14), allDay: false, type: 'event', note: '', timestampRef: 812, reminderMinutes: 10, status: 'suggested', inApp: false },
+        { title: 'Mobilās lietotnes palaišana', startAt: 0, allDay: true, type: 'event', note: '', timestampRef: 655, reminderMinutes: null, status: 'suggested', inApp: false, confidence: 'vague', sourceText: 'Q1 sākumā' },
       ],
       chat: [
         { role: 'user', content: 'Kas tika nolemts par izlaišanas datumu?' },
@@ -378,7 +381,7 @@ export async function seedDemoData(): Promise<void> {
     if (r.events) {
       await calendarRepo.replaceEventsForRecap(
         r.id,
-        r.events.map((e, i) => ({ ...e, id: `${r.id}-event-${i}`, recapId: r.id, createdAt: doneAt })),
+        r.events.map((e, i) => ({ status: 'added' as const, inApp: true, iosEventId: null, confidence: 'exact' as const, sourceText: '', ...e, id: `${r.id}-event-${i}`, recapId: r.id, createdAt: doneAt })),
       );
     }
     for (const [i, m] of (r.chat ?? []).entries()) {

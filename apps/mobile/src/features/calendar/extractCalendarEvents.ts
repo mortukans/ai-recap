@@ -1,9 +1,8 @@
 /**
- * Calendar extraction (beta). Turns one recap into concrete calendar events: appointments, deadlines
- * and dated references. The key job is resolving *relative* dates ("next Tuesday", "in two weeks",
- * "the 15th") to absolute dates — the main recap prompt has no date anchor, so we do it here against
- * the recap's own `startedAt`. Events are stored via calendarRepo; the recap is marked scanned so the
- * launch-time batch scan is idempotent.
+ * Date scan (v5 dates picker). Turns one recap into dated items — appointments, deadlines and other
+ * planned dates — resolved against the recording's own date. Found dates are SUGGESTIONS: they reach a
+ * calendar only when the user adds them (or the opt-in auto-add does). A rescan keeps everything the
+ * user already added or dismissed and only brings in new dates (scanMerge.ts).
  */
 import {
   type RecapDocument,
@@ -13,73 +12,71 @@ import { DEFAULT_SUMMARY_MODEL, HOSTED_DEFAULT_TIER, getHostedLLMProvider, resol
 import type { LLMProvider } from '../../ai/types';
 import { artifactsRepo, calendarRepo, recapsRepo, segmentsRepo } from '../../db';
 import type { CalendarEvent } from '../../db';
-import { newId } from '../../lib/ids';
+import { getCalendarPrefs } from '../../lib/calendarPrefs';
 import { reportHandledError } from '../../lib/crash';
+import { newId } from '../../lib/ids';
 import { getHostedSummaryChoice, getRecapModels, getSummaryModel } from '../../lib/prefs';
 import { getEntitlements } from '../../purchases/entitlements';
-import { consolidateEvents } from './consolidateEvents';
-import { asEventType, toInstant } from './resolveDate';
+import { notifyCalendarDataChange, writeToIosNow } from './addDates';
+import { getIosAccess } from './iosCalendar';
+import { type RawScanDate, mergeScan, normalizeScan } from './scanMerge';
 
 const EXTRACT_SYSTEM = [
-  'You extract real calendar events from a meeting recap for a personal calendar.',
-  'You are given the date the meeting was RECORDED. Resolve relative dates to an absolute calendar date',
-  'against that recording date: "tomorrow" = +1 day, "next Tuesday", "this Friday", "in two weeks",',
-  '"end of the month", "the 15th" — all become a concrete YYYY-MM-DD. Prefer the nearest sensible future',
-  'date when a weekday is named without a year.',
-  'Create an event ONLY when the recap gives an EXPLICIT date, or a relative date reference that clearly',
-  'resolves to one: appointments, meetings, calls, trips, deadlines, due dates, birthdays, renewals, or',
-  'payments with a stated date.',
-  'Do NOT create an event for a task, to-do, intention or reminder that has no stated date — an undated',
-  'to-do is NOT a calendar event. NEVER assign the recording date to an item just because it has none; if',
-  'no date was actually said, leave it out.',
-  'Do NOT create events for recurring or habitual routines ("every morning", "daily", "each week") — a',
-  'habit is not a single calendar date.',
-  'ONE event per real-world occasion. When several tasks or items belong to the same occasion — e.g. a',
-  'shopping list for one store visit ("today at 21:00 go to Depo, buy toilet paper, dog food and coffee")',
-  '— create ONE event for the occasion (the visit, with its time) and list the items in its note. Never',
-  'create one event per action item. Action items are given only as context: an action item becomes an',
-  'event only when it has its own, separate deadline that is not already covered by another event.',
-  'An errand or to-do that merely has to happen "today" with no time is not a calendar event.',
-  'When unsure, OMIT. An empty list is the correct answer when nothing has an explicit date; never pad the',
-  'list, and never output the same item twice.',
-  'Classify each as "event" (something happening at a time) or "deadline" (something due by a date).',
-  'Each title is a short noun phrase (max 8 words) in the language it was said in — e.g. "Dentist',
-  'appointment", "Projekta deadline", "Flight to Riga". Never invent events that were not mentioned.',
+  'You find the dates someone will plan around in a meeting recap, for a personal calendar.',
+  'You are given the date, weekday, time and time zone the recording was MADE. Resolve every relative',
+  'date against it: "tomorrow" = +1 day, "next Tuesday", "this Friday", "in two weeks", "end of the',
+  'month", "the 15th", "rīt", "piektdien", "pēc nedēļas" — all become a concrete YYYY-MM-DD. Prefer the',
+  'nearest sensible future date when a weekday is named without a year.',
+  'ONLY PLANS COUNT: include a date only when someone will do something, or something will happen, on',
+  'or by that day — appointments, meetings, calls, trips, deadlines, due dates, birthdays, renewals,',
+  'payments. News, history, prices or rules "from the new year", past events and general remarks are',
+  'NOT dates; leave them out (they belong in the summary, not the calendar).',
+  'NEVER INVENT A DAY: when something is planned but no concrete day was said ("Q1 sākumā", "drīzumā",',
+  '"next quarter"), return it with confidence "vague", date null, and the quoted phrase in sourceText.',
+  'Never default a vague phrase to 1 January, to the recording date, or to any other made-up day.',
+  'Do NOT create items for undated to-dos, habits or recurring routines ("every morning", "each week").',
+  'ONE item per real-world occasion: when several tasks belong to one occasion (e.g. a shopping list for',
+  'one store visit at 21:00) return ONE item for the occasion and list the tasks in its note. Action',
+  'items are context only; one becomes a date only with its own separate deadline.',
+  'kind: "event" (something happening at a time), "deadline" (something due by a date) or "date" (any',
+  'other planned date, e.g. a birthday or renewal).',
+  'title: a short name of the thing (max 6 words, ≤ 40 characters) in the language it was said in —',
+  'e.g. "Budžeta pieprasījums finansēm", "Dentist appointment". Never a cut-off sentence.',
+  'time: 24h HH:MM only when a time was said, else null (then allDay is true). note: one short helpful',
+  'sentence, may be empty. location: a place when one was said, else null. sourceText: the exact phrase',
+  'that gave the date. sourceOffsetSec: the transcript second where it was said, else null.',
+  'When unsure, OMIT. An empty list is the correct answer when nothing is planned; never pad the list and',
+  'never output the same item twice.',
   'Respond with ONLY a JSON object matching the provided schema. No markdown, no prose outside JSON.',
 ].join(' ');
 
 const EXTRACT_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['events'],
+  required: ['dates'],
   properties: {
-    events: {
+    dates: {
       type: 'array',
       items: {
         type: 'object',
         additionalProperties: false,
-        required: ['title', 'date', 'time', 'type', 'note', 'timestampRef'],
+        required: ['title', 'kind', 'confidence', 'date', 'time', 'allDay', 'location', 'note', 'sourceText', 'sourceOffsetSec'],
         properties: {
           title: { type: 'string' },
-          date: { type: 'string', description: 'Absolute date, YYYY-MM-DD' },
+          kind: { type: 'string', enum: ['event', 'deadline', 'date'] },
+          confidence: { type: 'string', enum: ['exact', 'vague'] },
+          date: { type: ['string', 'null'], description: 'Absolute date YYYY-MM-DD; null when vague' },
           time: { type: ['string', 'null'], description: '24h HH:MM when a specific time was said, else null' },
-          type: { type: 'string', enum: ['event', 'deadline'] },
-          note: { type: 'string', description: 'Optional short detail, may be empty' },
-          timestampRef: { type: ['number', 'null'], description: 'Transcript second where mentioned, else null' },
+          allDay: { type: 'boolean' },
+          location: { type: ['string', 'null'] },
+          note: { type: 'string' },
+          sourceText: { type: 'string' },
+          sourceOffsetSec: { type: ['number', 'null'] },
         },
       },
     },
   },
 } as const;
-
-interface RawEvent {
-  title?: unknown;
-  date?: unknown;
-  time?: unknown;
-  type?: unknown;
-  note?: unknown;
-  timestampRef?: unknown;
-}
 
 /** Compact, distilled input for the model: the recap's structured facts (cheaper than the transcript). */
 function renderDocInput(doc: RecapDocument): string {
@@ -94,7 +91,7 @@ function renderDocInput(doc: RecapDocument): string {
   }
   if (doc.actionItems.length > 0) {
     parts.push(
-      `Action items (context only — NOT events by themselves; see the rules):\n${doc.actionItems
+      `Action items (context only — NOT dates by themselves; see the rules):\n${doc.actionItems
         .map((a) => `- ${a.task}${a.owner ? ` (${a.owner})` : ''}${a.deadline ? ` — due ${a.deadline}` : ''}${a.timestampRefs[0] != null ? ` [@${Math.round(a.timestampRefs[0])}s]` : ''}`)
         .join('\n')}`,
     );
@@ -117,8 +114,24 @@ function latestDoc(contents: string[]): RecapDocument | null {
   return null;
 }
 
+/** "Recording made: Monday, 2026-12-07 14:05, time zone Europe/Riga". */
+function referenceLine(ms: number): string {
+  const d = new Date(ms);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  let weekday = '';
+  let zone = '';
+  try {
+    weekday = new Intl.DateTimeFormat('en-US', { weekday: 'long' }).format(d);
+    zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? '';
+  } catch {
+    /* ignore */
+  }
+  const iso = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  return `Recording made: ${weekday ? `${weekday}, ` : ''}${iso}${zone ? `, time zone ${zone}` : ''}`;
+}
+
 export interface ExtractResult {
-  /** Number of events written. */
+  /** Dates found for this recap (suggested + added, not dismissed). */
   count: number;
   /** False when no LLM route was available or every attempt failed (recap left unscanned → retried later). */
   scanned: boolean;
@@ -127,9 +140,8 @@ export interface ExtractResult {
 }
 
 /**
- * Extract and persist calendar events for one recap. Idempotent: replaces any existing events for the
- * recap and marks it scanned. Never throws for an LLM/parse failure — returns a zero result instead so
- * the batch scan keeps going; marks the recap scanned so a genuine "no dates" result isn't retried.
+ * Scan one recap for dates and merge the result into what is stored. Never throws for an LLM/parse
+ * failure — returns a zero result so the batch scan keeps going.
  */
 export async function extractCalendarEvents(recapId: string, opts?: { signal?: AbortSignal }): Promise<ExtractResult> {
   const recap = await recapsRepo.getRecap(recapId);
@@ -140,6 +152,9 @@ export async function extractCalendarEvents(recapId: string, opts?: { signal?: A
   const route = await resolveLLMRoute(override ?? (await getSummaryModel()) ?? DEFAULT_SUMMARY_MODEL);
   if (!route) return { count: 0, scanned: false }; // no key / not Unlimited — leave unscanned, retry later
 
+  const prefs = await getCalendarPrefs();
+  const existing = await calendarRepo.listEventsForRecap(recapId);
+
   // Prefer the already-distilled recap document; fall back to the raw transcript when there's no summary.
   const summaries = (await artifactsRepo.listArtifacts(recapId)).filter((a) => a.type === 'summary');
   const doc = latestDoc(summaries.map((a) => a.content));
@@ -148,31 +163,15 @@ export async function extractCalendarEvents(recapId: string, opts?: { signal?: A
     body = renderDocInput(doc);
   } else {
     const segments = await segmentsRepo.listSegments(recapId);
-    body = segments.map((s) => s.text).join(' ').slice(0, 8000);
+    body = segments.map((s) => `[@${Math.round(s.startTime)}s] ${s.text}`).join(' ').slice(0, 12000);
   }
   if (!body.trim()) {
-    await calendarRepo.replaceEventsForRecap(recapId, []);
+    await calendarRepo.replaceEventsForRecap(recapId, existing.filter((e) => e.status !== 'suggested'));
     await calendarRepo.markScanned(recapId);
-    return { count: 0, scanned: true };
+    return { count: existing.filter((e) => e.status === 'added').length, scanned: true };
   }
 
-  const recordedOn = new Date(recap.startedAt);
-  const weekday = (() => {
-    try {
-      return new Intl.DateTimeFormat('en-US', { weekday: 'long' }).format(recordedOn);
-    } catch {
-      return '';
-    }
-  })();
-  const iso = `${recordedOn.getFullYear()}-${String(recordedOn.getMonth() + 1).padStart(2, '0')}-${String(recordedOn.getDate()).padStart(2, '0')}`;
-  const userMsg = [
-    `Recording date: ${weekday ? `${weekday}, ` : ''}${iso}`,
-    recap.title ? `Meeting: ${recap.title}` : '',
-    '',
-    body,
-  ]
-    .filter((l) => l !== null && l !== undefined)
-    .join('\n');
+  const userMsg = [referenceLine(recap.startedAt), recap.title ? `Meeting: ${recap.title}` : '', '', body].join('\n');
 
   // Attempts, in order: the user's route with the strict JSON schema; the same model without it (some
   // OpenRouter models reject `response_format: json_schema` — the prompt already demands JSON and the
@@ -214,53 +213,56 @@ export async function extractCalendarEvents(recapId: string, opts?: { signal?: A
     return { count: 0, scanned: false, failed: true }; // network/model error — retry on a later launch
   }
 
-  let rawEvents: RawEvent[] = [];
+  let raw: RawScanDate[] = [];
   try {
     const trimmed = text.trim();
     const start = trimmed.indexOf('{');
     const end = trimmed.lastIndexOf('}');
     const json = start >= 0 && end > start ? trimmed.slice(start, end + 1) : trimmed;
-    const parsed = JSON.parse(json) as { events?: unknown };
-    if (Array.isArray(parsed.events)) rawEvents = parsed.events as RawEvent[];
+    const parsed = JSON.parse(json) as { dates?: unknown; events?: unknown };
+    const list = Array.isArray(parsed.dates) ? parsed.dates : Array.isArray(parsed.events) ? parsed.events : [];
+    raw = list as RawScanDate[];
   } catch {
-    // Malformed JSON: treat as "scanned, nothing found" rather than retrying forever.
-    await calendarRepo.replaceEventsForRecap(recapId, []);
-    await calendarRepo.markScanned(recapId);
-    return { count: 0, scanned: true };
+    // Malformed JSON: treat as "scanned, nothing new" rather than retrying forever.
+    raw = [];
   }
 
   const now = Date.now();
-  const seen = new Set<string>();
-  const events: CalendarEvent[] = [];
-  for (const raw of rawEvents) {
-    const title = typeof raw.title === 'string' ? raw.title.trim() : '';
-    if (!title) continue;
-    const instant = toInstant(raw.date, raw.time);
-    if (!instant) continue;
-    // De-dupe on normalised title (case + whitespace folded) + instant, so near-identical repeats of the
-    // same thing on the same day collapse to one row.
-    const normTitle = title.toLowerCase().replace(/\s+/g, ' ').trim();
-    const key = `${normTitle}|${instant.startAt}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    events.push({
+  const candidates = normalizeScan(raw, { kinds: prefs.scanKinds, now });
+  const { keep, insert } = mergeScan(existing, candidates);
+  const todayStart = new Date(new Date(now).setHours(0, 0, 0, 0)).getTime();
+  const autoAdd = prefs.autoAdd !== 'no';
+  const fresh: CalendarEvent[] = insert.map((c) => {
+    const upcomingExact = c.confidence === 'exact' && c.startAt >= todayStart;
+    return {
       id: newId(),
       recapId,
-      title: title.slice(0, 140),
-      startAt: instant.startAt,
-      allDay: instant.allDay,
-      type: asEventType(raw.type),
-      note: typeof raw.note === 'string' ? raw.note.trim().slice(0, 280) : '',
-      timestampRef: typeof raw.timestampRef === 'number' && Number.isFinite(raw.timestampRef) ? raw.timestampRef : null,
-      reminderMinutes: null,
+      title: c.title,
+      startAt: c.startAt,
+      allDay: c.allDay,
+      type: c.type,
+      note: c.note,
+      timestampRef: c.timestampRef,
+      reminderMinutes: c.allDay ? null : prefs.defaultReminderMinutes,
+      status: autoAdd && upcomingExact ? 'added' : 'suggested',
+      inApp: autoAdd && upcomingExact,
+      iosEventId: null,
+      confidence: c.confidence,
+      sourceText: c.sourceText,
       createdAt: now,
-    });
+    };
+  });
+
+  await calendarRepo.replaceEventsForRecap(recapId, [...keep, ...fresh]);
+  await calendarRepo.markScanned(recapId);
+  notifyCalendarDataChange();
+
+  // Auto-add "Abi": write straight to the iPhone calendar — only with access already granted (a
+  // background scan never shows a permission prompt).
+  if (prefs.autoAdd === 'both' && prefs.iosEnabled) {
+    const added = fresh.filter((e) => e.status === 'added').map((e) => e.id);
+    if (added.length > 0 && (await getIosAccess()) === 'granted') void writeToIosNow(added);
   }
 
-  // Safety net for models that still list every to-do: fold same-day all-day items into the day's
-  // timed occasion (see consolidateEvents).
-  const finalEvents = consolidateEvents(events);
-  await calendarRepo.replaceEventsForRecap(recapId, finalEvents);
-  await calendarRepo.markScanned(recapId);
-  return { count: finalEvents.length, scanned: true };
+  return { count: [...keep, ...fresh].filter((e) => e.status !== 'dismissed').length, scanned: true };
 }
