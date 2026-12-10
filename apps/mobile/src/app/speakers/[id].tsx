@@ -96,7 +96,7 @@ export default function SpeakersScreen() {
 
   return (
     <SafeAreaView style={[styles.fill, { backgroundColor: c.background }]} edges={['bottom']}>
-      <Stack.Screen options={{ headerShown: true, title: t('speakers.title') }} />
+      <Stack.Screen options={{ headerShown: true, title: t('speakers.title'), headerBackTitle: t('ui.back') }} />
       <ScrollView contentContainerStyle={styles.content}>
         {speakers.length === 0 ? (
           <Text style={[styles.empty, { color: c.textSecondary }]}>{t('speakers.empty')}</Text>

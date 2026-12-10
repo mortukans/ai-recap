@@ -40,7 +40,7 @@ export default function ChatScreen() {
 
   return (
     <SafeAreaView style={[styles.fill, { backgroundColor: c.background }]} edges={['bottom']}>
-      <Stack.Screen options={{ headerShown: true, title: t('chat.title') }} />
+      <Stack.Screen options={{ headerShown: true, title: t('chat.title'), headerBackTitle: t('ui.back') }} />
       <KeyboardAvoidingView
         style={styles.fill}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
