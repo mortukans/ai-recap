@@ -207,7 +207,7 @@ describe('ProcessingCoordinator', () => {
     expect(h.store.get('c')?.status).toBe('ready');
   });
 
-  it('marks work pending for iOS background continuation while the queue runs, and clears it when drained', async () => {
+  it('never requests the iOS system continued-processing card (own Live Activity only), and clears it when drained', async () => {
     h.state.key = 'sk-or-xxx';
     h.state.generate = async () => ({ artifact: {}, doc: {} });
     h.bgCalls.length = 0;
@@ -215,8 +215,8 @@ describe('ProcessingCoordinator', () => {
     const c = new ProcessingCoordinator(makeTranscriber());
     await c.enqueue('bg');
     expect(h.store.get('bg')?.status).toBe('ready');
-    expect(h.bgCalls[0]).toBe(true); // pending as soon as the pass starts
-    expect(h.bgCalls.at(-1)).toBe(false); // released once the queue is empty
+    expect(h.bgCalls).not.toContain(true); // system card disabled (it pops out big; user decision)
+    expect(h.bgCalls.at(-1)).toBe(false); // still released once the queue is empty
   });
 
   it('lands in transcriptionFailed after retries are exhausted', async () => {
