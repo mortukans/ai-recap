@@ -184,6 +184,14 @@ export class ProcessingCoordinator {
 
   /** The system continued-processing card is showing (iOS 26+, app in the background). */
   private systemCard = false;
+  /**
+   * iOS 26 continued-processing card (BGContinuedProcessingTask) — OFF since build 81 (user decision): iOS
+   * pops that card out big when it appears, when its text changes and when it finishes, and apps can't
+   * keep it compact. We use our own processing Live Activity instead (always compact in the Dynamic
+   * Island) + the ~30 s background grace; live transcription during recording leaves little to do, and
+   * anything unfinished resumes when the app is opened. Flip to true to bring the system card back.
+   */
+  private static readonly SYSTEM_CONTINUED_PROCESSING = false;
   private systemCardSub: { remove: () => void } | null = null;
 
   /**
@@ -194,8 +202,10 @@ export class ProcessingCoordinator {
     activity: Parameters<typeof syncProcessingActivity>[0],
     fraction: number,
   ): void {
-    void Recorder.setBackgroundProcessing(true, 'AI Recap', translate(`processing.${activity.phase}`));
-    void Recorder.setBackgroundProgress(fraction);
+    if (ProcessingCoordinator.SYSTEM_CONTINUED_PROCESSING) {
+      void Recorder.setBackgroundProcessing(true, 'AI Recap', translate(`processing.${activity.phase}`));
+      void Recorder.setBackgroundProgress(fraction);
+    }
     if (!this.systemCard) void syncProcessingActivity(activity);
   }
 
@@ -365,7 +375,9 @@ export class ProcessingCoordinator {
     void Recorder.beginBackgroundTask();
     // iOS 26+: work is pending — leaving the app now hands it to a system continued-processing task
     // (progress card) so transcription + recap keep running until done; only a force-quit stops it.
-    void Recorder.setBackgroundProcessing(true, 'AI Recap', translate('processing.transcribing'));
+    if (ProcessingCoordinator.SYSTEM_CONTINUED_PROCESSING) {
+      void Recorder.setBackgroundProcessing(true, 'AI Recap', translate('processing.transcribing'));
+    }
     // Clear any island left behind by a crash/kill before showing progress for this run.
     void endStaleProcessingActivities();
     try {
