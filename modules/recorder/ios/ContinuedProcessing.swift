@@ -6,9 +6,11 @@ import UIKit
 /// own progress UI (Lock Screen / Dynamic Island) and the user can stop it there.
 ///
 /// - JS says when work is pending (`update(active:)`) and how far it is (`setProgress`).
-/// - The request is submitted when the app resigns active while work is pending — so there is no system
-///   card while the user is in the app — and ended when the app becomes active again (the work simply
-///   continues in the foreground). Each request gets its own identifier
+/// - The request is submitted as soon as work is pending, while the app is still in the foreground, and
+///   kept until the queue drains. Submitting it at the moment the user leaves made iOS present the card
+///   EXPANDED over the Home Screen (the "just started" presentation) until tapped away; started earlier,
+///   that presentation happens while our app is in front (where iOS doesn't show it), so leaving the app
+///   shows only the compact Dynamic Island. Leaving with no task yet (e.g. declined) still submits one. Each request gets its own identifier
 ///   (`<bundle id>.continued.<UUID>`, permitted by the `…continued.*` wildcard in Info.plist), so a late
 ///   launch can never be mistaken for a newer one and nothing is registered twice.
 /// - The system expires tasks whose progress stalls; a recap is one long AI call with no intermediate
@@ -60,6 +62,7 @@ final class ContinuedProcessing {
     if active {
       spent = false
       fraction = 0
+      if UIApplication.shared.applicationState == .active { submit() }
     } else {
       finish(success: true)
     }
@@ -76,9 +79,10 @@ final class ContinuedProcessing {
   }
 
   @objc private func becameActive() {
-    // Back in the app: the work keeps going in the foreground; a later departure requests a fresh task.
-    finish(success: true)
+    // Back in the app: keep the running task (it stays compact). If the user stopped it from the system
+    // UI, or none was granted, request a fresh one now — in the foreground, so it starts collapsed later.
     spent = false
+    if wanted { submit() }
   }
 
   private func submit() {

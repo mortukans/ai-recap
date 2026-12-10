@@ -51,8 +51,8 @@ export function AiModelsCard({
 }) {
   const { t } = useTranslation();
   const th = useTheme();
-  const [summaryChoice, setSummaryChoice] = useState<HostedSummaryChoice>('google');
-  const [transcriptionChoice, setTranscriptionChoice] = useState<HostedTranscriptionChoice>('elevenlabs');
+  const [summaryChoice, setSummaryChoice] = useState<HostedSummaryChoice>('openai');
+  const [transcriptionChoice, setTranscriptionChoice] = useState<HostedTranscriptionChoice>('openai');
   const [model, setModel] = useState(DEFAULT_SUMMARY_MODEL);
   const [transcriptionModel, setTranscriptionModelState] = useState(DEFAULT_TRANSCRIPTION_MODEL);
 
