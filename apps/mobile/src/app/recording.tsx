@@ -7,7 +7,7 @@ import { useKeepAwake } from 'expo-keep-awake';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { Alert, AppState, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { contextsRepo } from '../db';
@@ -60,12 +60,19 @@ export default function RecordingScreen() {
 
   const onFinish = async () => {
     const id = await finish();
-    if (id) {
-      void processingCoordinator.enqueue(id);
-      router.replace({ pathname: '/recap/[id]', params: { id } });
-    } else {
-      router.back();
+    if (id) void processingCoordinator.enqueue(id);
+    const navigate = () => (id ? router.replace({ pathname: '/recap/[id]', params: { id } }) : router.back());
+    // Finished from the Dynamic Island / Lock Screen: the app is in the background. Navigating then left a
+    // black screen on return — wait until the app is in front again, then open the recap.
+    if (AppState.currentState === 'active') {
+      navigate();
+      return;
     }
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state !== 'active') return;
+      sub.remove();
+      navigate();
+    });
   };
 
   const onCancel = () => {

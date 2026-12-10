@@ -7,6 +7,32 @@ import UIKit
 /// See AI_RECAP_TECHNICAL_ARCHITECTURE.md §7.2.
 public class RecorderModule: Module {
   private let engine = RecordingEngine()
+  /// Background time held while a recording is finished from outside the app (see finish).
+  private var finishTask: UIBackgroundTaskIdentifier = .invalid
+  private let finishLock = NSLock()
+
+  /// Called from the module queue (finish) and main (timer / expiration) — guarded by finishLock.
+  private func holdFinishTime() {
+    finishLock.lock()
+    defer { finishLock.unlock() }
+    guard finishTask == .invalid else { return }
+    finishTask = UIApplication.shared.beginBackgroundTask(withName: "ai-recap-finish") { [weak self] in
+      self?.releaseFinishTime()
+    }
+    // Long enough for JS to persist the recap and start its processing pass (which holds its own time).
+    DispatchQueue.main.asyncAfter(deadline: .now() + 25) { [weak self] in
+      self?.releaseFinishTime()
+    }
+  }
+
+  private func releaseFinishTime() {
+    finishLock.lock()
+    let task = finishTask
+    finishTask = .invalid
+    finishLock.unlock()
+    if task != .invalid { UIApplication.shared.endBackgroundTask(task) }
+  }
+
   /// Extra background time for finishing transcription after the app is sent to the background.
   private var bgTask: UIBackgroundTaskIdentifier = .invalid
 
@@ -110,6 +136,13 @@ public class RecorderModule: Module {
     }
 
     AsyncFunction("finish") { () -> [String: Any] in
+      // Finishing from the Dynamic Island / Lock Screen happens while the app is in the background, kept
+      // alive only by the active recording. engine.finish() deactivates the audio session, after which iOS
+      // suspends the app within moments — before JS has saved the recap (status, duration, chunks) or
+      // queued it for processing. That left a half-finished recording (gone on reopen) and a frozen,
+      // black app on return. Hold explicit background time across the finish; JS's processing pass takes
+      // over with its own background task. beginBackgroundTask is thread-safe.
+      self.holdFinishTime()
       let result = try self.engine.finish()
       return ["durationSeconds": result.durationSeconds, "chunkCount": result.chunkCount]
     }

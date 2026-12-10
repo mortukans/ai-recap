@@ -378,8 +378,10 @@ export class ProcessingCoordinator {
     if (ProcessingCoordinator.SYSTEM_CONTINUED_PROCESSING) {
       void Recorder.setBackgroundProcessing(true, 'AI Recap', translate('processing.transcribing'));
     }
-    // Clear any island left behind by a crash/kill before showing progress for this run.
-    void endStaleProcessingActivities();
+    // Clear any island left behind by a crash/kill before showing progress for this run. AWAITED: fired
+    // and forgotten, it raced the first progress report and ended the island it had just started (hidden
+    // while the iOS system card was used; visible as "no progress in the Dynamic Island" once it was off).
+    await endStaleProcessingActivities().catch(() => undefined);
     try {
       while (this.queue.length > 0 && !this.paused) {
         const id = this.queue[0];
