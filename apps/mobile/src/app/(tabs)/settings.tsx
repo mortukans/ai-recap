@@ -12,7 +12,7 @@ import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Colors } from '@/constants/theme';
-import { BYOK_SUMMARY_PRESETS, BYOK_TRANSCRIPTION_PRESETS, DEFAULT_SUMMARY_MODEL, DEFAULT_TRANSCRIPTION_MODEL, type LlmModel, getByokLLMProvider } from '../../ai';
+import { DEFAULT_SUMMARY_MODEL, DEFAULT_TRANSCRIPTION_MODEL, type LlmModel, getByokLLMProvider } from '../../ai';
 import { supabase } from '../../api/supabase';
 import { recapsRepo, usageRepo } from '../../db';
 import type { UsageSummary } from '../../db/repositories/usage';
@@ -35,24 +35,18 @@ import {
   type AppLanguage,
   type AudioQuality,
   type DevTierOverride,
-  type HostedSummaryChoice,
-  type HostedTranscriptionChoice,
   type RecordingLanguage,
   getAppLanguage,
   setAppLanguage,
   getAudioQuality,
   getAudioRetentionDays,
   getDevTierOverride,
-  getHostedSummaryChoice,
-  getHostedTranscriptionChoice,
   getRecordingLanguage,
   getSummaryModel,
   getTranscriptionModel,
   setAudioQuality,
   setAudioRetentionDays,
   setDevTierOverride,
-  setHostedSummaryChoice,
-  setHostedTranscriptionChoice,
   setRecordingLanguage,
   setSummaryModel,
   setTranscriptionModel,
@@ -90,8 +84,6 @@ export default function SettingsScreen() {
   const [usage, setUsage] = useState<UsageSummary | null>(null);
   const [retentionDays, setRetentionDays] = useState<number | null>(null);
   const [appLanguage, setAppLanguageState] = useState<AppLanguage>('auto');
-  const [summaryChoice, setSummaryChoice] = useState<HostedSummaryChoice>('google');
-  const [transcriptionChoice, setTranscriptionChoice] = useState<HostedTranscriptionChoice>('elevenlabs');
   const [startedThisWeek, setStartedThisWeek] = useState(0);
   const [devTier, setDevTier] = useState<DevTierSeg>('off');
   const [adPreview, setAdPreview] = useState(false);
@@ -120,8 +112,6 @@ export default function SettingsScreen() {
       setTranscriptionModelState((await getTranscriptionModel()) ?? DEFAULT_TRANSCRIPTION_MODEL);
       setRetentionDays(await getAudioRetentionDays());
       setAppLanguageState(await getAppLanguage());
-      setSummaryChoice(await getHostedSummaryChoice());
-      setTranscriptionChoice(await getHostedTranscriptionChoice());
       setStartedThisWeek(await recapsRepo.countNonFailedSince(startOfWeek(Date.now())));
       setAudioQualityState(await getAudioQuality());
       setRecordingLanguageState(await getRecordingLanguage());
@@ -213,27 +203,6 @@ export default function SettingsScreen() {
   // models; with an own key the same card shows the key row and the tested quick picks + "Cits…" (full
   // OpenRouter catalogue — summary lists only chat models, transcription only models that hear audio).
   const showKeyRow = caps.byokEnabled || hasKey;
-  type Pick = 'gemini' | 'openai' | 'other';
-  const summaryPick: Pick = model === BYOK_SUMMARY_PRESETS.gemini ? 'gemini' : model === BYOK_SUMMARY_PRESETS.openai ? 'openai' : 'other';
-  const transcriptionPick: Pick =
-    transcriptionModel === BYOK_TRANSCRIPTION_PRESETS.gemini ? 'gemini' : transcriptionModel === BYOK_TRANSCRIPTION_PRESETS.openai ? 'openai' : 'other';
-  const pickOptions: { value: Pick; label: string }[] = [
-    { value: 'gemini', label: 'Gemini' },
-    { value: 'openai', label: 'OpenAI' },
-    { value: 'other', label: t('ui.otherModel') },
-  ];
-  const onSummaryPick = (v: Pick) => {
-    if (v === 'other') return setPicker('summary');
-    const id = BYOK_SUMMARY_PRESETS[v];
-    setModel(id);
-    void setSummaryModel(id);
-  };
-  const onTranscriptionPick = (v: Pick) => {
-    if (v === 'other') return setPicker('transcription');
-    const id = BYOK_TRANSCRIPTION_PRESETS[v];
-    setTranscriptionModelState(id);
-    void setTranscriptionModel(id);
-  };
   const quota = weeklyQuotaState(startedThisWeek, caps.maxRecapsPerWeek);
   let rise = 0;
 
@@ -290,11 +259,13 @@ export default function SettingsScreen() {
           </Group>
         </Rise>
 
-        <Rise index={rise++} style={{ gap: 8 }}>
-          <SectionLabel>{t('ui.aiModels')}</SectionLabel>
-          <Card style={{ gap: 16 }}>
-            {showKeyRow ? (
-              <Pressable onPress={() => setSheet('key')} accessibilityRole="button" style={[styles.keyRow, { borderBottomColor: th.line }]}>
+        {/* Models moved to Kopsavilkumu iestatījumi (round sliders button on any recap) in 1.5.0. Only the
+            own-key management stays here — it is account-level, not a recap setting. */}
+        {showKeyRow ? (
+          <Rise index={rise++} style={{ gap: 8 }}>
+            <SectionLabel>{t('settings.byokSection')}</SectionLabel>
+            <Card style={{ gap: 12 }}>
+              <Pressable onPress={() => setSheet('key')} accessibilityRole="button" style={styles.keyRowPlain}>
                 <View style={{ flex: 1, gap: 2 }}>
                   <Text style={[Type.metaStrong, { color: th.text }]}>{t('ui.ownKey')}</Text>
                   <Text style={[Type.meta, { color: th.text2 }]} numberOfLines={1}>
@@ -310,75 +281,10 @@ export default function SettingsScreen() {
                   <Text style={[Type.buttonMini, { color: th.accentText }]}>{hasKey ? t('ui.manageKey') : t('ui.add')}</Text>
                 )}
               </Pressable>
-            ) : null}
-
-            {hasKey ? (
-              <>
-                <View style={{ gap: 8 }}>
-                  <Text style={[Type.metaStrong, { color: th.text }]}>{t('ui.summaryModelRow')}</Text>
-                  <Segmented<Pick> value={summaryPick} onChange={onSummaryPick} options={pickOptions} />
-                  {summaryPick === 'other' ? (
-                    <Pressable onPress={() => setPicker('summary')} accessibilityRole="button" style={styles.customModel} hitSlop={6}>
-                      <Text style={[Type.meta, { color: th.text2, flex: 1 }]} numberOfLines={1}>
-                        {model}
-                      </Text>
-                      <Text style={[Type.buttonMini, { color: th.accentText }]}>{t('ui.change')}</Text>
-                    </Pressable>
-                  ) : null}
-                </View>
-                <View style={{ gap: 8 }}>
-                  <Text style={[Type.metaStrong, { color: th.text }]}>{t('ui.transcriptionModelRow')}</Text>
-                  <Segmented<Pick> value={transcriptionPick} onChange={onTranscriptionPick} options={pickOptions} />
-                  {transcriptionPick === 'other' ? (
-                    <Pressable onPress={() => setPicker('transcription')} accessibilityRole="button" style={styles.customModel} hitSlop={6}>
-                      <Text style={[Type.meta, { color: th.text2, flex: 1 }]} numberOfLines={1}>
-                        {transcriptionModel}
-                      </Text>
-                      <Text style={[Type.buttonMini, { color: th.accentText }]}>{t('ui.change')}</Text>
-                    </Pressable>
-                  ) : null}
-                </View>
-                <Text style={[Type.caption, { color: th.text2 }]}>{t('ui.byokModelHint')}</Text>
-              </>
-            ) : (
-              <>
-                <View style={{ gap: 8 }}>
-                  <Text style={[Type.metaStrong, { color: th.text }]}>{t('ui.summaryModelRow')}</Text>
-                  <Segmented<HostedSummaryChoice>
-                    value={summaryChoice}
-                    onChange={(v) => {
-                      setSummaryChoice(v);
-                      void setHostedSummaryChoice(v);
-                    }}
-                    options={[
-                      { value: 'google', label: 'Gemini' },
-                      { value: 'anthropic', label: 'Claude' },
-                      { value: 'openai', label: 'OpenAI' },
-                      { value: 'mistral', label: 'Mistral' },
-                    ]}
-                  />
-                </View>
-                <View style={{ gap: 8 }}>
-                  <Text style={[Type.metaStrong, { color: th.text }]}>{t('ui.transcriptionModelRow')}</Text>
-                  <Segmented<HostedTranscriptionChoice>
-                    value={transcriptionChoice}
-                    onChange={(v) => {
-                      setTranscriptionChoice(v);
-                      void setHostedTranscriptionChoice(v);
-                    }}
-                    options={[
-                      { value: 'elevenlabs', label: 'ElevenLabs' },
-                      { value: 'google', label: 'Gemini' },
-                      { value: 'openai', label: 'OpenAI' },
-                      { value: 'microsoft', label: 'Microsoft' },
-                    ]}
-                  />
-                </View>
-                <Text style={[Type.caption, { color: th.text2 }]}>{t('ui.aiModelHint')}</Text>
-              </>
-            )}
-          </Card>
-        </Rise>
+              <Text style={[Type.caption, { color: th.text2 }]}>{t('ui.modelsMovedHint')}</Text>
+            </Card>
+          </Rise>
+        ) : null}
 
         <Rise index={rise++} style={{ gap: 8 }}>
           <SectionLabel>{t('ui.recordingSection')}</SectionLabel>
@@ -566,8 +472,7 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
-  keyRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingBottom: 14, marginBottom: -2, borderBottomWidth: 1 },
-  customModel: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 4 },
+  keyRowPlain: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   fill: { flex: 1 },
   content: { paddingHorizontal: Layout.screenPadding, paddingTop: 12, paddingBottom: Layout.tabBarClearance, gap: 22 },
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

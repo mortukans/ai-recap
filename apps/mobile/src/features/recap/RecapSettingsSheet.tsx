@@ -13,6 +13,7 @@ import { Sheet } from '../../design/Sheet';
 import { Type } from '../../design/typography';
 import { useTheme } from '../../design/useTheme';
 import { LANGUAGES } from '../../i18n/languages';
+import { AiModelsCard } from '../settings/AiModelsCard';
 import {
   DEFAULT_RECAP_PREFS,
   type RecapLength,
@@ -46,9 +47,17 @@ export function RecapSettingsSheet({
   visible,
   contextLabel,
   onPickContext,
+  hasKey,
+  modelsRefreshKey,
+  onOpenCatalog,
   onClose,
 }: {
   visible: boolean;
+  /** An own OpenRouter key is saved → BYOK quick picks; otherwise our hosted models. */
+  hasKey: boolean;
+  modelsRefreshKey: number;
+  /** Parent closes this sheet, opens the full model catalogue, then reopens this sheet. */
+  onOpenCatalog: (kind: 'summary' | 'transcription') => void;
   /** Name of the default context (shown as a chip). */
   contextLabel: string;
   /** Parent closes this sheet, opens the context picker, then reopens this sheet. */
@@ -149,7 +158,7 @@ export function RecapSettingsSheet({
 
   return (
     <Sheet visible={visible} onClose={close} title={t('recapSettings.title')}>
-      <ScrollView style={{ maxHeight: 600 }} contentContainerStyle={{ gap: 16 }}>
+      <ScrollView style={{ maxHeight: 620 }} contentContainerStyle={{ gap: 16 }}>
       <Text style={[Type.meta, { color: th.text2, marginTop: -8 }]}>{t('recapSettings.caption')}</Text>
 
       <Pressable onPress={onPickContext} style={[styles.rowCard, { backgroundColor: th.surface, borderColor: th.line }]} accessibilityRole="button">
@@ -191,6 +200,11 @@ export function RecapSettingsSheet({
         </Text>
         <Icon name="chevronRight" size={16} color={th.text3} />
       </Pressable>
+
+      <View style={{ gap: 8 }}>
+        <Text style={[Type.sectionLabel, { color: th.text2 }]}>{t('ui.aiModels')}</Text>
+        <AiModelsCard hasKey={hasKey} refreshKey={modelsRefreshKey} onOpenCatalog={onOpenCatalog} />
+      </View>
 
       <View style={{ gap: 8 }}>
         <Text style={[Type.sectionLabel, { color: th.text2 }]}>{t('recapSettings.show')}</Text>
