@@ -8,7 +8,7 @@ import {
   type RecapDocument,
   parseRecapDocument,
 } from '@ai-recap/core';
-import { DEFAULT_SUMMARY_MODEL, HOSTED_DEFAULT_TIER, getHostedLLMProvider, resolveLLMRoute } from '../../ai';
+import { DEFAULT_SUMMARY_MODEL, getHostedLLMProvider, resolveLLMRoute } from '../../ai';
 import type { LLMProvider } from '../../ai/types';
 import { artifactsRepo, calendarRepo, recapsRepo, segmentsRepo } from '../../db';
 import type { CalendarEvent } from '../../db';
@@ -16,7 +16,6 @@ import { getCalendarPrefs } from '../../lib/calendarPrefs';
 import { reportHandledError } from '../../lib/crash';
 import { newId } from '../../lib/ids';
 import { getHostedSummaryChoice, getRecapModels, getSummaryModel } from '../../lib/prefs';
-import { getEntitlements } from '../../purchases/entitlements';
 import { notifyCalendarDataChange, writeToIosNow } from './addDates';
 import { getIosAccess } from './iosCalendar';
 import { type RawScanDate, mergeScan, normalizeScan } from './scanMerge';
@@ -182,7 +181,7 @@ export async function extractCalendarEvents(recapId: string, opts?: { signal?: A
     { provider: route.provider, model: route.model, schema: false },
   ];
   if (route.kind === 'byok') {
-    const hostedModel = getEntitlements().unlimitedActive ? HOSTED_DEFAULT_TIER : await getHostedSummaryChoice();
+    const hostedModel = await getHostedSummaryChoice();
     attempts.push({ provider: getHostedLLMProvider(), model: hostedModel, schema: true });
   }
 

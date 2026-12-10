@@ -13,15 +13,20 @@ const ATTRIBUTION = { 'HTTP-Referer': 'https://airecap.lv', 'X-Title': 'AI Recap
 
 /**
  * Recap/summary models, hidden from the client so they change without an app release.
- * `fast`/`balanced`/`best` are the Unlimited tiers; `google`/`openai`/`anthropic` are the Free choice.
+ * `google`/`anthropic`/`openai`/`mistral` are the user's choice (Free and Unlimited since 1.5.0);
+ * `fast`/`balanced`/`best` are the legacy Unlimited tiers (older builds still send them).
+ * Every id here must exist on OpenRouter — claude-3.5-haiku and claude-sonnet-4 were retired (2026-12),
+ * which silently broke the Claude choice; checked against https://openrouter.ai/api/v1/models.
  */
 export const LLM_TIERS: Record<string, string> = {
   fast: 'google/gemini-2.5-flash-lite',
   balanced: 'google/gemini-2.5-flash-lite',
-  best: 'anthropic/claude-sonnet-4',
+  best: 'anthropic/claude-sonnet-4.6',
   google: 'google/gemini-2.5-flash-lite',
   openai: 'openai/gpt-4o-mini',
-  anthropic: 'anthropic/claude-3.5-haiku',
+  anthropic: 'anthropic/claude-haiku-5.5',
+  // Fast + cheap, no reasoning pause, structured outputs ($0.15 / $0.60 per 1M tokens).
+  mistral: 'mistralai/mistral-small-2603',
 };
 
 /**
