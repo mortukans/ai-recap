@@ -28,7 +28,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { DEFAULT_SUMMARY_MODEL, generateRecap, resolveLLMRoute } from '../../ai';
 import { isBackendConfigured } from '../../config';
 import { type CalendarEvent, artifactsRepo, attachmentsRepo, calendarRepo, chunksRepo, contextsRepo, recapsRepo, segmentsRepo } from '../../db';
-import { Button, Chip, Dot, Group, IconButton, Input, ProcessingBars, Rise, Row, Segmented } from '../../design/components';
+import { Button, Chip, Dot, IconButton, Input, ProcessingBars, Rise, Segmented } from '../../design/components';
 import { dayAndClock, shortDuration , clock } from '../../design/format';
 import { Icon } from '../../design/icons';
 import { Sheet } from '../../design/Sheet';
@@ -46,7 +46,7 @@ import { ensureTranscript } from '../../features/recap/ensureTranscript';
 import { MARKDOWN, exportTextFile, safeFilename, shareRichText } from '../../features/share/shareService';
 import { preferredRecapLanguage, preferredRecapLength } from '../../i18n/recapLang';
 import { newId } from '../../lib/ids';
-import { type RecapModels, getDefaultContextId, getDoneTasks, getRecapModels, getSummaryModel, getTranscriptionCoverage, setDefaultContextId, setRecapModels } from '../../lib/prefs';
+import { type RecapModels, getDefaultContextId, getDoneTasks, getRecapModels, getSummaryModel, getTranscriptionCoverage, getTranscriptionModel, setDefaultContextId, setRecapModels, setSummaryModel, setTranscriptionModel } from '../../lib/prefs';
 import { getOpenRouterKey } from '../../security/byok-store';
 import { Colors } from '@/constants/theme';
 import { DEFAULT_TRANSCRIPTION_MODEL, type LlmModel, getByokLLMProvider } from '../../ai';
@@ -61,7 +61,6 @@ import { UndoToast } from '../../features/calendar/datesUi';
 import { useDateActions } from '../../features/calendar/useDateActions';
 import { RecapSettingsSheet } from '../../features/recap/RecapSettingsSheet';
 import { DEFAULT_RECAP_PREFS, type RecapSections, getRecapPrefs, onRecapPrefsChange, visibleDoc } from '../../lib/recapPrefs';
-import { getEntitlements } from '../../purchases/entitlements';
 import { processingCoordinator } from '../../processing/coordinator';
 
 type Tab = 'summary' | 'transcript' | 'chat';
@@ -294,24 +293,30 @@ export default function RecapDetailScreen() {
     }
   }, [models.length, t]);
 
+  // Full OpenRouter catalogue ("Cits…" in Kopsavilkumu iestatījumi, own key only). iOS shows one Modal at
+  // a time: close the settings sheet, show the picker, then bring the sheet back.
+  const [modelsRefreshKey, setModelsRefreshKey] = useState(0);
+  const [globalTranscriptionModel, setGlobalTranscriptionModel] = useState(DEFAULT_TRANSCRIPTION_MODEL);
   const openModelPicker = (which: 'summary' | 'transcription') => {
     void loadModels();
-    setNotesOpen(false);
-    setReopenNotes(true);
+    void getTranscriptionModel().then((m) => setGlobalTranscriptionModel(m ?? DEFAULT_TRANSCRIPTION_MODEL));
+    void getSummaryModel().then((m) => setGlobalSummaryModel(m ?? DEFAULT_SUMMARY_MODEL));
+    setSettingsOpen(false);
     setTimeout(() => setPicker(which), 350);
   };
   const closeModelPicker = () => {
     setPicker(null);
-    if (reopenNotes) {
-      setReopenNotes(false);
-      setTimeout(() => setNotesOpen(true), 350);
-    }
+    setTimeout(() => setSettingsOpen(true), 350);
   };
   const pickModel = async (mid: string) => {
-    if (!id) return;
-    const next = picker === 'transcription' ? { ...recapModels, transcriptionModel: mid } : { ...recapModels, summaryModel: mid };
-    setRecapModelsState(next);
-    await setRecapModels(id, next);
+    if (picker === 'transcription') {
+      setGlobalTranscriptionModel(mid);
+      await setTranscriptionModel(mid);
+    } else {
+      setGlobalSummaryModel(mid);
+      await setSummaryModel(mid);
+    }
+    setModelsRefreshKey((k) => k + 1);
   };
 
   const onGenerate = useCallback(async () => {
@@ -319,10 +324,15 @@ export default function RecapDetailScreen() {
     setError(null);
     setGenerating(true);
     try {
+      // Models now come only from Kopsavilkumu iestatījumi; drop any old per-recording experiment override.
+      if (recapModels.summaryModel || recapModels.transcriptionModel) {
+        await setRecapModels(id, {});
+        setRecapModelsState({});
+      }
       const segments = await ensureTranscript(id);
       if (segments.length === 0) throw new AiRecapError({ code: 'transcription/failed', message: t('processing.noTranscript') });
       const context = (await contextsRepo.getContext(contextId ?? presetContextId('workMeeting'))) ?? null;
-      const route = await resolveLLMRoute(recapModels.summaryModel ?? (await getSummaryModel()) ?? DEFAULT_SUMMARY_MODEL);
+      const route = await resolveLLMRoute((await getSummaryModel()) ?? DEFAULT_SUMMARY_MODEL);
       if (!route) throw new AiRecapError({ code: 'llm/missing-key', message: 'No LLM available.' });
       await attachmentsRepo.setNotes(id, notes, newId);
       const extraContext = await attachmentsRepo.collectExtraContext(id);
@@ -360,17 +370,23 @@ export default function RecapDetailScreen() {
     } finally {
       setGenerating(false);
     }
-  }, [id, title, durationSeconds, contextId, notes, load, t, recapModels.summaryModel]);
+  }, [id, title, durationSeconds, contextId, notes, load, t, recapModels.summaryModel, recapModels.transcriptionModel, startedAt]);
 
-  /** Quality experiment: transcribe again with the chosen model, then regenerate the recap. */
+  /** Transcribe again (every plan, unlimited) with the Kopsavilkumu iestatījumi models, then regenerate. */
   const onRetranscribe = useCallback(async () => {
     if (!id) return;
-    const model = recapModels.transcriptionModel ?? DEFAULT_TRANSCRIPTION_MODEL;
     setError(null);
-    setBusyLabel(t('ui.retranscribing', { model: shortModel(model) }));
+    setBusyLabel(t('ui.retranscribingAll'));
     try {
+      await attachmentsRepo.setNotes(id, notes, newId);
+      if (recapModels.summaryModel || recapModels.transcriptionModel) {
+        await setRecapModels(id, {});
+        setRecapModelsState({});
+      }
       await recapsRepo.updateRecapStatus(id, 'transcribing');
-      await retranscribe(id, model);
+      await retranscribe(id, {
+        onProgress: (done, total) => total > 0 && setBusyLabel(t('ui.retranscribingPct', { pct: Math.round((done / total) * 100) })),
+      });
       await recapsRepo.updateRecapStatus(id, 'transcribed');
       await load();
       await onGenerate();
@@ -380,7 +396,7 @@ export default function RecapDetailScreen() {
     } finally {
       setBusyLabel(null);
     }
-  }, [id, recapModels.transcriptionModel, t, load, onGenerate]);
+  }, [id, notes, recapModels.summaryModel, recapModels.transcriptionModel, t, load, onGenerate]);
 
   // Dates: scan this recap for dates. Found dates are suggestions; a rescan keeps what was already
   // added or dismissed and only brings in new ones.
@@ -672,45 +688,10 @@ export default function RecapDetailScreen() {
         </View>
       ) : null}
 
-      <Sheet visible={notesOpen} onClose={() => setNotesOpen(false)} title={t('ui.notesTitle')}>
+      <Sheet visible={notesOpen} onClose={() => setNotesOpen(false)} title={doc ? t('ui.regenerateTitle') : t('recap.generate')}>
        <ScrollView style={{ maxHeight: 520 }} contentContainerStyle={{ gap: 14 }} keyboardShouldPersistTaps="handled">
         <Text style={[Type.meta, { color: th.text2 }]}>{t('notes.label')}</Text>
         <Input value={notes} onChangeText={setNotes} placeholder={t('notes.placeholder')} multiline height={120} style={Type.bodyText} />
-        {/* Per-recap model choice is a paid feature: Unlimited/BYOK only. Free users regenerate with the
-            standard model and never see the picker (even if a key is somehow still on the device). */}
-        {hasKey && (getEntitlements().unlimitedActive || getEntitlements().byokLifetime) ? (
-          <>
-        <Text style={[Type.sectionLabel, { color: th.text2 }]}>{t('ui.models')}</Text>
-        <Group>
-          <Row
-            title={t('ui.summaryModelRow')}
-            subtitle={recapModels.summaryModel ?? `${shortModel(globalSummaryModel)} · ${t('ui.defaultModel')}`}
-            onPress={() => openModelPicker('summary')}
-            chevron
-          />
-          <Row
-            title={t('ui.transcriptionModelRow')}
-            subtitle={recapModels.transcriptionModel ?? `${shortModel(DEFAULT_TRANSCRIPTION_MODEL)} · ${t('ui.defaultModel')}`}
-            onPress={() => openModelPicker('transcription')}
-            chevron
-            last
-          />
-        </Group>
-        <Text style={[Type.caption, { color: th.text2 }]}>{t('ui.modelsHint')}</Text>
-        <Button
-          label={t('ui.retranscribe')}
-          variant="secondary"
-          height={48}
-          icon="refresh"
-          iconColor={th.accentText}
-          disabled={generating || busyLabel !== null}
-          onPress={() => {
-            setNotesOpen(false);
-            void onRetranscribe();
-          }}
-        />
-          </>
-        ) : null}
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <Chip label={contextName || t('contexts.selectLabel')} size="md" chevron onPress={openPickerFromNotes} />
           <View style={{ flex: 1 }} />
@@ -725,6 +706,19 @@ export default function RecapDetailScreen() {
             }}
           />
         </View>
+        <Button
+          label={t('ui.retranscribe')}
+          variant="secondary"
+          height={48}
+          icon="refresh"
+          iconColor={th.accentText}
+          disabled={generating || busyLabel !== null}
+          onPress={() => {
+            setNotesOpen(false);
+            void onRetranscribe();
+          }}
+        />
+        <Text style={[Type.caption, { color: th.text3 }]}>{t('ui.retranscribeHint')}</Text>
        </ScrollView>
       </Sheet>
 
@@ -743,7 +737,7 @@ export default function RecapDetailScreen() {
         visible={picker !== null}
         title={picker === 'transcription' ? t('ui.transcriptionModelRow') : t('ui.summaryModelRow')}
         models={models}
-        selectedId={picker === 'transcription' ? recapModels.transcriptionModel ?? DEFAULT_TRANSCRIPTION_MODEL : recapModels.summaryModel ?? globalSummaryModel}
+        selectedId={picker === 'transcription' ? globalTranscriptionModel : globalSummaryModel}
         requireModality={picker === 'transcription' ? 'audio' : undefined}
         palette={Colors[th.scheme]}
         onSelect={(mid) => void pickModel(mid)}
@@ -780,7 +774,15 @@ export default function RecapDetailScreen() {
           void dates.add(items, d);
         }}
       />
-      <RecapSettingsSheet visible={settingsOpen} contextLabel={defaultCtxName} onPickContext={openPickerFromSettings} onClose={() => setSettingsOpen(false)} />
+      <RecapSettingsSheet
+        visible={settingsOpen}
+        contextLabel={defaultCtxName}
+        onPickContext={openPickerFromSettings}
+        hasKey={hasKey}
+        modelsRefreshKey={modelsRefreshKey}
+        onOpenCatalog={openModelPicker}
+        onClose={() => setSettingsOpen(false)}
+      />
       <UndoToast toast={dates.toast} bottom={(canGenerate ? 48 + 14 + 12 : 14) + Math.max(insets.bottom, 20)} onHide={dates.hideToast} />
     </SafeAreaView>
   );
