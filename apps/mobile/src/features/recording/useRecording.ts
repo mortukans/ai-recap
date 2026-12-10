@@ -3,6 +3,7 @@
  * persists chunks as they close, tracks duration, and finalizes on stop. Tolerant of a missing native
  * module (before a development build) — surfaces an error instead of crashing.
  */
+import { startProcessingActivityNow } from '../recap/processingLiveActivity';
 import { DEFAULT_SETTINGS, FREE_CAPABILITIES, checkRecordingIntegrity } from '@ai-recap/core';
 import { Recorder } from '@ai-recap/recorder';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -174,6 +175,9 @@ export function useRecording() {
 
   const finish = useCallback(async (): Promise<string | null> => {
     const id = recapIdRef.current;
+    // Show the processing island now, while the app is surely in front (see startProcessingActivityNow).
+    // Not while processing is paused (force-stopped): no pass would ever update or end the island.
+    if (id && !processingCoordinator.isPaused()) startProcessingActivityNow(id);
     setStatus('finishing');
     publishWatchState('finishing', secondsRef.current);
     try {

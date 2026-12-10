@@ -103,9 +103,30 @@ export async function endProcessingActivity(): Promise<void> {
 }
 
 /** Dismiss activities left over from a crash/kill so the island never shows phantom processing. */
+/**
+ * Start the island the moment the user taps "Pabeigt" in the app — while it is still in front. The
+ * processing pass reports its first progress only after the recording is saved (a second or so); if
+ * the user has already swiped home by then, iOS no longer lets us start a Live Activity, so nothing
+ * showed. The pass later updates this same island (same recap id).
+ */
+export function startProcessingActivityNow(id: string, title = ''): void {
+  if (current || AppState.currentState !== 'active') return;
+  const f = factory();
+  if (!f) return;
+  try {
+    current = f.start(props({ phase: 'transcribing', done: 0, total: 0, title }), DEEP_LINK);
+    currentRecapId = id;
+  } catch {
+    current = null;
+    currentRecapId = null;
+  }
+}
+
 export async function endStaleProcessingActivities(): Promise<void> {
   const f = factory();
   if (!f) return;
+  // An island we are tracking is live, not stale (started early by startProcessingActivityNow).
+  if (current) return;
   try {
     for (const a of f.getInstances()) await a.end('immediate');
   } catch {
