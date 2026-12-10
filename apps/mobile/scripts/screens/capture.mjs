@@ -182,7 +182,10 @@ const SHOTS = [
   { name: '68-settings-free-bottom', go: async (p) => { await openTab(p, 'Iestatījumi'); await scrollBy(p, 2600); } },
   { name: '68b-settings-free-middle', go: async (p) => { await openTab(p, 'Iestatījumi'); await scrollBy(p, 700); } },
   { name: '69-settings-unlimited', opts: { plan: 'unlimited' }, go: (p) => openTab(p, 'Iestatījumi') },
+  { name: '69b-settings-unlimited-bottom', opts: { plan: 'unlimited' }, go: async (p) => { await openTab(p, 'Iestatījumi'); await scrollBy(p, 2600); } },
   { name: '71-settings-byok-no-key', opts: { plan: 'byok' }, go: (p) => openTab(p, 'Iestatījumi') },
+  { name: '72-settings-byok-key-top', opts: { plan: 'byok', byokKey: true }, go: (p) => openTab(p, 'Iestatījumi') },
+  { name: '72b-settings-byok-key-bottom', opts: { plan: 'byok', byokKey: true }, go: async (p) => { await openTab(p, 'Iestatījumi'); await scrollBy(p, 2600); } },
   { name: '74-settings-language-picker', go: async (p) => { await openTab(p, 'Iestatījumi'); await tapText(p, 'Lietotnes valoda'); } },
   { name: '75-settings-dark', opts: { dark: true }, go: (p) => openTab(p, 'Iestatījumi') },
   { name: '78-paywall', go: async (p) => { await openTab(p, 'Iestatījumi'); await tapText(p, 'Free', { settleMs: 2000 }); } },
@@ -195,7 +198,7 @@ mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome' });
 const results = [];
 for (const shot of SHOTS.filter((s) => s.name.includes(FILTER))) {
-  const o = { dark: false, plan: 'free', onboarded: true, empty: false, ...(shot.opts ?? {}) };
+  const o = { dark: false, plan: 'free', onboarded: true, empty: false, byokKey: false, ...(shot.opts ?? {}) };
   const context = await browser.newContext({
     viewport: { width: W, height: H },
     deviceScaleFactor: 3,
@@ -204,14 +207,15 @@ for (const shot of SHOTS.filter((s) => s.name.includes(FILTER))) {
     colorScheme: o.dark ? 'dark' : 'light',
   });
   await context.addInitScript(
-    ({ plan, onboarded, empty }) => {
+    ({ plan, onboarded, empty, byokKey }) => {
       localStorage.setItem('airecap.entitlements', JSON.stringify(plan));
       localStorage.setItem('airecap.pref.liveTranscriptionMinutes', '0'); // no backend → no live passes
       localStorage.setItem('airecap.pref.defaultContextId', 'builtin:workMeeting'); // last-used context
       if (onboarded) localStorage.setItem('airecap.pref.onboarded', '1');
       if (empty) localStorage.setItem('airecap.demo.empty', '1');
+      if (byokKey) localStorage.setItem('airecap.demo.byokKey', '1');
     },
-    { plan: PLANS[o.plan], onboarded: o.onboarded, empty: o.empty },
+    { plan: PLANS[o.plan], onboarded: o.onboarded, empty: o.empty, byokKey: o.byokKey },
   );
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);
