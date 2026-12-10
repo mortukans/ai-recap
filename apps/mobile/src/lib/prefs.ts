@@ -241,9 +241,16 @@ export async function setDoneTasks(recapId: string, indices: number[]): Promise<
 const RECAP_MODELS_PREFIX = 'airecap.pref.recapModels.';
 
 /** Per-recap model overrides for quality experiments (both optional → global defaults apply). */
+/**
+ * Models for ONE recording (Kopsavilkumu iestatījumi on the recap screen), overriding the defaults from
+ * the Settings tab when it is regenerated / re-transcribed. `summaryModel` / `transcriptionModel` are
+ * OpenRouter ids (own key); `summaryChoice` / `transcriptionChoice` are our hosted choices.
+ */
 export interface RecapModels {
   summaryModel?: string;
   transcriptionModel?: string;
+  summaryChoice?: HostedSummaryChoice;
+  transcriptionChoice?: HostedTranscriptionChoice;
 }
 
 export async function getRecapModels(recapId: string): Promise<RecapModels> {

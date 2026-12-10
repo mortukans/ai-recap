@@ -5,7 +5,7 @@
  * A user with a key gets BYOK (their key, their model choice). Everyone else is hosted: Unlimited by
  * tier (fast/balanced/best), Free by a simple Google/OpenAI/Anthropic choice (Google by default).
  */
-import { getHostedSummaryChoice } from '../lib/prefs';
+import { type HostedSummaryChoice, getHostedSummaryChoice } from '../lib/prefs';
 import { getOpenRouterKey } from '../security/byok-store';
 import { HostedLLMProvider } from './llm/hosted';
 import { OpenRouterLLMProvider, isSttModel } from './llm/openrouter';
@@ -38,7 +38,7 @@ export type LlmRoute = { provider: LLMProvider; kind: 'byok' | 'hosted'; model: 
  * else is hosted (our key): Unlimited maps to a tier, Free to its Google/OpenAI/Anthropic choice.
  * Never returns null now that Free has hosted access — the `| null` stays for legacy callers.
  */
-export async function resolveLLMRoute(preferredModel: string): Promise<LlmRoute> {
+export async function resolveLLMRoute(preferredModel: string, hostedChoice?: HostedSummaryChoice): Promise<LlmRoute> {
   if ((await getOpenRouterKey()) !== null) {
     // A speech-to-text model (e.g. elevenlabs/scribe-v2) picked as the summary model can't do text
     // tasks — every recap/date/chat call would fail. Fall back to the default chat model instead.
@@ -47,5 +47,5 @@ export async function resolveLLMRoute(preferredModel: string): Promise<LlmRoute>
   }
   // Free and Unlimited: hosted on our key with the user's summary choice (same pickers since 1.5.0). The
   // server resolves 'google' | 'anthropic' | 'openai' | 'mistral' to a concrete model.
-  return { provider: getHostedLLMProvider(), kind: 'hosted', model: await getHostedSummaryChoice() };
+  return { provider: getHostedLLMProvider(), kind: 'hosted', model: hostedChoice ?? (await getHostedSummaryChoice()) };
 }

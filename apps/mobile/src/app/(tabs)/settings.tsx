@@ -25,6 +25,7 @@ import { BRAND, Layout } from '../../design/tokens';
 import { Type } from '../../design/typography';
 import { useTheme } from '../../design/useTheme';
 import { LanguagePicker } from '../../features/settings/LanguagePicker';
+import { AiModelsCard } from '../../features/settings/AiModelsCard';
 import { ModelPicker } from '../../features/settings/ModelPicker';
 import { WatchAdSheet } from '../../features/paywall/WatchAdSheet';
 import { applyAudioRetention, deleteAllRecordings, formatBytes, getAudioStorageBytes } from '../../features/storage/audioStorage';
@@ -175,6 +176,7 @@ export default function SettingsScreen() {
     setSheet(null);
   };
 
+  const [modelsRefreshKey, setModelsRefreshKey] = useState(0);
   const onPickModel = async (id: string) => {
     if (picker === 'transcription') {
       setTranscriptionModelState(id);
@@ -183,6 +185,7 @@ export default function SettingsScreen() {
       setModel(id);
       await setSummaryModel(id);
     }
+    setModelsRefreshKey((k) => k + 1); // after the save, so the card re-reads the new value
   };
 
   const onDevTier = async (v: DevTierSeg) => {
@@ -259,11 +262,11 @@ export default function SettingsScreen() {
           </Group>
         </Rise>
 
-        {/* Models moved to Kopsavilkumu iestatījumi (round sliders button on any recap) in 1.5.0. Only the
-            own-key management stays here — it is account-level, not a recap setting. */}
-        {showKeyRow ? (
-          <Rise index={rise++} style={{ gap: 8 }}>
-            <SectionLabel>{t('settings.byokSection')}</SectionLabel>
+        {/* AI models: the DEFAULTS for every new recording (a single recording can be changed in
+            Kopsavilkumu iestatījumi on its recap screen). Own-key management sits on top for BYOK. */}
+        <Rise index={rise++} style={{ gap: 8 }}>
+          <SectionLabel>{t('ui.aiModels')}</SectionLabel>
+          {showKeyRow ? (
             <Card style={{ gap: 12 }}>
               <Pressable onPress={() => setSheet('key')} accessibilityRole="button" style={styles.keyRowPlain}>
                 <View style={{ flex: 1, gap: 2 }}>
@@ -281,10 +284,10 @@ export default function SettingsScreen() {
                   <Text style={[Type.buttonMini, { color: th.accentText }]}>{hasKey ? t('ui.manageKey') : t('ui.add')}</Text>
                 )}
               </Pressable>
-              <Text style={[Type.caption, { color: th.text2 }]}>{t('ui.modelsMovedHint')}</Text>
             </Card>
-          </Rise>
-        ) : null}
+          ) : null}
+          <AiModelsCard hasKey={hasKey} refreshKey={modelsRefreshKey} onOpenCatalog={(kind) => setPicker(kind)} />
+        </Rise>
 
         <Rise index={rise++} style={{ gap: 8 }}>
           <SectionLabel>{t('ui.recordingSection')}</SectionLabel>

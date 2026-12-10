@@ -8,7 +8,7 @@ import { AiRecapError } from '@ai-recap/core';
 import { DEFAULT_TRANSCRIPTION_MODEL, SmartTranscriber } from '../../ai';
 import { artifactsRepo, chunksRepo, recapsRepo, segmentsRepo } from '../../db';
 import { newId } from '../../lib/ids';
-import { getHostedTranscriptionChoice, getRecordingLanguage, getTranscriptionModel } from '../../lib/prefs';
+import { getHostedTranscriptionChoice, getRecapModels, getRecordingLanguage, getTranscriptionModel } from '../../lib/prefs';
 import { clearResume } from './transcriptResume';
 import { getOpenRouterKey } from '../../security/byok-store';
 
@@ -54,14 +54,15 @@ export async function activateTranscriptVersion(recapId: string, version: Transc
 }
 
 /** Label stored with a transcript version: the BYOK model id, or "hosted:<choice>" for our models. */
-async function currentTranscriptionLabel(): Promise<string> {
-  if ((await getOpenRouterKey()) !== null) return (await getTranscriptionModel()) ?? DEFAULT_TRANSCRIPTION_MODEL;
-  return `hosted:${await getHostedTranscriptionChoice()}`;
+async function currentTranscriptionLabel(recapId: string): Promise<string> {
+  const override = await getRecapModels(recapId);
+  if ((await getOpenRouterKey()) !== null) return override.transcriptionModel ?? (await getTranscriptionModel()) ?? DEFAULT_TRANSCRIPTION_MODEL;
+  return `hosted:${override.transcriptionChoice ?? (await getHostedTranscriptionChoice())}`;
 }
 
 /**
  * Transcribe again — every plan (1.5.0): with an own key it uses the BYOK transcription model, otherwise
- * our hosted transcription with the chosen provider (both from Kopsavilkumu iestatījumi). The current
+ * our hosted transcription — this recording's choice (Kopsavilkumu iestatījumi) or the Settings default. The current
  * transcript is archived first (if it isn't already a version), then replaced. Returns the new version.
  */
 export async function retranscribe(recapId: string, opts?: { onProgress?: (done: number, total: number) => void }): Promise<TranscriptVersion> {
@@ -75,7 +76,7 @@ export async function retranscribe(recapId: string, opts?: { onProgress?: (done:
 
   // The hosted transcriber resumes from a per-recap cache — clear it, or it would hand back the old text.
   await clearResume(recapId);
-  const label = await currentTranscriptionLabel();
+  const label = await currentTranscriptionLabel(recapId);
   const chunks = await chunksRepo.listChunks(recapId);
   const result = await new SmartTranscriber().transcribe({
     recapId,

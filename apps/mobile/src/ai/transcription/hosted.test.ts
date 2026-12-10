@@ -12,7 +12,7 @@ vi.mock('../../api/supabase', () => ({ supabase: { functions: { invoke: (n: stri
 // The "audio" of a chunk is its path, so a request tells us which chunk it was for.
 vi.mock('expo-file-system', () => ({ File: class { constructor(private readonly uri: string) {} base64 = async () => this.uri; } }));
 vi.mock('../../features/recap/audioUri', () => ({ chunkUri: (recapId: string, rel: string) => `${recapId}/${rel}` }));
-vi.mock('../../lib/prefs', () => ({ getHostedTranscriptionChoice: async () => 'google' }));
+vi.mock('../../lib/prefs', () => ({ getHostedTranscriptionChoice: async () => 'google', getRecapModels: async () => ({}) }));
 vi.mock('../../features/recap/transcriptResume', () => ({
   loadResume: async (recapId: string, model: string) => {
     const raw = h.cache.get(recapId);

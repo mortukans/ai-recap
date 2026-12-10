@@ -147,8 +147,8 @@ export async function extractCalendarEvents(recapId: string, opts?: { signal?: A
   if (!recap) return { count: 0, scanned: false };
 
   // Same model the recap itself uses: the per-recap override first, then the Settings choice.
-  const override = (await getRecapModels(recapId)).summaryModel;
-  const route = await resolveLLMRoute(override ?? (await getSummaryModel()) ?? DEFAULT_SUMMARY_MODEL);
+  const override = await getRecapModels(recapId);
+  const route = await resolveLLMRoute(override.summaryModel ?? (await getSummaryModel()) ?? DEFAULT_SUMMARY_MODEL, override.summaryChoice);
   if (!route) return { count: 0, scanned: false }; // no key / not Unlimited — leave unscanned, retry later
 
   const prefs = await getCalendarPrefs();
@@ -181,7 +181,7 @@ export async function extractCalendarEvents(recapId: string, opts?: { signal?: A
     { provider: route.provider, model: route.model, schema: false },
   ];
   if (route.kind === 'byok') {
-    const hostedModel = await getHostedSummaryChoice();
+    const hostedModel = override.summaryChoice ?? (await getHostedSummaryChoice());
     attempts.push({ provider: getHostedLLMProvider(), model: hostedModel, schema: true });
   }
 
