@@ -8,6 +8,6 @@ export { OpenRouterAudioTranscriber, DEFAULT_TRANSCRIPTION_MODEL } from './trans
 export { OpenRouterSttTranscriber } from './transcription/openrouterStt';
 export { isSttModel } from './llm/openrouter';
 export { SmartTranscriber } from './transcription/smart';
-export { getByokLLMProvider, getHostedLLMProvider, resolveLLMRoute, DEFAULT_SUMMARY_MODEL, HOSTED_DEFAULT_TIER, type LlmRoute } from './providers';
+export { getByokLLMProvider, getHostedLLMProvider, resolveLLMRoute, DEFAULT_SUMMARY_MODEL, HOSTED_DEFAULT_TIER, BYOK_SUMMARY_PRESETS, BYOK_TRANSCRIPTION_PRESETS, type LlmRoute } from './providers';
 export { generateRecap, type GenerateRecapInput } from './recap/generateRecap';
 export { askChat, type AskChatInput } from './chat/askChat';

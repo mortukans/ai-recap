@@ -5,7 +5,6 @@
  * A user with a key gets BYOK (their key, their model choice). Everyone else is hosted: Unlimited by
  * tier (fast/balanced/best), Free by a simple Google/OpenAI/Anthropic choice (Google by default).
  */
-import { getEntitlements } from '../purchases/entitlements';
 import { getHostedSummaryChoice } from '../lib/prefs';
 import { getOpenRouterKey } from '../security/byok-store';
 import { HostedLLMProvider } from './llm/hosted';
@@ -16,6 +15,13 @@ import type { LLMProvider } from './types';
 export const DEFAULT_SUMMARY_MODEL = 'google/gemini-2.5-flash-lite';
 /** Hosted tier used when the user's model preference is a BYOK model id. */
 export const HOSTED_DEFAULT_TIER = 'balanced';
+
+/**
+ * BYOK quick picks (Settings → AI modeļi, with an own key): the models we have tested, plus "Cits…" for
+ * the full OpenRouter catalogue. Summary picks are chat models; transcription picks can hear audio.
+ */
+export const BYOK_SUMMARY_PRESETS = { gemini: 'google/gemini-2.5-flash-lite', openai: 'openai/gpt-4o-mini' } as const;
+export const BYOK_TRANSCRIPTION_PRESETS = { gemini: 'google/gemini-2.5-flash-lite', openai: 'openai/whisper-1' } as const;
 
 export function getByokLLMProvider(): LLMProvider {
   return new OpenRouterLLMProvider({ getKey: getOpenRouterKey });
@@ -39,10 +45,7 @@ export async function resolveLLMRoute(preferredModel: string): Promise<LlmRoute>
     const model = isSttModel(preferredModel) ? DEFAULT_SUMMARY_MODEL : preferredModel;
     return { provider: getByokLLMProvider(), kind: 'byok', model };
   }
-  if (getEntitlements().unlimitedActive) {
-    const tier = ['fast', 'balanced', 'best'].includes(preferredModel) ? preferredModel : HOSTED_DEFAULT_TIER;
-    return { provider: getHostedLLMProvider(), kind: 'hosted', model: tier };
-  }
-  // Free: hosted on our key. The server resolves the summary choice 'google'|'anthropic'|'openai' to a model.
+  // Free and Unlimited: hosted on our key with the user's summary choice (same pickers since 1.5.0). The
+  // server resolves 'google' | 'anthropic' | 'openai' | 'mistral' to a concrete model.
   return { provider: getHostedLLMProvider(), kind: 'hosted', model: await getHostedSummaryChoice() };
 }

@@ -12,7 +12,7 @@ import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Colors } from '@/constants/theme';
-import { DEFAULT_SUMMARY_MODEL, DEFAULT_TRANSCRIPTION_MODEL, type LlmModel, getByokLLMProvider } from '../../ai';
+import { BYOK_SUMMARY_PRESETS, BYOK_TRANSCRIPTION_PRESETS, DEFAULT_SUMMARY_MODEL, DEFAULT_TRANSCRIPTION_MODEL, type LlmModel, getByokLLMProvider } from '../../ai';
 import { supabase } from '../../api/supabase';
 import { recapsRepo, usageRepo } from '../../db';
 import type { UsageSummary } from '../../db/repositories/usage';
@@ -209,13 +209,31 @@ export default function SettingsScreen() {
 
   const retentionValue: Retention = retentionDays === null ? 'always' : (String(retentionDays) as Retention);
   const costEur = usage ? usage.estimatedCostMicros / 1_000_000 : 0;
-  // Free tier gets the hosted model pickers (Gemini/Claude/OpenAI) and never the own-key row; BYOK (and
-  // Unlimited users who added a key) get the key + full OpenRouter model management.
-  const isFreeTier = !caps.byokEnabled && caps.maxRecapsPerWeek !== null;
-  // A BYOK user without a key on this device runs on our hosted models (same route as Free — see
-  // resolveLLMRoute), so they get the same hosted pickers instead of catalogue rows that demand a key.
-  const showFreePickers = isFreeTier || (caps.byokEnabled && !hasKey);
-  const showByokKey = !isFreeTier && (caps.byokEnabled || hasKey);
+  // AI models (1.5.0): one card for every plan. Free and Unlimited (and BYOK without a key) pick our hosted
+  // models; with an own key the same card shows the key row and the tested quick picks + "Cits…" (full
+  // OpenRouter catalogue — summary lists only chat models, transcription only models that hear audio).
+  const showKeyRow = caps.byokEnabled || hasKey;
+  type Pick = 'gemini' | 'openai' | 'other';
+  const summaryPick: Pick = model === BYOK_SUMMARY_PRESETS.gemini ? 'gemini' : model === BYOK_SUMMARY_PRESETS.openai ? 'openai' : 'other';
+  const transcriptionPick: Pick =
+    transcriptionModel === BYOK_TRANSCRIPTION_PRESETS.gemini ? 'gemini' : transcriptionModel === BYOK_TRANSCRIPTION_PRESETS.openai ? 'openai' : 'other';
+  const pickOptions: { value: Pick; label: string }[] = [
+    { value: 'gemini', label: 'Gemini' },
+    { value: 'openai', label: 'OpenAI' },
+    { value: 'other', label: t('ui.otherModel') },
+  ];
+  const onSummaryPick = (v: Pick) => {
+    if (v === 'other') return setPicker('summary');
+    const id = BYOK_SUMMARY_PRESETS[v];
+    setModel(id);
+    void setSummaryModel(id);
+  };
+  const onTranscriptionPick = (v: Pick) => {
+    if (v === 'other') return setPicker('transcription');
+    const id = BYOK_TRANSCRIPTION_PRESETS[v];
+    setTranscriptionModelState(id);
+    void setTranscriptionModel(id);
+  };
   const quota = weeklyQuotaState(startedThisWeek, caps.maxRecapsPerWeek);
   let rise = 0;
 
@@ -272,11 +290,58 @@ export default function SettingsScreen() {
           </Group>
         </Rise>
 
-        {showFreePickers || showByokKey ? (
-          <Rise index={rise++} style={{ gap: 8 }}>
-            <SectionLabel>{t('ui.aiModels')}</SectionLabel>
-            {showFreePickers ? (
-              <Card style={{ gap: 16 }}>
+        <Rise index={rise++} style={{ gap: 8 }}>
+          <SectionLabel>{t('ui.aiModels')}</SectionLabel>
+          <Card style={{ gap: 16 }}>
+            {showKeyRow ? (
+              <Pressable onPress={() => setSheet('key')} accessibilityRole="button" style={[styles.keyRow, { borderBottomColor: th.line }]}>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text style={[Type.metaStrong, { color: th.text }]}>{t('ui.ownKey')}</Text>
+                  <Text style={[Type.meta, { color: th.text2 }]} numberOfLines={1}>
+                    {hasKey ? t('ui.keyInKeychain') : t('ui.keyNotAdded')}
+                  </Text>
+                </View>
+                {hasKey && keyVerified ? (
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                    <Icon name="check" size={14} color={th.success} strokeWidth={2.5} />
+                    <Text style={[Type.metaStrong, { color: th.success }]}>{t('ui.connected')}</Text>
+                  </View>
+                ) : (
+                  <Text style={[Type.buttonMini, { color: th.accentText }]}>{hasKey ? t('ui.manageKey') : t('ui.add')}</Text>
+                )}
+              </Pressable>
+            ) : null}
+
+            {hasKey ? (
+              <>
+                <View style={{ gap: 8 }}>
+                  <Text style={[Type.metaStrong, { color: th.text }]}>{t('ui.summaryModelRow')}</Text>
+                  <Segmented<Pick> value={summaryPick} onChange={onSummaryPick} options={pickOptions} />
+                  {summaryPick === 'other' ? (
+                    <Pressable onPress={() => setPicker('summary')} accessibilityRole="button" style={styles.customModel} hitSlop={6}>
+                      <Text style={[Type.meta, { color: th.text2, flex: 1 }]} numberOfLines={1}>
+                        {model}
+                      </Text>
+                      <Text style={[Type.buttonMini, { color: th.accentText }]}>{t('ui.change')}</Text>
+                    </Pressable>
+                  ) : null}
+                </View>
+                <View style={{ gap: 8 }}>
+                  <Text style={[Type.metaStrong, { color: th.text }]}>{t('ui.transcriptionModelRow')}</Text>
+                  <Segmented<Pick> value={transcriptionPick} onChange={onTranscriptionPick} options={pickOptions} />
+                  {transcriptionPick === 'other' ? (
+                    <Pressable onPress={() => setPicker('transcription')} accessibilityRole="button" style={styles.customModel} hitSlop={6}>
+                      <Text style={[Type.meta, { color: th.text2, flex: 1 }]} numberOfLines={1}>
+                        {transcriptionModel}
+                      </Text>
+                      <Text style={[Type.buttonMini, { color: th.accentText }]}>{t('ui.change')}</Text>
+                    </Pressable>
+                  ) : null}
+                </View>
+                <Text style={[Type.caption, { color: th.text2 }]}>{t('ui.byokModelHint')}</Text>
+              </>
+            ) : (
+              <>
                 <View style={{ gap: 8 }}>
                   <Text style={[Type.metaStrong, { color: th.text }]}>{t('ui.summaryModelRow')}</Text>
                   <Segmented<HostedSummaryChoice>
@@ -289,6 +354,7 @@ export default function SettingsScreen() {
                       { value: 'google', label: 'Gemini' },
                       { value: 'anthropic', label: 'Claude' },
                       { value: 'openai', label: 'OpenAI' },
+                      { value: 'mistral', label: 'Mistral' },
                     ]}
                   />
                 </View>
@@ -309,45 +375,10 @@ export default function SettingsScreen() {
                   />
                 </View>
                 <Text style={[Type.caption, { color: th.text2 }]}>{t('ui.aiModelHint')}</Text>
-              </Card>
-            ) : null}
-            {showByokKey ? (
-              <Group>
-                <Row
-                  title={t('ui.ownKey')}
-                  subtitle={hasKey ? t('ui.keyInKeychain') : t('ui.keyNotAdded')}
-                  onPress={() => setSheet('key')}
-                  right={
-                    hasKey && keyVerified ? (
-                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                        <Icon name="check" size={14} color={th.success} strokeWidth={2.5} />
-                        <Text style={[Type.metaStrong, { color: th.success }]}>{t('ui.connected')}</Text>
-                      </View>
-                    ) : !hasKey ? (
-                      <Text style={[Type.buttonMini, { color: th.accentText }]}>{t('ui.add')}</Text>
-                    ) : undefined
-                  }
-                  chevron={hasKey && !keyVerified}
-                  last={!hasKey}
-                />
-                {/* The full-catalogue model rows only make sense with a key; without one the hosted
-                    pickers above apply, so never show a model row that just asks for a key. */}
-                {hasKey ? (
-                  <>
-                    <Row title={t('ui.summaryModelRow')} subtitle={model} onPress={() => setPicker('summary')} chevron />
-                    <Row
-                      title={t('settings.transcriptionModel').split(' (')[0] ?? 'Transcription'}
-                      subtitle={`${transcriptionModel} · ${t('ui.withAudio')}`}
-                      onPress={() => setPicker('transcription')}
-                      chevron
-                      last
-                    />
-                  </>
-                ) : null}
-              </Group>
-            ) : null}
-          </Rise>
-        ) : null}
+              </>
+            )}
+          </Card>
+        </Rise>
 
         <Rise index={rise++} style={{ gap: 8 }}>
           <SectionLabel>{t('ui.recordingSection')}</SectionLabel>
@@ -535,6 +566,8 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
+  keyRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingBottom: 14, marginBottom: -2, borderBottomWidth: 1 },
+  customModel: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 4 },
   fill: { flex: 1 },
   content: { paddingHorizontal: Layout.screenPadding, paddingTop: 12, paddingBottom: Layout.tabBarClearance, gap: 22 },
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
