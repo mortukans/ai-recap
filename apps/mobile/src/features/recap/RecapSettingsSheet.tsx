@@ -48,6 +48,7 @@ export function RecapSettingsSheet({
   contextLabel,
   onPickContext,
   hasKey,
+  recapId,
   modelsRefreshKey,
   onOpenCatalog,
   onClose,
@@ -55,6 +56,8 @@ export function RecapSettingsSheet({
   visible: boolean;
   /** An own OpenRouter key is saved → BYOK quick picks; otherwise our hosted models. */
   hasKey: boolean;
+  /** The open recording — its AI models are set here (the defaults live in the Settings tab). */
+  recapId: string;
   modelsRefreshKey: number;
   /** Parent closes this sheet, opens the full model catalogue, then reopens this sheet. */
   onOpenCatalog: (kind: 'summary' | 'transcription') => void;
@@ -202,8 +205,8 @@ export function RecapSettingsSheet({
       </Pressable>
 
       <View style={{ gap: 8 }}>
-        <Text style={[Type.sectionLabel, { color: th.text2 }]}>{t('ui.aiModels')}</Text>
-        <AiModelsCard hasKey={hasKey} refreshKey={modelsRefreshKey} onOpenCatalog={onOpenCatalog} />
+        <Text style={[Type.sectionLabel, { color: th.text2 }]}>{t('ui.models')}</Text>
+        <AiModelsCard hasKey={hasKey} recapId={recapId} refreshKey={modelsRefreshKey} onOpenCatalog={onOpenCatalog} />
       </View>
 
       <View style={{ gap: 8 }}>

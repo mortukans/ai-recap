@@ -46,7 +46,7 @@ import { ensureTranscript } from '../../features/recap/ensureTranscript';
 import { MARKDOWN, exportTextFile, safeFilename, shareRichText } from '../../features/share/shareService';
 import { preferredRecapLanguage, preferredRecapLength } from '../../i18n/recapLang';
 import { newId } from '../../lib/ids';
-import { type RecapModels, getDefaultContextId, getDoneTasks, getRecapModels, getSummaryModel, getTranscriptionCoverage, getTranscriptionModel, setDefaultContextId, setRecapModels, setSummaryModel, setTranscriptionModel } from '../../lib/prefs';
+import { type RecapModels, getDefaultContextId, getDoneTasks, getRecapModels, getSummaryModel, getTranscriptionCoverage, getTranscriptionModel, setDefaultContextId, setRecapModels } from '../../lib/prefs';
 import { getOpenRouterKey } from '../../security/byok-store';
 import { Colors } from '@/constants/theme';
 import { DEFAULT_TRANSCRIPTION_MODEL, type LlmModel, getByokLLMProvider } from '../../ai';
@@ -308,14 +308,13 @@ export default function RecapDetailScreen() {
     setPicker(null);
     setTimeout(() => setSettingsOpen(true), 350);
   };
+  // "Cits…" in Kopsavilkumu iestatījumi sets the model for THIS recording only.
   const pickModel = async (mid: string) => {
-    if (picker === 'transcription') {
-      setGlobalTranscriptionModel(mid);
-      await setTranscriptionModel(mid);
-    } else {
-      setGlobalSummaryModel(mid);
-      await setSummaryModel(mid);
-    }
+    if (!id) return;
+    const current = await getRecapModels(id);
+    const next = picker === 'transcription' ? { ...current, transcriptionModel: mid } : { ...current, summaryModel: mid };
+    setRecapModelsState(next);
+    await setRecapModels(id, next);
     setModelsRefreshKey((k) => k + 1);
   };
 
@@ -324,15 +323,12 @@ export default function RecapDetailScreen() {
     setError(null);
     setGenerating(true);
     try {
-      // Models now come only from Kopsavilkumu iestatījumi; drop any old per-recording experiment override.
-      if (recapModels.summaryModel || recapModels.transcriptionModel) {
-        await setRecapModels(id, {});
-        setRecapModelsState({});
-      }
       const segments = await ensureTranscript(id);
       if (segments.length === 0) throw new AiRecapError({ code: 'transcription/failed', message: t('processing.noTranscript') });
       const context = (await contextsRepo.getContext(contextId ?? presetContextId('workMeeting'))) ?? null;
-      const route = await resolveLLMRoute((await getSummaryModel()) ?? DEFAULT_SUMMARY_MODEL);
+      // This recording's models (Kopsavilkumu iestatījumi) win over the Settings defaults.
+      const override = await getRecapModels(id);
+      const route = await resolveLLMRoute(override.summaryModel ?? (await getSummaryModel()) ?? DEFAULT_SUMMARY_MODEL, override.summaryChoice);
       if (!route) throw new AiRecapError({ code: 'llm/missing-key', message: 'No LLM available.' });
       await attachmentsRepo.setNotes(id, notes, newId);
       const extraContext = await attachmentsRepo.collectExtraContext(id);
@@ -370,7 +366,7 @@ export default function RecapDetailScreen() {
     } finally {
       setGenerating(false);
     }
-  }, [id, title, durationSeconds, contextId, notes, load, t, recapModels.summaryModel, recapModels.transcriptionModel, startedAt]);
+  }, [id, title, durationSeconds, contextId, notes, load, t, startedAt]);
 
   /** Transcribe again (every plan, unlimited) with the Kopsavilkumu iestatījumi models, then regenerate. */
   const onRetranscribe = useCallback(async () => {
@@ -379,10 +375,6 @@ export default function RecapDetailScreen() {
     setBusyLabel(t('ui.retranscribingAll'));
     try {
       await attachmentsRepo.setNotes(id, notes, newId);
-      if (recapModels.summaryModel || recapModels.transcriptionModel) {
-        await setRecapModels(id, {});
-        setRecapModelsState({});
-      }
       await recapsRepo.updateRecapStatus(id, 'transcribing');
       await retranscribe(id, {
         onProgress: (done, total) => total > 0 && setBusyLabel(t('ui.retranscribingPct', { pct: Math.round((done / total) * 100) })),
@@ -396,7 +388,7 @@ export default function RecapDetailScreen() {
     } finally {
       setBusyLabel(null);
     }
-  }, [id, notes, recapModels.summaryModel, recapModels.transcriptionModel, t, load, onGenerate]);
+  }, [id, notes, t, load, onGenerate]);
 
   // Dates: scan this recap for dates. Found dates are suggestions; a rescan keeps what was already
   // added or dismissed and only brings in new ones.
@@ -737,7 +729,7 @@ export default function RecapDetailScreen() {
         visible={picker !== null}
         title={picker === 'transcription' ? t('ui.transcriptionModelRow') : t('ui.summaryModelRow')}
         models={models}
-        selectedId={picker === 'transcription' ? globalTranscriptionModel : globalSummaryModel}
+        selectedId={picker === 'transcription' ? recapModels.transcriptionModel ?? globalTranscriptionModel : recapModels.summaryModel ?? globalSummaryModel}
         requireModality={picker === 'transcription' ? 'audio' : undefined}
         palette={Colors[th.scheme]}
         onSelect={(mid) => void pickModel(mid)}
@@ -779,6 +771,7 @@ export default function RecapDetailScreen() {
         contextLabel={defaultCtxName}
         onPickContext={openPickerFromSettings}
         hasKey={hasKey}
+        recapId={id ?? ''}
         modelsRefreshKey={modelsRefreshKey}
         onOpenCatalog={openModelPicker}
         onClose={() => setSettingsOpen(false)}

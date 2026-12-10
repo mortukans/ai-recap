@@ -21,7 +21,7 @@ import { supabase } from '../../api/supabase';
 import { chunksRepo } from '../../db';
 import { chunkUri } from '../../features/recap/audioUri';
 import { type ChunkResult, loadResume, saveResume } from '../../features/recap/transcriptResume';
-import { getHostedTranscriptionChoice } from '../../lib/prefs';
+import { getHostedTranscriptionChoice, getRecapModels } from '../../lib/prefs';
 import { throwIfAborted, timeoutSignal } from '../http';
 import type { TranscriptionInput, TranscriptionProvider, TranscriptionResult, TranscriptionResultSegment } from '../types';
 
@@ -107,7 +107,8 @@ export class HostedTranscriber implements TranscriptionProvider {
 
   async transcribe(input: TranscriptionInput): Promise<TranscriptionResult> {
     const chunks = await chunksRepo.listChunks(input.recapId);
-    const modelChoice = await getHostedTranscriptionChoice();
+    // This recording's choice (Kopsavilkumu iestatījumi) wins over the Settings default.
+    const modelChoice = (await getRecapModels(input.recapId)).transcriptionChoice ?? (await getHostedTranscriptionChoice());
     // Keyed by the hosted model choice: switching models re-transcribes instead of mixing outputs.
     const resume = await loadResume(input.recapId, `hosted:${modelChoice}`);
     // Saves are chained so an older snapshot can never land after a newer one (chunks finish out of order).
