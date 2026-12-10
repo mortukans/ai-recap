@@ -110,9 +110,10 @@ export type HostedTranscriptionChoice = 'elevenlabs' | 'google' | 'openai' | 'mi
 export async function getHostedSummaryChoice(): Promise<HostedSummaryChoice> {
   try {
     const v = await AsyncStorage.getItem(HOSTED_SUMMARY_KEY);
-    return v === 'anthropic' || v === 'openai' || v === 'mistral' ? v : 'google';
+    // Default since 1.5.0 (user-tested best results): OpenAI.
+    return v === 'google' || v === 'anthropic' || v === 'mistral' ? v : 'openai';
   } catch {
-    return 'google';
+    return 'openai';
   }
 }
 
@@ -127,9 +128,10 @@ export async function setHostedSummaryChoice(choice: HostedSummaryChoice): Promi
 export async function getHostedTranscriptionChoice(): Promise<HostedTranscriptionChoice> {
   try {
     const v = await AsyncStorage.getItem(HOSTED_TRANSCRIPTION_KEY);
-    return v === 'google' || v === 'openai' || v === 'microsoft' ? v : 'elevenlabs';
+    // Default since 1.5.0 (user-tested best results): OpenAI Whisper large-v3-turbo.
+    return v === 'elevenlabs' || v === 'google' || v === 'microsoft' ? v : 'openai';
   } catch {
-    return 'elevenlabs';
+    return 'openai';
   }
 }
 

@@ -38,7 +38,8 @@ export const LLM_TIERS: Record<string, string> = {
 export const TRANSCRIPTION_MODELS: Record<string, string> = {
   elevenlabs: 'elevenlabs/scribe-v2',
   google: 'google/gemini-2.5-flash-lite',
-  openai: 'openai/whisper-1',
+  // Default since 1.5.0 (user-tested best results; cheaper than whisper-1).
+  openai: 'openai/whisper-large-v3-turbo',
   microsoft: 'microsoft/mai-transcribe-2.5',
   anthropic: 'google/gemini-2.5-flash-lite',
 };

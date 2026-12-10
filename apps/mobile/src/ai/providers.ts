@@ -21,7 +21,7 @@ export const HOSTED_DEFAULT_TIER = 'balanced';
  * the full OpenRouter catalogue. Summary picks are chat models; transcription picks can hear audio.
  */
 export const BYOK_SUMMARY_PRESETS = { gemini: 'google/gemini-2.5-flash-lite', openai: 'openai/gpt-4o-mini' } as const;
-export const BYOK_TRANSCRIPTION_PRESETS = { gemini: 'google/gemini-2.5-flash-lite', openai: 'openai/whisper-1' } as const;
+export const BYOK_TRANSCRIPTION_PRESETS = { gemini: 'google/gemini-2.5-flash-lite', openai: 'openai/whisper-large-v3-turbo' } as const;
 
 export function getByokLLMProvider(): LLMProvider {
   return new OpenRouterLLMProvider({ getKey: getOpenRouterKey });
