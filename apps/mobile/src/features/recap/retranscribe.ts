@@ -10,7 +10,7 @@ import { artifactsRepo, chunksRepo, recapsRepo, segmentsRepo } from '../../db';
 import { newId } from '../../lib/ids';
 import { getHostedTranscriptionChoice, getRecapModels, getRecordingLanguage, getTranscriptionModel } from '../../lib/prefs';
 import { clearResume } from './transcriptResume';
-import { getOpenRouterKey } from '../../security/byok-store';
+import { getActiveOpenRouterKey } from '../../security/activeKey';
 
 export interface TranscriptVersion {
   artifact: GeneratedArtifact;
@@ -56,7 +56,7 @@ export async function activateTranscriptVersion(recapId: string, version: Transc
 /** Label stored with a transcript version: the BYOK model id, or "hosted:<choice>" for our models. */
 async function currentTranscriptionLabel(recapId: string): Promise<string> {
   const override = await getRecapModels(recapId);
-  if ((await getOpenRouterKey()) !== null) return override.transcriptionModel ?? (await getTranscriptionModel()) ?? DEFAULT_TRANSCRIPTION_MODEL;
+  if ((await getActiveOpenRouterKey()) !== null) return override.transcriptionModel ?? (await getTranscriptionModel()) ?? DEFAULT_TRANSCRIPTION_MODEL;
   return `hosted:${override.transcriptionChoice ?? (await getHostedTranscriptionChoice())}`;
 }
 
