@@ -151,7 +151,7 @@
     "privacy": "Adatvédelmi szabályzat",
     "f": {
       "hosted": "Az átírás és az összefoglalók benne vannak — nincs szükség API-kulcsra",
-      "sixty": "Felvételek akár 90 percig",
+      "sixty": "Felvételek akár 300 percig",
       "noCap": "Nincs heti korlát",
       "export": "Összefoglalók és átiratok exportálása",
       "byok": "Használd a saját OpenRouter-kulcsodat (közvetlenül a szolgáltatónak fizetsz)",

@@ -151,7 +151,7 @@
     "privacy": "Politica de confidențialitate",
     "f": {
       "hosted": "Transcriere și rezumate incluse — fără cheie API",
-      "sixty": "Înregistrări de până la 90 de minute",
+      "sixty": "Înregistrări de până la 300 de minute",
       "noCap": "Fără limită săptămânală",
       "export": "Exportă rezumate și transcrieri",
       "byok": "Folosește-ți propria cheie OpenRouter (plătești direct furnizorul)",

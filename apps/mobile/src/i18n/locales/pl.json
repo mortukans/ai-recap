@@ -151,7 +151,7 @@
     "privacy": "Polityka prywatności",
     "f": {
       "hosted": "Transkrypcja i podsumowania w zestawie — klucz API nie jest potrzebny",
-      "sixty": "Nagrania do 90 minut",
+      "sixty": "Nagrania do 300 minut",
       "noCap": "Bez limitu tygodniowego",
       "export": "Eksport podsumowań i transkrypcji",
       "byok": "Używaj własnego klucza OpenRouter (płać bezpośrednio dostawcy)",

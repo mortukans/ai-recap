@@ -151,7 +151,7 @@
     "privacy": "Política de privacidad",
     "f": {
       "hosted": "Transcripción y resúmenes incluidos, sin necesidad de clave de API",
-      "sixty": "Grabaciones de hasta 90 minutos",
+      "sixty": "Grabaciones de hasta 300 minutos",
       "noCap": "Sin límite semanal",
       "export": "Exporta resúmenes y transcripciones",
       "byok": "Usa tu propia clave de OpenRouter (paga directamente al proveedor)",

@@ -151,7 +151,7 @@
     "privacy": "Integritetspolicy",
     "f": {
       "hosted": "Transkription och protokoll ingår — ingen API-nyckel behövs",
-      "sixty": "Inspelningar upp till 90 minuter",
+      "sixty": "Inspelningar upp till 300 minuter",
       "noCap": "Ingen veckogräns",
       "export": "Exportera protokoll och transkriptioner",
       "byok": "Använd din egen OpenRouter-nyckel (betala leverantören direkt)",

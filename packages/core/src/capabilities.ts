@@ -7,7 +7,7 @@
  */
 
 export interface Capabilities {
-  /** Hard per-recording cap in minutes. Free 15 · paid 90 (launch decision 2026-09-25). */
+  /** Hard per-recording cap in minutes. Free 15 · paid (Unlimited + BYOK) 300 (was 90 until 1.5.1, user decision 2026-12-11). */
   maxRecordingMinutes: number;
   /** Max recaps started per week; null = no cap. */
   maxRecapsPerWeek: number | null;
@@ -25,15 +25,15 @@ export interface Entitlements {
 }
 
 /**
- * LAUNCH SWITCH. `true` lifts every cap for TestFlight quality tuning (no weekly cap, 90-minute
- * recordings on the Free plan too). `false` = store limits: Free 15 min / 5 per week, paid 90 min.
+ * LAUNCH SWITCH. `true` lifts every cap for TestFlight quality tuning (no weekly cap, 300-minute
+ * recordings on the Free plan too). `false` = store limits: Free 15 min / 5 per week, paid 300 min.
  * One place, one line — see docs/LAUNCH_CHECKLIST.md.
  */
 export const TESTING_MODE = false;
 
 const LIMITS = TESTING_MODE
-  ? { freeMinutes: 90, freePerWeek: null as number | null, paidMinutes: 90 }
-  : { freeMinutes: 15, freePerWeek: 5 as number | null, paidMinutes: 90 };
+  ? { freeMinutes: 300, freePerWeek: null as number | null, paidMinutes: 300 }
+  : { freeMinutes: 15, freePerWeek: 5 as number | null, paidMinutes: 300 };
 
 export const FREE_CAPABILITIES: Capabilities = {
   maxRecordingMinutes: LIMITS.freeMinutes,

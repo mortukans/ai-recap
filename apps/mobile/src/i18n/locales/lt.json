@@ -151,7 +151,7 @@
     "privacy": "Privatumo politika",
     "f": {
       "hosted": "Transkripcija ir santraukos įtrauktos — API raktas nereikalingas",
-      "sixty": "Įrašai iki 90 minučių",
+      "sixty": "Įrašai iki 300 minučių",
       "noCap": "Jokio savaitės limito",
       "export": "Santraukų ir transkripcijų eksportas",
       "byok": "Naudok savo OpenRouter raktą (moki tiesiogiai tiekėjui)",

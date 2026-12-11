@@ -151,7 +151,7 @@
     "privacy": "Pravilnik o zasebnosti",
     "f": {
       "hosted": "Prepisovanje in povzetki vključeni — API ključ ni potreben",
-      "sixty": "Posnetki do 90 minut",
+      "sixty": "Posnetki do 300 minut",
       "noCap": "Brez tedenske omejitve",
       "export": "Izvoz povzetkov in prepisov",
       "byok": "Uporabi lasten OpenRouter ključ (plačaš neposredno ponudniku)",

@@ -151,7 +151,7 @@
     "privacy": "Privacybeleid",
     "f": {
       "hosted": "Transcriptie en verslagen inbegrepen — geen API-sleutel nodig",
-      "sixty": "Opnames tot 90 minuten",
+      "sixty": "Opnames tot 300 minuten",
       "noCap": "Geen weeklimiet",
       "export": "Verslagen en transcripties exporteren",
       "byok": "Gebruik je eigen OpenRouter-sleutel (betaal de provider rechtstreeks)",
