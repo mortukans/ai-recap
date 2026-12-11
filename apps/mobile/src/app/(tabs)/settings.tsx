@@ -205,7 +205,10 @@ export default function SettingsScreen() {
   // AI models (1.5.0): one card for every plan. Free and Unlimited (and BYOK without a key) pick our hosted
   // models; with an own key the same card shows the key row and the tested quick picks + "Cits…" (full
   // OpenRouter catalogue — summary lists only chat models, transcription only models that hear audio).
-  const showKeyRow = caps.byokEnabled || hasKey;
+  // Own key exists only on the BYOK plan: Free / Unlimited never see the key row (even with a key left on
+  // the device from an earlier BYOK test) and always get our hosted pickers.
+  const showKeyRow = caps.byokEnabled;
+  const byokActive = caps.byokEnabled && hasKey;
   const quota = weeklyQuotaState(startedThisWeek, caps.maxRecapsPerWeek);
   let rise = 0;
 
@@ -286,7 +289,7 @@ export default function SettingsScreen() {
               </Pressable>
             </Card>
           ) : null}
-          <AiModelsCard hasKey={hasKey} refreshKey={modelsRefreshKey} onOpenCatalog={(kind) => setPicker(kind)} />
+          <AiModelsCard hasKey={byokActive} refreshKey={modelsRefreshKey} onOpenCatalog={(kind) => setPicker(kind)} />
         </Rise>
 
         <Rise index={rise++} style={{ gap: 8 }}>
