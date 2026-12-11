@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Verslagen", "calendar": "Kalender", "contexts": "Contexten", "settings": "Instellingen" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Verslagen",
+    "calendar": "Kalender",
+    "contexts": "Contexten",
+    "settings": "Instellingen"
+  },
   "home": {
     "startRecap": "Opname starten",
     "recent": "Recent",
@@ -324,7 +331,20 @@
       "personalVoiceNote": "Persoonlijke spraaknotitie",
       "interview": "Interview",
       "lecture": "College"
-    }
+    },
+    "regenerateTitle": "Recap opnieuw maken",
+    "retranscribingAll": "Opnieuw transcriberen…",
+    "retranscribingPct": "Opnieuw transcriberen… {{pct}}%",
+    "retranscribeHint": "Gebruikt de modellen van deze opname (de ronde knop bovenaan). Onbeperkt bij elk abonnement.",
+    "useDefaultModels": "Gebruik de standaarden uit Instellingen",
+    "recapModelsHint": "Alleen voor deze opname – gebruikt als je de recap opnieuw maakt of opnieuw transcribeert. De standaarden voor nieuwe opnamen staan in Instellingen.",
+    "otherModel": "Ander…",
+    "change": "Wijzig",
+    "manageKey": "Beheer",
+    "byokModelHint": "Draait op je eigen OpenRouter-sleutel. Gemini en OpenAI zijn de modellen die we hebben getest; ‘Ander…’ opent de volledige OpenRouter-catalogus (samenvatting toont alleen tekstmodellen, transcriptie alleen modellen die audio kunnen horen).",
+    "audioHigh": "Hoog",
+    "audioQualityHint": "Hogere kwaliteit legt rijkere audio vast (grotere bestanden). Standaard is afgestemd op spraak.",
+    "recordingLanguageTitle": "Opnametaal"
   },
   "processing": {
     "transcribing": "Je opname wordt getranscribeerd…",
@@ -416,6 +436,119 @@
       "event": "Evenement",
       "deadline": "Deadline",
       "mention": "Datum"
+    },
+    "scanFailed": "Kan nu niet naar datums zoeken. Probeer het zo opnieuw."
+  },
+  "ad": {
+    "title": "Gratis recaps op",
+    "body": "Bekijk een korte video om er nog een te ontgrendelen – met transcript en recap. Gratis.",
+    "watch": "Bekijk advertentie voor een gratis recap",
+    "seePlans": "Of kies Unlimited",
+    "notNow": "Niet nu",
+    "loadFailed": "Kan nu geen advertentie laden. Probeer het zo opnieuw.",
+    "notEarned": "Bekijk de hele video om je gratis recap te ontgrendelen."
+  },
+  "dates": {
+    "deadlineLower": "deadline",
+    "allDayLower": "hele dag",
+    "destApp": "AI Recap",
+    "destIos": "iOS-agenda",
+    "destBoth": "Beide",
+    "whereToAdd": "Voeg toe aan",
+    "hintApp": "verschijnt in het tabblad Agenda",
+    "hintIos": "wordt bewaard in je iPhone-agenda",
+    "hintBoth": "Tabblad Agenda en iPhone-agenda",
+    "undo": "Herstel",
+    "allTitle": "Alle datums",
+    "allDates": "Alle datums · {{n}}",
+    "foundInRecap_one": "{{n}} gevonden in deze recap",
+    "foundInRecap_other": "{{n}} gevonden in deze recap",
+    "selectAll": "Selecteer alles",
+    "deselectAll": "Deselecteer alles",
+    "noExactDate": "Geen exacte datum · {{n}}",
+    "pickDate": "Kies een datum",
+    "pickDateConfirm": "Gebruik deze datum",
+    "pickSome": "Selecteer datums",
+    "addN_one": "Voeg {{n}} datum toe",
+    "addN_other": "Voeg {{n}} datums toe",
+    "alreadyAdded": "Al in agenda · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap en iOS",
+    "toastAdded_one": "{{n}} datum toegevoegd",
+    "toastAdded_other": "{{n}} datums toegevoegd",
+    "toastWhereApp": "In het tabblad Agenda",
+    "toastWhereIos": "In je iPhone-agenda",
+    "toastWhereBoth": "AI Recap en iPhone-agenda",
+    "toastDismissed": "Datum genegeerd",
+    "caption": "{{a}} van {{n}} in agenda",
+    "captionUpcoming": "Nog {{n}} aankomend",
+    "captionVague": "{{n}} zonder exacte datum",
+    "quickAddA11y": "Voeg toe aan agenda: {{title}}",
+    "inCalendar": "In agenda",
+    "inCalendarButton": "In agenda",
+    "removeFromApp": "Verwijder uit AI Recap",
+    "removeFromIos": "Verwijder uit iOS-agenda",
+    "removeIosManualTitle": "Verwijder het in de Agenda-app",
+    "removeIosManualBody": "AI Recap kan activiteiten aan je iPhone-agenda toevoegen, maar kan ze niet opnieuw openen. Verwijder deze activiteit in de Agenda-app; hij wordt niet twee keer toegevoegd.",
+    "dismissDate": "Negeer datum",
+    "noIosAccess": "Geen toegang tot iPhone-agenda",
+    "noIosAccessBody": "De datums zijn toegevoegd aan AI Recap. Sta agendatoegang toe in de iOS-instellingen om ze ook in je iPhone-agenda te bewaren.",
+    "openSettings": "Open Instellingen",
+    "iosNotesFrom": "Uit de AI Recap-opname ‘{{title}}’"
+  },
+  "calSettings": {
+    "title": "Agenda-instellingen",
+    "iphone": "iPhone-agenda",
+    "accessGranted": "Toegang toegestaan · standaardagenda",
+    "noAccess": "Geen toegang",
+    "accessAsk": "Zet aan om datums in je iPhone-agenda te bewaren",
+    "autoAdd": "Automatisch toevoegen",
+    "autoNo": "Nee",
+    "autoHint": {
+      "no": "Gevonden datums blijven als suggesties in de opname; jij kiest wat je toevoegt.",
+      "app": "Datums met een exacte dag verschijnen meteen in dit tabblad. Onduidelijke nooit.",
+      "both": "Datums met een exacte dag komen meteen hier en in je iPhone-agenda. Onduidelijke nooit."
+    },
+    "defaultReminder": "Standaardherinnering",
+    "defaultReminderHint": "Voor nieuwe datums. Je kunt het per datum wijzigen op de activiteitpagina.",
+    "scanKinds": "Waarnaar zoeken in opnamen",
+    "kind": {
+      "event": "Activiteiten",
+      "deadline": "Deadlines",
+      "mention": "Datums"
     }
+  },
+  "recapSettings": {
+    "title": "Recap-instellingen",
+    "caption": "Geldt voor alle opnamen. Bestaande recaps blijven zoals ze zijn – je kunt ze opnieuw maken.",
+    "defaultContext": "Standaardcontext",
+    "defaultContextSub": "Voor nieuwe opnamen als er geen is gekozen",
+    "length": "Lengte",
+    "lengthShort": "Kort",
+    "lengthStandard": "Standaard",
+    "lengthDetailed": "Uitgebreid",
+    "lengthHint": {
+      "short": "2–3 zinnen, daarna alleen besluiten en taken.",
+      "standard": "Een gebalanceerde recap – zoals nu.",
+      "detailed": "Een langere samenvatting en meer details per item."
+    },
+    "language": "Recaptaal",
+    "languageSub": "In welke taal recaps worden geschreven",
+    "langRecording": "Zoals opgenomen",
+    "langRecordingSub": "De recap wordt geschreven in de gesproken taal",
+    "searchLanguage": "Zoek talen",
+    "frequent": "Vaak gebruikt",
+    "allLanguages": "Alle talen",
+    "show": "Wat de recap toont",
+    "section": {
+      "decisions": "Besluiten",
+      "actionItems": "Taken",
+      "openQuestions": "Open vragen",
+      "topics": "Onderwerpen",
+      "dates": "Belangrijke datums",
+      "timestamps": "Tijdcodes (12:04)"
+    },
+    "done": "Gereed"
   }
 }

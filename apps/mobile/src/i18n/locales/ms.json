@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Ringkasan", "calendar": "Kalendar", "contexts": "Konteks", "settings": "Tetapan" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Ringkasan",
+    "calendar": "Kalendar",
+    "contexts": "Konteks",
+    "settings": "Tetapan"
+  },
   "home": {
     "startRecap": "Mula Rakam",
     "recent": "Terkini",
@@ -321,7 +328,20 @@
       "personalVoiceNote": "Nota suara peribadi",
       "interview": "Temu duga",
       "lecture": "Kuliah"
-    }
+    },
+    "regenerateTitle": "Jana semula recap",
+    "retranscribingAll": "Mentranskripsi semula…",
+    "retranscribingPct": "Mentranskripsi semula… {{pct}}%",
+    "retranscribeHint": "Menggunakan model rakaman ini (butang bulat di atas). Tanpa had pada setiap pelan.",
+    "useDefaultModels": "Guna lalai daripada Tetapan",
+    "recapModelsHint": "Hanya untuk rakaman ini — digunakan apabila anda menjana semula atau mentranskripsi semula. Lalai untuk rakaman baharu ada dalam Tetapan.",
+    "otherModel": "Lain…",
+    "change": "Tukar",
+    "manageKey": "Urus",
+    "byokModelHint": "Berjalan pada kunci OpenRouter anda sendiri. Gemini dan OpenAI ialah model yang telah kami uji; “Lain…” membuka katalog penuh OpenRouter (ringkasan hanya menunjukkan model teks, transkripsi hanya model yang boleh mendengar audio).",
+    "audioHigh": "Tinggi",
+    "audioQualityHint": "Kualiti lebih tinggi merakam audio yang lebih kaya (fail lebih besar). Standard ditala untuk pertuturan.",
+    "recordingLanguageTitle": "Bahasa rakaman"
   },
   "processing": {
     "transcribing": "Mentranskripsi rakaman anda…",
@@ -408,6 +428,119 @@
       "event": "Acara",
       "deadline": "Tarikh akhir",
       "mention": "Tarikh"
+    },
+    "scanFailed": "Tidak dapat mengimbas tarikh sekarang. Cuba lagi sebentar lagi."
+  },
+  "ad": {
+    "title": "Recap percuma sudah habis",
+    "body": "Tonton video pendek untuk membuka satu lagi — dengan transkrip dan recap. Percuma.",
+    "watch": "Tonton iklan untuk recap percuma",
+    "seePlans": "Atau naik taraf ke Unlimited",
+    "notNow": "Bukan sekarang",
+    "loadFailed": "Tidak dapat memuatkan iklan sekarang. Sila cuba lagi sebentar lagi.",
+    "notEarned": "Tonton video sepenuhnya untuk membuka recap percuma anda."
+  },
+  "dates": {
+    "deadlineLower": "tarikh akhir",
+    "allDayLower": "sepanjang hari",
+    "destApp": "AI Recap",
+    "destIos": "Kalendar iOS",
+    "destBoth": "Kedua-duanya",
+    "whereToAdd": "Tambah ke",
+    "hintApp": "dipaparkan dalam tab Kalendar",
+    "hintIos": "disimpan ke kalendar iPhone anda",
+    "hintBoth": "Tab Kalendar dan kalendar iPhone",
+    "undo": "Buat asal",
+    "allTitle": "Semua tarikh",
+    "allDates": "Semua tarikh · {{n}}",
+    "foundInRecap_one": "{{n}} ditemui dalam recap ini",
+    "foundInRecap_other": "{{n}} ditemui dalam recap ini",
+    "selectAll": "Pilih semua",
+    "deselectAll": "Nyahpilih semua",
+    "noExactDate": "Tiada tarikh tepat · {{n}}",
+    "pickDate": "Pilih tarikh",
+    "pickDateConfirm": "Guna tarikh ini",
+    "pickSome": "Pilih tarikh",
+    "addN_one": "Tambah {{n}} tarikh",
+    "addN_other": "Tambah {{n}} tarikh",
+    "alreadyAdded": "Sudah dalam kalendar · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap dan iOS",
+    "toastAdded_one": "{{n}} tarikh ditambah",
+    "toastAdded_other": "{{n}} tarikh ditambah",
+    "toastWhereApp": "Dalam tab Kalendar",
+    "toastWhereIos": "Dalam kalendar iPhone anda",
+    "toastWhereBoth": "AI Recap dan kalendar iPhone",
+    "toastDismissed": "Tarikh diketepikan",
+    "caption": "{{a}} daripada {{n}} dalam kalendar",
+    "captionUpcoming": "{{n}} lagi akan datang",
+    "captionVague": "{{n}} tanpa tarikh tepat",
+    "quickAddA11y": "Tambah ke kalendar: {{title}}",
+    "inCalendar": "Dalam kalendar",
+    "inCalendarButton": "Dalam kalendar",
+    "removeFromApp": "Alih keluar daripada AI Recap",
+    "removeFromIos": "Alih keluar daripada Kalendar iOS",
+    "removeIosManualTitle": "Alih keluar dalam app Kalendar",
+    "removeIosManualBody": "AI Recap boleh menambah acara ke kalendar iPhone anda tetapi tidak boleh membukanya semula. Padam acara ini dalam app Kalendar; ia tidak akan ditambah dua kali.",
+    "dismissDate": "Ketepikan tarikh",
+    "noIosAccess": "Tiada akses ke kalendar iPhone",
+    "noIosAccessBody": "Tarikh telah ditambah ke AI Recap. Untuk turut menyimpannya ke kalendar iPhone anda, benarkan akses kalendar dalam Tetapan iOS.",
+    "openSettings": "Buka Tetapan",
+    "iosNotesFrom": "Daripada rakaman AI Recap “{{title}}”"
+  },
+  "calSettings": {
+    "title": "Tetapan kalendar",
+    "iphone": "Kalendar iPhone",
+    "accessGranted": "Akses dibenarkan · kalendar lalai",
+    "noAccess": "Tiada akses",
+    "accessAsk": "Hidupkan untuk menyimpan tarikh ke kalendar iPhone anda",
+    "autoAdd": "Tambah secara automatik",
+    "autoNo": "Tidak",
+    "autoHint": {
+      "no": "Tarikh yang ditemui kekal dalam rakaman sebagai cadangan; anda pilih apa yang hendak ditambah.",
+      "app": "Tarikh dengan hari yang tepat terus muncul dalam tab ini. Yang tidak jelas tidak akan muncul.",
+      "both": "Tarikh dengan hari yang tepat terus ke sini dan ke kalendar iPhone anda. Yang tidak jelas tidak akan ditambah."
+    },
+    "defaultReminder": "Peringatan lalai",
+    "defaultReminderHint": "Untuk tarikh baharu. Anda boleh menukarnya bagi setiap tarikh pada halaman acaranya.",
+    "scanKinds": "Apa yang dicari dalam rakaman",
+    "kind": {
+      "event": "Acara",
+      "deadline": "Tarikh akhir",
+      "mention": "Tarikh"
     }
+  },
+  "recapSettings": {
+    "title": "Tetapan recap",
+    "caption": "Digunakan untuk semua rakaman. Recap sedia ada kekal seperti asal — anda boleh menjana semula.",
+    "defaultContext": "Konteks lalai",
+    "defaultContextSub": "Untuk rakaman baharu apabila tiada yang dipilih",
+    "length": "Panjang",
+    "lengthShort": "Pendek",
+    "lengthStandard": "Standard",
+    "lengthDetailed": "Terperinci",
+    "lengthHint": {
+      "short": "2–3 ayat, kemudian hanya keputusan dan tugasan.",
+      "standard": "Recap yang seimbang — seperti sekarang.",
+      "detailed": "Ringkasan lebih panjang dan lebih perincian dalam setiap item."
+    },
+    "language": "Bahasa recap",
+    "languageSub": "Bahasa yang digunakan untuk menulis recap",
+    "langRecording": "Seperti dirakam",
+    "langRecordingSub": "Recap ditulis dalam bahasa yang dituturkan",
+    "searchLanguage": "Cari bahasa",
+    "frequent": "Kerap digunakan",
+    "allLanguages": "Semua bahasa",
+    "show": "Apa yang dipaparkan dalam recap",
+    "section": {
+      "decisions": "Keputusan",
+      "actionItems": "Tugasan",
+      "openQuestions": "Soalan terbuka",
+      "topics": "Topik",
+      "dates": "Tarikh penting",
+      "timestamps": "Cap masa (12:04)"
+    },
+    "done": "Selesai"
   }
 }

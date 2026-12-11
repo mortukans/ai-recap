@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Felvételek", "calendar": "Naptár", "contexts": "Kontextusok", "settings": "Beállítások" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Felvételek",
+    "calendar": "Naptár",
+    "contexts": "Kontextusok",
+    "settings": "Beállítások"
+  },
   "home": {
     "startRecap": "Felvétel indítása",
     "recent": "Legutóbbiak",
@@ -324,7 +331,20 @@
       "personalVoiceNote": "Személyes hangjegyzet",
       "interview": "Interjú",
       "lecture": "Előadás"
-    }
+    },
+    "regenerateTitle": "Összefoglaló újragenerálása",
+    "retranscribingAll": "Újraátírás…",
+    "retranscribingPct": "Újraátírás… {{pct}}%",
+    "retranscribeHint": "A felvétel modelljeit használja (a kerek gomb felül). Minden csomagban korlátlan.",
+    "useDefaultModels": "A Beállítások alapértékeinek használata",
+    "recapModelsHint": "Csak ehhez a felvételhez — újragenerálásnál vagy újraátírásnál használjuk. Az új felvételek alapértékei a Beállításokban vannak.",
+    "otherModel": "Egyéb…",
+    "change": "Módosítás",
+    "manageKey": "Kezelés",
+    "byokModelHint": "A saját OpenRouter-kulcsoddal működik. A Gemini és az OpenAI az általunk tesztelt modellek; az „Egyéb…” a teljes OpenRouter-katalógust nyitja meg (összefoglalóhoz csak szöveges modellek, átíráshoz csak hangot értő modellek jelennek meg).",
+    "audioHigh": "Magas",
+    "audioQualityHint": "A magasabb minőség gazdagabb hangot rögzít (nagyobb fájlok). A Normál beszédre van hangolva.",
+    "recordingLanguageTitle": "Felvétel nyelve"
   },
   "processing": {
     "transcribing": "A felvételed átírása…",
@@ -416,6 +436,119 @@
       "event": "Esemény",
       "deadline": "Határidő",
       "mention": "Dátum"
+    },
+    "scanFailed": "Most nem sikerült dátumokat keresni. Próbáld újra egy pillanat múlva."
+  },
+  "ad": {
+    "title": "Elfogytak az ingyenes összefoglalók",
+    "body": "Nézz meg egy rövid videót, és feloldhatsz még egyet — átirattal és összefoglalóval. Ingyen.",
+    "watch": "Reklám megnézése egy ingyenes összefoglalóért",
+    "seePlans": "Vagy válts korlátlanra",
+    "notNow": "Most nem",
+    "loadFailed": "Most nem sikerült reklámot betölteni. Próbáld újra egy pillanat múlva.",
+    "notEarned": "Nézd végig a videót az ingyenes összefoglaló feloldásához."
+  },
+  "dates": {
+    "deadlineLower": "határidő",
+    "allDayLower": "egész nap",
+    "destApp": "AI Recap",
+    "destIos": "iOS Naptár",
+    "destBoth": "Mindkettő",
+    "whereToAdd": "Hozzáadás ide",
+    "hintApp": "a Naptár lapon jelenik meg",
+    "hintIos": "az iPhone naptáradba menti",
+    "hintBoth": "Naptár lap és iPhone-naptár",
+    "undo": "Visszavonás",
+    "allTitle": "Összes dátum",
+    "allDates": "Összes dátum · {{n}}",
+    "foundInRecap_one": "{{n}} található ebben az összefoglalóban",
+    "foundInRecap_other": "{{n}} található ebben az összefoglalóban",
+    "selectAll": "Összes kijelölése",
+    "deselectAll": "Kijelölés megszüntetése",
+    "noExactDate": "Nincs pontos dátum · {{n}}",
+    "pickDate": "Dátum választása",
+    "pickDateConfirm": "Ennek a dátumnak a használata",
+    "pickSome": "Dátumok kijelölése",
+    "addN_one": "{{n}} dátum hozzáadása",
+    "addN_other": "{{n}} dátum hozzáadása",
+    "alreadyAdded": "Már a naptárban · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap és iOS",
+    "toastAdded_one": "{{n}} dátum hozzáadva",
+    "toastAdded_other": "{{n}} dátum hozzáadva",
+    "toastWhereApp": "A Naptár lapon",
+    "toastWhereIos": "Az iPhone naptáradban",
+    "toastWhereBoth": "AI Recap és iPhone-naptár",
+    "toastDismissed": "Dátum elvetve",
+    "caption": "{{a}}/{{n}} a naptárban",
+    "captionUpcoming": "Még {{n}} közelgő",
+    "captionVague": "{{n}} pontos dátum nélkül",
+    "quickAddA11y": "Hozzáadás a naptárhoz: {{title}}",
+    "inCalendar": "A naptárban",
+    "inCalendarButton": "A naptárban",
+    "removeFromApp": "Eltávolítás az AI Recapből",
+    "removeFromIos": "Eltávolítás az iOS Naptárból",
+    "removeIosManualTitle": "Távolítsd el a Naptár appban",
+    "removeIosManualBody": "Az AI Recap hozzá tud adni eseményeket az iPhone naptáradhoz, de nem tudja újra megnyitni őket. Töröld ezt az eseményt a Naptár appban; nem kerül be kétszer.",
+    "dismissDate": "Dátum elvetése",
+    "noIosAccess": "Nincs hozzáférés az iPhone-naptárhoz",
+    "noIosAccessBody": "A dátumok bekerültek az AI Recapbe. Ha az iPhone naptáradba is menteni szeretnéd őket, engedélyezd a naptár-hozzáférést az iOS Beállításokban.",
+    "openSettings": "Beállítások megnyitása",
+    "iosNotesFrom": "A(z) „{{title}}” AI Recap-felvételből"
+  },
+  "calSettings": {
+    "title": "Naptárbeállítások",
+    "iphone": "iPhone-naptár",
+    "accessGranted": "Hozzáférés engedélyezve · alapértelmezett naptár",
+    "noAccess": "Nincs hozzáférés",
+    "accessAsk": "Kapcsold be, hogy a dátumok az iPhone naptáradba kerüljenek",
+    "autoAdd": "Automatikus hozzáadás",
+    "autoNo": "Nem",
+    "autoHint": {
+      "no": "A talált dátumok javaslatként a felvételben maradnak; te döntöd el, mit adsz hozzá.",
+      "app": "A pontos nappal rendelkező dátumok azonnal megjelennek ezen a lapon. A bizonytalanok soha.",
+      "both": "A pontos nappal rendelkező dátumok azonnal ide és az iPhone naptáradba kerülnek. A bizonytalanok soha."
+    },
+    "defaultReminder": "Alapértelmezett emlékeztető",
+    "defaultReminderHint": "Új dátumokhoz. Minden dátumnál módosíthatod az eseményoldalán.",
+    "scanKinds": "Mit keressünk a felvételekben",
+    "kind": {
+      "event": "Események",
+      "deadline": "Határidők",
+      "mention": "Dátumok"
     }
+  },
+  "recapSettings": {
+    "title": "Összefoglaló beállításai",
+    "caption": "Minden felvételre vonatkozik. A meglévő összefoglalók változatlanok maradnak — újragenerálhatod őket.",
+    "defaultContext": "Alapértelmezett kontextus",
+    "defaultContextSub": "Új felvételekhez, ha nincs kiválasztva semmi",
+    "length": "Hossz",
+    "lengthShort": "Rövid",
+    "lengthStandard": "Normál",
+    "lengthDetailed": "Részletes",
+    "lengthHint": {
+      "short": "2–3 mondat, utána csak döntések és feladatok.",
+      "standard": "Kiegyensúlyozott összefoglaló — mint most.",
+      "detailed": "Hosszabb összegzés és több részlet minden elemben."
+    },
+    "language": "Összefoglaló nyelve",
+    "languageSub": "Milyen nyelven készüljenek az összefoglalók",
+    "langRecording": "Mint a felvételen",
+    "langRecordingSub": "Az összefoglaló a beszélt nyelven készül",
+    "searchLanguage": "Nyelvek keresése",
+    "frequent": "Gyakran használt",
+    "allLanguages": "Összes nyelv",
+    "show": "Mi jelenjen meg az összefoglalóban",
+    "section": {
+      "decisions": "Döntések",
+      "actionItems": "Feladatok",
+      "openQuestions": "Nyitott kérdések",
+      "topics": "Témák",
+      "dates": "Fontos dátumok",
+      "timestamps": "Időbélyegek (12:04)"
+    },
+    "done": "Kész"
   }
 }

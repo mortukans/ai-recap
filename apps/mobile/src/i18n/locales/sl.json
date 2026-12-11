@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Povzetki", "calendar": "Koledar", "contexts": "Konteksti", "settings": "Nastavitve" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Povzetki",
+    "calendar": "Koledar",
+    "contexts": "Konteksti",
+    "settings": "Nastavitve"
+  },
   "home": {
     "startRecap": "Začni snemanje",
     "recent": "Nedavno",
@@ -330,7 +337,20 @@
       "personalVoiceNote": "Osebna glasovna opomba",
       "interview": "Intervju",
       "lecture": "Predavanje"
-    }
+    },
+    "regenerateTitle": "Znova ustvari povzetek",
+    "retranscribingAll": "Ponovni prepis …",
+    "retranscribingPct": "Ponovni prepis … {{pct}} %",
+    "retranscribeHint": "Uporabi modele tega posnetka (okrogli gumb zgoraj). Neomejeno v vsakem paketu.",
+    "useDefaultModels": "Uporabi privzete iz Nastavitev",
+    "recapModelsHint": "Samo za ta posnetek — uporabljeno pri ponovnem ustvarjanju ali prepisu. Privzeti za nove posnetke so v Nastavitvah.",
+    "otherModel": "Drug …",
+    "change": "Spremeni",
+    "manageKey": "Upravljaj",
+    "byokModelHint": "Deluje z vašim lastnim ključem OpenRouter. Preizkusili smo modele Gemini in OpenAI; »Drug …« odpre celoten katalog OpenRouter (pri povzetku samo besedilni modeli, pri prepisu samo modeli, ki slišijo zvok).",
+    "audioHigh": "Visoka",
+    "audioQualityHint": "Višja kakovost zajame bogatejši zvok (večje datoteke). Standardna je prilagojena govoru.",
+    "recordingLanguageTitle": "Jezik posnetka"
   },
   "processing": {
     "transcribing": "Prepisovanje tvojega posnetka…",
@@ -432,6 +452,119 @@
       "event": "Dogodek",
       "deadline": "Rok",
       "mention": "Datum"
+    },
+    "scanFailed": "Datumov trenutno ni bilo mogoče poiskati. Poskusite znova čez trenutek."
+  },
+  "ad": {
+    "title": "Brezplačnih povzetkov je zmanjkalo",
+    "body": "Oglejte si kratek video in odklenite še enega — s prepisom in povzetkom. Brezplačno.",
+    "watch": "Oglejte si oglas za brezplačen povzetek",
+    "seePlans": "Ali preidite na Unlimited",
+    "notNow": "Ne zdaj",
+    "loadFailed": "Oglasa trenutno ni bilo mogoče naložiti. Poskusite znova čez trenutek.",
+    "notEarned": "Oglejte si celoten video, da odklenete brezplačen povzetek."
+  },
+  "dates": {
+    "deadlineLower": "rok",
+    "allDayLower": "ves dan",
+    "destApp": "AI Recap",
+    "destIos": "Koledar iOS",
+    "destBoth": "Oboje",
+    "whereToAdd": "Dodaj v",
+    "hintApp": "prikaže se na zavihku Koledar",
+    "hintIos": "shrani v koledar iPhona",
+    "hintBoth": "Zavihek Koledar in koledar iPhona",
+    "undo": "Razveljavi",
+    "allTitle": "Vsi datumi",
+    "allDates": "Vsi datumi · {{n}}",
+    "foundInRecap_one": "{{n}} najden v tem povzetku",
+    "foundInRecap_other": "Najdeno v tem povzetku: {{n}}",
+    "selectAll": "Izberi vse",
+    "deselectAll": "Prekliči izbiro",
+    "noExactDate": "Brez točnega datuma · {{n}}",
+    "pickDate": "Izberi datum",
+    "pickDateConfirm": "Uporabi ta datum",
+    "pickSome": "Izberite datume",
+    "addN_one": "Dodaj {{n}} datum",
+    "addN_other": "Dodaj datume: {{n}}",
+    "alreadyAdded": "Že v koledarju · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap in iOS",
+    "toastAdded_one": "Dodan {{n}} datum",
+    "toastAdded_other": "Dodani datumi: {{n}}",
+    "toastWhereApp": "Na zavihku Koledar",
+    "toastWhereIos": "V koledarju iPhona",
+    "toastWhereBoth": "AI Recap in koledar iPhona",
+    "toastDismissed": "Datum zavrnjen",
+    "caption": "{{a}} od {{n}} v koledarju",
+    "captionUpcoming": "Še prihajajoči: {{n}}",
+    "captionVague": "Brez točnega datuma: {{n}}",
+    "quickAddA11y": "Dodaj v koledar: {{title}}",
+    "inCalendar": "V koledarju",
+    "inCalendarButton": "V koledarju",
+    "removeFromApp": "Odstrani iz AI Recap",
+    "removeFromIos": "Odstrani iz Koledarja iOS",
+    "removeIosManualTitle": "Odstranite ga v aplikaciji Koledar",
+    "removeIosManualBody": "AI Recap lahko dodaja dogodke v koledar iPhona, ne more pa jih znova odpreti. Izbrišite ta dogodek v aplikaciji Koledar; dvakrat ne bo dodan.",
+    "dismissDate": "Zavrni datum",
+    "noIosAccess": "Ni dostopa do koledarja iPhona",
+    "noIosAccessBody": "Datumi so bili dodani v AI Recap. Če jih želite shraniti tudi v koledar iPhona, dovolite dostop do koledarja v Nastavitvah iOS.",
+    "openSettings": "Odpri Nastavitve",
+    "iosNotesFrom": "Iz posnetka AI Recap »{{title}}«"
+  },
+  "calSettings": {
+    "title": "Nastavitve koledarja",
+    "iphone": "Koledar iPhona",
+    "accessGranted": "Dostop dovoljen · privzeti koledar",
+    "noAccess": "Ni dostopa",
+    "accessAsk": "Vklopite za shranjevanje datumov v koledar iPhona",
+    "autoAdd": "Dodaj samodejno",
+    "autoNo": "Ne",
+    "autoHint": {
+      "no": "Najdeni datumi ostanejo v posnetku kot predlogi; vi izberete, kaj dodati.",
+      "app": "Datumi s točnim dnem se takoj prikažejo na tem zavihku. Nejasni nikoli.",
+      "both": "Datumi s točnim dnem gredo takoj sem in v koledar iPhona. Nejasni nikoli."
+    },
+    "defaultReminder": "Privzeti opomnik",
+    "defaultReminderHint": "Za nove datume. Za vsak datum ga lahko spremenite na strani dogodka.",
+    "scanKinds": "Kaj iskati v posnetkih",
+    "kind": {
+      "event": "Dogodki",
+      "deadline": "Roki",
+      "mention": "Datumi"
     }
+  },
+  "recapSettings": {
+    "title": "Nastavitve povzetka",
+    "caption": "Velja za vse posnetke. Obstoječi povzetki ostanejo nespremenjeni — lahko jih ustvarite znova.",
+    "defaultContext": "Privzeti kontekst",
+    "defaultContextSub": "Za nove posnetke, ko ni izbran noben",
+    "length": "Dolžina",
+    "lengthShort": "Kratek",
+    "lengthStandard": "Standarden",
+    "lengthDetailed": "Podroben",
+    "lengthHint": {
+      "short": "2–3 stavki, nato samo odločitve in naloge.",
+      "standard": "Uravnotežen povzetek — kot doslej.",
+      "detailed": "Daljši povzetek in več podrobnosti v vsaki točki."
+    },
+    "language": "Jezik povzetka",
+    "languageSub": "V katerem jeziku so napisani povzetki",
+    "langRecording": "Kot v posnetku",
+    "langRecordingSub": "Povzetek je napisan v jeziku, v katerem se je govorilo",
+    "searchLanguage": "Iskanje jezikov",
+    "frequent": "Pogosto uporabljeni",
+    "allLanguages": "Vsi jeziki",
+    "show": "Kaj prikazati v povzetku",
+    "section": {
+      "decisions": "Odločitve",
+      "actionItems": "Naloge",
+      "openQuestions": "Odprta vprašanja",
+      "topics": "Teme",
+      "dates": "Pomembni datumi",
+      "timestamps": "Časovni žigi (12:04)"
+    },
+    "done": "Končano"
   }
 }

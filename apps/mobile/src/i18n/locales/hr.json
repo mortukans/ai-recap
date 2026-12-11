@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Sažeci", "calendar": "Kalendar", "contexts": "Konteksti", "settings": "Postavke" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Sažeci",
+    "calendar": "Kalendar",
+    "contexts": "Konteksti",
+    "settings": "Postavke"
+  },
   "home": {
     "startRecap": "Započni snimanje",
     "recent": "Nedavno",
@@ -327,7 +334,20 @@
       "personalVoiceNote": "Osobna glasovna bilješka",
       "interview": "Intervju",
       "lecture": "Predavanje"
-    }
+    },
+    "regenerateTitle": "Ponovno izradi sažetak",
+    "retranscribingAll": "Ponovna transkripcija…",
+    "retranscribingPct": "Ponovna transkripcija… {{pct}} %",
+    "retranscribeHint": "Koristi modele ove snimke (okrugli gumb na vrhu). Neograničeno u svakom paketu.",
+    "useDefaultModels": "Koristi zadane iz Postavki",
+    "recapModelsHint": "Samo za ovu snimku — koristi se kad ponovno izradite sažetak ili transkripciju. Zadane vrijednosti za nove snimke nalaze se u Postavkama.",
+    "otherModel": "Ostalo…",
+    "change": "Promijeni",
+    "manageKey": "Upravljaj",
+    "byokModelHint": "Radi s vašim vlastitim OpenRouter ključem. Gemini i OpenAI modeli su koje smo testirali; „Ostalo…” otvara cijeli OpenRouter katalog (za sažetak se prikazuju samo tekstni modeli, za transkripciju samo modeli koji mogu čuti zvuk).",
+    "audioHigh": "Visoka",
+    "audioQualityHint": "Viša kvaliteta bilježi bogatiji zvuk (veće datoteke). Standardna je prilagođena govoru.",
+    "recordingLanguageTitle": "Jezik snimke"
   },
   "processing": {
     "transcribing": "Transkribiranje tvoje snimke…",
@@ -424,6 +444,119 @@
       "event": "Događaj",
       "deadline": "Rok",
       "mention": "Datum"
+    },
+    "scanFailed": "Trenutačno nije moguće pretražiti datume. Pokušajte ponovno za trenutak."
+  },
+  "ad": {
+    "title": "Nema više besplatnih sažetaka",
+    "body": "Pogledajte kratki video i otključajte još jedan — s transkriptom i sažetkom. Besplatno.",
+    "watch": "Pogledaj oglas za besplatni sažetak",
+    "seePlans": "Ili prijeđite na neograničeno",
+    "notNow": "Ne sada",
+    "loadFailed": "Oglas se trenutačno ne može učitati. Pokušajte ponovno za trenutak.",
+    "notEarned": "Pogledajte cijeli video da biste otključali besplatni sažetak."
+  },
+  "dates": {
+    "deadlineLower": "rok",
+    "allDayLower": "cijeli dan",
+    "destApp": "AI Recap",
+    "destIos": "iOS Kalendar",
+    "destBoth": "Oboje",
+    "whereToAdd": "Dodaj u",
+    "hintApp": "prikazuje se na kartici Kalendar",
+    "hintIos": "sprema se u kalendar na iPhoneu",
+    "hintBoth": "Kartica Kalendar i kalendar na iPhoneu",
+    "undo": "Poništi",
+    "allTitle": "Svi datumi",
+    "allDates": "Svi datumi · {{n}}",
+    "foundInRecap_one": "{{n}} pronađen u ovom sažetku",
+    "foundInRecap_other": "{{n}} pronađeno u ovom sažetku",
+    "selectAll": "Odaberi sve",
+    "deselectAll": "Poništi odabir",
+    "noExactDate": "Bez točnog datuma · {{n}}",
+    "pickDate": "Odaberite datum",
+    "pickDateConfirm": "Koristi ovaj datum",
+    "pickSome": "Odaberite datume",
+    "addN_one": "Dodaj {{n}} datum",
+    "addN_other": "Dodaj datume ({{n}})",
+    "alreadyAdded": "Već u kalendaru · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap i iOS",
+    "toastAdded_one": "Dodan {{n}} datum",
+    "toastAdded_other": "Dodano datuma: {{n}}",
+    "toastWhereApp": "Na kartici Kalendar",
+    "toastWhereIos": "U kalendaru na vašem iPhoneu",
+    "toastWhereBoth": "AI Recap i kalendar na iPhoneu",
+    "toastDismissed": "Datum odbačen",
+    "caption": "{{a}} od {{n}} u kalendaru",
+    "captionUpcoming": "Još nadolazećih: {{n}}",
+    "captionVague": "Bez točnog datuma: {{n}}",
+    "quickAddA11y": "Dodaj u kalendar: {{title}}",
+    "inCalendar": "U kalendaru",
+    "inCalendarButton": "U kalendaru",
+    "removeFromApp": "Ukloni iz AI Recap",
+    "removeFromIos": "Ukloni iz iOS Kalendara",
+    "removeIosManualTitle": "Uklonite ga u aplikaciji Kalendar",
+    "removeIosManualBody": "AI Recap može dodavati događaje u kalendar na vašem iPhoneu, ali ih ne može ponovno otvoriti. Izbrišite ovaj događaj u aplikaciji Kalendar; neće biti dodan dvaput.",
+    "dismissDate": "Odbaci datum",
+    "noIosAccess": "Nema pristupa kalendaru na iPhoneu",
+    "noIosAccessBody": "Datumi su dodani u AI Recap. Da biste ih spremili i u kalendar na iPhoneu, dopustite pristup kalendaru u iOS Postavkama.",
+    "openSettings": "Otvori Postavke",
+    "iosNotesFrom": "Iz AI Recap snimke „{{title}}”"
+  },
+  "calSettings": {
+    "title": "Postavke kalendara",
+    "iphone": "Kalendar na iPhoneu",
+    "accessGranted": "Pristup dopušten · zadani kalendar",
+    "noAccess": "Nema pristupa",
+    "accessAsk": "Uključite za spremanje datuma u kalendar na iPhoneu",
+    "autoAdd": "Dodaj automatski",
+    "autoNo": "Ne",
+    "autoHint": {
+      "no": "Pronađeni datumi ostaju u snimci kao prijedlozi; vi birate što dodati.",
+      "app": "Datumi s točnim danom odmah se pojavljuju na ovoj kartici. Nejasni nikada.",
+      "both": "Datumi s točnim danom odmah se dodaju ovdje i u kalendar na iPhoneu. Nejasni nikada."
+    },
+    "defaultReminder": "Zadani podsjetnik",
+    "defaultReminderHint": "Za nove datume. Možete ga promijeniti za svaki datum na stranici događaja.",
+    "scanKinds": "Što tražiti u snimkama",
+    "kind": {
+      "event": "Događaji",
+      "deadline": "Rokovi",
+      "mention": "Datumi"
     }
+  },
+  "recapSettings": {
+    "title": "Postavke sažetka",
+    "caption": "Primjenjuje se na sve snimke. Postojeći sažeci ostaju kakvi jesu — možete ih ponovno izraditi.",
+    "defaultContext": "Zadani kontekst",
+    "defaultContextSub": "Za nove snimke kad ništa nije odabrano",
+    "length": "Duljina",
+    "lengthShort": "Kratko",
+    "lengthStandard": "Standardno",
+    "lengthDetailed": "Detaljno",
+    "lengthHint": {
+      "short": "2–3 rečenice, zatim samo odluke i zadaci.",
+      "standard": "Uravnotežen sažetak — kao sada.",
+      "detailed": "Dulji sažetak i više detalja u svakoj stavci."
+    },
+    "language": "Jezik sažetka",
+    "languageSub": "Na kojem se jeziku pišu sažeci",
+    "langRecording": "Kao u snimci",
+    "langRecordingSub": "Sažetak se piše na jeziku kojim se govorilo",
+    "searchLanguage": "Pretraži jezike",
+    "frequent": "Često korišteni",
+    "allLanguages": "Svi jezici",
+    "show": "Što prikazati u sažetku",
+    "section": {
+      "decisions": "Odluke",
+      "actionItems": "Zadaci",
+      "openQuestions": "Otvorena pitanja",
+      "topics": "Teme",
+      "dates": "Važni datumi",
+      "timestamps": "Vremenske oznake (12:04)"
+    },
+    "done": "Gotovo"
   }
 }

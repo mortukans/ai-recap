@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Ringkasan", "calendar": "Kalender", "contexts": "Konteks", "settings": "Setelan" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Ringkasan",
+    "calendar": "Kalender",
+    "contexts": "Konteks",
+    "settings": "Setelan"
+  },
   "home": {
     "startRecap": "Mulai Rekam",
     "recent": "Terbaru",
@@ -321,7 +328,20 @@
       "personalVoiceNote": "Catatan suara pribadi",
       "interview": "Wawancara",
       "lecture": "Kuliah"
-    }
+    },
+    "regenerateTitle": "Buat ulang rekap",
+    "retranscribingAll": "Mentranskripsi ulang…",
+    "retranscribingPct": "Mentranskripsi ulang… {{pct}}%",
+    "retranscribeHint": "Menggunakan model rekaman ini (tombol bulat di atas). Tanpa batas di setiap paket.",
+    "useDefaultModels": "Gunakan default dari Pengaturan",
+    "recapModelsHint": "Hanya untuk rekaman ini — digunakan saat Anda membuat ulang atau mentranskripsi ulang. Default untuk rekaman baru ada di Pengaturan.",
+    "otherModel": "Lainnya…",
+    "change": "Ubah",
+    "manageKey": "Kelola",
+    "byokModelHint": "Berjalan dengan kunci OpenRouter Anda sendiri. Gemini dan OpenAI adalah model yang kami uji; “Lainnya…” membuka katalog OpenRouter lengkap (ringkasan hanya menampilkan model teks, transkripsi hanya model yang dapat mendengar audio).",
+    "audioHigh": "Tinggi",
+    "audioQualityHint": "Kualitas lebih tinggi merekam audio lebih kaya (file lebih besar). Standar disetel untuk ucapan.",
+    "recordingLanguageTitle": "Bahasa rekaman"
   },
   "processing": {
     "transcribing": "Mentranskripsikan rekaman Anda…",
@@ -408,6 +428,119 @@
       "event": "Acara",
       "deadline": "Tenggat",
       "mention": "Tanggal"
+    },
+    "scanFailed": "Tidak dapat memindai tanggal saat ini. Coba lagi sebentar lagi."
+  },
+  "ad": {
+    "title": "Rekap gratis habis",
+    "body": "Tonton video singkat untuk membuka satu lagi — dengan transkrip dan rekap. Gratis.",
+    "watch": "Tonton iklan untuk rekap gratis",
+    "seePlans": "Atau pilih tanpa batas",
+    "notNow": "Jangan sekarang",
+    "loadFailed": "Tidak dapat memuat iklan saat ini. Coba lagi sebentar lagi.",
+    "notEarned": "Tonton video sampai habis untuk membuka rekap gratis Anda."
+  },
+  "dates": {
+    "deadlineLower": "tenggat",
+    "allDayLower": "sepanjang hari",
+    "destApp": "AI Recap",
+    "destIos": "Kalender iOS",
+    "destBoth": "Keduanya",
+    "whereToAdd": "Tambahkan ke",
+    "hintApp": "muncul di tab Kalender",
+    "hintIos": "disimpan ke kalender iPhone Anda",
+    "hintBoth": "Tab Kalender dan kalender iPhone",
+    "undo": "Urungkan",
+    "allTitle": "Semua tanggal",
+    "allDates": "Semua tanggal · {{n}}",
+    "foundInRecap_one": "{{n}} ditemukan di rekap ini",
+    "foundInRecap_other": "{{n}} ditemukan di rekap ini",
+    "selectAll": "Pilih semua",
+    "deselectAll": "Batalkan semua pilihan",
+    "noExactDate": "Tanpa tanggal pasti · {{n}}",
+    "pickDate": "Pilih tanggal",
+    "pickDateConfirm": "Gunakan tanggal ini",
+    "pickSome": "Pilih tanggal",
+    "addN_one": "Tambahkan {{n}} tanggal",
+    "addN_other": "Tambahkan {{n}} tanggal",
+    "alreadyAdded": "Sudah di kalender · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap dan iOS",
+    "toastAdded_one": "{{n}} tanggal ditambahkan",
+    "toastAdded_other": "{{n}} tanggal ditambahkan",
+    "toastWhereApp": "Di tab Kalender",
+    "toastWhereIos": "Di kalender iPhone Anda",
+    "toastWhereBoth": "AI Recap dan kalender iPhone",
+    "toastDismissed": "Tanggal diabaikan",
+    "caption": "{{a}} dari {{n}} di kalender",
+    "captionUpcoming": "{{n}} lagi akan datang",
+    "captionVague": "{{n}} tanpa tanggal pasti",
+    "quickAddA11y": "Tambahkan ke kalender: {{title}}",
+    "inCalendar": "Di kalender",
+    "inCalendarButton": "Di kalender",
+    "removeFromApp": "Hapus dari AI Recap",
+    "removeFromIos": "Hapus dari Kalender iOS",
+    "removeIosManualTitle": "Hapus di app Kalender",
+    "removeIosManualBody": "AI Recap dapat menambahkan acara ke kalender iPhone Anda, tetapi tidak dapat membukanya lagi. Hapus acara ini di app Kalender; acara ini tidak akan ditambahkan dua kali.",
+    "dismissDate": "Abaikan tanggal",
+    "noIosAccess": "Tidak ada akses ke kalender iPhone",
+    "noIosAccessBody": "Tanggal telah ditambahkan ke AI Recap. Untuk juga menyimpannya ke kalender iPhone, izinkan akses kalender di Pengaturan iOS.",
+    "openSettings": "Buka Pengaturan",
+    "iosNotesFrom": "Dari rekaman AI Recap “{{title}}”"
+  },
+  "calSettings": {
+    "title": "Pengaturan kalender",
+    "iphone": "Kalender iPhone",
+    "accessGranted": "Akses diizinkan · kalender default",
+    "noAccess": "Tidak ada akses",
+    "accessAsk": "Aktifkan untuk menyimpan tanggal ke kalender iPhone Anda",
+    "autoAdd": "Tambahkan otomatis",
+    "autoNo": "Tidak",
+    "autoHint": {
+      "no": "Tanggal yang ditemukan tetap di rekaman sebagai saran; Anda yang memilih apa yang ditambahkan.",
+      "app": "Tanggal dengan hari pasti langsung muncul di tab ini. Yang tidak jelas tidak pernah.",
+      "both": "Tanggal dengan hari pasti langsung masuk ke sini dan ke kalender iPhone Anda. Yang tidak jelas tidak pernah."
+    },
+    "defaultReminder": "Pengingat default",
+    "defaultReminderHint": "Untuk tanggal baru. Anda dapat mengubahnya untuk setiap tanggal di halaman acaranya.",
+    "scanKinds": "Apa yang dicari dalam rekaman",
+    "kind": {
+      "event": "Acara",
+      "deadline": "Tenggat",
+      "mention": "Tanggal"
     }
+  },
+  "recapSettings": {
+    "title": "Pengaturan rekap",
+    "caption": "Berlaku untuk semua rekaman. Rekap yang sudah ada tetap seperti semula — Anda dapat membuatnya ulang.",
+    "defaultContext": "Konteks default",
+    "defaultContextSub": "Untuk rekaman baru jika tidak ada yang dipilih",
+    "length": "Panjang",
+    "lengthShort": "Pendek",
+    "lengthStandard": "Standar",
+    "lengthDetailed": "Terperinci",
+    "lengthHint": {
+      "short": "2–3 kalimat, lalu hanya keputusan dan tugas.",
+      "standard": "Rekap yang seimbang — seperti sekarang.",
+      "detailed": "Ringkasan lebih panjang dan lebih banyak detail di setiap item."
+    },
+    "language": "Bahasa rekap",
+    "languageSub": "Bahasa yang digunakan untuk menulis rekap",
+    "langRecording": "Sesuai rekaman",
+    "langRecordingSub": "Rekap ditulis dalam bahasa yang diucapkan",
+    "searchLanguage": "Cari bahasa",
+    "frequent": "Sering digunakan",
+    "allLanguages": "Semua bahasa",
+    "show": "Apa yang ditampilkan di rekap",
+    "section": {
+      "decisions": "Keputusan",
+      "actionItems": "Tugas",
+      "openQuestions": "Pertanyaan terbuka",
+      "topics": "Topik",
+      "dates": "Tanggal penting",
+      "timestamps": "Stempel waktu (12:04)"
+    },
+    "done": "Selesai"
   }
 }

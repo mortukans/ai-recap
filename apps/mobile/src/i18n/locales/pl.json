@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Podsumowania", "calendar": "Kalendarz", "contexts": "Konteksty", "settings": "Ustawienia" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Podsumowania",
+    "calendar": "Kalendarz",
+    "contexts": "Konteksty",
+    "settings": "Ustawienia"
+  },
   "home": {
     "startRecap": "Rozpocznij nagrywanie",
     "recent": "Ostatnie",
@@ -330,7 +337,20 @@
       "personalVoiceNote": "Osobista notatka głosowa",
       "interview": "Wywiad",
       "lecture": "Wykład"
-    }
+    },
+    "regenerateTitle": "Wygeneruj podsumowanie ponownie",
+    "retranscribingAll": "Ponowna transkrypcja…",
+    "retranscribingPct": "Ponowna transkrypcja… {{pct}}%",
+    "retranscribeHint": "Używa modeli tego nagrania (okrągły przycisk u góry). Bez limitu w każdym planie.",
+    "useDefaultModels": "Użyj domyślnych z Ustawień",
+    "recapModelsHint": "Tylko dla tego nagrania — używane przy ponownym generowaniu lub transkrypcji. Domyślne dla nowych nagrań są w Ustawieniach.",
+    "otherModel": "Inny…",
+    "change": "Zmień",
+    "manageKey": "Zarządzaj",
+    "byokModelHint": "Działa na Twoim własnym kluczu OpenRouter. Przetestowaliśmy modele Gemini i OpenAI; „Inny…” otwiera pełny katalog OpenRouter (dla podsumowania tylko modele tekstowe, dla transkrypcji tylko modele obsługujące audio).",
+    "audioHigh": "Wysoka",
+    "audioQualityHint": "Wyższa jakość daje bogatszy dźwięk (większe pliki). Standardowa jest dostrojona do mowy.",
+    "recordingLanguageTitle": "Język nagrania"
   },
   "processing": {
     "transcribing": "Transkrypcja nagrania…",
@@ -432,6 +452,119 @@
       "event": "Wydarzenie",
       "deadline": "Termin",
       "mention": "Data"
+    },
+    "scanFailed": "Nie udało się teraz wyszukać dat. Spróbuj ponownie za chwilę."
+  },
+  "ad": {
+    "title": "Darmowe podsumowania się skończyły",
+    "body": "Obejrzyj krótki film, aby odblokować kolejne — z transkrypcją i podsumowaniem. Za darmo.",
+    "watch": "Obejrzyj reklamę, by dostać podsumowanie",
+    "seePlans": "Lub przejdź na Unlimited",
+    "notNow": "Nie teraz",
+    "loadFailed": "Nie udało się teraz wczytać reklamy. Spróbuj ponownie za chwilę.",
+    "notEarned": "Obejrzyj cały film, aby odblokować darmowe podsumowanie."
+  },
+  "dates": {
+    "deadlineLower": "termin",
+    "allDayLower": "cały dzień",
+    "destApp": "AI Recap",
+    "destIos": "Kalendarz iOS",
+    "destBoth": "Oba",
+    "whereToAdd": "Dodaj do",
+    "hintApp": "widoczne w karcie Kalendarz",
+    "hintIos": "zapisuje w kalendarzu iPhone’a",
+    "hintBoth": "karta Kalendarz i kalendarz iPhone’a",
+    "undo": "Cofnij",
+    "allTitle": "Wszystkie daty",
+    "allDates": "Wszystkie daty · {{n}}",
+    "foundInRecap_one": "{{n}} znaleziona w tym podsumowaniu",
+    "foundInRecap_other": "{{n}} znalezione w tym podsumowaniu",
+    "selectAll": "Zaznacz wszystkie",
+    "deselectAll": "Odznacz wszystkie",
+    "noExactDate": "Bez dokładnej daty · {{n}}",
+    "pickDate": "Wybierz datę",
+    "pickDateConfirm": "Użyj tej daty",
+    "pickSome": "Wybierz daty",
+    "addN_one": "Dodaj {{n}} datę",
+    "addN_other": "Dodaj daty ({{n}})",
+    "alreadyAdded": "Już w kalendarzu · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap i iOS",
+    "toastAdded_one": "Dodano {{n}} datę",
+    "toastAdded_other": "Dodano daty: {{n}}",
+    "toastWhereApp": "W karcie Kalendarz",
+    "toastWhereIos": "W kalendarzu iPhone’a",
+    "toastWhereBoth": "AI Recap i kalendarz iPhone’a",
+    "toastDismissed": "Data odrzucona",
+    "caption": "{{a}} z {{n}} w kalendarzu",
+    "captionUpcoming": "Nadchodzące: jeszcze {{n}}",
+    "captionVague": "Bez dokładnej daty: {{n}}",
+    "quickAddA11y": "Dodaj do kalendarza: {{title}}",
+    "inCalendar": "W kalendarzu",
+    "inCalendarButton": "W kalendarzu",
+    "removeFromApp": "Usuń z AI Recap",
+    "removeFromIos": "Usuń z kalendarza iOS",
+    "removeIosManualTitle": "Usuń w aplikacji Kalendarz",
+    "removeIosManualBody": "AI Recap może dodawać wydarzenia do kalendarza iPhone’a, ale nie może ich ponownie otworzyć. Usuń to wydarzenie w aplikacji Kalendarz; nie zostanie dodane drugi raz.",
+    "dismissDate": "Odrzuć datę",
+    "noIosAccess": "Brak dostępu do kalendarza iPhone’a",
+    "noIosAccessBody": "Daty zostały dodane do AI Recap. Aby zapisać je też w kalendarzu iPhone’a, zezwól na dostęp do kalendarza w Ustawieniach iOS.",
+    "openSettings": "Otwórz Ustawienia",
+    "iosNotesFrom": "Z nagrania AI Recap „{{title}}”"
+  },
+  "calSettings": {
+    "title": "Ustawienia kalendarza",
+    "iphone": "Kalendarz iPhone’a",
+    "accessGranted": "Dostęp przyznany · kalendarz domyślny",
+    "noAccess": "Brak dostępu",
+    "accessAsk": "Włącz, aby zapisywać daty w kalendarzu iPhone’a",
+    "autoAdd": "Dodawaj automatycznie",
+    "autoNo": "Nie",
+    "autoHint": {
+      "no": "Znalezione daty pozostają w nagraniu jako sugestie; Ty wybierasz, co dodać.",
+      "app": "Daty z dokładnym dniem od razu pojawiają się w tej karcie. Niejasne — nigdy.",
+      "both": "Daty z dokładnym dniem od razu trafiają tutaj i do kalendarza iPhone’a. Niejasne — nigdy."
+    },
+    "defaultReminder": "Domyślne przypomnienie",
+    "defaultReminderHint": "Dla nowych dat. Możesz je zmienić dla każdej daty na stronie wydarzenia.",
+    "scanKinds": "Czego szukać w nagraniach",
+    "kind": {
+      "event": "Wydarzenia",
+      "deadline": "Terminy",
+      "mention": "Daty"
     }
+  },
+  "recapSettings": {
+    "title": "Ustawienia podsumowań",
+    "caption": "Dotyczy wszystkich nagrań. Istniejące podsumowania pozostają bez zmian — możesz je wygenerować ponownie.",
+    "defaultContext": "Domyślny kontekst",
+    "defaultContextSub": "Dla nowych nagrań, gdy nie wybrano żadnego",
+    "length": "Długość",
+    "lengthShort": "Krótkie",
+    "lengthStandard": "Standardowe",
+    "lengthDetailed": "Szczegółowe",
+    "lengthHint": {
+      "short": "2–3 zdania, potem tylko decyzje i zadania.",
+      "standard": "Wyważone podsumowanie — jak dotychczas.",
+      "detailed": "Dłuższe streszczenie i więcej szczegółów w każdym punkcie."
+    },
+    "language": "Język podsumowania",
+    "languageSub": "W jakim języku pisane są podsumowania",
+    "langRecording": "Jak w nagraniu",
+    "langRecordingSub": "Podsumowanie jest pisane w języku, w którym mówiono",
+    "searchLanguage": "Szukaj języków",
+    "frequent": "Często używane",
+    "allLanguages": "Wszystkie języki",
+    "show": "Co pokazywać w podsumowaniu",
+    "section": {
+      "decisions": "Decyzje",
+      "actionItems": "Zadania",
+      "openQuestions": "Otwarte pytania",
+      "topics": "Tematy",
+      "dates": "Ważne daty",
+      "timestamps": "Znaczniki czasu (12:04)"
+    },
+    "done": "Gotowe"
   }
 }

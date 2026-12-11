@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Salvestised", "calendar": "Kalender", "contexts": "Kontekstid", "settings": "Seaded" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Salvestised",
+    "calendar": "Kalender",
+    "contexts": "Kontekstid",
+    "settings": "Seaded"
+  },
   "home": {
     "startRecap": "Alusta salvestust",
     "recent": "Hiljutised",
@@ -324,7 +331,20 @@
       "personalVoiceNote": "Isiklik häälmärkus",
       "interview": "Intervjuu",
       "lecture": "Loeng"
-    }
+    },
+    "regenerateTitle": "Loo kokkuvõte uuesti",
+    "retranscribingAll": "Transkribeerin uuesti…",
+    "retranscribingPct": "Transkribeerin uuesti… {{pct}}%",
+    "retranscribeHint": "Kasutab selle salvestise mudeleid (ümar nupp üleval). Piiramatu igas paketis.",
+    "useDefaultModels": "Kasuta seadete vaikeväärtusi",
+    "recapModelsHint": "Ainult selle salvestise jaoks — kasutatakse kokkuvõtte uuesti loomisel või uuesti transkribeerimisel. Uute salvestiste vaikeväärtused on seadetes.",
+    "otherModel": "Muu…",
+    "change": "Muuda",
+    "manageKey": "Halda",
+    "byokModelHint": "Töötab sinu enda OpenRouteri võtmega. Gemini ja OpenAI on meie testitud mudelid; „Muu…“ avab kogu OpenRouteri kataloogi (kokkuvõtte jaoks kuvatakse ainult tekstimudelid, transkriptsiooni jaoks ainult heli kuulda suutvad mudelid).",
+    "audioHigh": "Kõrge",
+    "audioQualityHint": "Kõrgem kvaliteet salvestab rikkalikuma heli (suuremad failid). Standard on häälestatud kõnele.",
+    "recordingLanguageTitle": "Salvestise keel"
   },
   "processing": {
     "transcribing": "Transkribeerin sinu salvestust…",
@@ -416,6 +436,119 @@
       "event": "Sündmus",
       "deadline": "Tähtaeg",
       "mention": "Kuupäev"
+    },
+    "scanFailed": "Kuupäevi ei õnnestunud praegu otsida. Proovi hetke pärast uuesti."
+  },
+  "ad": {
+    "title": "Tasuta kokkuvõtted said otsa",
+    "body": "Vaata lühikest videot, et avada veel üks — koos transkriptsiooni ja kokkuvõttega. Tasuta.",
+    "watch": "Vaata reklaami tasuta kokkuvõtte eest",
+    "seePlans": "Või vali piiramatu pakett",
+    "notNow": "Mitte praegu",
+    "loadFailed": "Reklaami ei õnnestunud praegu laadida. Proovi hetke pärast uuesti.",
+    "notEarned": "Vaata video lõpuni, et avada tasuta kokkuvõte."
+  },
+  "dates": {
+    "deadlineLower": "tähtaeg",
+    "allDayLower": "terve päev",
+    "destApp": "AI Recap",
+    "destIos": "iOS-i kalender",
+    "destBoth": "Mõlemad",
+    "whereToAdd": "Lisa",
+    "hintApp": "kuvatakse vahekaardil Kalender",
+    "hintIos": "salvestatakse iPhone'i kalendrisse",
+    "hintBoth": "Kalendri vahekaart ja iPhone'i kalender",
+    "undo": "Võta tagasi",
+    "allTitle": "Kõik kuupäevad",
+    "allDates": "Kõik kuupäevad · {{n}}",
+    "foundInRecap_one": "Selles kokkuvõttes leiti {{n}}",
+    "foundInRecap_other": "Selles kokkuvõttes leiti {{n}}",
+    "selectAll": "Vali kõik",
+    "deselectAll": "Tühista kõik valikud",
+    "noExactDate": "Täpne kuupäev puudub · {{n}}",
+    "pickDate": "Vali kuupäev",
+    "pickDateConfirm": "Kasuta seda kuupäeva",
+    "pickSome": "Vali kuupäevad",
+    "addN_one": "Lisa {{n}} kuupäev",
+    "addN_other": "Lisa {{n}} kuupäeva",
+    "alreadyAdded": "Juba kalendris · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap ja iOS",
+    "toastAdded_one": "{{n}} kuupäev lisatud",
+    "toastAdded_other": "{{n}} kuupäeva lisatud",
+    "toastWhereApp": "Vahekaardil Kalender",
+    "toastWhereIos": "Sinu iPhone'i kalendris",
+    "toastWhereBoth": "AI Recap ja iPhone'i kalender",
+    "toastDismissed": "Kuupäev eemaldatud",
+    "caption": "{{a}}/{{n}} kalendris",
+    "captionUpcoming": "{{n}} veel tulekul",
+    "captionVague": "{{n}} ilma täpse kuupäevata",
+    "quickAddA11y": "Lisa kalendrisse: {{title}}",
+    "inCalendar": "Kalendris",
+    "inCalendarButton": "Kalendris",
+    "removeFromApp": "Eemalda AI Recapist",
+    "removeFromIos": "Eemalda iOS-i kalendrist",
+    "removeIosManualTitle": "Eemalda see rakenduses Kalender",
+    "removeIosManualBody": "AI Recap saab lisada sündmusi sinu iPhone'i kalendrisse, kuid ei saa neid uuesti avada. Kustuta see sündmus rakenduses Kalender; seda ei lisata kaks korda.",
+    "dismissDate": "Loobu kuupäevast",
+    "noIosAccess": "Puudub juurdepääs iPhone'i kalendrile",
+    "noIosAccessBody": "Kuupäevad lisati AI Recapi. Et salvestada need ka iPhone'i kalendrisse, luba iOS-i seadetes juurdepääs kalendrile.",
+    "openSettings": "Ava seaded",
+    "iosNotesFrom": "AI Recapi salvestisest „{{title}}“"
+  },
+  "calSettings": {
+    "title": "Kalendri seaded",
+    "iphone": "iPhone'i kalender",
+    "accessGranted": "Juurdepääs lubatud · vaikekalender",
+    "noAccess": "Juurdepääs puudub",
+    "accessAsk": "Lülita sisse, et salvestada kuupäevi iPhone'i kalendrisse",
+    "autoAdd": "Lisa automaatselt",
+    "autoNo": "Ei",
+    "autoHint": {
+      "no": "Leitud kuupäevad jäävad salvestisse soovitustena; sina valid, mida lisada.",
+      "app": "Täpse päevaga kuupäevad ilmuvad sellele vahekaardile kohe. Ebaselged mitte kunagi.",
+      "both": "Täpse päevaga kuupäevad lisatakse siia ja sinu iPhone'i kalendrisse kohe. Ebaselged mitte kunagi."
+    },
+    "defaultReminder": "Vaikimisi meeldetuletus",
+    "defaultReminderHint": "Uute kuupäevade jaoks. Saad seda iga kuupäeva puhul muuta selle sündmuse lehel.",
+    "scanKinds": "Mida salvestistest otsida",
+    "kind": {
+      "event": "Sündmused",
+      "deadline": "Tähtajad",
+      "mention": "Kuupäevad"
     }
+  },
+  "recapSettings": {
+    "title": "Kokkuvõtte seaded",
+    "caption": "Kehtib kõigile salvestistele. Olemasolevad kokkuvõtted jäävad samaks — saad need uuesti luua.",
+    "defaultContext": "Vaikekontekst",
+    "defaultContextSub": "Uutele salvestistele, kui midagi pole valitud",
+    "length": "Pikkus",
+    "lengthShort": "Lühike",
+    "lengthStandard": "Tavaline",
+    "lengthDetailed": "Üksikasjalik",
+    "lengthHint": {
+      "short": "2–3 lauset, seejärel ainult otsused ja ülesanded.",
+      "standard": "Tasakaalustatud kokkuvõte — nagu praegu.",
+      "detailed": "Pikem kokkuvõte ja rohkem üksikasju igas punktis."
+    },
+    "language": "Kokkuvõtte keel",
+    "languageSub": "Mis keeles kokkuvõtted kirjutatakse",
+    "langRecording": "Nagu salvestises",
+    "langRecordingSub": "Kokkuvõte kirjutatakse keeles, milles räägiti",
+    "searchLanguage": "Otsi keeli",
+    "frequent": "Sageli kasutatud",
+    "allLanguages": "Kõik keeled",
+    "show": "Mida kokkuvõttes kuvada",
+    "section": {
+      "decisions": "Otsused",
+      "actionItems": "Ülesanded",
+      "openQuestions": "Lahtised küsimused",
+      "topics": "Teemad",
+      "dates": "Olulised kuupäevad",
+      "timestamps": "Ajatemplid (12:04)"
+    },
+    "done": "Valmis"
   }
 }

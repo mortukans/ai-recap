@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Resums", "calendar": "Calendari", "contexts": "Contextos", "settings": "Configuració" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Resums",
+    "calendar": "Calendari",
+    "contexts": "Contextos",
+    "settings": "Configuració"
+  },
   "home": {
     "startRecap": "Nou resum",
     "recent": "Recents",
@@ -324,7 +331,20 @@
       "personalVoiceNote": "Nota de veu personal",
       "interview": "Entrevista",
       "lecture": "Classe"
-    }
+    },
+    "regenerateTitle": "Regenera el resum",
+    "retranscribingAll": "Tornant a transcriure…",
+    "retranscribingPct": "Tornant a transcriure… {{pct}} %",
+    "retranscribeHint": "Fa servir els models d’aquesta gravació (el botó rodó de dalt). Il·limitat a tots els plans.",
+    "useDefaultModels": "Fes servir els predeterminats de Configuració",
+    "recapModelsHint": "Només per a aquesta gravació: s’usa quan la regeneres o la tornes a transcriure. Els predeterminats per a gravacions noves són a Configuració.",
+    "otherModel": "Un altre…",
+    "change": "Canvia",
+    "manageKey": "Gestiona",
+    "byokModelHint": "Funciona amb la teva pròpia clau d’OpenRouter. Gemini i OpenAI són els models que hem provat; «Un altre…» obre el catàleg complet d’OpenRouter (el resum només mostra models de text i la transcripció només models que entenen àudio).",
+    "audioHigh": "Alta",
+    "audioQualityHint": "Una qualitat més alta captura un àudio més ric (fitxers més grans). Estàndard està optimitzada per a la veu.",
+    "recordingLanguageTitle": "Idioma de la gravació"
   },
   "processing": {
     "transcribing": "Transcrivint la teva gravació…",
@@ -416,6 +436,119 @@
       "event": "Esdeveniment",
       "deadline": "Termini",
       "mention": "Data"
+    },
+    "scanFailed": "Ara no s’han pogut cercar dates. Torna-ho a provar d’aquí a un moment."
+  },
+  "ad": {
+    "title": "No et queden resums gratuïts",
+    "body": "Mira un vídeo curt per desbloquejar-ne un altre, amb transcripció i resum. Gratis.",
+    "watch": "Mira un anunci per a un resum gratuït",
+    "seePlans": "O passa a il·limitat",
+    "notNow": "Ara no",
+    "loadFailed": "Ara no s’ha pogut carregar cap anunci. Torna-ho a provar d’aquí a un moment.",
+    "notEarned": "Mira el vídeo sencer per desbloquejar el teu resum gratuït."
+  },
+  "dates": {
+    "deadlineLower": "termini",
+    "allDayLower": "tot el dia",
+    "destApp": "AI Recap",
+    "destIos": "Calendari d’iOS",
+    "destBoth": "Tots dos",
+    "whereToAdd": "Afegeix a",
+    "hintApp": "apareix a la pestanya Calendari",
+    "hintIos": "es desa al calendari de l’iPhone",
+    "hintBoth": "Pestanya Calendari i calendari de l’iPhone",
+    "undo": "Desfés",
+    "allTitle": "Totes les dates",
+    "allDates": "Totes les dates · {{n}}",
+    "foundInRecap_one": "{{n}} trobada en aquest resum",
+    "foundInRecap_other": "{{n}} trobades en aquest resum",
+    "selectAll": "Selecciona-ho tot",
+    "deselectAll": "Desselecciona-ho tot",
+    "noExactDate": "Sense data exacta · {{n}}",
+    "pickDate": "Tria una data",
+    "pickDateConfirm": "Fes servir aquesta data",
+    "pickSome": "Selecciona dates",
+    "addN_one": "Afegeix {{n}} data",
+    "addN_other": "Afegeix {{n}} dates",
+    "alreadyAdded": "Ja és al calendari · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap i iOS",
+    "toastAdded_one": "{{n}} data afegida",
+    "toastAdded_other": "{{n}} dates afegides",
+    "toastWhereApp": "A la pestanya Calendari",
+    "toastWhereIos": "Al calendari del teu iPhone",
+    "toastWhereBoth": "AI Recap i calendari de l’iPhone",
+    "toastDismissed": "Data descartada",
+    "caption": "{{a}} de {{n}} al calendari",
+    "captionUpcoming": "{{n}} més de properes",
+    "captionVague": "{{n}} sense data exacta",
+    "quickAddA11y": "Afegeix al calendari: {{title}}",
+    "inCalendar": "Al calendari",
+    "inCalendarButton": "Al calendari",
+    "removeFromApp": "Elimina d’AI Recap",
+    "removeFromIos": "Elimina del calendari d’iOS",
+    "removeIosManualTitle": "Elimina-ho a l’app Calendari",
+    "removeIosManualBody": "AI Recap pot afegir esdeveniments al calendari de l’iPhone, però no els pot tornar a obrir. Elimina aquest esdeveniment a l’app Calendari; no s’afegirà dues vegades.",
+    "dismissDate": "Descarta la data",
+    "noIosAccess": "Sense accés al calendari de l’iPhone",
+    "noIosAccessBody": "Les dates s’han afegit a AI Recap. Per desar-les també al calendari de l’iPhone, permet l’accés al calendari a la Configuració d’iOS.",
+    "openSettings": "Obre Configuració",
+    "iosNotesFrom": "De la gravació d’AI Recap «{{title}}»"
+  },
+  "calSettings": {
+    "title": "Configuració del calendari",
+    "iphone": "Calendari de l’iPhone",
+    "accessGranted": "Accés permès · calendari predeterminat",
+    "noAccess": "Sense accés",
+    "accessAsk": "Activa-ho per desar dates al calendari de l’iPhone",
+    "autoAdd": "Afegeix automàticament",
+    "autoNo": "No",
+    "autoHint": {
+      "no": "Les dates trobades es queden a la gravació com a suggeriments; tu tries què afegir.",
+      "app": "Les dates amb un dia exacte apareixen en aquesta pestanya de seguida. Les imprecises, mai.",
+      "both": "Les dates amb un dia exacte van aquí i al calendari de l’iPhone de seguida. Les imprecises, mai."
+    },
+    "defaultReminder": "Avís predeterminat",
+    "defaultReminderHint": "Per a dates noves. Pots canviar-lo per a cada data a la pàgina del seu esdeveniment.",
+    "scanKinds": "Què cal cercar a les gravacions",
+    "kind": {
+      "event": "Esdeveniments",
+      "deadline": "Terminis",
+      "mention": "Dates"
     }
+  },
+  "recapSettings": {
+    "title": "Configuració del resum",
+    "caption": "S’aplica a totes les gravacions. Els resums existents no canvien; els pots regenerar.",
+    "defaultContext": "Context predeterminat",
+    "defaultContextSub": "Per a gravacions noves quan no se’n tria cap",
+    "length": "Llargada",
+    "lengthShort": "Curt",
+    "lengthStandard": "Estàndard",
+    "lengthDetailed": "Detallat",
+    "lengthHint": {
+      "short": "2–3 frases i, després, només decisions i tasques.",
+      "standard": "Un resum equilibrat, com fins ara.",
+      "detailed": "Un resum més llarg i més detall a cada punt."
+    },
+    "language": "Idioma del resum",
+    "languageSub": "En quin idioma s’escriuen els resums",
+    "langRecording": "Com a la gravació",
+    "langRecordingSub": "El resum s’escriu en l’idioma parlat",
+    "searchLanguage": "Cerca idiomes",
+    "frequent": "Usats sovint",
+    "allLanguages": "Tots els idiomes",
+    "show": "Què es mostra al resum",
+    "section": {
+      "decisions": "Decisions",
+      "actionItems": "Tasques",
+      "openQuestions": "Preguntes obertes",
+      "topics": "Temes",
+      "dates": "Dates importants",
+      "timestamps": "Marques de temps (12:04)"
+    },
+    "done": "Fet"
   }
 }

@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Referater", "calendar": "Kalender", "contexts": "Kontekster", "settings": "Indstillinger" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Referater",
+    "calendar": "Kalender",
+    "contexts": "Kontekster",
+    "settings": "Indstillinger"
+  },
   "home": {
     "startRecap": "Start optagelse",
     "recent": "Seneste",
@@ -324,7 +331,20 @@
       "personalVoiceNote": "Personlig talememo",
       "interview": "Interview",
       "lecture": "Forelæsning"
-    }
+    },
+    "regenerateTitle": "Lav recap igen",
+    "retranscribingAll": "Transskriberer igen…",
+    "retranscribingPct": "Transskriberer igen… {{pct}} %",
+    "retranscribeHint": "Bruger denne optagelses modeller (den runde knap øverst). Ubegrænset i alle abonnementer.",
+    "useDefaultModels": "Brug standarderne fra Indstillinger",
+    "recapModelsHint": "Kun for denne optagelse – bruges, når du laver recap eller transskriberer igen. Standarderne for nye optagelser findes i Indstillinger.",
+    "otherModel": "Andet…",
+    "change": "Skift",
+    "manageKey": "Administrer",
+    "byokModelHint": "Kører på din egen OpenRouter-nøgle. Gemini og OpenAI er de modeller, vi har testet; “Andet…” åbner hele OpenRouter-kataloget (resumé viser kun tekstmodeller, transskription kun modeller, der kan høre lyd).",
+    "audioHigh": "Høj",
+    "audioQualityHint": "Højere kvalitet optager fyldigere lyd (større filer). Standard er tilpasset tale.",
+    "recordingLanguageTitle": "Optagelsessprog"
   },
   "processing": {
     "transcribing": "Transskriberer din optagelse…",
@@ -416,6 +436,119 @@
       "event": "Begivenhed",
       "deadline": "Deadline",
       "mention": "Dato"
+    },
+    "scanFailed": "Kunne ikke søge efter datoer lige nu. Prøv igen om lidt."
+  },
+  "ad": {
+    "title": "Ikke flere gratis recaps",
+    "body": "Se en kort video for at låse op for en mere – med transskription og recap. Gratis.",
+    "watch": "Se reklame for en gratis recap",
+    "seePlans": "Eller gå ubegrænset",
+    "notNow": "Ikke nu",
+    "loadFailed": "Kunne ikke indlæse en reklame lige nu. Prøv igen om lidt.",
+    "notEarned": "Se hele videoen for at låse op for din gratis recap."
+  },
+  "dates": {
+    "deadlineLower": "deadline",
+    "allDayLower": "hele dagen",
+    "destApp": "AI Recap",
+    "destIos": "iOS-kalender",
+    "destBoth": "Begge",
+    "whereToAdd": "Føj til",
+    "hintApp": "vises på fanen Kalender",
+    "hintIos": "gemmes i din iPhone-kalender",
+    "hintBoth": "Fanen Kalender og iPhone-kalender",
+    "undo": "Fortryd",
+    "allTitle": "Alle datoer",
+    "allDates": "Alle datoer · {{n}}",
+    "foundInRecap_one": "{{n}} fundet i denne recap",
+    "foundInRecap_other": "{{n}} fundet i denne recap",
+    "selectAll": "Vælg alle",
+    "deselectAll": "Fravælg alle",
+    "noExactDate": "Ingen præcis dato · {{n}}",
+    "pickDate": "Vælg en dato",
+    "pickDateConfirm": "Brug denne dato",
+    "pickSome": "Vælg datoer",
+    "addN_one": "Tilføj {{n}} dato",
+    "addN_other": "Tilføj {{n}} datoer",
+    "alreadyAdded": "Allerede i kalenderen · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap og iOS",
+    "toastAdded_one": "{{n}} dato tilføjet",
+    "toastAdded_other": "{{n}} datoer tilføjet",
+    "toastWhereApp": "På fanen Kalender",
+    "toastWhereIos": "I din iPhone-kalender",
+    "toastWhereBoth": "AI Recap og iPhone-kalender",
+    "toastDismissed": "Dato afvist",
+    "caption": "{{a}} af {{n}} i kalenderen",
+    "captionUpcoming": "{{n}} flere kommende",
+    "captionVague": "{{n}} uden præcis dato",
+    "quickAddA11y": "Føj til kalender: {{title}}",
+    "inCalendar": "I kalenderen",
+    "inCalendarButton": "I kalenderen",
+    "removeFromApp": "Fjern fra AI Recap",
+    "removeFromIos": "Fjern fra iOS-kalender",
+    "removeIosManualTitle": "Fjern den i appen Kalender",
+    "removeIosManualBody": "AI Recap kan føje begivenheder til din iPhone-kalender, men kan ikke åbne dem igen. Slet denne begivenhed i appen Kalender; den bliver ikke tilføjet to gange.",
+    "dismissDate": "Afvis dato",
+    "noIosAccess": "Ingen adgang til iPhone-kalender",
+    "noIosAccessBody": "Datoerne blev føjet til AI Recap. Hvis de også skal gemmes i din iPhone-kalender, skal du tillade kalenderadgang i iOS-indstillinger.",
+    "openSettings": "Åbn Indstillinger",
+    "iosNotesFrom": "Fra AI Recap-optagelsen “{{title}}”"
+  },
+  "calSettings": {
+    "title": "Kalenderindstillinger",
+    "iphone": "iPhone-kalender",
+    "accessGranted": "Adgang tilladt · standardkalender",
+    "noAccess": "Ingen adgang",
+    "accessAsk": "Slå til for at gemme datoer i din iPhone-kalender",
+    "autoAdd": "Tilføj automatisk",
+    "autoNo": "Nej",
+    "autoHint": {
+      "no": "Fundne datoer bliver i optagelsen som forslag; du vælger, hvad der skal tilføjes.",
+      "app": "Datoer med en præcis dag vises med det samme på denne fane. Uklare gør aldrig.",
+      "both": "Datoer med en præcis dag kommer med det samme her og i din iPhone-kalender. Uklare gør aldrig."
+    },
+    "defaultReminder": "Standardpåmindelse",
+    "defaultReminderHint": "For nye datoer. Du kan ændre den for hver dato på dens begivenhedsside.",
+    "scanKinds": "Hvad der skal søges efter i optagelser",
+    "kind": {
+      "event": "Begivenheder",
+      "deadline": "Deadlines",
+      "mention": "Datoer"
     }
+  },
+  "recapSettings": {
+    "title": "Recap-indstillinger",
+    "caption": "Gælder alle optagelser. Eksisterende recaps forbliver uændrede – du kan lave dem igen.",
+    "defaultContext": "Standardkontekst",
+    "defaultContextSub": "For nye optagelser, når ingen er valgt",
+    "length": "Længde",
+    "lengthShort": "Kort",
+    "lengthStandard": "Standard",
+    "lengthDetailed": "Detaljeret",
+    "lengthHint": {
+      "short": "2–3 sætninger, derefter kun beslutninger og opgaver.",
+      "standard": "En afbalanceret recap – som nu.",
+      "detailed": "Et længere resumé og flere detaljer i hvert punkt."
+    },
+    "language": "Recap-sprog",
+    "languageSub": "Hvilket sprog recaps skrives på",
+    "langRecording": "Som optaget",
+    "langRecordingSub": "Recappen skrives på det sprog, der blev talt",
+    "searchLanguage": "Søg efter sprog",
+    "frequent": "Ofte brugt",
+    "allLanguages": "Alle sprog",
+    "show": "Hvad der vises i recappen",
+    "section": {
+      "decisions": "Beslutninger",
+      "actionItems": "Opgaver",
+      "openQuestions": "Åbne spørgsmål",
+      "topics": "Emner",
+      "dates": "Vigtige datoer",
+      "timestamps": "Tidsstempler (12:04)"
+    },
+    "done": "Færdig"
   }
 }

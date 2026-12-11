@@ -328,7 +328,20 @@
       "personalVoiceNote": "개인 음성 메모",
       "interview": "인터뷰",
       "lecture": "강의"
-    }
+    },
+    "regenerateTitle": "요약 다시 생성",
+    "retranscribingAll": "다시 받아쓰는 중…",
+    "retranscribingPct": "다시 받아쓰는 중… {{pct}}%",
+    "retranscribeHint": "이 녹음의 모델(상단의 둥근 버튼)을 사용합니다. 모든 요금제에서 무제한입니다.",
+    "useDefaultModels": "설정의 기본값 사용",
+    "recapModelsHint": "이 녹음에만 적용되며, 다시 생성하거나 다시 받아쓸 때 사용됩니다. 새 녹음의 기본값은 설정에 있습니다.",
+    "otherModel": "기타…",
+    "change": "변경",
+    "manageKey": "관리",
+    "byokModelHint": "내 OpenRouter 키로 실행됩니다. Gemini와 OpenAI는 저희가 테스트한 모델입니다. “기타…”를 누르면 전체 OpenRouter 카탈로그가 열립니다(요약에는 텍스트 모델만, 받아쓰기에는 오디오를 인식하는 모델만 표시).",
+    "audioHigh": "높음",
+    "audioQualityHint": "품질이 높을수록 더 풍부한 오디오를 녹음합니다(파일 크기 증가). 표준은 음성에 최적화되어 있습니다.",
+    "recordingLanguageTitle": "녹음 언어"
   },
   "processing": {
     "transcribing": "녹음을 전사하는 중…",
@@ -340,7 +353,8 @@
     "partialTranscript": "이 녹음의 약 {{seconds}}초는 전사할 수 없었습니다. 요약은 나머지 부분을 다룹니다.",
     "transcribingPct": "전사 중… {{pct}}%",
     "noKey": "요약을 생성하려면 설정에서 OpenRouter 키를 추가하세요.",
-    "noTranscript": "아직 전사본이 없습니다 — 전사가 완료될 때까지 기다리거나 다시 시도를 누르세요."
+    "noTranscript": "아직 전사본이 없습니다 — 전사가 완료될 때까지 기다리거나 다시 시도를 누르세요.",
+    "gaps_plural": "오디오 {{seconds}}초가 누락되었습니다({{count}}개 구간). 재생 및 녹취록이 건너뛸 수 있습니다."
   },
   "status": {
     "recording": "녹음 중",
@@ -414,6 +428,119 @@
       "event": "이벤트",
       "deadline": "마감일",
       "mention": "날짜"
+    },
+    "scanFailed": "지금은 날짜를 찾을 수 없습니다. 잠시 후 다시 시도해 주세요."
+  },
+  "ad": {
+    "title": "무료 요약을 모두 사용했습니다",
+    "body": "짧은 동영상을 보면 녹취록과 요약을 하나 더 이용할 수 있습니다. 무료입니다.",
+    "watch": "광고 보고 무료 요약 받기",
+    "seePlans": "또는 Unlimited로 업그레이드",
+    "notNow": "나중에",
+    "loadFailed": "지금은 광고를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.",
+    "notEarned": "무료 요약을 받으려면 동영상을 끝까지 시청하세요."
+  },
+  "dates": {
+    "deadlineLower": "마감일",
+    "allDayLower": "하루 종일",
+    "destApp": "AI Recap",
+    "destIos": "iOS 캘린더",
+    "destBoth": "둘 다",
+    "whereToAdd": "추가 위치",
+    "hintApp": "캘린더 탭에 표시",
+    "hintIos": "iPhone 캘린더에 저장",
+    "hintBoth": "캘린더 탭 및 iPhone 캘린더",
+    "undo": "실행 취소",
+    "allTitle": "모든 날짜",
+    "allDates": "모든 날짜 · {{n}}",
+    "foundInRecap_one": "이 요약에서 {{n}}개 발견",
+    "foundInRecap_other": "이 요약에서 {{n}}개 발견",
+    "selectAll": "모두 선택",
+    "deselectAll": "모두 선택 해제",
+    "noExactDate": "정확한 날짜 없음 · {{n}}",
+    "pickDate": "날짜 선택",
+    "pickDateConfirm": "이 날짜 사용",
+    "pickSome": "날짜 선택",
+    "addN_one": "날짜 {{n}}개 추가",
+    "addN_other": "날짜 {{n}}개 추가",
+    "alreadyAdded": "이미 캘린더에 있음 · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap 및 iOS",
+    "toastAdded_one": "날짜 {{n}}개 추가됨",
+    "toastAdded_other": "날짜 {{n}}개 추가됨",
+    "toastWhereApp": "캘린더 탭에 있음",
+    "toastWhereIos": "iPhone 캘린더에 있음",
+    "toastWhereBoth": "AI Recap 및 iPhone 캘린더",
+    "toastDismissed": "날짜를 무시함",
+    "caption": "{{n}}개 중 {{a}}개가 캘린더에 있음",
+    "captionUpcoming": "예정된 날짜 {{n}}개 더",
+    "captionVague": "{{n}}개는 정확한 날짜 없음",
+    "quickAddA11y": "캘린더에 추가: {{title}}",
+    "inCalendar": "캘린더에 있음",
+    "inCalendarButton": "캘린더에 있음",
+    "removeFromApp": "AI Recap에서 제거",
+    "removeFromIos": "iOS 캘린더에서 제거",
+    "removeIosManualTitle": "캘린더 앱에서 제거하세요",
+    "removeIosManualBody": "AI Recap은 iPhone 캘린더에 이벤트를 추가할 수 있지만 다시 열 수는 없습니다. 캘린더 앱에서 이 이벤트를 삭제하세요. 중복으로 추가되지는 않습니다.",
+    "dismissDate": "날짜 무시",
+    "noIosAccess": "iPhone 캘린더에 접근할 수 없음",
+    "noIosAccessBody": "날짜가 AI Recap에 추가되었습니다. iPhone 캘린더에도 저장하려면 iOS 설정에서 캘린더 접근을 허용하세요.",
+    "openSettings": "설정 열기",
+    "iosNotesFrom": "AI Recap 녹음 “{{title}}”에서"
+  },
+  "calSettings": {
+    "title": "캘린더 설정",
+    "iphone": "iPhone 캘린더",
+    "accessGranted": "접근 허용됨 · 기본 캘린더",
+    "noAccess": "접근 권한 없음",
+    "accessAsk": "켜면 날짜를 iPhone 캘린더에 저장합니다",
+    "autoAdd": "자동으로 추가",
+    "autoNo": "안 함",
+    "autoHint": {
+      "no": "찾은 날짜는 녹음에 제안으로 남으며, 추가할 항목은 직접 선택합니다.",
+      "app": "정확한 날이 있는 날짜는 바로 이 탭에 표시됩니다. 불확실한 날짜는 추가되지 않습니다.",
+      "both": "정확한 날이 있는 날짜는 바로 여기와 iPhone 캘린더에 추가됩니다. 불확실한 날짜는 추가되지 않습니다."
+    },
+    "defaultReminder": "기본 알림",
+    "defaultReminderHint": "새 날짜에 적용됩니다. 각 날짜의 이벤트 페이지에서 변경할 수 있습니다.",
+    "scanKinds": "녹음에서 찾을 항목",
+    "kind": {
+      "event": "이벤트",
+      "deadline": "마감일",
+      "mention": "날짜"
     }
+  },
+  "recapSettings": {
+    "title": "요약 설정",
+    "caption": "모든 녹음에 적용됩니다. 기존 요약은 그대로 유지되며, 다시 생성할 수 있습니다.",
+    "defaultContext": "기본 컨텍스트",
+    "defaultContextSub": "선택하지 않은 경우 새 녹음에 적용",
+    "length": "길이",
+    "lengthShort": "짧게",
+    "lengthStandard": "표준",
+    "lengthDetailed": "자세히",
+    "lengthHint": {
+      "short": "2~3문장 후 결정 사항과 할 일만.",
+      "standard": "균형 잡힌 요약(현재와 동일).",
+      "detailed": "더 긴 요약과 항목별 상세 내용."
+    },
+    "language": "요약 언어",
+    "languageSub": "요약을 작성할 언어",
+    "langRecording": "녹음과 동일",
+    "langRecordingSub": "말한 언어로 요약을 작성합니다",
+    "searchLanguage": "언어 검색",
+    "frequent": "자주 사용",
+    "allLanguages": "모든 언어",
+    "show": "요약에 표시할 항목",
+    "section": {
+      "decisions": "결정 사항",
+      "actionItems": "할 일",
+      "openQuestions": "미해결 질문",
+      "topics": "주제",
+      "dates": "중요한 날짜",
+      "timestamps": "타임스탬프(12:04)"
+    },
+    "done": "완료"
   }
 }
