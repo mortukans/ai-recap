@@ -85,7 +85,7 @@ From the designer's v5 hand-off (`AI-Recap-dates-picker-2026-12-08`: DATES-PICKE
   from the iPhone calendar may not be possible under write-only access (user is told to delete it in
   the Calendar app).
 
-## 1.5.1 (next) — 300-minute recordings for Unlimited + BYOK
+## 300-minute recordings for Unlimited + BYOK — shipped in 1.5.0 (user decision 2026-12-11)
 - `LIMITS.paidMinutes` 90 → 300 (user decision 2026-12-11); paywall line "Recordings up to 300 minutes" in
   all 37 languages. Free stays 15 min.
 - Before release: update the App Store description / subscription + BYOK product descriptions that say
