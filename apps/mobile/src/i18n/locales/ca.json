@@ -550,5 +550,26 @@
       "timestamps": "Marques de temps (12:04)"
     },
     "done": "Fet"
+  },
+  "feedback": {
+    "section": "Comentaris",
+    "bugRow": "Informa d’un problema",
+    "bugRowSub": "Alguna cosa no funciona? Explica-nos-ho.",
+    "featureRow": "Suggereix una funció",
+    "featureRowSub": "Què hauria de fer AI Recap a continuació?",
+    "bugTitle": "Informa d’un problema",
+    "featureTitle": "Suggereix una funció",
+    "bugHint": "Descriu què ha passat i què esperaves. Hi afegim la versió de l’app i el model del dispositiu per poder trobar-ho.",
+    "featureHint": "Què faria AI Recap més útil per a tu? Llegim totes les idees.",
+    "bugPlaceholder": "Què ha fallat?",
+    "featurePlaceholder": "La teva idea…",
+    "emailPlaceholder": "Correu per a la resposta (opcional)",
+    "privacyNote": "S’envia a l’equip d’AI Recap amb la versió de l’app, el model del dispositiu i un ID de compte anònim. No s’adjunta cap enregistrament ni transcripció.",
+    "send": "Envia",
+    "sending": "S’està enviant…",
+    "thanksTitle": "Gràcies!",
+    "thanksBody": "El teu missatge ha arribat a l’equip d’AI Recap.",
+    "failedTitle": "No s’ha pogut enviar",
+    "failedBody": "Comprova la connexió i torna-ho a provar."
   }
 }

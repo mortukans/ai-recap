@@ -542,5 +542,26 @@
       "timestamps": "時間戳記（12:04）"
     },
     "done": "完成"
+  },
+  "feedback": {
+    "section": "意見回饋",
+    "bugRow": "回報問題",
+    "bugRowSub": "有地方無法正常運作？告訴我們。",
+    "featureRow": "建議功能",
+    "featureRowSub": "你希望 AI Recap 接下來做什麼？",
+    "bugTitle": "回報問題",
+    "featureTitle": "建議功能",
+    "bugHint": "描述發生了什麼以及你的預期。我們會附上 App 版本和裝置型號，以便找出問題。",
+    "featureHint": "怎樣讓 AI Recap 對你更有用？每個想法我們都會閱讀。",
+    "bugPlaceholder": "發生了什麼問題？",
+    "featurePlaceholder": "你的想法…",
+    "emailPlaceholder": "用於回覆的電子郵件（選填）",
+    "privacyNote": "將連同 App 版本、裝置型號和匿名帳號 ID 一併傳送給 AI Recap 團隊。不會附加任何錄音或逐字稿。",
+    "send": "傳送",
+    "sending": "正在傳送…",
+    "thanksTitle": "謝謝！",
+    "thanksBody": "你的訊息已送達 AI Recap 團隊。",
+    "failedTitle": "無法傳送",
+    "failedBody": "請檢查網路連線後再試一次。"
   }
 }

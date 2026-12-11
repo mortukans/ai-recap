@@ -542,5 +542,26 @@
       "timestamps": "Stempel waktu (12:04)"
     },
     "done": "Selesai"
+  },
+  "feedback": {
+    "section": "Masukan",
+    "bugRow": "Laporkan masalah",
+    "bugRowSub": "Ada yang tidak berfungsi? Beri tahu kami.",
+    "featureRow": "Minta fitur",
+    "featureRowSub": "Apa yang sebaiknya dilakukan AI Recap selanjutnya?",
+    "bugTitle": "Laporkan masalah",
+    "featureTitle": "Minta fitur",
+    "bugHint": "Jelaskan apa yang terjadi dan apa yang Anda harapkan. Kami menambahkan versi app dan model perangkat agar dapat menemukannya.",
+    "featureHint": "Apa yang akan membuat AI Recap lebih berguna bagi Anda? Setiap ide kami baca.",
+    "bugPlaceholder": "Apa yang salah?",
+    "featurePlaceholder": "Ide Anda…",
+    "emailPlaceholder": "Email untuk balasan (opsional)",
+    "privacyNote": "Dikirim ke tim AI Recap beserta versi app, model perangkat, dan ID akun anonim Anda. Tidak ada rekaman atau transkrip yang dilampirkan.",
+    "send": "Kirim",
+    "sending": "Mengirim…",
+    "thanksTitle": "Terima kasih!",
+    "thanksBody": "Pesan Anda telah sampai ke tim AI Recap.",
+    "failedTitle": "Tidak dapat mengirim",
+    "failedBody": "Periksa koneksi Anda dan coba lagi."
   }
 }

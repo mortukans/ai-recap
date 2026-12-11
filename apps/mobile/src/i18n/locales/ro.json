@@ -550,5 +550,26 @@
       "timestamps": "Marcaje temporale (12:04)"
     },
     "done": "Gata"
+  },
+  "feedback": {
+    "section": "Feedback",
+    "bugRow": "Raportează o problemă",
+    "bugRowSub": "Ceva nu funcționează? Spune-ne.",
+    "featureRow": "Sugerează o funcție",
+    "featureRowSub": "Ce ar trebui să facă AI Recap în continuare?",
+    "bugTitle": "Raportează o problemă",
+    "featureTitle": "Sugerează o funcție",
+    "bugHint": "Descrie ce s-a întâmplat și ce te așteptai. Adăugăm versiunea aplicației și modelul dispozitivului ca să putem găsi problema.",
+    "featureHint": "Ce ar face AI Recap mai util pentru tine? Citim fiecare idee.",
+    "bugPlaceholder": "Ce nu a mers?",
+    "featurePlaceholder": "Ideea ta…",
+    "emailPlaceholder": "E-mail pentru răspuns (opțional)",
+    "privacyNote": "Se trimite echipei AI Recap împreună cu versiunea aplicației, modelul dispozitivului și un ID de cont anonim. Nu se atașează înregistrări sau transcrieri.",
+    "send": "Trimite",
+    "sending": "Se trimite…",
+    "thanksTitle": "Mulțumim!",
+    "thanksBody": "Mesajul tău a ajuns la echipa AI Recap.",
+    "failedTitle": "Nu s-a putut trimite",
+    "failedBody": "Verifică conexiunea și încearcă din nou."
   }
 }

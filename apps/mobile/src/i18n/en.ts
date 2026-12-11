@@ -554,6 +554,27 @@ export const en = {
     },
     done: 'Done',
   },
+  feedback: {
+    section: 'Feedback',
+    bugRow: 'Report an issue',
+    bugRowSub: 'Something not working? Tell us.',
+    featureRow: 'Request a feature',
+    featureRowSub: 'What should AI Recap do next?',
+    bugTitle: 'Report an issue',
+    featureTitle: 'Request a feature',
+    bugHint: 'Describe what happened and what you expected. We add the app version and device model so we can find it.',
+    featureHint: 'What would make AI Recap more useful for you? Every idea is read.',
+    bugPlaceholder: 'What went wrong?',
+    featurePlaceholder: 'Your idea…',
+    emailPlaceholder: 'Email for a reply (optional)',
+    privacyNote: 'Sent to the AI Recap team with your app version, device model and anonymous account ID. No recordings or transcripts are attached.',
+    send: 'Send',
+    sending: 'Sending…',
+    thanksTitle: 'Thank you!',
+    thanksBody: 'Your message reached the AI Recap team.',
+    failedTitle: 'Couldn’t send',
+    failedBody: 'Check your connection and try again.',
+  },
 };
 
 export type TranslationKeys = typeof en;

@@ -550,5 +550,26 @@
       "timestamps": "Zeitstempel (12:04)"
     },
     "done": "Fertig"
+  },
+  "feedback": {
+    "section": "Feedback",
+    "bugRow": "Problem melden",
+    "bugRowSub": "Funktioniert etwas nicht? Sag es uns.",
+    "featureRow": "Funktion vorschlagen",
+    "featureRowSub": "Was soll AI Recap als Nächstes können?",
+    "bugTitle": "Problem melden",
+    "featureTitle": "Funktion vorschlagen",
+    "bugHint": "Beschreibe, was passiert ist und was du erwartet hast. Wir fügen App-Version und Gerätemodell hinzu, damit wir den Fehler finden.",
+    "featureHint": "Was würde AI Recap für dich nützlicher machen? Wir lesen jede Idee.",
+    "bugPlaceholder": "Was ist schiefgelaufen?",
+    "featurePlaceholder": "Deine Idee …",
+    "emailPlaceholder": "E-Mail für eine Antwort (optional)",
+    "privacyNote": "Wird mit App-Version, Gerätemodell und anonymer Konto-ID an das AI Recap-Team gesendet. Es werden keine Aufnahmen oder Transkripte angehängt.",
+    "send": "Senden",
+    "sending": "Wird gesendet …",
+    "thanksTitle": "Danke!",
+    "thanksBody": "Deine Nachricht ist beim AI Recap-Team angekommen.",
+    "failedTitle": "Senden fehlgeschlagen",
+    "failedBody": "Prüfe deine Verbindung und versuche es erneut."
   }
 }

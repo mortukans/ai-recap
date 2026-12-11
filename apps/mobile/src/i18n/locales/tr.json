@@ -550,5 +550,26 @@
       "timestamps": "Zaman damgaları (12:04)"
     },
     "done": "Bitti"
+  },
+  "feedback": {
+    "section": "Geri Bildirim",
+    "bugRow": "Sorun bildir",
+    "bugRowSub": "Bir şey çalışmıyor mu? Bize söyleyin.",
+    "featureRow": "Özellik iste",
+    "featureRowSub": "AI Recap sırada ne yapmalı?",
+    "bugTitle": "Sorun bildir",
+    "featureTitle": "Özellik iste",
+    "bugHint": "Ne olduğunu ve ne beklediğinizi açıklayın. Sorunu bulabilmek için uygulama sürümünü ve cihaz modelini ekliyoruz.",
+    "featureHint": "AI Recap’i sizin için daha yararlı ne yapar? Her fikri okuyoruz.",
+    "bugPlaceholder": "Ne ters gitti?",
+    "featurePlaceholder": "Fikriniz…",
+    "emailPlaceholder": "Yanıt için e-posta (isteğe bağlı)",
+    "privacyNote": "Uygulama sürümünüz, cihaz modeliniz ve anonim hesap kimliğinizle AI Recap ekibine gönderilir. Kayıt veya transkript eklenmez.",
+    "send": "Gönder",
+    "sending": "Gönderiliyor…",
+    "thanksTitle": "Teşekkürler!",
+    "thanksBody": "Mesajınız AI Recap ekibine ulaştı.",
+    "failedTitle": "Gönderilemedi",
+    "failedBody": "Bağlantınızı kontrol edip tekrar deneyin."
   }
 }

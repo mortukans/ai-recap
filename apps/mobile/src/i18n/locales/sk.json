@@ -566,5 +566,26 @@
       "timestamps": "Časové značky (12:04)"
     },
     "done": "Hotovo"
+  },
+  "feedback": {
+    "section": "Spätná väzba",
+    "bugRow": "Nahlásiť problém",
+    "bugRowSub": "Niečo nefunguje? Dajte nám vedieť.",
+    "featureRow": "Navrhnúť funkciu",
+    "featureRowSub": "Čo by mal AI Recap vedieť ďalej?",
+    "bugTitle": "Nahlásiť problém",
+    "featureTitle": "Navrhnúť funkciu",
+    "bugHint": "Opíšte, čo sa stalo a čo ste očakávali. Pridáme verziu aplikácie a model zariadenia, aby sme problém našli.",
+    "featureHint": "Čo by urobilo AI Recap pre vás užitočnejším? Čítame každý nápad.",
+    "bugPlaceholder": "Čo sa pokazilo?",
+    "featurePlaceholder": "Váš nápad…",
+    "emailPlaceholder": "E‑mail na odpoveď (voliteľné)",
+    "privacyNote": "Odosiela sa tímu AI Recap s verziou aplikácie, modelom zariadenia a anonymným ID účtu. Neprikladajú sa žiadne nahrávky ani prepisy.",
+    "send": "Odoslať",
+    "sending": "Odosiela sa…",
+    "thanksTitle": "Ďakujeme!",
+    "thanksBody": "Vaša správa sa dostala k tímu AI Recap.",
+    "failedTitle": "Nepodarilo sa odoslať",
+    "failedBody": "Skontrolujte pripojenie a skúste to znova."
   }
 }

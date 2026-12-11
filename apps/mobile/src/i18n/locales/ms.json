@@ -542,5 +542,26 @@
       "timestamps": "Cap masa (12:04)"
     },
     "done": "Selesai"
+  },
+  "feedback": {
+    "section": "Maklum balas",
+    "bugRow": "Laporkan isu",
+    "bugRowSub": "Ada yang tidak berfungsi? Beritahu kami.",
+    "featureRow": "Minta ciri",
+    "featureRowSub": "Apakah yang patut AI Recap lakukan seterusnya?",
+    "bugTitle": "Laporkan isu",
+    "featureTitle": "Minta ciri",
+    "bugHint": "Terangkan apa yang berlaku dan apa yang anda jangkakan. Kami menambah versi app dan model peranti supaya kami dapat mengesannya.",
+    "featureHint": "Apakah yang akan menjadikan AI Recap lebih berguna untuk anda? Setiap idea dibaca.",
+    "bugPlaceholder": "Apakah yang tidak kena?",
+    "featurePlaceholder": "Idea anda…",
+    "emailPlaceholder": "E-mel untuk balasan (pilihan)",
+    "privacyNote": "Dihantar kepada pasukan AI Recap bersama versi app, model peranti dan ID akaun tanpa nama anda. Tiada rakaman atau transkrip dilampirkan.",
+    "send": "Hantar",
+    "sending": "Menghantar…",
+    "thanksTitle": "Terima kasih!",
+    "thanksBody": "Mesej anda telah sampai kepada pasukan AI Recap.",
+    "failedTitle": "Tidak dapat menghantar",
+    "failedBody": "Semak sambungan anda dan cuba lagi."
   }
 }

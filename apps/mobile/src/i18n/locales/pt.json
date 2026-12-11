@@ -550,5 +550,26 @@
       "timestamps": "Marcas de tempo (12:04)"
     },
     "done": "OK"
+  },
+  "feedback": {
+    "section": "Feedback",
+    "bugRow": "Reportar um problema",
+    "bugRowSub": "Algo não está a funcionar? Diga-nos.",
+    "featureRow": "Sugerir uma funcionalidade",
+    "featureRowSub": "O que deve o AI Recap fazer a seguir?",
+    "bugTitle": "Reportar um problema",
+    "featureTitle": "Sugerir uma funcionalidade",
+    "bugHint": "Descreva o que aconteceu e o que esperava. Adicionamos a versão da app e o modelo do dispositivo para conseguirmos encontrar o problema.",
+    "featureHint": "O que tornaria o AI Recap mais útil para si? Lemos todas as ideias.",
+    "bugPlaceholder": "O que correu mal?",
+    "featurePlaceholder": "A sua ideia…",
+    "emailPlaceholder": "E-mail para resposta (opcional)",
+    "privacyNote": "Enviado à equipa do AI Recap com a versão da app, o modelo do dispositivo e um ID de conta anónimo. Não são anexadas gravações nem transcrições.",
+    "send": "Enviar",
+    "sending": "A enviar…",
+    "thanksTitle": "Obrigado!",
+    "thanksBody": "A sua mensagem chegou à equipa do AI Recap.",
+    "failedTitle": "Não foi possível enviar",
+    "failedBody": "Verifique a ligação e tente novamente."
   }
 }

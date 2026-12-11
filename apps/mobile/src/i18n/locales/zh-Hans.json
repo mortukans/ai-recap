@@ -542,5 +542,26 @@
       "timestamps": "时间戳（12:04）"
     },
     "done": "完成"
+  },
+  "feedback": {
+    "section": "反馈",
+    "bugRow": "报告问题",
+    "bugRowSub": "遇到问题？告诉我们。",
+    "featureRow": "建议功能",
+    "featureRowSub": "你希望 AI Recap 接下来做什么？",
+    "bugTitle": "报告问题",
+    "featureTitle": "建议功能",
+    "bugHint": "描述发生了什么以及你的预期。我们会附上 App 版本和设备型号，以便定位问题。",
+    "featureHint": "怎样让 AI Recap 对你更有用？每条想法我们都会阅读。",
+    "bugPlaceholder": "出了什么问题？",
+    "featurePlaceholder": "你的想法…",
+    "emailPlaceholder": "用于回复的邮箱（可选）",
+    "privacyNote": "将连同 App 版本、设备型号和匿名账户 ID 一起发送给 AI Recap 团队。不会附带任何录音或转写文本。",
+    "send": "发送",
+    "sending": "正在发送…",
+    "thanksTitle": "谢谢！",
+    "thanksBody": "你的消息已送达 AI Recap 团队。",
+    "failedTitle": "无法发送",
+    "failedBody": "请检查网络连接后重试。"
   }
 }

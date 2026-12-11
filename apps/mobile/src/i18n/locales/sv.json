@@ -550,5 +550,26 @@
       "timestamps": "Tidsstämplar (12:04)"
     },
     "done": "Klar"
+  },
+  "feedback": {
+    "section": "Feedback",
+    "bugRow": "Rapportera ett problem",
+    "bugRowSub": "Fungerar något inte? Berätta för oss.",
+    "featureRow": "Föreslå en funktion",
+    "featureRowSub": "Vad ska AI Recap kunna härnäst?",
+    "bugTitle": "Rapportera ett problem",
+    "featureTitle": "Föreslå en funktion",
+    "bugHint": "Beskriv vad som hände och vad du förväntade dig. Vi bifogar appversion och enhetsmodell så att vi kan hitta felet.",
+    "featureHint": "Vad skulle göra AI Recap mer användbar för dig? Vi läser alla idéer.",
+    "bugPlaceholder": "Vad gick fel?",
+    "featurePlaceholder": "Din idé …",
+    "emailPlaceholder": "E-post för svar (valfritt)",
+    "privacyNote": "Skickas till AI Recap-teamet med appversion, enhetsmodell och ett anonymt konto-ID. Inga inspelningar eller transkriptioner bifogas.",
+    "send": "Skicka",
+    "sending": "Skickar …",
+    "thanksTitle": "Tack!",
+    "thanksBody": "Ditt meddelande har nått AI Recap-teamet.",
+    "failedTitle": "Kunde inte skicka",
+    "failedBody": "Kontrollera anslutningen och försök igen."
   }
 }

@@ -34,3 +34,7 @@ verify_jwt = true
 
 [functions.transcribe]
 verify_jwt = true
+
+# In-app "Report an issue" / "Request a feature" (needs the anonymous session).
+[functions.feedback]
+verify_jwt = true
