@@ -550,5 +550,26 @@
       "timestamps": "Tijdcodes (12:04)"
     },
     "done": "Gereed"
+  },
+  "feedback": {
+    "section": "Feedback",
+    "bugRow": "Probleem melden",
+    "bugRowSub": "Werkt er iets niet? Laat het ons weten.",
+    "featureRow": "Functie voorstellen",
+    "featureRowSub": "Wat moet AI Recap hierna kunnen?",
+    "bugTitle": "Probleem melden",
+    "featureTitle": "Functie voorstellen",
+    "bugHint": "Beschrijf wat er gebeurde en wat je verwachtte. We voegen de appversie en het apparaatmodel toe zodat we het kunnen vinden.",
+    "featureHint": "Wat zou AI Recap nuttiger voor je maken? We lezen elk idee.",
+    "bugPlaceholder": "Wat ging er mis?",
+    "featurePlaceholder": "Je idee…",
+    "emailPlaceholder": "E-mail voor een antwoord (optioneel)",
+    "privacyNote": "Wordt naar het AI Recap-team gestuurd met je appversie, apparaatmodel en een anonieme account-ID. Er worden geen opnamen of transcripties meegestuurd.",
+    "send": "Verstuur",
+    "sending": "Versturen…",
+    "thanksTitle": "Bedankt!",
+    "thanksBody": "Je bericht is aangekomen bij het AI Recap-team.",
+    "failedTitle": "Kan niet versturen",
+    "failedBody": "Controleer je verbinding en probeer het opnieuw."
   }
 }

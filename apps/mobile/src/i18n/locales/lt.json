@@ -566,5 +566,26 @@
       "timestamps": "Laiko žymos (12:04)"
     },
     "done": "Atlikta"
+  },
+  "feedback": {
+    "section": "Atsiliepimai",
+    "bugRow": "Pranešti apie problemą",
+    "bugRowSub": "Kažkas neveikia? Praneškite mums.",
+    "featureRow": "Pasiūlyti funkciją",
+    "featureRowSub": "Ką AI Recap turėtų mokėti toliau?",
+    "bugTitle": "Pranešti apie problemą",
+    "featureTitle": "Pasiūlyti funkciją",
+    "bugHint": "Aprašykite, kas nutiko ir ko tikėjotės. Pridedame programos versiją ir įrenginio modelį, kad galėtume rasti problemą.",
+    "featureHint": "Kas padarytų AI Recap jums naudingesnę? Perskaitome kiekvieną idėją.",
+    "bugPlaceholder": "Kas nutiko?",
+    "featurePlaceholder": "Jūsų idėja…",
+    "emailPlaceholder": "El. paštas atsakymui (neprivaloma)",
+    "privacyNote": "Siunčiama AI Recap komandai kartu su programos versija, įrenginio modeliu ir anoniminiu paskyros ID. Įrašai ir transkripcijos nepridedami.",
+    "send": "Siųsti",
+    "sending": "Siunčiama…",
+    "thanksTitle": "Ačiū!",
+    "thanksBody": "Jūsų žinutė pasiekė AI Recap komandą.",
+    "failedTitle": "Nepavyko išsiųsti",
+    "failedBody": "Patikrinkite ryšį ir bandykite dar kartą."
   }
 }

@@ -542,5 +542,26 @@
       "timestamps": "タイムスタンプ（12:04）"
     },
     "done": "完了"
+  },
+  "feedback": {
+    "section": "フィードバック",
+    "bugRow": "問題を報告",
+    "bugRowSub": "うまく動かない場合はお知らせください。",
+    "featureRow": "機能をリクエスト",
+    "featureRowSub": "AI Recap に次に期待することは？",
+    "bugTitle": "問題を報告",
+    "featureTitle": "機能をリクエスト",
+    "bugHint": "何が起きたか、どうなるはずだったかを記入してください。問題を特定できるよう、App のバージョンとデバイスのモデルを添付します。",
+    "featureHint": "AI Recap をもっと便利にするには？いただいたアイデアはすべて読んでいます。",
+    "bugPlaceholder": "どんな問題がありましたか？",
+    "featurePlaceholder": "あなたのアイデア…",
+    "emailPlaceholder": "返信用メールアドレス（任意）",
+    "privacyNote": "App のバージョン、デバイスのモデル、匿名のアカウント ID とともに AI Recap チームに送信されます。録音や文字起こしは添付されません。",
+    "send": "送信",
+    "sending": "送信中…",
+    "thanksTitle": "ありがとうございます！",
+    "thanksBody": "メッセージは AI Recap チームに届きました。",
+    "failedTitle": "送信できませんでした",
+    "failedBody": "接続を確認して、もう一度お試しください。"
   }
 }

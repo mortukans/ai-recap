@@ -550,5 +550,26 @@
       "timestamps": "Ajatemplid (12:04)"
     },
     "done": "Valmis"
+  },
+  "feedback": {
+    "section": "Tagasiside",
+    "bugRow": "Teata probleemist",
+    "bugRowSub": "Midagi ei tööta? Anna meile teada.",
+    "featureRow": "Soovita funktsiooni",
+    "featureRowSub": "Mida AI Recap võiks järgmisena teha?",
+    "bugTitle": "Teata probleemist",
+    "featureTitle": "Soovita funktsiooni",
+    "bugHint": "Kirjelda, mis juhtus ja mida ootasid. Lisame rakenduse versiooni ja seadme mudeli, et saaksime probleemi leida.",
+    "featureHint": "Mis teeks AI Recapi sulle kasulikumaks? Loeme iga ideed.",
+    "bugPlaceholder": "Mis läks valesti?",
+    "featurePlaceholder": "Sinu idee…",
+    "emailPlaceholder": "E-post vastuse jaoks (valikuline)",
+    "privacyNote": "Saadetakse AI Recapi meeskonnale koos rakenduse versiooni, seadme mudeli ja anonüümse konto ID-ga. Salvestisi ega transkriptsioone ei lisata.",
+    "send": "Saada",
+    "sending": "Saatmine…",
+    "thanksTitle": "Aitäh!",
+    "thanksBody": "Sinu sõnum jõudis AI Recapi meeskonnani.",
+    "failedTitle": "Saatmine ebaõnnestus",
+    "failedBody": "Kontrolli ühendust ja proovi uuesti."
   }
 }

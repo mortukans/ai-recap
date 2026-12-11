@@ -542,5 +542,26 @@
       "timestamps": "Mốc thời gian (12:04)"
     },
     "done": "Xong"
+  },
+  "feedback": {
+    "section": "Phản hồi",
+    "bugRow": "Báo cáo sự cố",
+    "bugRowSub": "Có gì đó không hoạt động? Hãy cho chúng tôi biết.",
+    "featureRow": "Đề xuất tính năng",
+    "featureRowSub": "AI Recap nên làm gì tiếp theo?",
+    "bugTitle": "Báo cáo sự cố",
+    "featureTitle": "Đề xuất tính năng",
+    "bugHint": "Mô tả điều đã xảy ra và điều bạn mong đợi. Chúng tôi đính kèm phiên bản ứng dụng và kiểu thiết bị để tìm ra sự cố.",
+    "featureHint": "Điều gì sẽ khiến AI Recap hữu ích hơn với bạn? Mọi ý tưởng đều được đọc.",
+    "bugPlaceholder": "Đã xảy ra sự cố gì?",
+    "featurePlaceholder": "Ý tưởng của bạn…",
+    "emailPlaceholder": "Email để nhận phản hồi (tùy chọn)",
+    "privacyNote": "Được gửi đến nhóm AI Recap kèm phiên bản ứng dụng, kiểu thiết bị và ID tài khoản ẩn danh. Không đính kèm bản ghi âm hay bản chép lời.",
+    "send": "Gửi",
+    "sending": "Đang gửi…",
+    "thanksTitle": "Cảm ơn bạn!",
+    "thanksBody": "Tin nhắn của bạn đã đến nhóm AI Recap.",
+    "failedTitle": "Không thể gửi",
+    "failedBody": "Kiểm tra kết nối và thử lại."
   }
 }

@@ -556,6 +556,27 @@ export const lv: TranslationKeys = {
     },
     done: 'Gatavs',
   },
+  feedback: {
+    section: 'Atsauksmes',
+    bugRow: 'Ziņot par problēmu',
+    bugRowSub: 'Kaut kas nedarbojas? Pastāsti mums.',
+    featureRow: 'Ieteikt funkciju',
+    featureRowSub: 'Ko AI Recap vajadzētu prast nākamo?',
+    bugTitle: 'Ziņot par problēmu',
+    featureTitle: 'Ieteikt funkciju',
+    bugHint: 'Apraksti, kas notika un ko gaidīji. Pievienosim lietotnes versiju un ierīces modeli, lai to varētu atrast.',
+    featureHint: 'Kas padarītu AI Recap tev noderīgāku? Mēs izlasām katru ideju.',
+    bugPlaceholder: 'Kas nogāja greizi?',
+    featurePlaceholder: 'Tava ideja…',
+    emailPlaceholder: 'E-pasts atbildei (nav obligāts)',
+    privacyNote: 'Tiek nosūtīts AI Recap komandai kopā ar lietotnes versiju, ierīces modeli un anonīmo konta ID. Ieraksti un transkripti netiek pievienoti.',
+    send: 'Sūtīt',
+    sending: 'Sūta…',
+    thanksTitle: 'Paldies!',
+    thanksBody: 'Tava ziņa ir nonākusi pie AI Recap komandas.',
+    failedTitle: 'Neizdevās nosūtīt',
+    failedBody: 'Pārbaudi savienojumu un mēģini vēlreiz.',
+  },
 };
 
 export default lv;

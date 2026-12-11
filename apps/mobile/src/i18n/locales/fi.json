@@ -550,5 +550,26 @@
       "timestamps": "Aikaleimat (12:04)"
     },
     "done": "Valmis"
+  },
+  "feedback": {
+    "section": "Palaute",
+    "bugRow": "Ilmoita ongelmasta",
+    "bugRowSub": "Eikö jokin toimi? Kerro meille.",
+    "featureRow": "Ehdota ominaisuutta",
+    "featureRowSub": "Mitä AI Recapin pitäisi osata seuraavaksi?",
+    "bugTitle": "Ilmoita ongelmasta",
+    "featureTitle": "Ehdota ominaisuutta",
+    "bugHint": "Kuvaile, mitä tapahtui ja mitä odotit. Lisäämme apin version ja laitemallin, jotta löydämme ongelman.",
+    "featureHint": "Mikä tekisi AI Recapista sinulle hyödyllisemmän? Luemme jokaisen idean.",
+    "bugPlaceholder": "Mikä meni vikaan?",
+    "featurePlaceholder": "Ideasi…",
+    "emailPlaceholder": "Sähköposti vastausta varten (valinnainen)",
+    "privacyNote": "Lähetetään AI Recap ‑tiimille apin version, laitemallin ja anonyymin tilitunnuksen kanssa. Tallenteita tai litterointeja ei liitetä.",
+    "send": "Lähetä",
+    "sending": "Lähetetään…",
+    "thanksTitle": "Kiitos!",
+    "thanksBody": "Viestisi tavoitti AI Recap ‑tiimin.",
+    "failedTitle": "Lähetys epäonnistui",
+    "failedBody": "Tarkista yhteys ja yritä uudelleen."
   }
 }

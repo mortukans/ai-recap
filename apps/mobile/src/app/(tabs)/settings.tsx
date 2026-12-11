@@ -26,6 +26,7 @@ import { Type } from '../../design/typography';
 import { useTheme } from '../../design/useTheme';
 import { LanguagePicker } from '../../features/settings/LanguagePicker';
 import { AiModelsCard } from '../../features/settings/AiModelsCard';
+import { type FeedbackKind, FeedbackSheet } from '../../features/settings/FeedbackSheet';
 import { ModelPicker } from '../../features/settings/ModelPicker';
 import { WatchAdSheet } from '../../features/paywall/WatchAdSheet';
 import { applyAudioRetention, deleteAllRecordings, formatBytes, getAudioStorageBytes } from '../../features/storage/audioStorage';
@@ -67,6 +68,7 @@ export default function SettingsScreen() {
   const router = useRouter();
   const caps = useCapabilities();
   // BYOK and Unlimited both lift the weekly cap now, so check the key path first to keep the label right.
+  const [feedbackKind, setFeedbackKind] = useState<FeedbackKind | null>(null);
   const planName = caps.byokEnabled ? 'BYOK' : caps.maxRecapsPerWeek === null ? 'Unlimited' : t('ui.planFree');
 
   const [hasKey, setHasKey] = useState(false);
@@ -388,6 +390,14 @@ export default function SettingsScreen() {
         ) : null}
 
         <Rise index={rise++} style={{ gap: 8 }}>
+          <SectionLabel>{t('feedback.section')}</SectionLabel>
+          <Group>
+            <Row title={t('feedback.bugRow')} subtitle={t('feedback.bugRowSub')} onPress={() => setFeedbackKind('bug')} chevron />
+            <Row title={t('feedback.featureRow')} subtitle={t('feedback.featureRowSub')} onPress={() => setFeedbackKind('feature')} chevron last />
+          </Group>
+        </Rise>
+
+        <Rise index={rise++} style={{ gap: 8 }}>
           <SectionLabel>{t('ui.about')}</SectionLabel>
           <Group>
             <Row title={t('settings.version')} value={`${Constants.expoConfig?.version ?? '0.0.1'} (${Constants.nativeBuildVersion ?? '-'})`} />
@@ -473,6 +483,7 @@ export default function SettingsScreen() {
           }}
         />
       ) : null}
+      <FeedbackSheet kind={feedbackKind} plan={planName} onClose={() => setFeedbackKind(null)} />
     </SafeAreaView>
   );
 }

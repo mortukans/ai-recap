@@ -542,5 +542,26 @@
       "timestamps": "타임스탬프(12:04)"
     },
     "done": "완료"
+  },
+  "feedback": {
+    "section": "피드백",
+    "bugRow": "문제 신고",
+    "bugRowSub": "작동하지 않는 부분이 있나요? 알려 주세요.",
+    "featureRow": "기능 요청",
+    "featureRowSub": "AI Recap에 어떤 기능이 추가되면 좋을까요?",
+    "bugTitle": "문제 신고",
+    "featureTitle": "기능 요청",
+    "bugHint": "무슨 일이 있었는지, 어떤 결과를 기대했는지 설명해 주세요. 문제를 찾을 수 있도록 앱 버전과 기기 모델이 함께 전송됩니다.",
+    "featureHint": "AI Recap이 어떻게 하면 더 유용해질까요? 모든 아이디어를 읽어 봅니다.",
+    "bugPlaceholder": "무엇이 잘못되었나요?",
+    "featurePlaceholder": "아이디어…",
+    "emailPlaceholder": "답변받을 이메일(선택 사항)",
+    "privacyNote": "앱 버전, 기기 모델, 익명 계정 ID와 함께 AI Recap 팀에 전송됩니다. 녹음이나 전사본은 첨부되지 않습니다.",
+    "send": "보내기",
+    "sending": "보내는 중…",
+    "thanksTitle": "감사합니다!",
+    "thanksBody": "메시지가 AI Recap 팀에 전달되었습니다.",
+    "failedTitle": "보낼 수 없음",
+    "failedBody": "연결 상태를 확인하고 다시 시도하세요."
   }
 }

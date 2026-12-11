@@ -566,5 +566,26 @@
       "timestamps": "Časovni žigi (12:04)"
     },
     "done": "Končano"
+  },
+  "feedback": {
+    "section": "Povratne informacije",
+    "bugRow": "Prijavi težavo",
+    "bugRowSub": "Nekaj ne deluje? Sporočite nam.",
+    "featureRow": "Predlagaj funkcijo",
+    "featureRowSub": "Kaj naj AI Recap zna naslednje?",
+    "bugTitle": "Prijavi težavo",
+    "featureTitle": "Predlagaj funkcijo",
+    "bugHint": "Opišite, kaj se je zgodilo in kaj ste pričakovali. Dodamo različico aplikacije in model naprave, da lahko težavo najdemo.",
+    "featureHint": "Kaj bi naredilo AI Recap za vas bolj uporabno? Preberemo vsako idejo.",
+    "bugPlaceholder": "Kaj je šlo narobe?",
+    "featurePlaceholder": "Vaša ideja…",
+    "emailPlaceholder": "E-pošta za odgovor (neobvezno)",
+    "privacyNote": "Pošlje se ekipi AI Recap z različico aplikacije, modelom naprave in anonimnim ID-jem računa. Posnetki in prepisi niso priloženi.",
+    "send": "Pošlji",
+    "sending": "Pošiljanje…",
+    "thanksTitle": "Hvala!",
+    "thanksBody": "Vaše sporočilo je prispelo do ekipe AI Recap.",
+    "failedTitle": "Pošiljanje ni uspelo",
+    "failedBody": "Preverite povezavo in poskusite znova."
   }
 }

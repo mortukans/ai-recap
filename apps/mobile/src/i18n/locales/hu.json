@@ -550,5 +550,26 @@
       "timestamps": "Időbélyegek (12:04)"
     },
     "done": "Kész"
+  },
+  "feedback": {
+    "section": "Visszajelzés",
+    "bugRow": "Probléma jelentése",
+    "bugRowSub": "Valami nem működik? Írd meg nekünk.",
+    "featureRow": "Funkció javaslása",
+    "featureRowSub": "Mit tudjon még az AI Recap?",
+    "bugTitle": "Probléma jelentése",
+    "featureTitle": "Funkció javaslása",
+    "bugHint": "Írd le, mi történt, és mit vártál. Hozzáadjuk az app verzióját és az eszköz típusát, hogy megtaláljuk a hibát.",
+    "featureHint": "Mitől lenne számodra hasznosabb az AI Recap? Minden ötletet elolvasunk.",
+    "bugPlaceholder": "Mi romlott el?",
+    "featurePlaceholder": "Az ötleted…",
+    "emailPlaceholder": "E-mail a válaszhoz (nem kötelező)",
+    "privacyNote": "Az AI Recap csapatának küldjük az app verziójával, az eszköz típusával és egy névtelen fiókazonosítóval. Felvételeket és átiratokat nem csatolunk.",
+    "send": "Küldés",
+    "sending": "Küldés…",
+    "thanksTitle": "Köszönjük!",
+    "thanksBody": "Üzeneted megérkezett az AI Recap csapatához.",
+    "failedTitle": "Nem sikerült elküldeni",
+    "failedBody": "Ellenőrizd a kapcsolatot, és próbáld újra."
   }
 }

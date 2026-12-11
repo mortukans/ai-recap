@@ -192,6 +192,7 @@ const SHOTS = [
   { name: '71-settings-byok-no-key', opts: { plan: 'byok' }, go: (p) => openTab(p, 'Iestatījumi') },
   { name: '72-settings-byok-key-top', opts: { plan: 'byok', byokKey: true }, go: (p) => openTab(p, 'Iestatījumi') },
   { name: '72b-settings-byok-key-bottom', opts: { plan: 'byok', byokKey: true }, go: async (p) => { await openTab(p, 'Iestatījumi'); await scrollBy(p, 2600); } },
+  { name: '73-settings-feedback-sheet', go: async (p) => { await openTab(p, 'Iestatījumi'); await tapText(p, 'Ziņot par problēmu'); } },
   { name: '74-settings-language-picker', go: async (p) => { await openTab(p, 'Iestatījumi'); await tapText(p, 'Lietotnes valoda'); } },
   { name: '75-settings-dark', opts: { dark: true }, go: (p) => openTab(p, 'Iestatījumi') },
   { name: '78-paywall', go: async (p) => { await openTab(p, 'Iestatījumi'); await tapText(p, 'Free', { settleMs: 2000 }); } },
