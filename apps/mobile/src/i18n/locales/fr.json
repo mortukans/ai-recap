@@ -151,7 +151,7 @@
     "privacy": "Politique de confidentialité",
     "f": {
       "hosted": "Transcription et comptes rendus inclus — aucune clé d'API requise",
-      "sixty": "Enregistrements jusqu'à 90 minutes",
+      "sixty": "Enregistrements jusqu'à 300 minutes",
       "noCap": "Aucune limite hebdomadaire",
       "export": "Exportez comptes rendus et transcriptions",
       "byok": "Utilisez votre propre clé OpenRouter (payez directement le fournisseur)",

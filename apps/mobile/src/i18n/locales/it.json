@@ -151,7 +151,7 @@
     "privacy": "Informativa sulla privacy",
     "f": {
       "hosted": "Trascrizione e resoconti inclusi — nessuna chiave API necessaria",
-      "sixty": "Registrazioni fino a 90 minuti",
+      "sixty": "Registrazioni fino a 300 minuti",
       "noCap": "Nessun limite settimanale",
       "export": "Esporta resoconti e trascrizioni",
       "byok": "Usa la tua chiave OpenRouter (paghi direttamente il provider)",

@@ -155,7 +155,7 @@ export const lv: TranslationKeys = {
     privacy: 'Privātuma politika',
     f: {
       hosted: 'Transkripcija un kopsavilkumi iekļauti — nav vajadzīga API atslēga',
-      sixty: 'Ieraksti līdz 90 minūtēm',
+      sixty: 'Ieraksti līdz 300 minūtēm',
       noCap: 'Nav nedēļas limita',
       export: 'Kopsavilkumu un transkriptu eksports',
       byok: 'Izmanto savu OpenRouter atslēgu (maksā tieši pakalpojumam)',

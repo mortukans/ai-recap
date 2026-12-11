@@ -151,7 +151,7 @@
     "privacy": "Datenschutzrichtlinie",
     "f": {
       "hosted": "Transkription und Protokolle inklusive — kein API-Schlüssel nötig",
-      "sixty": "Aufnahmen bis zu 90 Minuten",
+      "sixty": "Aufnahmen bis zu 300 Minuten",
       "noCap": "Kein Wochenlimit",
       "export": "Protokolle und Transkripte exportieren",
       "byok": "Eigenen OpenRouter-Schlüssel nutzen (direkt beim Anbieter zahlen)",

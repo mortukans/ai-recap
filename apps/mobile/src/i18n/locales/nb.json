@@ -151,7 +151,7 @@
     "privacy": "Personvernerklæring",
     "f": {
       "hosted": "Transkripsjon og referater inkludert — ingen API-nøkkel nødvendig",
-      "sixty": "Opptak på inntil 90 minutter",
+      "sixty": "Opptak på inntil 300 minutter",
       "noCap": "Ingen ukentlig grense",
       "export": "Eksporter referater og transkripsjoner",
       "byok": "Bruk din egen OpenRouter-nøkkel (betal leverandøren direkte)",

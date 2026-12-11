@@ -151,7 +151,7 @@
     "privacy": "Tietosuojakäytäntö",
     "f": {
       "hosted": "Litterointi ja koosteet sisältyvät — API-avainta ei tarvita",
-      "sixty": "Tallenteet jopa 90 minuuttiin",
+      "sixty": "Tallenteet jopa 300 minuuttiin",
       "noCap": "Ei viikoittaista rajaa",
       "export": "Vie koosteet ja litteroinnit",
       "byok": "Käytä omaa OpenRouter-avaintasi (maksa palveluntarjoajalle suoraan)",

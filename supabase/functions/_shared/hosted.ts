@@ -90,7 +90,7 @@ export async function requireUnlimited(db: SupabaseClient, userId: string): Prom
  * Documented in docs/AI_RECAP_TECHNICAL_ARCHITECTURE.md (Free enforcement) — keep the two in sync.
  */
 export const FAIR_USE = {
-  /** Transcription minutes per user per rolling 24 h (~11 full 90-min Unlimited recordings a day). */
+  /** Transcription minutes per user per rolling 24 h (~3 full 300-min Unlimited recordings a day). */
   transcriptionMinutesPerDay: 1000,
   /** Hosted LLM calls per user per rolling 24 h (recaps + chat). */
   llmCallsPerDay: 400,

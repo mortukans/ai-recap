@@ -151,7 +151,7 @@
     "privacy": "Chính sách quyền riêng tư",
     "f": {
       "hosted": "Bao gồm chuyển lời nói và tóm tắt — không cần khóa API",
-      "sixty": "Ghi âm tối đa 90 phút",
+      "sixty": "Ghi âm tối đa 300 phút",
       "noCap": "Không giới hạn hằng tuần",
       "export": "Xuất bản tóm tắt và bản ghi lời nói",
       "byok": "Dùng khóa OpenRouter của riêng bạn (trả phí trực tiếp cho nhà cung cấp)",

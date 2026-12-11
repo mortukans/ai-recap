@@ -85,6 +85,13 @@ From the designer's v5 hand-off (`AI-Recap-dates-picker-2026-12-08`: DATES-PICKE
   from the iPhone calendar may not be possible under write-only access (user is told to delete it in
   the Calendar app).
 
+## 1.5.1 (next) — 300-minute recordings for Unlimited + BYOK
+- `LIMITS.paidMinutes` 90 → 300 (user decision 2026-12-11); paywall line "Recordings up to 300 minutes" in
+  all 37 languages. Free stays 15 min.
+- Before release: update the App Store description / subscription + BYOK product descriptions that say
+  90 minutes (App Store Connect), and test one real 3–5 h recording end to end (one-pass summary of a
+  ~50k-word transcript must finish inside the 150 s Edge Function limit; if not, do section summaries).
+
 ## Next — UX
 - **Redesign the recap / transcript screen to be more efficient** (`app/recap/[id].tsx`: player on
   top, then Summary / Transcript / Ask AI tabs). Goal from the user: get to what matters faster with

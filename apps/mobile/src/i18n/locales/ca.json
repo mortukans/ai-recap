@@ -151,7 +151,7 @@
     "privacy": "Política de privadesa",
     "f": {
       "hosted": "Transcripció i resums inclosos — no cal cap clau d'API",
-      "sixty": "Gravacions de fins a 90 minuts",
+      "sixty": "Gravacions de fins a 300 minuts",
       "noCap": "Sense límit setmanal",
       "export": "Exporta resums i transcripcions",
       "byok": "Fes servir la teva clau d'OpenRouter (paga directament el proveïdor)",

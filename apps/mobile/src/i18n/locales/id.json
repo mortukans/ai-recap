@@ -151,7 +151,7 @@
     "privacy": "Kebijakan Privasi",
     "f": {
       "hosted": "Transkripsi dan ringkasan termasuk — tanpa kunci API",
-      "sixty": "Rekaman hingga 90 menit",
+      "sixty": "Rekaman hingga 300 menit",
       "noCap": "Tanpa batas mingguan",
       "export": "Ekspor ringkasan dan transkrip",
       "byok": "Gunakan kunci OpenRouter Anda sendiri (bayar langsung ke penyedia)",

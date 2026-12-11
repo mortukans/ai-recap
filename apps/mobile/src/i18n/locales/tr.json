@@ -151,7 +151,7 @@
     "privacy": "Gizlilik Politikası",
     "f": {
       "hosted": "Döküm ve özetler dahildir — API anahtarı gerekmez",
-      "sixty": "90 dakikaya kadar kayıtlar",
+      "sixty": "300 dakikaya kadar kayıtlar",
       "noCap": "Haftalık limit yok",
       "export": "Özetleri ve dökümleri dışa aktarma",
       "byok": "Kendi OpenRouter anahtarınızı kullanın (doğrudan sağlayıcıya ödersiniz)",

@@ -153,7 +153,7 @@ export const en = {
     privacy: 'Privacy Policy',
     f: {
       hosted: 'Transcription and recaps included — no API key needed',
-      sixty: 'Recordings up to 90 minutes',
+      sixty: 'Recordings up to 300 minutes',
       noCap: 'No weekly limit',
       export: 'Export recaps and transcripts',
       byok: 'Use your own OpenRouter key (pay the provider directly)',

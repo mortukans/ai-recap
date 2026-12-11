@@ -151,7 +151,7 @@
     "privacy": "Privaatsuspoliitika",
     "f": {
       "hosted": "Transkriptsioon ja kokkuvõtted sisalduvad — API võtit pole vaja",
-      "sixty": "Salvestused kuni 90 minutit",
+      "sixty": "Salvestused kuni 300 minutit",
       "noCap": "Nädalast limiiti pole",
       "export": "Kokkuvõtete ja transkriptsioonide eksport",
       "byok": "Kasuta oma OpenRouteri võtit (maksa teenusepakkujale otse)",

@@ -151,7 +151,7 @@
     "privacy": "Zásady ochrany soukromí",
     "f": {
       "hosted": "Přepis a souhrny v ceně — API klíč není potřeba",
-      "sixty": "Nahrávky až 90 minut",
+      "sixty": "Nahrávky až 300 minut",
       "noCap": "Bez týdenního limitu",
       "export": "Export souhrnů a přepisů",
       "byok": "Používejte vlastní klíč OpenRouter (plaťte přímo poskytovateli)",

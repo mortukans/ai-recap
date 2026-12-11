@@ -151,7 +151,7 @@
     "privacy": "Pravila privatnosti",
     "f": {
       "hosted": "Transkripcija i sažeci uključeni — nije potreban API ključ",
-      "sixty": "Snimke do 90 minuta",
+      "sixty": "Snimke do 300 minuta",
       "noCap": "Bez tjednog ograničenja",
       "export": "Izvoz sažetaka i transkripata",
       "byok": "Koristi vlastiti OpenRouter ključ (plaćaš izravno pružatelju)",
