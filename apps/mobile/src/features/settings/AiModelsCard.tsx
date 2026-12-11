@@ -144,7 +144,8 @@ export function AiModelsCard({
           />
           {transcriptionPick === 'other' ? custom(transcriptionModel, 'transcription') : null}
         </View>
-        <Text style={[Type.caption, { color: th.text2 }]}>{hint ?? t('ui.byokModelHint')}</Text>
+        {/* Settings: no explanation text (user decision); a recording's sheet says it is for this recording only. */}
+        {hint ? <Text style={[Type.caption, { color: th.text2 }]}>{hint}</Text> : null}
         {resetLink}
       </Card>
     );
@@ -184,7 +185,7 @@ export function AiModelsCard({
           ]}
         />
       </View>
-      <Text style={[Type.caption, { color: th.text2 }]}>{hint ?? t('ui.aiModelHint')}</Text>
+      {hint ? <Text style={[Type.caption, { color: th.text2 }]}>{hint}</Text> : null}
       {resetLink}
     </Card>
   );
