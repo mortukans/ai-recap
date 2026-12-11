@@ -328,7 +328,20 @@
       "personalVoiceNote": "個人のボイスメモ",
       "interview": "インタビュー",
       "lecture": "講義"
-    }
+    },
+    "regenerateTitle": "まとめを再生成",
+    "retranscribingAll": "再文字起こし中…",
+    "retranscribingPct": "再文字起こし中… {{pct}}%",
+    "retranscribeHint": "この録音のモデル（上部の丸いボタン）を使用します。どのプランでも無制限です。",
+    "useDefaultModels": "設定のデフォルトを使用",
+    "recapModelsHint": "この録音のみ。再生成や再文字起こしの際に使われます。新しい録音のデフォルトは設定にあります。",
+    "otherModel": "その他…",
+    "change": "変更",
+    "manageKey": "管理",
+    "byokModelHint": "ご自身の OpenRouter キーで実行します。Gemini と OpenAI は動作確認済みのモデルです。「その他…」で OpenRouter の全カタログを開きます（要約にはテキストモデルのみ、文字起こしには音声を扱えるモデルのみ表示）。",
+    "audioHigh": "高",
+    "audioQualityHint": "高音質ほど豊かな音声を記録します（ファイルは大きくなります）。標準は音声向けに調整されています。",
+    "recordingLanguageTitle": "録音の言語"
   },
   "processing": {
     "transcribing": "録音を文字起こししています…",
@@ -340,7 +353,8 @@
     "partialTranscript": "この録音の約 {{seconds}} 秒は文字起こしできませんでした。まとめは残りの部分を対象としています。",
     "transcribingPct": "文字起こし中… {{pct}}%",
     "noKey": "まとめを生成するには、設定で OpenRouter キーを追加してください。",
-    "noTranscript": "まだ文字起こしがありません — 文字起こしの完了を待つか、再試行をタップしてください。"
+    "noTranscript": "まだ文字起こしがありません — 文字起こしの完了を待つか、再試行をタップしてください。",
+    "gaps_plural": "{{seconds}} 秒の音声が欠落しています（{{count}} か所）。再生と文字起こしが飛ぶ場合があります。"
   },
   "status": {
     "recording": "録音中",
@@ -414,6 +428,119 @@
       "event": "イベント",
       "deadline": "期限",
       "mention": "日付"
+    },
+    "scanFailed": "現在日付を検索できません。しばらくしてからもう一度お試しください。"
+  },
+  "ad": {
+    "title": "無料のまとめを使い切りました",
+    "body": "短い動画を見ると、文字起こしとまとめをもう1回分利用できます。無料です。",
+    "watch": "広告を見て無料でまとめる",
+    "seePlans": "または Unlimited にする",
+    "notNow": "今はしない",
+    "loadFailed": "現在広告を読み込めません。しばらくしてからもう一度お試しください。",
+    "notEarned": "無料のまとめを利用するには、動画を最後まで見てください。"
+  },
+  "dates": {
+    "deadlineLower": "締め切り",
+    "allDayLower": "終日",
+    "destApp": "AI Recap",
+    "destIos": "iOS カレンダー",
+    "destBoth": "両方",
+    "whereToAdd": "追加先",
+    "hintApp": "カレンダータブに表示",
+    "hintIos": "iPhone のカレンダーに保存",
+    "hintBoth": "カレンダータブと iPhone のカレンダー",
+    "undo": "取り消す",
+    "allTitle": "すべての日付",
+    "allDates": "すべての日付 · {{n}}",
+    "foundInRecap_one": "このまとめで {{n}} 件見つかりました",
+    "foundInRecap_other": "このまとめで {{n}} 件見つかりました",
+    "selectAll": "すべて選択",
+    "deselectAll": "すべて選択解除",
+    "noExactDate": "日付が未確定 · {{n}}",
+    "pickDate": "日付を選択",
+    "pickDateConfirm": "この日付を使用",
+    "pickSome": "日付を選択",
+    "addN_one": "{{n}} 件の日付を追加",
+    "addN_other": "{{n}} 件の日付を追加",
+    "alreadyAdded": "カレンダーに追加済み · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap と iOS",
+    "toastAdded_one": "{{n}} 件の日付を追加しました",
+    "toastAdded_other": "{{n}} 件の日付を追加しました",
+    "toastWhereApp": "カレンダータブ",
+    "toastWhereIos": "iPhone のカレンダー",
+    "toastWhereBoth": "AI Recap と iPhone のカレンダー",
+    "toastDismissed": "日付を非表示にしました",
+    "caption": "{{n}} 件中 {{a}} 件がカレンダーにあります",
+    "captionUpcoming": "今後さらに {{n}} 件",
+    "captionVague": "{{n}} 件は日付が未確定",
+    "quickAddA11y": "カレンダーに追加：{{title}}",
+    "inCalendar": "カレンダーに追加済み",
+    "inCalendarButton": "追加済み",
+    "removeFromApp": "AI Recap から削除",
+    "removeFromIos": "iOS カレンダーから削除",
+    "removeIosManualTitle": "カレンダーアプリで削除してください",
+    "removeIosManualBody": "AI Recap は iPhone のカレンダーに予定を追加できますが、再度開くことはできません。この予定はカレンダーアプリで削除してください。二重に追加されることはありません。",
+    "dismissDate": "日付を非表示",
+    "noIosAccess": "iPhone のカレンダーへのアクセスがありません",
+    "noIosAccessBody": "日付は AI Recap に追加されました。iPhone のカレンダーにも保存するには、iOS の設定でカレンダーへのアクセスを許可してください。",
+    "openSettings": "設定を開く",
+    "iosNotesFrom": "AI Recap の録音「{{title}}」より"
+  },
+  "calSettings": {
+    "title": "カレンダー設定",
+    "iphone": "iPhone のカレンダー",
+    "accessGranted": "アクセス許可済み · デフォルトのカレンダー",
+    "noAccess": "アクセスなし",
+    "accessAsk": "オンにすると日付を iPhone のカレンダーに保存します",
+    "autoAdd": "自動で追加",
+    "autoNo": "しない",
+    "autoHint": {
+      "no": "見つかった日付は候補として録音に残ります。追加するものはご自身で選べます。",
+      "app": "日にちが確定している日付はすぐにこのタブに表示されます。不確かなものは追加されません。",
+      "both": "日にちが確定している日付はすぐにここと iPhone のカレンダーに追加されます。不確かなものは追加されません。"
+    },
+    "defaultReminder": "デフォルトの通知",
+    "defaultReminderHint": "新しい日付に適用されます。各日付の予定ページで個別に変更できます。",
+    "scanKinds": "録音から探すもの",
+    "kind": {
+      "event": "予定",
+      "deadline": "締め切り",
+      "mention": "日付"
     }
+  },
+  "recapSettings": {
+    "title": "まとめの設定",
+    "caption": "すべての録音に適用されます。既存のまとめはそのままです。再生成できます。",
+    "defaultContext": "デフォルトのコンテキスト",
+    "defaultContextSub": "選択されていない場合の新しい録音用",
+    "length": "長さ",
+    "lengthShort": "短め",
+    "lengthStandard": "標準",
+    "lengthDetailed": "詳細",
+    "lengthHint": {
+      "short": "2〜3文の後、決定事項とタスクのみ。",
+      "standard": "バランスの取れたまとめ（現在と同じ）。",
+      "detailed": "より長い要約と、各項目の詳しい説明。"
+    },
+    "language": "まとめの言語",
+    "languageSub": "まとめを書く言語",
+    "langRecording": "録音と同じ",
+    "langRecordingSub": "話された言語でまとめを書きます",
+    "searchLanguage": "言語を検索",
+    "frequent": "よく使う言語",
+    "allLanguages": "すべての言語",
+    "show": "まとめに表示する項目",
+    "section": {
+      "decisions": "決定事項",
+      "actionItems": "タスク",
+      "openQuestions": "未解決の質問",
+      "topics": "トピック",
+      "dates": "重要な日付",
+      "timestamps": "タイムスタンプ（12:04）"
+    },
+    "done": "完了"
   }
 }

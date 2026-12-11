@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Rezumate", "calendar": "Calendar", "contexts": "Contexte", "settings": "Setări" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Rezumate",
+    "calendar": "Calendar",
+    "contexts": "Contexte",
+    "settings": "Setări"
+  },
   "home": {
     "startRecap": "Rezumat nou",
     "recent": "Recente",
@@ -324,7 +331,20 @@
       "personalVoiceNote": "Notă vocală personală",
       "interview": "Interviu",
       "lecture": "Curs"
-    }
+    },
+    "regenerateTitle": "Regenerează rezumatul",
+    "retranscribingAll": "Se transcrie din nou…",
+    "retranscribingPct": "Se transcrie din nou… {{pct}}%",
+    "retranscribeHint": "Folosește modelele acestei înregistrări (butonul rotund de sus). Nelimitat în orice plan.",
+    "useDefaultModels": "Folosește valorile implicite din Configurări",
+    "recapModelsHint": "Doar pentru această înregistrare — folosit la regenerare sau retranscriere. Valorile implicite pentru înregistrări noi sunt în Configurări.",
+    "otherModel": "Altul…",
+    "change": "Schimbă",
+    "manageKey": "Gestionează",
+    "byokModelHint": "Rulează pe propria ta cheie OpenRouter. Am testat modelele Gemini și OpenAI; „Altul…” deschide catalogul complet OpenRouter (la rezumat apar doar modele text, la transcriere doar modele care aud audio).",
+    "audioHigh": "Înaltă",
+    "audioQualityHint": "Calitatea mai mare captează un sunet mai bogat (fișiere mai mari). Standard este optimizată pentru voce.",
+    "recordingLanguageTitle": "Limba înregistrării"
   },
   "processing": {
     "transcribing": "Se transcrie înregistrarea ta…",
@@ -416,6 +436,119 @@
       "event": "Eveniment",
       "deadline": "Termen",
       "mention": "Dată"
+    },
+    "scanFailed": "Nu s-au putut căuta date acum. Încearcă din nou peste puțin timp."
+  },
+  "ad": {
+    "title": "Nu mai ai rezumate gratuite",
+    "body": "Urmărește un videoclip scurt pentru a debloca încă unul — cu transcriere și rezumat. Gratuit.",
+    "watch": "Urmărește o reclamă pentru un rezumat gratuit",
+    "seePlans": "Sau treci la Unlimited",
+    "notNow": "Nu acum",
+    "loadFailed": "Nu s-a putut încărca o reclamă acum. Încearcă din nou peste puțin timp.",
+    "notEarned": "Urmărește tot videoclipul pentru a debloca rezumatul gratuit."
+  },
+  "dates": {
+    "deadlineLower": "termen limită",
+    "allDayLower": "toată ziua",
+    "destApp": "AI Recap",
+    "destIos": "Calendar iOS",
+    "destBoth": "Ambele",
+    "whereToAdd": "Adaugă în",
+    "hintApp": "apare în fila Calendar",
+    "hintIos": "se salvează în calendarul iPhone",
+    "hintBoth": "Fila Calendar și calendarul iPhone",
+    "undo": "Anulează",
+    "allTitle": "Toate datele",
+    "allDates": "Toate datele · {{n}}",
+    "foundInRecap_one": "{{n}} găsită în acest rezumat",
+    "foundInRecap_other": "{{n}} găsite în acest rezumat",
+    "selectAll": "Selectează tot",
+    "deselectAll": "Deselectează tot",
+    "noExactDate": "Fără dată exactă · {{n}}",
+    "pickDate": "Alege o dată",
+    "pickDateConfirm": "Folosește această dată",
+    "pickSome": "Selectează date",
+    "addN_one": "Adaugă {{n}} dată",
+    "addN_other": "Adaugă {{n}} date",
+    "alreadyAdded": "Deja în calendar · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap și iOS",
+    "toastAdded_one": "{{n}} dată adăugată",
+    "toastAdded_other": "{{n}} date adăugate",
+    "toastWhereApp": "În fila Calendar",
+    "toastWhereIos": "În calendarul iPhone",
+    "toastWhereBoth": "AI Recap și calendarul iPhone",
+    "toastDismissed": "Dată respinsă",
+    "caption": "{{a}} din {{n}} în calendar",
+    "captionUpcoming": "Încă {{n}} în curând",
+    "captionVague": "{{n}} fără dată exactă",
+    "quickAddA11y": "Adaugă în calendar: {{title}}",
+    "inCalendar": "În calendar",
+    "inCalendarButton": "În calendar",
+    "removeFromApp": "Elimină din AI Recap",
+    "removeFromIos": "Elimină din Calendar iOS",
+    "removeIosManualTitle": "Elimină-l în aplicația Calendar",
+    "removeIosManualBody": "AI Recap poate adăuga evenimente în calendarul iPhone, dar nu le poate redeschide. Șterge acest eveniment în aplicația Calendar; nu va fi adăugat de două ori.",
+    "dismissDate": "Respinge data",
+    "noIosAccess": "Fără acces la calendarul iPhone",
+    "noIosAccessBody": "Datele au fost adăugate în AI Recap. Pentru a le salva și în calendarul iPhone, permite accesul la calendar în Configurări iOS.",
+    "openSettings": "Deschide Configurări",
+    "iosNotesFrom": "Din înregistrarea AI Recap „{{title}}”"
+  },
+  "calSettings": {
+    "title": "Setări calendar",
+    "iphone": "Calendarul iPhone",
+    "accessGranted": "Acces permis · calendar implicit",
+    "noAccess": "Fără acces",
+    "accessAsk": "Activează pentru a salva datele în calendarul iPhone",
+    "autoAdd": "Adaugă automat",
+    "autoNo": "Nu",
+    "autoHint": {
+      "no": "Datele găsite rămân în înregistrare ca sugestii; tu alegi ce adaugi.",
+      "app": "Datele cu zi exactă apar imediat în această filă. Cele neclare, niciodată.",
+      "both": "Datele cu zi exactă ajung imediat aici și în calendarul iPhone. Cele neclare, niciodată."
+    },
+    "defaultReminder": "Memento implicit",
+    "defaultReminderHint": "Pentru date noi. Îl poți schimba pentru fiecare dată pe pagina evenimentului.",
+    "scanKinds": "Ce să caute în înregistrări",
+    "kind": {
+      "event": "Evenimente",
+      "deadline": "Termene limită",
+      "mention": "Date"
     }
+  },
+  "recapSettings": {
+    "title": "Setări rezumat",
+    "caption": "Se aplică tuturor înregistrărilor. Rezumatele existente rămân neschimbate — le poți regenera.",
+    "defaultContext": "Context implicit",
+    "defaultContextSub": "Pentru înregistrări noi când nu e ales niciunul",
+    "length": "Lungime",
+    "lengthShort": "Scurt",
+    "lengthStandard": "Standard",
+    "lengthDetailed": "Detaliat",
+    "lengthHint": {
+      "short": "2–3 propoziții, apoi doar decizii și sarcini.",
+      "standard": "Un rezumat echilibrat — ca până acum.",
+      "detailed": "O sinteză mai lungă și mai multe detalii la fiecare punct."
+    },
+    "language": "Limba rezumatului",
+    "languageSub": "În ce limbă sunt scrise rezumatele",
+    "langRecording": "Ca în înregistrare",
+    "langRecordingSub": "Rezumatul este scris în limba vorbită",
+    "searchLanguage": "Caută limbi",
+    "frequent": "Folosite frecvent",
+    "allLanguages": "Toate limbile",
+    "show": "Ce să afișeze rezumatul",
+    "section": {
+      "decisions": "Decizii",
+      "actionItems": "Sarcini",
+      "openQuestions": "Întrebări deschise",
+      "topics": "Subiecte",
+      "dates": "Date importante",
+      "timestamps": "Marcaje temporale (12:04)"
+    },
+    "done": "Gata"
   }
 }

@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Referater", "calendar": "Kalender", "contexts": "Kontekster", "settings": "Innstillinger" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Referater",
+    "calendar": "Kalender",
+    "contexts": "Kontekster",
+    "settings": "Innstillinger"
+  },
   "home": {
     "startRecap": "Start opptak",
     "recent": "Nylige",
@@ -324,7 +331,20 @@
       "personalVoiceNote": "Personlig talenotat",
       "interview": "Intervju",
       "lecture": "Forelesning"
-    }
+    },
+    "regenerateTitle": "Lag oppsummeringen på nytt",
+    "retranscribingAll": "Transkriberer på nytt …",
+    "retranscribingPct": "Transkriberer på nytt … {{pct}} %",
+    "retranscribeHint": "Bruker modellene for dette opptaket (den runde knappen øverst). Ubegrenset på alle abonnementer.",
+    "useDefaultModels": "Bruk standardvalgene fra Innstillinger",
+    "recapModelsHint": "Bare for dette opptaket – brukes når du lager det på nytt eller transkriberer det på nytt. Standardvalgene for nye opptak finner du i Innstillinger.",
+    "otherModel": "Annen …",
+    "change": "Endre",
+    "manageKey": "Administrer",
+    "byokModelHint": "Kjører på din egen OpenRouter-nøkkel. Gemini og OpenAI er modellene vi har testet; «Annen …» åpner hele OpenRouter-katalogen (oppsummering viser bare tekstmodeller, transkripsjon bare modeller som kan høre lyd).",
+    "audioHigh": "Høy",
+    "audioQualityHint": "Høyere kvalitet gir fyldigere lyd (større filer). Standard er tilpasset tale.",
+    "recordingLanguageTitle": "Opptaksspråk"
   },
   "processing": {
     "transcribing": "Transkriberer opptaket ditt…",
@@ -416,6 +436,119 @@
       "event": "Hendelse",
       "deadline": "Frist",
       "mention": "Dato"
+    },
+    "scanFailed": "Kunne ikke søke etter datoer nå. Prøv igjen om litt."
+  },
+  "ad": {
+    "title": "Tom for gratis oppsummeringer",
+    "body": "Se en kort video for å låse opp én til – med transkripsjon og oppsummering. Gratis.",
+    "watch": "Se reklame for en gratis oppsummering",
+    "seePlans": "Eller velg Unlimited",
+    "notNow": "Ikke nå",
+    "loadFailed": "Kunne ikke laste inn en reklame nå. Prøv igjen om litt.",
+    "notEarned": "Se hele videoen for å låse opp den gratis oppsummeringen."
+  },
+  "dates": {
+    "deadlineLower": "frist",
+    "allDayLower": "hele dagen",
+    "destApp": "AI Recap",
+    "destIos": "iOS-kalender",
+    "destBoth": "Begge",
+    "whereToAdd": "Legg til i",
+    "hintApp": "vises i Kalender-fanen",
+    "hintIos": "lagres i iPhone-kalenderen",
+    "hintBoth": "Kalender-fanen og iPhone-kalenderen",
+    "undo": "Angre",
+    "allTitle": "Alle datoer",
+    "allDates": "Alle datoer · {{n}}",
+    "foundInRecap_one": "{{n}} funnet i denne oppsummeringen",
+    "foundInRecap_other": "{{n}} funnet i denne oppsummeringen",
+    "selectAll": "Velg alle",
+    "deselectAll": "Fjern alle valg",
+    "noExactDate": "Ingen nøyaktig dato · {{n}}",
+    "pickDate": "Velg en dato",
+    "pickDateConfirm": "Bruk denne datoen",
+    "pickSome": "Velg datoer",
+    "addN_one": "Legg til {{n}} dato",
+    "addN_other": "Legg til {{n}} datoer",
+    "alreadyAdded": "Allerede i kalenderen · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap og iOS",
+    "toastAdded_one": "{{n}} dato lagt til",
+    "toastAdded_other": "{{n}} datoer lagt til",
+    "toastWhereApp": "I Kalender-fanen",
+    "toastWhereIos": "I iPhone-kalenderen",
+    "toastWhereBoth": "AI Recap og iPhone-kalenderen",
+    "toastDismissed": "Dato avvist",
+    "caption": "{{a}} av {{n}} i kalenderen",
+    "captionUpcoming": "{{n}} til kommer",
+    "captionVague": "{{n}} uten nøyaktig dato",
+    "quickAddA11y": "Legg til i kalenderen: {{title}}",
+    "inCalendar": "I kalenderen",
+    "inCalendarButton": "I kalenderen",
+    "removeFromApp": "Fjern fra AI Recap",
+    "removeFromIos": "Fjern fra iOS-kalenderen",
+    "removeIosManualTitle": "Fjern den i Kalender-appen",
+    "removeIosManualBody": "AI Recap kan legge til hendelser i iPhone-kalenderen, men kan ikke åpne dem igjen. Slett denne hendelsen i Kalender-appen; den blir ikke lagt til to ganger.",
+    "dismissDate": "Avvis dato",
+    "noIosAccess": "Ingen tilgang til iPhone-kalenderen",
+    "noIosAccessBody": "Datoene ble lagt til i AI Recap. For også å lagre dem i iPhone-kalenderen, gi tilgang til kalenderen i iOS-innstillingene.",
+    "openSettings": "Åpne Innstillinger",
+    "iosNotesFrom": "Fra AI Recap-opptaket «{{title}}»"
+  },
+  "calSettings": {
+    "title": "Kalenderinnstillinger",
+    "iphone": "iPhone-kalender",
+    "accessGranted": "Tilgang gitt · standardkalender",
+    "noAccess": "Ingen tilgang",
+    "accessAsk": "Slå på for å lagre datoer i iPhone-kalenderen",
+    "autoAdd": "Legg til automatisk",
+    "autoNo": "Nei",
+    "autoHint": {
+      "no": "Funnede datoer blir værende i opptaket som forslag; du velger hva som skal legges til.",
+      "app": "Datoer med en nøyaktig dag vises i denne fanen med en gang. Uklare gjør det aldri.",
+      "both": "Datoer med en nøyaktig dag havner her og i iPhone-kalenderen med en gang. Uklare gjør det aldri."
+    },
+    "defaultReminder": "Standardpåminnelse",
+    "defaultReminderHint": "For nye datoer. Du kan endre den for hver dato på hendelsessiden.",
+    "scanKinds": "Hva det skal letes etter i opptak",
+    "kind": {
+      "event": "Hendelser",
+      "deadline": "Frister",
+      "mention": "Datoer"
     }
+  },
+  "recapSettings": {
+    "title": "Oppsummeringsinnstillinger",
+    "caption": "Gjelder alle opptak. Eksisterende oppsummeringer forblir som de er – du kan lage dem på nytt.",
+    "defaultContext": "Standardkontekst",
+    "defaultContextSub": "For nye opptak når ingen er valgt",
+    "length": "Lengde",
+    "lengthShort": "Kort",
+    "lengthStandard": "Standard",
+    "lengthDetailed": "Detaljert",
+    "lengthHint": {
+      "short": "2–3 setninger, deretter bare beslutninger og oppgaver.",
+      "standard": "En balansert oppsummering – som i dag.",
+      "detailed": "Et lengre sammendrag og flere detaljer i hvert punkt."
+    },
+    "language": "Oppsummeringsspråk",
+    "languageSub": "Hvilket språk oppsummeringene skrives på",
+    "langRecording": "Som i opptaket",
+    "langRecordingSub": "Oppsummeringen skrives på språket som ble snakket",
+    "searchLanguage": "Søk etter språk",
+    "frequent": "Ofte brukt",
+    "allLanguages": "Alle språk",
+    "show": "Hva som skal vises i oppsummeringen",
+    "section": {
+      "decisions": "Beslutninger",
+      "actionItems": "Oppgaver",
+      "openQuestions": "Åpne spørsmål",
+      "topics": "Emner",
+      "dates": "Viktige datoer",
+      "timestamps": "Tidsstempler (12:04)"
+    },
+    "done": "Ferdig"
   }
 }

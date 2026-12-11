@@ -328,7 +328,20 @@
       "personalVoiceNote": "個人語音備忘",
       "interview": "採訪",
       "lecture": "講座"
-    }
+    },
+    "regenerateTitle": "重新產生摘要",
+    "retranscribingAll": "正在重新轉錄⋯",
+    "retranscribingPct": "正在重新轉錄⋯ {{pct}}%",
+    "retranscribeHint": "使用此錄音的模型（頂部的圓形按鈕）。所有方案皆不限次數。",
+    "useDefaultModels": "使用「設定」中的預設值",
+    "recapModelsHint": "僅適用於此錄音——在重新產生摘要或重新轉錄時使用。新錄音的預設值位於「設定」中。",
+    "otherModel": "其他⋯",
+    "change": "更改",
+    "manageKey": "管理",
+    "byokModelHint": "使用你自己的 OpenRouter 金鑰執行。Gemini 和 OpenAI 是我們測試過的模型；「其他⋯」會打開完整的 OpenRouter 目錄（摘要僅顯示文字模型，轉錄僅顯示能聽取音訊的模型）。",
+    "audioHigh": "高",
+    "audioQualityHint": "較高品質可錄下更豐富的音訊（檔案較大）。標準品質針對語音最佳化。",
+    "recordingLanguageTitle": "錄音語言"
   },
   "processing": {
     "transcribing": "正在轉錄你的錄音…",
@@ -340,7 +353,8 @@
     "partialTranscript": "這段錄音中約有 {{seconds}} 秒無法轉錄；紀要涵蓋其餘部分。",
     "transcribingPct": "正在轉錄… {{pct}}%",
     "noKey": "在設定中新增 OpenRouter 金鑰以生成紀要。",
-    "noTranscript": "還沒有逐字稿——請等待轉錄完成或點按重試。"
+    "noTranscript": "還沒有逐字稿——請等待轉錄完成或點按重試。",
+    "gaps_plural": "缺少 {{seconds}} 秒音訊（{{count}} 處中斷）。播放和逐字稿可能會跳過。"
   },
   "status": {
     "recording": "錄音中",
@@ -414,6 +428,119 @@
       "event": "事件",
       "deadline": "截止期限",
       "mention": "日期"
+    },
+    "scanFailed": "目前無法掃描日期。請稍後再試。"
+  },
+  "ad": {
+    "title": "免費摘要已用完",
+    "body": "觀看一段短片即可再解鎖一份——含逐字稿和摘要。免費。",
+    "watch": "觀看廣告以取得免費摘要",
+    "seePlans": "或升級為無限制",
+    "notNow": "以後再說",
+    "loadFailed": "目前無法載入廣告。請稍後再試。",
+    "notEarned": "看完整部影片即可解鎖免費摘要。"
+  },
+  "dates": {
+    "deadlineLower": "截止日期",
+    "allDayLower": "整天",
+    "destApp": "AI Recap",
+    "destIos": "iOS 行事曆",
+    "destBoth": "兩者",
+    "whereToAdd": "加入到",
+    "hintApp": "顯示於「行事曆」標籤頁",
+    "hintIos": "儲存到你的 iPhone 行事曆",
+    "hintBoth": "「行事曆」標籤頁和 iPhone 行事曆",
+    "undo": "還原",
+    "allTitle": "所有日期",
+    "allDates": "所有日期 · {{n}}",
+    "foundInRecap_one": "在此摘要中找到 {{n}} 個",
+    "foundInRecap_other": "在此摘要中找到 {{n}} 個",
+    "selectAll": "全選",
+    "deselectAll": "取消全選",
+    "noExactDate": "無確切日期 · {{n}}",
+    "pickDate": "選擇日期",
+    "pickDateConfirm": "使用此日期",
+    "pickSome": "選擇日期",
+    "addN_one": "加入 {{n}} 個日期",
+    "addN_other": "加入 {{n}} 個日期",
+    "alreadyAdded": "已在行事曆中 · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap 和 iOS",
+    "toastAdded_one": "已加入 {{n}} 個日期",
+    "toastAdded_other": "已加入 {{n}} 個日期",
+    "toastWhereApp": "在「行事曆」標籤頁中",
+    "toastWhereIos": "在你的 iPhone 行事曆中",
+    "toastWhereBoth": "AI Recap 和 iPhone 行事曆",
+    "toastDismissed": "已略過日期",
+    "caption": "{{n}} 個中有 {{a}} 個在行事曆中",
+    "captionUpcoming": "另有 {{n}} 個即將到來",
+    "captionVague": "{{n}} 個無確切日期",
+    "quickAddA11y": "加入行事曆：{{title}}",
+    "inCalendar": "已在行事曆中",
+    "inCalendarButton": "已在行事曆中",
+    "removeFromApp": "從 AI Recap 移除",
+    "removeFromIos": "從 iOS 行事曆移除",
+    "removeIosManualTitle": "請在「行事曆」App 中移除",
+    "removeIosManualBody": "AI Recap 可以將行程加入你的 iPhone 行事曆，但無法再次打開它們。請在「行事曆」App 中刪除此行程；它不會被重複加入。",
+    "dismissDate": "略過日期",
+    "noIosAccess": "無法取用 iPhone 行事曆",
+    "noIosAccessBody": "日期已加入 AI Recap。若也要儲存到 iPhone 行事曆，請在 iOS「設定」中允許取用行事曆。",
+    "openSettings": "打開「設定」",
+    "iosNotesFrom": "來自 AI Recap 錄音「{{title}}」"
+  },
+  "calSettings": {
+    "title": "行事曆設定",
+    "iphone": "iPhone 行事曆",
+    "accessGranted": "已允許取用 · 預設行事曆",
+    "noAccess": "無取用權限",
+    "accessAsk": "開啟後可將日期儲存到你的 iPhone 行事曆",
+    "autoAdd": "自動加入",
+    "autoNo": "否",
+    "autoHint": {
+      "no": "找到的日期會以建議的形式保留在錄音中；由你選擇要加入哪些。",
+      "app": "有確切日子的日期會立即顯示在此標籤頁。不明確的日期則不會。",
+      "both": "有確切日子的日期會立即加入這裡和你的 iPhone 行事曆。不明確的日期則不會。"
+    },
+    "defaultReminder": "預設提醒",
+    "defaultReminderHint": "用於新日期。你可以在每個日期的行程頁面上更改。",
+    "scanKinds": "在錄音中尋找的內容",
+    "kind": {
+      "event": "行程",
+      "deadline": "截止日期",
+      "mention": "日期"
     }
+  },
+  "recapSettings": {
+    "title": "摘要設定",
+    "caption": "套用於所有錄音。現有摘要維持不變——你可以重新產生它們。",
+    "defaultContext": "預設情境",
+    "defaultContextSub": "用於未選擇情境的新錄音",
+    "length": "長度",
+    "lengthShort": "簡短",
+    "lengthStandard": "標準",
+    "lengthDetailed": "詳細",
+    "lengthHint": {
+      "short": "2–3 句話，接著僅列出決定和任務。",
+      "standard": "均衡的摘要——與目前相同。",
+      "detailed": "更長的總結，每一項都有更多細節。"
+    },
+    "language": "摘要語言",
+    "languageSub": "摘要使用的語言",
+    "langRecording": "與錄音相同",
+    "langRecordingSub": "摘要以錄音中所說的語言撰寫",
+    "searchLanguage": "搜尋語言",
+    "frequent": "常用",
+    "allLanguages": "所有語言",
+    "show": "摘要中顯示的內容",
+    "section": {
+      "decisions": "決定",
+      "actionItems": "任務",
+      "openQuestions": "待解決問題",
+      "topics": "主題",
+      "dates": "重要日期",
+      "timestamps": "時間戳記（12:04）"
+    },
+    "done": "完成"
   }
 }

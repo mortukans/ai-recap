@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Protokolle", "calendar": "Kalender", "contexts": "Kontexte", "settings": "Einstellungen" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Protokolle",
+    "calendar": "Kalender",
+    "contexts": "Kontexte",
+    "settings": "Einstellungen"
+  },
   "home": {
     "startRecap": "Aufnahme starten",
     "recent": "Zuletzt",
@@ -324,7 +331,20 @@
       "personalVoiceNote": "Persönliche Sprachnotiz",
       "interview": "Interview",
       "lecture": "Vorlesung"
-    }
+    },
+    "regenerateTitle": "Recap neu erstellen",
+    "retranscribingAll": "Wird neu transkribiert …",
+    "retranscribingPct": "Wird neu transkribiert … {{pct}} %",
+    "retranscribeHint": "Verwendet die Modelle dieser Aufnahme (runde Taste oben). In jedem Tarif unbegrenzt.",
+    "useDefaultModels": "Standards aus den Einstellungen verwenden",
+    "recapModelsHint": "Nur für diese Aufnahme – wird beim Neuerstellen oder erneuten Transkribieren verwendet. Die Standards für neue Aufnahmen findest du in den Einstellungen.",
+    "otherModel": "Andere …",
+    "change": "Ändern",
+    "manageKey": "Verwalten",
+    "byokModelHint": "Läuft mit deinem eigenen OpenRouter-Schlüssel. Gemini und OpenAI sind die von uns getesteten Modelle; „Andere …“ öffnet den vollständigen OpenRouter-Katalog (für die Zusammenfassung nur Textmodelle, für die Transkription nur Modelle, die Audio verstehen).",
+    "audioHigh": "Hoch",
+    "audioQualityHint": "Höhere Qualität nimmt reichhaltigeren Ton auf (größere Dateien). Standard ist für Sprache optimiert.",
+    "recordingLanguageTitle": "Aufnahmesprache"
   },
   "processing": {
     "transcribing": "Aufnahme wird transkribiert…",
@@ -416,6 +436,119 @@
       "event": "Ereignis",
       "deadline": "Frist",
       "mention": "Datum"
+    },
+    "scanFailed": "Daten konnten gerade nicht gesucht werden. Versuche es gleich noch einmal."
+  },
+  "ad": {
+    "title": "Keine kostenlosen Recaps mehr",
+    "body": "Sieh dir ein kurzes Video an, um ein weiteres freizuschalten – mit Transkript und Recap. Kostenlos.",
+    "watch": "Werbung ansehen für ein Gratis-Recap",
+    "seePlans": "Oder unbegrenzt nutzen",
+    "notNow": "Nicht jetzt",
+    "loadFailed": "Werbung konnte gerade nicht geladen werden. Bitte versuche es gleich noch einmal.",
+    "notEarned": "Sieh dir das ganze Video an, um dein Gratis-Recap freizuschalten."
+  },
+  "dates": {
+    "deadlineLower": "Frist",
+    "allDayLower": "ganztägig",
+    "destApp": "AI Recap",
+    "destIos": "iOS-Kalender",
+    "destBoth": "Beide",
+    "whereToAdd": "Hinzufügen zu",
+    "hintApp": "erscheint im Tab „Kalender“",
+    "hintIos": "wird im iPhone-Kalender gesichert",
+    "hintBoth": "Tab „Kalender“ und iPhone-Kalender",
+    "undo": "Widerrufen",
+    "allTitle": "Alle Termine",
+    "allDates": "Alle Termine · {{n}}",
+    "foundInRecap_one": "{{n}} in diesem Recap gefunden",
+    "foundInRecap_other": "{{n}} in diesem Recap gefunden",
+    "selectAll": "Alle auswählen",
+    "deselectAll": "Auswahl aufheben",
+    "noExactDate": "Ohne genaues Datum · {{n}}",
+    "pickDate": "Datum wählen",
+    "pickDateConfirm": "Dieses Datum verwenden",
+    "pickSome": "Termine auswählen",
+    "addN_one": "{{n}} Termin hinzufügen",
+    "addN_other": "{{n}} Termine hinzufügen",
+    "alreadyAdded": "Bereits im Kalender · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap und iOS",
+    "toastAdded_one": "{{n}} Termin hinzugefügt",
+    "toastAdded_other": "{{n}} Termine hinzugefügt",
+    "toastWhereApp": "Im Tab „Kalender“",
+    "toastWhereIos": "In deinem iPhone-Kalender",
+    "toastWhereBoth": "AI Recap und iPhone-Kalender",
+    "toastDismissed": "Termin verworfen",
+    "caption": "{{a}} von {{n}} im Kalender",
+    "captionUpcoming": "{{n}} weitere anstehend",
+    "captionVague": "{{n}} ohne genaues Datum",
+    "quickAddA11y": "Zum Kalender hinzufügen: {{title}}",
+    "inCalendar": "Im Kalender",
+    "inCalendarButton": "Im Kalender",
+    "removeFromApp": "Aus AI Recap entfernen",
+    "removeFromIos": "Aus iOS-Kalender entfernen",
+    "removeIosManualTitle": "In der Kalender-App entfernen",
+    "removeIosManualBody": "AI Recap kann Ereignisse zu deinem iPhone-Kalender hinzufügen, sie aber nicht erneut öffnen. Lösche dieses Ereignis in der Kalender-App; es wird nicht doppelt hinzugefügt.",
+    "dismissDate": "Termin verwerfen",
+    "noIosAccess": "Kein Zugriff auf iPhone-Kalender",
+    "noIosAccessBody": "Die Termine wurden zu AI Recap hinzugefügt. Um sie auch im iPhone-Kalender zu sichern, erlaube den Kalenderzugriff in den iOS-Einstellungen.",
+    "openSettings": "Einstellungen öffnen",
+    "iosNotesFrom": "Aus der AI Recap-Aufnahme „{{title}}“"
+  },
+  "calSettings": {
+    "title": "Kalendereinstellungen",
+    "iphone": "iPhone-Kalender",
+    "accessGranted": "Zugriff erlaubt · Standardkalender",
+    "noAccess": "Kein Zugriff",
+    "accessAsk": "Einschalten, um Termine im iPhone-Kalender zu sichern",
+    "autoAdd": "Automatisch hinzufügen",
+    "autoNo": "Nein",
+    "autoHint": {
+      "no": "Gefundene Termine bleiben als Vorschläge in der Aufnahme; du wählst, was hinzugefügt wird.",
+      "app": "Termine mit genauem Tag erscheinen sofort in diesem Tab. Unklare nie.",
+      "both": "Termine mit genauem Tag landen sofort hier und in deinem iPhone-Kalender. Unklare nie."
+    },
+    "defaultReminder": "Standarderinnerung",
+    "defaultReminderHint": "Für neue Termine. Du kannst sie für jeden Termin auf seiner Ereignisseite ändern.",
+    "scanKinds": "Wonach in Aufnahmen gesucht wird",
+    "kind": {
+      "event": "Ereignisse",
+      "deadline": "Fristen",
+      "mention": "Daten"
     }
+  },
+  "recapSettings": {
+    "title": "Recap-Einstellungen",
+    "caption": "Gilt für alle Aufnahmen. Bestehende Recaps bleiben unverändert – du kannst sie neu erstellen.",
+    "defaultContext": "Standardkontext",
+    "defaultContextSub": "Für neue Aufnahmen, wenn keiner gewählt ist",
+    "length": "Länge",
+    "lengthShort": "Kurz",
+    "lengthStandard": "Standard",
+    "lengthDetailed": "Ausführlich",
+    "lengthHint": {
+      "short": "2–3 Sätze, dann nur Entscheidungen und Aufgaben.",
+      "standard": "Ein ausgewogenes Recap – wie bisher.",
+      "detailed": "Eine längere Zusammenfassung und mehr Details in jedem Punkt."
+    },
+    "language": "Recap-Sprache",
+    "languageSub": "In welcher Sprache Recaps geschrieben werden",
+    "langRecording": "Wie aufgenommen",
+    "langRecordingSub": "Das Recap wird in der gesprochenen Sprache geschrieben",
+    "searchLanguage": "Sprachen suchen",
+    "frequent": "Häufig verwendet",
+    "allLanguages": "Alle Sprachen",
+    "show": "Was im Recap angezeigt wird",
+    "section": {
+      "decisions": "Entscheidungen",
+      "actionItems": "Aufgaben",
+      "openQuestions": "Offene Fragen",
+      "topics": "Themen",
+      "dates": "Wichtige Termine",
+      "timestamps": "Zeitstempel (12:04)"
+    },
+    "done": "Fertig"
   }
 }

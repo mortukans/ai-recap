@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Comptes rendus", "calendar": "Calendrier", "contexts": "Contextes", "settings": "Réglages" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Comptes rendus",
+    "calendar": "Calendrier",
+    "contexts": "Contextes",
+    "settings": "Réglages"
+  },
   "home": {
     "startRecap": "Nouveau compte rendu",
     "recent": "Récents",
@@ -324,7 +331,20 @@
       "personalVoiceNote": "Note vocale personnelle",
       "interview": "Entretien",
       "lecture": "Cours"
-    }
+    },
+    "regenerateTitle": "Régénérer le récap",
+    "retranscribingAll": "Nouvelle transcription…",
+    "retranscribingPct": "Nouvelle transcription… {{pct}} %",
+    "retranscribeHint": "Utilise les modèles de cet enregistrement (le bouton rond en haut). Illimité avec toutes les formules.",
+    "useDefaultModels": "Utiliser les réglages par défaut",
+    "recapModelsHint": "Uniquement pour cet enregistrement — utilisés quand vous le régénérez ou le retranscrivez. Les réglages par défaut des nouveaux enregistrements se trouvent dans Réglages.",
+    "otherModel": "Autre…",
+    "change": "Modifier",
+    "manageKey": "Gérer",
+    "byokModelHint": "Fonctionne avec votre propre clé OpenRouter. Gemini et OpenAI sont les modèles que nous avons testés ; « Autre… » ouvre le catalogue complet d’OpenRouter (le récap n’affiche que les modèles de texte, la transcription uniquement ceux qui comprennent l’audio).",
+    "audioHigh": "Élevée",
+    "audioQualityHint": "Une qualité supérieure capture un son plus riche (fichiers plus lourds). Standard est optimisé pour la voix.",
+    "recordingLanguageTitle": "Langue de l’enregistrement"
   },
   "processing": {
     "transcribing": "Transcription de votre enregistrement…",
@@ -416,6 +436,119 @@
       "event": "Événement",
       "deadline": "Échéance",
       "mention": "Date"
+    },
+    "scanFailed": "Impossible de rechercher les dates pour le moment. Réessayez dans un instant."
+  },
+  "ad": {
+    "title": "Plus de récaps gratuits",
+    "body": "Regardez une courte vidéo pour en débloquer un autre — avec transcription et récap. Gratuit.",
+    "watch": "Regarder une pub pour un récap gratuit",
+    "seePlans": "Ou passez en illimité",
+    "notNow": "Pas maintenant",
+    "loadFailed": "Impossible de charger une pub pour le moment. Réessayez dans un instant.",
+    "notEarned": "Regardez la vidéo en entier pour débloquer votre récap gratuit."
+  },
+  "dates": {
+    "deadlineLower": "échéance",
+    "allDayLower": "toute la journée",
+    "destApp": "AI Recap",
+    "destIos": "Calendrier iOS",
+    "destBoth": "Les deux",
+    "whereToAdd": "Ajouter à",
+    "hintApp": "s’affiche dans l’onglet Calendrier",
+    "hintIos": "enregistré dans le calendrier de votre iPhone",
+    "hintBoth": "Onglet Calendrier et calendrier de l’iPhone",
+    "undo": "Annuler",
+    "allTitle": "Toutes les dates",
+    "allDates": "Toutes les dates · {{n}}",
+    "foundInRecap_one": "{{n}} trouvée dans ce récap",
+    "foundInRecap_other": "{{n}} trouvées dans ce récap",
+    "selectAll": "Tout sélectionner",
+    "deselectAll": "Tout désélectionner",
+    "noExactDate": "Sans date précise · {{n}}",
+    "pickDate": "Choisir une date",
+    "pickDateConfirm": "Utiliser cette date",
+    "pickSome": "Sélectionner des dates",
+    "addN_one": "Ajouter {{n}} date",
+    "addN_other": "Ajouter {{n}} dates",
+    "alreadyAdded": "Déjà dans le calendrier · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap et iOS",
+    "toastAdded_one": "{{n}} date ajoutée",
+    "toastAdded_other": "{{n}} dates ajoutées",
+    "toastWhereApp": "Dans l’onglet Calendrier",
+    "toastWhereIos": "Dans le calendrier de votre iPhone",
+    "toastWhereBoth": "AI Recap et calendrier de l’iPhone",
+    "toastDismissed": "Date ignorée",
+    "caption": "{{a}} sur {{n}} dans le calendrier",
+    "captionUpcoming": "{{n}} autres à venir",
+    "captionVague": "{{n}} sans date précise",
+    "quickAddA11y": "Ajouter au calendrier : {{title}}",
+    "inCalendar": "Dans le calendrier",
+    "inCalendarButton": "Dans le calendrier",
+    "removeFromApp": "Supprimer d’AI Recap",
+    "removeFromIos": "Supprimer du calendrier iOS",
+    "removeIosManualTitle": "Supprimez-le dans l’app Calendrier",
+    "removeIosManualBody": "AI Recap peut ajouter des événements au calendrier de votre iPhone, mais ne peut plus les ouvrir ensuite. Supprimez cet événement dans l’app Calendrier ; il ne sera pas ajouté deux fois.",
+    "dismissDate": "Ignorer la date",
+    "noIosAccess": "Pas d’accès au calendrier de l’iPhone",
+    "noIosAccessBody": "Les dates ont été ajoutées à AI Recap. Pour les enregistrer aussi dans le calendrier de votre iPhone, autorisez l’accès au calendrier dans les Réglages iOS.",
+    "openSettings": "Ouvrir Réglages",
+    "iosNotesFrom": "Issu de l’enregistrement AI Recap « {{title}} »"
+  },
+  "calSettings": {
+    "title": "Réglages du calendrier",
+    "iphone": "Calendrier de l’iPhone",
+    "accessGranted": "Accès autorisé · calendrier par défaut",
+    "noAccess": "Pas d’accès",
+    "accessAsk": "Activez pour enregistrer les dates dans le calendrier de votre iPhone",
+    "autoAdd": "Ajouter automatiquement",
+    "autoNo": "Non",
+    "autoHint": {
+      "no": "Les dates trouvées restent dans l’enregistrement sous forme de suggestions ; vous choisissez ce qui est ajouté.",
+      "app": "Les dates avec un jour précis apparaissent tout de suite dans cet onglet. Les dates floues, jamais.",
+      "both": "Les dates avec un jour précis sont ajoutées tout de suite ici et dans le calendrier de votre iPhone. Les dates floues, jamais."
+    },
+    "defaultReminder": "Rappel par défaut",
+    "defaultReminderHint": "Pour les nouvelles dates. Vous pouvez le modifier pour chaque date sur la page de l’événement.",
+    "scanKinds": "Quoi chercher dans les enregistrements",
+    "kind": {
+      "event": "Événements",
+      "deadline": "Échéances",
+      "mention": "Dates"
     }
+  },
+  "recapSettings": {
+    "title": "Réglages du récap",
+    "caption": "S’applique à tous les enregistrements. Les récaps existants restent tels quels — vous pouvez les régénérer.",
+    "defaultContext": "Contexte par défaut",
+    "defaultContextSub": "Pour les nouveaux enregistrements sans contexte choisi",
+    "length": "Longueur",
+    "lengthShort": "Court",
+    "lengthStandard": "Standard",
+    "lengthDetailed": "Détaillé",
+    "lengthHint": {
+      "short": "2 à 3 phrases, puis uniquement les décisions et les tâches.",
+      "standard": "Un récap équilibré — comme actuellement.",
+      "detailed": "Un résumé plus long et plus de détails dans chaque élément."
+    },
+    "language": "Langue du récap",
+    "languageSub": "Langue dans laquelle les récaps sont rédigés",
+    "langRecording": "Comme l’enregistrement",
+    "langRecordingSub": "Le récap est rédigé dans la langue parlée",
+    "searchLanguage": "Rechercher une langue",
+    "frequent": "Fréquemment utilisées",
+    "allLanguages": "Toutes les langues",
+    "show": "Ce qu’affiche le récap",
+    "section": {
+      "decisions": "Décisions",
+      "actionItems": "Tâches",
+      "openQuestions": "Questions ouvertes",
+      "topics": "Sujets",
+      "dates": "Dates importantes",
+      "timestamps": "Horodatages (12:04)"
+    },
+    "done": "OK"
   }
 }

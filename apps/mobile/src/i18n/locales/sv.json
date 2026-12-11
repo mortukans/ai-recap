@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Protokoll", "calendar": "Kalender", "contexts": "Kontexter", "settings": "Inställningar" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Protokoll",
+    "calendar": "Kalender",
+    "contexts": "Kontexter",
+    "settings": "Inställningar"
+  },
   "home": {
     "startRecap": "Starta inspelning",
     "recent": "Senaste",
@@ -324,7 +331,20 @@
       "personalVoiceNote": "Personlig röstanteckning",
       "interview": "Intervju",
       "lecture": "Föreläsning"
-    }
+    },
+    "regenerateTitle": "Skapa sammanfattning igen",
+    "retranscribingAll": "Transkriberar igen…",
+    "retranscribingPct": "Transkriberar igen… {{pct}} %",
+    "retranscribeHint": "Använder inspelningens modeller (den runda knappen högst upp). Obegränsat i alla abonnemang.",
+    "useDefaultModels": "Använd standardvalen från Inställningar",
+    "recapModelsHint": "Bara för den här inspelningen – används när du skapar sammanfattningen eller transkriberar igen. Standardvalen för nya inspelningar finns i Inställningar.",
+    "otherModel": "Annan…",
+    "change": "Ändra",
+    "manageKey": "Hantera",
+    "byokModelHint": "Körs med din egen OpenRouter-nyckel. Gemini och OpenAI är modellerna vi har testat; ”Annan…” öppnar hela OpenRouter-katalogen (för sammanfattning visas bara textmodeller, för transkription bara modeller som kan höra ljud).",
+    "audioHigh": "Hög",
+    "audioQualityHint": "Högre kvalitet ger rikare ljud (större filer). Standard är anpassad för tal.",
+    "recordingLanguageTitle": "Inspelningsspråk"
   },
   "processing": {
     "transcribing": "Transkriberar din inspelning…",
@@ -416,6 +436,119 @@
       "event": "Händelse",
       "deadline": "Deadline",
       "mention": "Datum"
+    },
+    "scanFailed": "Det gick inte att söka efter datum just nu. Försök igen om en stund."
+  },
+  "ad": {
+    "title": "Slut på gratis sammanfattningar",
+    "body": "Titta på en kort video för att låsa upp en till – med transkription och sammanfattning. Gratis.",
+    "watch": "Se en annons för en gratis sammanfattning",
+    "seePlans": "Eller välj obegränsat",
+    "notNow": "Inte nu",
+    "loadFailed": "Det gick inte att läsa in en annons just nu. Försök igen om en stund.",
+    "notEarned": "Se hela videon för att låsa upp din gratis sammanfattning."
+  },
+  "dates": {
+    "deadlineLower": "deadline",
+    "allDayLower": "heldag",
+    "destApp": "AI Recap",
+    "destIos": "iOS-kalender",
+    "destBoth": "Båda",
+    "whereToAdd": "Lägg till i",
+    "hintApp": "visas på fliken Kalender",
+    "hintIos": "sparas i din iPhone-kalender",
+    "hintBoth": "fliken Kalender och iPhone-kalendern",
+    "undo": "Ångra",
+    "allTitle": "Alla datum",
+    "allDates": "Alla datum · {{n}}",
+    "foundInRecap_one": "{{n}} hittat i den här sammanfattningen",
+    "foundInRecap_other": "{{n}} hittade i den här sammanfattningen",
+    "selectAll": "Markera alla",
+    "deselectAll": "Avmarkera alla",
+    "noExactDate": "Inget exakt datum · {{n}}",
+    "pickDate": "Välj ett datum",
+    "pickDateConfirm": "Använd det här datumet",
+    "pickSome": "Välj datum",
+    "addN_one": "Lägg till {{n}} datum",
+    "addN_other": "Lägg till {{n}} datum",
+    "alreadyAdded": "Redan i kalendern · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap och iOS",
+    "toastAdded_one": "{{n}} datum har lagts till",
+    "toastAdded_other": "{{n}} datum har lagts till",
+    "toastWhereApp": "På fliken Kalender",
+    "toastWhereIos": "I din iPhone-kalender",
+    "toastWhereBoth": "AI Recap och iPhone-kalendern",
+    "toastDismissed": "Datumet avfärdades",
+    "caption": "{{a}} av {{n}} i kalendern",
+    "captionUpcoming": "{{n}} till kommande",
+    "captionVague": "{{n}} utan exakt datum",
+    "quickAddA11y": "Lägg till i kalendern: {{title}}",
+    "inCalendar": "I kalendern",
+    "inCalendarButton": "I kalendern",
+    "removeFromApp": "Ta bort från AI Recap",
+    "removeFromIos": "Ta bort från iOS-kalendern",
+    "removeIosManualTitle": "Ta bort det i appen Kalender",
+    "removeIosManualBody": "AI Recap kan lägga till händelser i din iPhone-kalender men kan inte öppna dem igen. Radera händelsen i appen Kalender; den läggs inte till två gånger.",
+    "dismissDate": "Avfärda datum",
+    "noIosAccess": "Ingen åtkomst till iPhone-kalendern",
+    "noIosAccessBody": "Datumen lades till i AI Recap. Om du även vill spara dem i din iPhone-kalender tillåter du kalenderåtkomst i iOS-inställningar.",
+    "openSettings": "Öppna Inställningar",
+    "iosNotesFrom": "Från AI Recap-inspelningen ”{{title}}”"
+  },
+  "calSettings": {
+    "title": "Kalenderinställningar",
+    "iphone": "iPhone-kalender",
+    "accessGranted": "Åtkomst tillåten · standardkalender",
+    "noAccess": "Ingen åtkomst",
+    "accessAsk": "Slå på för att spara datum i din iPhone-kalender",
+    "autoAdd": "Lägg till automatiskt",
+    "autoNo": "Nej",
+    "autoHint": {
+      "no": "Hittade datum stannar i inspelningen som förslag; du väljer vad som läggs till.",
+      "app": "Datum med en exakt dag visas direkt på den här fliken. Otydliga visas aldrig.",
+      "both": "Datum med en exakt dag hamnar direkt här och i din iPhone-kalender. Otydliga gör det aldrig."
+    },
+    "defaultReminder": "Standardpåminnelse",
+    "defaultReminderHint": "För nya datum. Du kan ändra den för varje datum på dess händelsesida.",
+    "scanKinds": "Vad som ska letas efter i inspelningar",
+    "kind": {
+      "event": "Händelser",
+      "deadline": "Deadlines",
+      "mention": "Datum"
     }
+  },
+  "recapSettings": {
+    "title": "Inställningar för sammanfattning",
+    "caption": "Gäller alla inspelningar. Befintliga sammanfattningar förblir som de är – du kan skapa dem igen.",
+    "defaultContext": "Standardsammanhang",
+    "defaultContextSub": "För nya inspelningar när inget har valts",
+    "length": "Längd",
+    "lengthShort": "Kort",
+    "lengthStandard": "Standard",
+    "lengthDetailed": "Detaljerad",
+    "lengthHint": {
+      "short": "2–3 meningar, sedan bara beslut och uppgifter.",
+      "standard": "En balanserad sammanfattning – som i dag.",
+      "detailed": "En längre sammanfattning och fler detaljer i varje punkt."
+    },
+    "language": "Sammanfattningens språk",
+    "languageSub": "Vilket språk sammanfattningarna skrivs på",
+    "langRecording": "Som inspelat",
+    "langRecordingSub": "Sammanfattningen skrivs på det språk som talades",
+    "searchLanguage": "Sök språk",
+    "frequent": "Används ofta",
+    "allLanguages": "Alla språk",
+    "show": "Vad som ska visas i sammanfattningen",
+    "section": {
+      "decisions": "Beslut",
+      "actionItems": "Uppgifter",
+      "openQuestions": "Öppna frågor",
+      "topics": "Ämnen",
+      "dates": "Viktiga datum",
+      "timestamps": "Tidsstämplar (12:04)"
+    },
+    "done": "Klar"
   }
 }

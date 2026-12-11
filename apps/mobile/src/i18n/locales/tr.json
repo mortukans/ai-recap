@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Kayıtlar", "calendar": "Takvim", "contexts": "Bağlamlar", "settings": "Ayarlar" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Kayıtlar",
+    "calendar": "Takvim",
+    "contexts": "Bağlamlar",
+    "settings": "Ayarlar"
+  },
   "home": {
     "startRecap": "Kayıt başlat",
     "recent": "Son kayıtlar",
@@ -324,7 +331,20 @@
       "personalVoiceNote": "Kişisel sesli not",
       "interview": "Mülakat",
       "lecture": "Ders"
-    }
+    },
+    "regenerateTitle": "Özeti yeniden oluştur",
+    "retranscribingAll": "Yeniden yazıya dökülüyor…",
+    "retranscribingPct": "Yeniden yazıya dökülüyor… %{{pct}}",
+    "retranscribeHint": "Bu kaydın modellerini kullanır (üstteki yuvarlak düğme). Tüm planlarda sınırsız.",
+    "useDefaultModels": "Ayarlar’daki varsayılanları kullan",
+    "recapModelsHint": "Yalnızca bu kayıt için — özeti yeniden oluşturduğunuzda veya yeniden yazıya döktüğünüzde kullanılır. Yeni kayıtların varsayılanları Ayarlar’dadır.",
+    "otherModel": "Diğer…",
+    "change": "Değiştir",
+    "manageKey": "Yönet",
+    "byokModelHint": "Kendi OpenRouter anahtarınızla çalışır. Test ettiğimiz modeller Gemini ve OpenAI’dir; “Diğer…” tüm OpenRouter kataloğunu açar (özet için yalnızca metin modelleri, yazıya dökme için yalnızca ses duyabilen modeller gösterilir).",
+    "audioHigh": "Yüksek",
+    "audioQualityHint": "Daha yüksek kalite daha zengin ses kaydeder (daha büyük dosyalar). Standart, konuşma için ayarlanmıştır.",
+    "recordingLanguageTitle": "Kayıt dili"
   },
   "processing": {
     "transcribing": "Kaydınız döküme alınıyor…",
@@ -416,6 +436,119 @@
       "event": "Etkinlik",
       "deadline": "Son tarih",
       "mention": "Tarih"
+    },
+    "scanFailed": "Şu anda tarihler taranamadı. Biraz sonra tekrar deneyin."
+  },
+  "ad": {
+    "title": "Ücretsiz özetleriniz bitti",
+    "body": "Bir tane daha açmak için kısa bir video izleyin — transkript ve özetle birlikte. Ücretsiz.",
+    "watch": "Ücretsiz özet için reklam izle",
+    "seePlans": "Ya da sınırsıza geçin",
+    "notNow": "Şimdi değil",
+    "loadFailed": "Şu anda reklam yüklenemedi. Lütfen biraz sonra tekrar deneyin.",
+    "notEarned": "Ücretsiz özetinizi açmak için videonun tamamını izleyin."
+  },
+  "dates": {
+    "deadlineLower": "son tarih",
+    "allDayLower": "tüm gün",
+    "destApp": "AI Recap",
+    "destIos": "iOS Takvim",
+    "destBoth": "İkisi de",
+    "whereToAdd": "Şuraya ekle",
+    "hintApp": "Takvim sekmesinde görünür",
+    "hintIos": "iPhone takviminize kaydedilir",
+    "hintBoth": "Takvim sekmesi ve iPhone takvimi",
+    "undo": "Geri al",
+    "allTitle": "Tüm tarihler",
+    "allDates": "Tüm tarihler · {{n}}",
+    "foundInRecap_one": "Bu özette {{n}} tarih bulundu",
+    "foundInRecap_other": "Bu özette {{n}} tarih bulundu",
+    "selectAll": "Tümünü seç",
+    "deselectAll": "Tüm seçimleri kaldır",
+    "noExactDate": "Kesin tarih yok · {{n}}",
+    "pickDate": "Tarih seçin",
+    "pickDateConfirm": "Bu tarihi kullan",
+    "pickSome": "Tarihleri seçin",
+    "addN_one": "{{n}} tarih ekle",
+    "addN_other": "{{n}} tarih ekle",
+    "alreadyAdded": "Zaten takvimde · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap ve iOS",
+    "toastAdded_one": "{{n}} tarih eklendi",
+    "toastAdded_other": "{{n}} tarih eklendi",
+    "toastWhereApp": "Takvim sekmesinde",
+    "toastWhereIos": "iPhone takviminizde",
+    "toastWhereBoth": "AI Recap ve iPhone takvimi",
+    "toastDismissed": "Tarih yok sayıldı",
+    "caption": "{{n}} tarihin {{a}} tanesi takvimde",
+    "captionUpcoming": "{{n}} yaklaşan daha",
+    "captionVague": "{{n}} tanesinin kesin tarihi yok",
+    "quickAddA11y": "Takvime ekle: {{title}}",
+    "inCalendar": "Takvimde",
+    "inCalendarButton": "Takvimde",
+    "removeFromApp": "AI Recap’ten kaldır",
+    "removeFromIos": "iOS Takvim’den kaldır",
+    "removeIosManualTitle": "Takvim uygulamasında kaldırın",
+    "removeIosManualBody": "AI Recap, iPhone takviminize etkinlik ekleyebilir ancak bunları yeniden açamaz. Bu etkinliği Takvim uygulamasında silin; iki kez eklenmeyecektir.",
+    "dismissDate": "Tarihi yok say",
+    "noIosAccess": "iPhone takvimine erişim yok",
+    "noIosAccessBody": "Tarihler AI Recap’e eklendi. Bunları iPhone takviminize de kaydetmek için iOS Ayarlar’da takvim erişimine izin verin.",
+    "openSettings": "Ayarlar’ı Aç",
+    "iosNotesFrom": "AI Recap kaydından: “{{title}}”"
+  },
+  "calSettings": {
+    "title": "Takvim ayarları",
+    "iphone": "iPhone takvimi",
+    "accessGranted": "Erişime izin verildi · varsayılan takvim",
+    "noAccess": "Erişim yok",
+    "accessAsk": "Tarihleri iPhone takviminize kaydetmek için açın",
+    "autoAdd": "Otomatik ekle",
+    "autoNo": "Hayır",
+    "autoHint": {
+      "no": "Bulunan tarihler kayıtta öneri olarak kalır; neyin ekleneceğini siz seçersiniz.",
+      "app": "Kesin günü olan tarihler hemen bu sekmede görünür. Belirsiz olanlar asla görünmez.",
+      "both": "Kesin günü olan tarihler hemen buraya ve iPhone takviminize eklenir. Belirsiz olanlar asla eklenmez."
+    },
+    "defaultReminder": "Varsayılan hatırlatıcı",
+    "defaultReminderHint": "Yeni tarihler için. Her tarih için etkinlik sayfasından değiştirebilirsiniz.",
+    "scanKinds": "Kayıtlarda nelerin aranacağı",
+    "kind": {
+      "event": "Etkinlikler",
+      "deadline": "Son tarihler",
+      "mention": "Tarihler"
     }
+  },
+  "recapSettings": {
+    "title": "Özet ayarları",
+    "caption": "Tüm kayıtlara uygulanır. Mevcut özetler olduğu gibi kalır — bunları yeniden oluşturabilirsiniz.",
+    "defaultContext": "Varsayılan bağlam",
+    "defaultContextSub": "Hiçbiri seçilmediğinde yeni kayıtlar için",
+    "length": "Uzunluk",
+    "lengthShort": "Kısa",
+    "lengthStandard": "Standart",
+    "lengthDetailed": "Ayrıntılı",
+    "lengthHint": {
+      "short": "2–3 cümle, ardından yalnızca kararlar ve görevler.",
+      "standard": "Dengeli bir özet — şu anki gibi.",
+      "detailed": "Daha uzun bir özet ve her maddede daha fazla ayrıntı."
+    },
+    "language": "Özet dili",
+    "languageSub": "Özetlerin hangi dilde yazılacağı",
+    "langRecording": "Kayıttaki gibi",
+    "langRecordingSub": "Özet, konuşulan dilde yazılır",
+    "searchLanguage": "Dil ara",
+    "frequent": "Sık kullanılanlar",
+    "allLanguages": "Tüm diller",
+    "show": "Özette neler gösterilsin",
+    "section": {
+      "decisions": "Kararlar",
+      "actionItems": "Görevler",
+      "openQuestions": "Açık sorular",
+      "topics": "Konular",
+      "dates": "Önemli tarihler",
+      "timestamps": "Zaman damgaları (12:04)"
+    },
+    "done": "Bitti"
   }
 }

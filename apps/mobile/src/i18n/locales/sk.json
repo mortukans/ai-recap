@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Súhrny", "calendar": "Kalendár", "contexts": "Kontexty", "settings": "Nastavenia" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Súhrny",
+    "calendar": "Kalendár",
+    "contexts": "Kontexty",
+    "settings": "Nastavenia"
+  },
   "home": {
     "startRecap": "Spustiť nahrávanie",
     "recent": "Nedávne",
@@ -330,7 +337,20 @@
       "personalVoiceNote": "Osobná hlasová poznámka",
       "interview": "Rozhovor",
       "lecture": "Prednáška"
-    }
+    },
+    "regenerateTitle": "Znova vytvoriť zhrnutie",
+    "retranscribingAll": "Opätovný prepis…",
+    "retranscribingPct": "Opätovný prepis… {{pct}} %",
+    "retranscribeHint": "Použije modely tejto nahrávky (okrúhle tlačidlo hore). Bez obmedzenia v každom pláne.",
+    "useDefaultModels": "Použiť predvolené z Nastavení",
+    "recapModelsHint": "Len pre túto nahrávku — použije sa pri opätovnom vytvorení alebo prepise. Predvolené pre nové nahrávky sú v Nastaveniach.",
+    "otherModel": "Iný…",
+    "change": "Zmeniť",
+    "manageKey": "Spravovať",
+    "byokModelHint": "Beží na vašom vlastnom kľúči OpenRouter. Otestovali sme modely Gemini a OpenAI; „Iný…“ otvorí celý katalóg OpenRouter (pri zhrnutí len textové modely, pri prepise len modely, ktoré počujú zvuk).",
+    "audioHigh": "Vysoká",
+    "audioQualityHint": "Vyššia kvalita zachytí bohatší zvuk (väčšie súbory). Štandardná je vyladená na reč.",
+    "recordingLanguageTitle": "Jazyk nahrávky"
   },
   "processing": {
     "transcribing": "Prepis nahrávky…",
@@ -432,6 +452,119 @@
       "event": "Udalosť",
       "deadline": "Termín",
       "mention": "Dátum"
+    },
+    "scanFailed": "Dátumy sa teraz nepodarilo vyhľadať. Skúste to znova o chvíľu."
+  },
+  "ad": {
+    "title": "Bezplatné zhrnutia sa minuli",
+    "body": "Pozrite si krátke video a odomknite ďalšie — s prepisom a zhrnutím. Zadarmo.",
+    "watch": "Pozrieť reklamu za bezplatné zhrnutie",
+    "seePlans": "Alebo prejdite na Unlimited",
+    "notNow": "Teraz nie",
+    "loadFailed": "Reklamu sa teraz nepodarilo načítať. Skúste to znova o chvíľu.",
+    "notEarned": "Pozrite si celé video a odomknite bezplatné zhrnutie."
+  },
+  "dates": {
+    "deadlineLower": "termín",
+    "allDayLower": "celý deň",
+    "destApp": "AI Recap",
+    "destIos": "Kalendár iOS",
+    "destBoth": "Oboje",
+    "whereToAdd": "Pridať do",
+    "hintApp": "zobrazí sa na karte Kalendár",
+    "hintIos": "uloží sa do kalendára iPhonu",
+    "hintBoth": "Karta Kalendár a kalendár iPhonu",
+    "undo": "Späť",
+    "allTitle": "Všetky dátumy",
+    "allDates": "Všetky dátumy · {{n}}",
+    "foundInRecap_one": "{{n}} nájdený v tomto zhrnutí",
+    "foundInRecap_other": "Nájdené v tomto zhrnutí: {{n}}",
+    "selectAll": "Vybrať všetko",
+    "deselectAll": "Zrušiť výber",
+    "noExactDate": "Bez presného dátumu · {{n}}",
+    "pickDate": "Vybrať dátum",
+    "pickDateConfirm": "Použiť tento dátum",
+    "pickSome": "Vyberte dátumy",
+    "addN_one": "Pridať {{n}} dátum",
+    "addN_other": "Pridať dátumy: {{n}}",
+    "alreadyAdded": "Už v kalendári · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap a iOS",
+    "toastAdded_one": "Pridaný {{n}} dátum",
+    "toastAdded_other": "Pridané dátumy: {{n}}",
+    "toastWhereApp": "Na karte Kalendár",
+    "toastWhereIos": "V kalendári iPhonu",
+    "toastWhereBoth": "AI Recap a kalendár iPhonu",
+    "toastDismissed": "Dátum odmietnutý",
+    "caption": "{{a}} z {{n}} v kalendári",
+    "captionUpcoming": "Ďalšie nadchádzajúce: {{n}}",
+    "captionVague": "Bez presného dátumu: {{n}}",
+    "quickAddA11y": "Pridať do kalendára: {{title}}",
+    "inCalendar": "V kalendári",
+    "inCalendarButton": "V kalendári",
+    "removeFromApp": "Odstrániť z AI Recap",
+    "removeFromIos": "Odstrániť z Kalendára iOS",
+    "removeIosManualTitle": "Odstráňte ho v apke Kalendár",
+    "removeIosManualBody": "AI Recap vie pridávať udalosti do kalendára iPhonu, ale nemôže ich znova otvoriť. Vymažte túto udalosť v apke Kalendár; druhýkrát sa nepridá.",
+    "dismissDate": "Odmietnuť dátum",
+    "noIosAccess": "Bez prístupu ku kalendáru iPhonu",
+    "noIosAccessBody": "Dátumy boli pridané do AI Recap. Ak ich chcete uložiť aj do kalendára iPhonu, povoľte prístup ku kalendáru v Nastaveniach iOS.",
+    "openSettings": "Otvoriť Nastavenia",
+    "iosNotesFrom": "Z nahrávky AI Recap „{{title}}“"
+  },
+  "calSettings": {
+    "title": "Nastavenia kalendára",
+    "iphone": "Kalendár iPhonu",
+    "accessGranted": "Prístup povolený · predvolený kalendár",
+    "noAccess": "Bez prístupu",
+    "accessAsk": "Zapnite na ukladanie dátumov do kalendára iPhonu",
+    "autoAdd": "Pridávať automaticky",
+    "autoNo": "Nie",
+    "autoHint": {
+      "no": "Nájdené dátumy zostanú v nahrávke ako návrhy; vy vyberáte, čo pridať.",
+      "app": "Dátumy s presným dňom sa hneď zobrazia na tejto karte. Nejasné nikdy.",
+      "both": "Dátumy s presným dňom idú hneď sem aj do kalendára iPhonu. Nejasné nikdy."
+    },
+    "defaultReminder": "Predvolená pripomienka",
+    "defaultReminderHint": "Pre nové dátumy. Pre každý dátum ju môžete zmeniť na stránke udalosti.",
+    "scanKinds": "Čo hľadať v nahrávkach",
+    "kind": {
+      "event": "Udalosti",
+      "deadline": "Termíny",
+      "mention": "Dátumy"
     }
+  },
+  "recapSettings": {
+    "title": "Nastavenia zhrnutia",
+    "caption": "Platí pre všetky nahrávky. Existujúce zhrnutia zostanú bez zmeny — môžete ich vytvoriť znova.",
+    "defaultContext": "Predvolený kontext",
+    "defaultContextSub": "Pre nové nahrávky, keď nie je vybraný žiadny",
+    "length": "Dĺžka",
+    "lengthShort": "Krátke",
+    "lengthStandard": "Štandardné",
+    "lengthDetailed": "Podrobné",
+    "lengthHint": {
+      "short": "2–3 vety, potom len rozhodnutia a úlohy.",
+      "standard": "Vyvážené zhrnutie — ako doteraz.",
+      "detailed": "Dlhší súhrn a viac podrobností v každom bode."
+    },
+    "language": "Jazyk zhrnutia",
+    "languageSub": "V akom jazyku sa zhrnutia píšu",
+    "langRecording": "Ako v nahrávke",
+    "langRecordingSub": "Zhrnutie sa píše v jazyku, ktorým sa hovorilo",
+    "searchLanguage": "Hľadať jazyky",
+    "frequent": "Často používané",
+    "allLanguages": "Všetky jazyky",
+    "show": "Čo zobraziť v zhrnutí",
+    "section": {
+      "decisions": "Rozhodnutia",
+      "actionItems": "Úlohy",
+      "openQuestions": "Otvorené otázky",
+      "topics": "Témy",
+      "dates": "Dôležité dátumy",
+      "timestamps": "Časové značky (12:04)"
+    },
+    "done": "Hotovo"
   }
 }

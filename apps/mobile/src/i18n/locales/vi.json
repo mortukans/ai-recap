@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Bản tóm tắt", "calendar": "Lịch", "contexts": "Ngữ cảnh", "settings": "Cài đặt" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Bản tóm tắt",
+    "calendar": "Lịch",
+    "contexts": "Ngữ cảnh",
+    "settings": "Cài đặt"
+  },
   "home": {
     "startRecap": "Bắt đầu ghi",
     "recent": "Gần đây",
@@ -321,7 +328,20 @@
       "personalVoiceNote": "Ghi chú giọng nói cá nhân",
       "interview": "Phỏng vấn",
       "lecture": "Bài giảng"
-    }
+    },
+    "regenerateTitle": "Tạo lại bản tóm tắt",
+    "retranscribingAll": "Đang chép lời lại…",
+    "retranscribingPct": "Đang chép lời lại… {{pct}}%",
+    "retranscribeHint": "Dùng các mô hình của bản ghi này (nút tròn ở trên cùng). Không giới hạn ở mọi gói.",
+    "useDefaultModels": "Dùng mặc định từ Cài đặt",
+    "recapModelsHint": "Chỉ cho bản ghi này — được dùng khi bạn tạo lại tóm tắt hoặc chép lời lại. Mặc định cho bản ghi mới nằm trong Cài đặt.",
+    "otherModel": "Khác…",
+    "change": "Thay đổi",
+    "manageKey": "Quản lý",
+    "byokModelHint": "Chạy bằng khóa OpenRouter của riêng bạn. Gemini và OpenAI là các mô hình chúng tôi đã thử nghiệm; “Khác…” mở toàn bộ danh mục OpenRouter (tóm tắt chỉ hiển thị mô hình văn bản, chép lời chỉ hiển thị mô hình nghe được âm thanh).",
+    "audioHigh": "Cao",
+    "audioQualityHint": "Chất lượng cao hơn ghi âm thanh phong phú hơn (tệp lớn hơn). Tiêu chuẩn được tối ưu cho giọng nói.",
+    "recordingLanguageTitle": "Ngôn ngữ ghi âm"
   },
   "processing": {
     "transcribing": "Đang chuyển lời nói bản ghi âm của bạn…",
@@ -408,6 +428,119 @@
       "event": "Sự kiện",
       "deadline": "Hạn chót",
       "mention": "Ngày"
+    },
+    "scanFailed": "Hiện không thể quét ngày. Hãy thử lại sau giây lát."
+  },
+  "ad": {
+    "title": "Đã hết bản tóm tắt miễn phí",
+    "body": "Xem một video ngắn để mở khóa thêm một bản — kèm bản chép lời và tóm tắt. Miễn phí.",
+    "watch": "Xem quảng cáo để nhận bản tóm tắt miễn phí",
+    "seePlans": "Hoặc dùng không giới hạn",
+    "notNow": "Để sau",
+    "loadFailed": "Hiện không thể tải quảng cáo. Vui lòng thử lại sau giây lát.",
+    "notEarned": "Xem hết video để mở khóa bản tóm tắt miễn phí của bạn."
+  },
+  "dates": {
+    "deadlineLower": "hạn chót",
+    "allDayLower": "cả ngày",
+    "destApp": "AI Recap",
+    "destIos": "Lịch iOS",
+    "destBoth": "Cả hai",
+    "whereToAdd": "Thêm vào",
+    "hintApp": "hiển thị trong tab Lịch",
+    "hintIos": "lưu vào lịch iPhone của bạn",
+    "hintBoth": "Tab Lịch và lịch iPhone",
+    "undo": "Hoàn tác",
+    "allTitle": "Tất cả ngày",
+    "allDates": "Tất cả ngày · {{n}}",
+    "foundInRecap_one": "Tìm thấy {{n}} trong bản tóm tắt này",
+    "foundInRecap_other": "Tìm thấy {{n}} trong bản tóm tắt này",
+    "selectAll": "Chọn tất cả",
+    "deselectAll": "Bỏ chọn tất cả",
+    "noExactDate": "Không có ngày cụ thể · {{n}}",
+    "pickDate": "Chọn ngày",
+    "pickDateConfirm": "Dùng ngày này",
+    "pickSome": "Chọn các ngày",
+    "addN_one": "Thêm {{n}} ngày",
+    "addN_other": "Thêm {{n}} ngày",
+    "alreadyAdded": "Đã có trong lịch · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap và iOS",
+    "toastAdded_one": "Đã thêm {{n}} ngày",
+    "toastAdded_other": "Đã thêm {{n}} ngày",
+    "toastWhereApp": "Trong tab Lịch",
+    "toastWhereIos": "Trong lịch iPhone của bạn",
+    "toastWhereBoth": "AI Recap và lịch iPhone",
+    "toastDismissed": "Đã bỏ qua ngày",
+    "caption": "{{a}}/{{n}} trong lịch",
+    "captionUpcoming": "Thêm {{n}} sắp tới",
+    "captionVague": "{{n}} không có ngày cụ thể",
+    "quickAddA11y": "Thêm vào lịch: {{title}}",
+    "inCalendar": "Trong lịch",
+    "inCalendarButton": "Trong lịch",
+    "removeFromApp": "Xóa khỏi AI Recap",
+    "removeFromIos": "Xóa khỏi Lịch iOS",
+    "removeIosManualTitle": "Xóa trong ứng dụng Lịch",
+    "removeIosManualBody": "AI Recap có thể thêm sự kiện vào lịch iPhone của bạn nhưng không thể mở lại chúng. Hãy xóa sự kiện này trong ứng dụng Lịch; sự kiện sẽ không bị thêm hai lần.",
+    "dismissDate": "Bỏ qua ngày",
+    "noIosAccess": "Không có quyền truy cập lịch iPhone",
+    "noIosAccessBody": "Các ngày đã được thêm vào AI Recap. Để lưu cả vào lịch iPhone, hãy cho phép truy cập lịch trong Cài đặt iOS.",
+    "openSettings": "Mở Cài đặt",
+    "iosNotesFrom": "Từ bản ghi AI Recap “{{title}}”"
+  },
+  "calSettings": {
+    "title": "Cài đặt lịch",
+    "iphone": "Lịch iPhone",
+    "accessGranted": "Đã cho phép truy cập · lịch mặc định",
+    "noAccess": "Không có quyền truy cập",
+    "accessAsk": "Bật để lưu ngày vào lịch iPhone của bạn",
+    "autoAdd": "Tự động thêm",
+    "autoNo": "Không",
+    "autoHint": {
+      "no": "Các ngày tìm thấy vẫn nằm trong bản ghi dưới dạng gợi ý; bạn chọn những gì cần thêm.",
+      "app": "Ngày có ngày cụ thể sẽ xuất hiện ngay trong tab này. Ngày không rõ ràng thì không bao giờ.",
+      "both": "Ngày có ngày cụ thể được thêm ngay vào đây và lịch iPhone của bạn. Ngày không rõ ràng thì không bao giờ."
+    },
+    "defaultReminder": "Lời nhắc mặc định",
+    "defaultReminderHint": "Cho các ngày mới. Bạn có thể thay đổi cho từng ngày trên trang sự kiện của ngày đó.",
+    "scanKinds": "Tìm gì trong bản ghi",
+    "kind": {
+      "event": "Sự kiện",
+      "deadline": "Hạn chót",
+      "mention": "Ngày"
     }
+  },
+  "recapSettings": {
+    "title": "Cài đặt tóm tắt",
+    "caption": "Áp dụng cho mọi bản ghi. Các bản tóm tắt hiện có giữ nguyên — bạn có thể tạo lại chúng.",
+    "defaultContext": "Ngữ cảnh mặc định",
+    "defaultContextSub": "Cho bản ghi mới khi chưa chọn ngữ cảnh",
+    "length": "Độ dài",
+    "lengthShort": "Ngắn",
+    "lengthStandard": "Tiêu chuẩn",
+    "lengthDetailed": "Chi tiết",
+    "lengthHint": {
+      "short": "2–3 câu, sau đó chỉ quyết định và nhiệm vụ.",
+      "standard": "Bản tóm tắt cân bằng — như hiện nay.",
+      "detailed": "Tóm tắt dài hơn và chi tiết hơn ở mỗi mục."
+    },
+    "language": "Ngôn ngữ tóm tắt",
+    "languageSub": "Ngôn ngữ dùng để viết bản tóm tắt",
+    "langRecording": "Như bản ghi",
+    "langRecordingSub": "Bản tóm tắt được viết bằng ngôn ngữ đã nói",
+    "searchLanguage": "Tìm ngôn ngữ",
+    "frequent": "Thường dùng",
+    "allLanguages": "Tất cả ngôn ngữ",
+    "show": "Hiển thị gì trong bản tóm tắt",
+    "section": {
+      "decisions": "Quyết định",
+      "actionItems": "Nhiệm vụ",
+      "openQuestions": "Câu hỏi mở",
+      "topics": "Chủ đề",
+      "dates": "Ngày quan trọng",
+      "timestamps": "Mốc thời gian (12:04)"
+    },
+    "done": "Xong"
   }
 }

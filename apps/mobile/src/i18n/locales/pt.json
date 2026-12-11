@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Resumos", "calendar": "Calendário", "contexts": "Contextos", "settings": "Definições" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Resumos",
+    "calendar": "Calendário",
+    "contexts": "Contextos",
+    "settings": "Definições"
+  },
   "home": {
     "startRecap": "Novo resumo",
     "recent": "Recentes",
@@ -324,7 +331,20 @@
       "personalVoiceNote": "Nota de voz pessoal",
       "interview": "Entrevista",
       "lecture": "Palestra"
-    }
+    },
+    "regenerateTitle": "Gerar resumo novamente",
+    "retranscribingAll": "A transcrever novamente…",
+    "retranscribingPct": "A transcrever novamente… {{pct}}%",
+    "retranscribeHint": "Usa os modelos desta gravação (o botão redondo no topo). Ilimitado em todos os planos.",
+    "useDefaultModels": "Usar as predefinições das Definições",
+    "recapModelsHint": "Só para esta gravação — usado ao gerar novamente ou retranscrever. As predefinições para novas gravações estão nas Definições.",
+    "otherModel": "Outro…",
+    "change": "Alterar",
+    "manageKey": "Gerir",
+    "byokModelHint": "Funciona com a sua própria chave OpenRouter. Testámos os modelos Gemini e OpenAI; “Outro…” abre o catálogo completo do OpenRouter (no resumo só aparecem modelos de texto, na transcrição só modelos que ouvem áudio).",
+    "audioHigh": "Alta",
+    "audioQualityHint": "Maior qualidade capta áudio mais rico (ficheiros maiores). A Padrão está otimizada para voz.",
+    "recordingLanguageTitle": "Idioma da gravação"
   },
   "processing": {
     "transcribing": "A transcrever a tua gravação…",
@@ -416,6 +436,119 @@
       "event": "Evento",
       "deadline": "Prazo",
       "mention": "Data"
+    },
+    "scanFailed": "Não foi possível procurar datas agora. Tente novamente daqui a pouco."
+  },
+  "ad": {
+    "title": "Os resumos gratuitos acabaram",
+    "body": "Veja um vídeo curto para desbloquear outro — com transcrição e resumo. Grátis.",
+    "watch": "Ver anúncio para um resumo grátis",
+    "seePlans": "Ou passe para Unlimited",
+    "notNow": "Agora não",
+    "loadFailed": "Não foi possível carregar um anúncio agora. Tente novamente daqui a pouco.",
+    "notEarned": "Veja o vídeo completo para desbloquear o seu resumo grátis."
+  },
+  "dates": {
+    "deadlineLower": "prazo",
+    "allDayLower": "todo o dia",
+    "destApp": "AI Recap",
+    "destIos": "Calendário do iOS",
+    "destBoth": "Ambos",
+    "whereToAdd": "Adicionar a",
+    "hintApp": "aparece no separador Calendário",
+    "hintIos": "guarda no calendário do iPhone",
+    "hintBoth": "Separador Calendário e calendário do iPhone",
+    "undo": "Desfazer",
+    "allTitle": "Todas as datas",
+    "allDates": "Todas as datas · {{n}}",
+    "foundInRecap_one": "{{n}} encontrada neste resumo",
+    "foundInRecap_other": "{{n}} encontradas neste resumo",
+    "selectAll": "Selecionar tudo",
+    "deselectAll": "Desmarcar tudo",
+    "noExactDate": "Sem data exata · {{n}}",
+    "pickDate": "Escolher data",
+    "pickDateConfirm": "Usar esta data",
+    "pickSome": "Selecionar datas",
+    "addN_one": "Adicionar {{n}} data",
+    "addN_other": "Adicionar {{n}} datas",
+    "alreadyAdded": "Já no calendário · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap e iOS",
+    "toastAdded_one": "{{n}} data adicionada",
+    "toastAdded_other": "{{n}} datas adicionadas",
+    "toastWhereApp": "No separador Calendário",
+    "toastWhereIos": "No calendário do iPhone",
+    "toastWhereBoth": "AI Recap e calendário do iPhone",
+    "toastDismissed": "Data ignorada",
+    "caption": "{{a}} de {{n}} no calendário",
+    "captionUpcoming": "Mais {{n}} a chegar",
+    "captionVague": "{{n}} sem data exata",
+    "quickAddA11y": "Adicionar ao calendário: {{title}}",
+    "inCalendar": "No calendário",
+    "inCalendarButton": "No calendário",
+    "removeFromApp": "Remover do AI Recap",
+    "removeFromIos": "Remover do Calendário do iOS",
+    "removeIosManualTitle": "Remova-o na app Calendário",
+    "removeIosManualBody": "O AI Recap pode adicionar eventos ao calendário do iPhone, mas não os consegue abrir novamente. Apague este evento na app Calendário; não será adicionado duas vezes.",
+    "dismissDate": "Ignorar data",
+    "noIosAccess": "Sem acesso ao calendário do iPhone",
+    "noIosAccessBody": "As datas foram adicionadas ao AI Recap. Para as guardar também no calendário do iPhone, permita o acesso ao calendário nas Definições do iOS.",
+    "openSettings": "Abrir Definições",
+    "iosNotesFrom": "Da gravação do AI Recap “{{title}}”"
+  },
+  "calSettings": {
+    "title": "Definições do calendário",
+    "iphone": "Calendário do iPhone",
+    "accessGranted": "Acesso permitido · calendário predefinido",
+    "noAccess": "Sem acesso",
+    "accessAsk": "Ative para guardar datas no calendário do iPhone",
+    "autoAdd": "Adicionar automaticamente",
+    "autoNo": "Não",
+    "autoHint": {
+      "no": "As datas encontradas ficam na gravação como sugestões; escolhe o que adicionar.",
+      "app": "As datas com dia exato aparecem logo neste separador. As pouco claras nunca.",
+      "both": "As datas com dia exato vão logo para aqui e para o calendário do iPhone. As pouco claras nunca."
+    },
+    "defaultReminder": "Lembrete predefinido",
+    "defaultReminderHint": "Para novas datas. Pode alterá-lo para cada data na página do evento.",
+    "scanKinds": "O que procurar nas gravações",
+    "kind": {
+      "event": "Eventos",
+      "deadline": "Prazos",
+      "mention": "Datas"
     }
+  },
+  "recapSettings": {
+    "title": "Definições do resumo",
+    "caption": "Aplica-se a todas as gravações. Os resumos existentes ficam como estão — pode gerá-los novamente.",
+    "defaultContext": "Contexto predefinido",
+    "defaultContextSub": "Para novas gravações quando nenhum é escolhido",
+    "length": "Extensão",
+    "lengthShort": "Curto",
+    "lengthStandard": "Padrão",
+    "lengthDetailed": "Detalhado",
+    "lengthHint": {
+      "short": "2–3 frases, depois só decisões e tarefas.",
+      "standard": "Um resumo equilibrado — como até agora.",
+      "detailed": "Uma síntese mais longa e mais detalhe em cada ponto."
+    },
+    "language": "Idioma do resumo",
+    "languageSub": "Em que idioma os resumos são escritos",
+    "langRecording": "Como na gravação",
+    "langRecordingSub": "O resumo é escrito no idioma falado",
+    "searchLanguage": "Procurar idiomas",
+    "frequent": "Usados frequentemente",
+    "allLanguages": "Todos os idiomas",
+    "show": "O que mostrar no resumo",
+    "section": {
+      "decisions": "Decisões",
+      "actionItems": "Tarefas",
+      "openQuestions": "Questões em aberto",
+      "topics": "Tópicos",
+      "dates": "Datas importantes",
+      "timestamps": "Marcas de tempo (12:04)"
+    },
+    "done": "OK"
   }
 }

@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Koosteet", "calendar": "Kalenteri", "contexts": "Kontekstit", "settings": "Asetukset" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Koosteet",
+    "calendar": "Kalenteri",
+    "contexts": "Kontekstit",
+    "settings": "Asetukset"
+  },
   "home": {
     "startRecap": "Aloita tallennus",
     "recent": "Viimeisimmät",
@@ -324,7 +331,20 @@
       "personalVoiceNote": "Henkilökohtainen äänimuistio",
       "interview": "Haastattelu",
       "lecture": "Luento"
-    }
+    },
+    "regenerateTitle": "Luo yhteenveto uudelleen",
+    "retranscribingAll": "Litteroidaan uudelleen…",
+    "retranscribingPct": "Litteroidaan uudelleen… {{pct}} %",
+    "retranscribeHint": "Käyttää tämän tallenteen malleja (pyöreä painike ylhäällä). Rajaton kaikissa tilauksissa.",
+    "useDefaultModels": "Käytä asetusten oletuksia",
+    "recapModelsHint": "Vain tälle tallenteelle — käytetään, kun luot yhteenvedon tai litteroit uudelleen. Uusien tallenteiden oletukset ovat asetuksissa.",
+    "otherModel": "Muu…",
+    "change": "Vaihda",
+    "manageKey": "Hallitse",
+    "byokModelHint": "Toimii omalla OpenRouter-avaimellasi. Gemini ja OpenAI ovat testaamamme mallit; ”Muu…” avaa koko OpenRouter-luettelon (yhteenvedolle näytetään vain tekstimallit, litteroinnille vain ääntä kuulevat mallit).",
+    "audioHigh": "Korkea",
+    "audioQualityHint": "Korkeampi laatu tallentaa rikkaamman äänen (suuremmat tiedostot). Vakio on viritetty puheelle.",
+    "recordingLanguageTitle": "Tallenteen kieli"
   },
   "processing": {
     "transcribing": "Litteroidaan tallennettasi…",
@@ -416,6 +436,119 @@
       "event": "Tapahtuma",
       "deadline": "Määräaika",
       "mention": "Päivämäärä"
+    },
+    "scanFailed": "Päivämääriä ei voitu etsiä juuri nyt. Yritä hetken kuluttua uudelleen."
+  },
+  "ad": {
+    "title": "Ilmaiset yhteenvedot loppuivat",
+    "body": "Katso lyhyt video ja avaa yksi lisää — litteroinnin ja yhteenvedon kanssa. Ilmaiseksi.",
+    "watch": "Katso mainos ilmaisesta yhteenvedosta",
+    "seePlans": "Tai valitse rajaton",
+    "notNow": "Ei nyt",
+    "loadFailed": "Mainosta ei voitu ladata juuri nyt. Yritä hetken kuluttua uudelleen.",
+    "notEarned": "Katso video loppuun avataksesi ilmaisen yhteenvedon."
+  },
+  "dates": {
+    "deadlineLower": "määräaika",
+    "allDayLower": "koko päivä",
+    "destApp": "AI Recap",
+    "destIos": "iOS-kalenteri",
+    "destBoth": "Molemmat",
+    "whereToAdd": "Lisää kohteeseen",
+    "hintApp": "näkyy Kalenteri-välilehdellä",
+    "hintIos": "tallentuu iPhonen kalenteriin",
+    "hintBoth": "Kalenteri-välilehti ja iPhonen kalenteri",
+    "undo": "Kumoa",
+    "allTitle": "Kaikki päivämäärät",
+    "allDates": "Kaikki päivämäärät · {{n}}",
+    "foundInRecap_one": "{{n}} löytyi tästä yhteenvedosta",
+    "foundInRecap_other": "{{n}} löytyi tästä yhteenvedosta",
+    "selectAll": "Valitse kaikki",
+    "deselectAll": "Poista valinnat",
+    "noExactDate": "Ei tarkkaa päivämäärää · {{n}}",
+    "pickDate": "Valitse päivämäärä",
+    "pickDateConfirm": "Käytä tätä päivämäärää",
+    "pickSome": "Valitse päivämäärät",
+    "addN_one": "Lisää {{n}} päivämäärä",
+    "addN_other": "Lisää {{n}} päivämäärää",
+    "alreadyAdded": "Jo kalenterissa · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap ja iOS",
+    "toastAdded_one": "{{n}} päivämäärä lisätty",
+    "toastAdded_other": "{{n}} päivämäärää lisätty",
+    "toastWhereApp": "Kalenteri-välilehdellä",
+    "toastWhereIos": "iPhonesi kalenterissa",
+    "toastWhereBoth": "AI Recap ja iPhonen kalenteri",
+    "toastDismissed": "Päivämäärä hylätty",
+    "caption": "{{a}}/{{n}} kalenterissa",
+    "captionUpcoming": "{{n}} tulossa lisää",
+    "captionVague": "{{n}} ilman tarkkaa päivämäärää",
+    "quickAddA11y": "Lisää kalenteriin: {{title}}",
+    "inCalendar": "Kalenterissa",
+    "inCalendarButton": "Kalenterissa",
+    "removeFromApp": "Poista AI Recapista",
+    "removeFromIos": "Poista iOS-kalenterista",
+    "removeIosManualTitle": "Poista se Kalenteri-apissa",
+    "removeIosManualBody": "AI Recap voi lisätä tapahtumia iPhonesi kalenteriin, mutta ei voi avata niitä uudelleen. Poista tämä tapahtuma Kalenteri-apissa; sitä ei lisätä kahdesti.",
+    "dismissDate": "Hylkää päivämäärä",
+    "noIosAccess": "Ei pääsyä iPhonen kalenteriin",
+    "noIosAccessBody": "Päivämäärät lisättiin AI Recapiin. Jos haluat tallentaa ne myös iPhonen kalenteriin, salli kalenterin käyttö iOS:n asetuksissa.",
+    "openSettings": "Avaa asetukset",
+    "iosNotesFrom": "AI Recap -tallenteesta ”{{title}}”"
+  },
+  "calSettings": {
+    "title": "Kalenterin asetukset",
+    "iphone": "iPhonen kalenteri",
+    "accessGranted": "Pääsy sallittu · oletuskalenteri",
+    "noAccess": "Ei pääsyä",
+    "accessAsk": "Ota käyttöön tallentaaksesi päivämäärät iPhonen kalenteriin",
+    "autoAdd": "Lisää automaattisesti",
+    "autoNo": "Ei",
+    "autoHint": {
+      "no": "Löydetyt päivämäärät jäävät tallenteeseen ehdotuksina; sinä valitset, mitä lisätään.",
+      "app": "Päivämäärät, joilla on tarkka päivä, näkyvät tällä välilehdellä heti. Epäselvät eivät koskaan.",
+      "both": "Päivämäärät, joilla on tarkka päivä, lisätään tänne ja iPhonesi kalenteriin heti. Epäselvät eivät koskaan."
+    },
+    "defaultReminder": "Oletusmuistutus",
+    "defaultReminderHint": "Uusille päivämäärille. Voit muuttaa sitä kunkin päivämäärän tapahtumasivulla.",
+    "scanKinds": "Mitä tallenteista etsitään",
+    "kind": {
+      "event": "Tapahtumat",
+      "deadline": "Määräajat",
+      "mention": "Päivämäärät"
     }
+  },
+  "recapSettings": {
+    "title": "Yhteenvedon asetukset",
+    "caption": "Koskee kaikkia tallenteita. Olemassa olevat yhteenvedot pysyvät ennallaan — voit luoda ne uudelleen.",
+    "defaultContext": "Oletuskonteksti",
+    "defaultContextSub": "Uusille tallenteille, kun mitään ei ole valittu",
+    "length": "Pituus",
+    "lengthShort": "Lyhyt",
+    "lengthStandard": "Vakio",
+    "lengthDetailed": "Yksityiskohtainen",
+    "lengthHint": {
+      "short": "2–3 lausetta, sitten vain päätökset ja tehtävät.",
+      "standard": "Tasapainoinen yhteenveto — kuten nyt.",
+      "detailed": "Pidempi yhteenveto ja enemmän yksityiskohtia jokaisessa kohdassa."
+    },
+    "language": "Yhteenvedon kieli",
+    "languageSub": "Millä kielellä yhteenvedot kirjoitetaan",
+    "langRecording": "Kuten tallenteessa",
+    "langRecordingSub": "Yhteenveto kirjoitetaan puhutulla kielellä",
+    "searchLanguage": "Hae kieliä",
+    "frequent": "Usein käytetyt",
+    "allLanguages": "Kaikki kielet",
+    "show": "Mitä yhteenvedossa näytetään",
+    "section": {
+      "decisions": "Päätökset",
+      "actionItems": "Tehtävät",
+      "openQuestions": "Avoimet kysymykset",
+      "topics": "Aiheet",
+      "dates": "Tärkeät päivämäärät",
+      "timestamps": "Aikaleimat (12:04)"
+    },
+    "done": "Valmis"
   }
 }

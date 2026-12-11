@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Souhrny", "calendar": "Kalendář", "contexts": "Kontexty", "settings": "Nastavení" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Souhrny",
+    "calendar": "Kalendář",
+    "contexts": "Kontexty",
+    "settings": "Nastavení"
+  },
   "home": {
     "startRecap": "Spustit nahrávání",
     "recent": "Nedávné",
@@ -330,7 +337,20 @@
       "personalVoiceNote": "Osobní hlasová poznámka",
       "interview": "Rozhovor",
       "lecture": "Přednáška"
-    }
+    },
+    "regenerateTitle": "Znovu vytvořit rekapitulaci",
+    "retranscribingAll": "Znovu se přepisuje…",
+    "retranscribingPct": "Znovu se přepisuje… {{pct}} %",
+    "retranscribeHint": "Použije modely této nahrávky (kulaté tlačítko nahoře). Neomezeně v každém tarifu.",
+    "useDefaultModels": "Použít výchozí z Nastavení",
+    "recapModelsHint": "Jen pro tuto nahrávku – použije se při novém vytvoření nebo přepisu. Výchozí hodnoty pro nové nahrávky najdete v Nastavení.",
+    "otherModel": "Jiný…",
+    "change": "Změnit",
+    "manageKey": "Spravovat",
+    "byokModelHint": "Běží na vašem vlastním klíči OpenRouter. Gemini a OpenAI jsou modely, které jsme otestovali; „Jiný…“ otevře celý katalog OpenRouter (pro shrnutí jen textové modely, pro přepis jen modely, které rozumí zvuku).",
+    "audioHigh": "Vysoká",
+    "audioQualityHint": "Vyšší kvalita zachytí bohatší zvuk (větší soubory). Standardní je vyladěná pro řeč.",
+    "recordingLanguageTitle": "Jazyk nahrávky"
   },
   "processing": {
     "transcribing": "Přepis nahrávky…",
@@ -432,6 +452,119 @@
       "event": "Událost",
       "deadline": "Termín",
       "mention": "Datum"
+    },
+    "scanFailed": "Data teď nebylo možné vyhledat. Zkuste to za chvíli znovu."
+  },
+  "ad": {
+    "title": "Bezplatné rekapitulace došly",
+    "body": "Podívejte se na krátké video a odemkněte další – s přepisem a rekapitulací. Zdarma.",
+    "watch": "Zhlédnout reklamu za rekapitulaci zdarma",
+    "seePlans": "Nebo bez omezení",
+    "notNow": "Teď ne",
+    "loadFailed": "Reklamu se teď nepodařilo načíst. Zkuste to prosím za chvíli znovu.",
+    "notEarned": "Zhlédněte celé video a odemkněte rekapitulaci zdarma."
+  },
+  "dates": {
+    "deadlineLower": "termín",
+    "allDayLower": "celý den",
+    "destApp": "AI Recap",
+    "destIos": "Kalendář iOS",
+    "destBoth": "Obojí",
+    "whereToAdd": "Přidat do",
+    "hintApp": "zobrazí se na kartě Kalendář",
+    "hintIos": "uloží se do kalendáře v iPhonu",
+    "hintBoth": "Karta Kalendář a kalendář v iPhonu",
+    "undo": "Zpět",
+    "allTitle": "Všechna data",
+    "allDates": "Všechna data · {{n}}",
+    "foundInRecap_one": "Nalezeno v této rekapitulaci: {{n}}",
+    "foundInRecap_other": "Nalezeno v této rekapitulaci: {{n}}",
+    "selectAll": "Vybrat vše",
+    "deselectAll": "Zrušit výběr",
+    "noExactDate": "Bez přesného data · {{n}}",
+    "pickDate": "Vyberte datum",
+    "pickDateConfirm": "Použít toto datum",
+    "pickSome": "Vybrat data",
+    "addN_one": "Přidat {{n}} datum",
+    "addN_other": "Přidat data ({{n}})",
+    "alreadyAdded": "Už v kalendáři · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap a iOS",
+    "toastAdded_one": "Přidáno {{n}} datum",
+    "toastAdded_other": "Přidaná data: {{n}}",
+    "toastWhereApp": "Na kartě Kalendář",
+    "toastWhereIos": "V kalendáři ve vašem iPhonu",
+    "toastWhereBoth": "AI Recap a kalendář v iPhonu",
+    "toastDismissed": "Datum zamítnuto",
+    "caption": "{{a}} z {{n}} v kalendáři",
+    "captionUpcoming": "Další nadcházející: {{n}}",
+    "captionVague": "Bez přesného data: {{n}}",
+    "quickAddA11y": "Přidat do kalendáře: {{title}}",
+    "inCalendar": "V kalendáři",
+    "inCalendarButton": "V kalendáři",
+    "removeFromApp": "Odstranit z AI Recap",
+    "removeFromIos": "Odstranit z kalendáře iOS",
+    "removeIosManualTitle": "Odstraňte ji v aplikaci Kalendář",
+    "removeIosManualBody": "AI Recap umí přidávat události do kalendáře v iPhonu, ale nemůže je znovu otevřít. Smažte tuto událost v aplikaci Kalendář; dvakrát se nepřidá.",
+    "dismissDate": "Zamítnout datum",
+    "noIosAccess": "Bez přístupu ke kalendáři v iPhonu",
+    "noIosAccessBody": "Data byla přidána do AI Recap. Chcete-li je uložit i do kalendáře v iPhonu, povolte přístup ke kalendáři v Nastavení iOS.",
+    "openSettings": "Otevřít Nastavení",
+    "iosNotesFrom": "Z nahrávky AI Recap „{{title}}“"
+  },
+  "calSettings": {
+    "title": "Nastavení kalendáře",
+    "iphone": "Kalendář v iPhonu",
+    "accessGranted": "Přístup povolen · výchozí kalendář",
+    "noAccess": "Bez přístupu",
+    "accessAsk": "Zapněte pro ukládání dat do kalendáře v iPhonu",
+    "autoAdd": "Přidávat automaticky",
+    "autoNo": "Ne",
+    "autoHint": {
+      "no": "Nalezená data zůstanou v nahrávce jako návrhy; vy vyberete, co přidat.",
+      "app": "Data s přesným dnem se na této kartě objeví hned. Nejasná nikdy.",
+      "both": "Data s přesným dnem se hned přidají sem i do kalendáře v iPhonu. Nejasná nikdy."
+    },
+    "defaultReminder": "Výchozí připomínka",
+    "defaultReminderHint": "Pro nová data. U každého data ji můžete změnit na stránce události.",
+    "scanKinds": "Co v nahrávkách hledat",
+    "kind": {
+      "event": "Události",
+      "deadline": "Termíny",
+      "mention": "Data"
     }
+  },
+  "recapSettings": {
+    "title": "Nastavení rekapitulace",
+    "caption": "Platí pro všechny nahrávky. Stávající rekapitulace zůstanou beze změny – můžete je vytvořit znovu.",
+    "defaultContext": "Výchozí kontext",
+    "defaultContextSub": "Pro nové nahrávky, když není žádný vybrán",
+    "length": "Délka",
+    "lengthShort": "Krátká",
+    "lengthStandard": "Standardní",
+    "lengthDetailed": "Podrobná",
+    "lengthHint": {
+      "short": "2–3 věty, pak jen rozhodnutí a úkoly.",
+      "standard": "Vyvážená rekapitulace – jako dosud.",
+      "detailed": "Delší shrnutí a více podrobností u každé položky."
+    },
+    "language": "Jazyk rekapitulace",
+    "languageSub": "V jakém jazyce se rekapitulace píší",
+    "langRecording": "Jako v nahrávce",
+    "langRecordingSub": "Rekapitulace se napíše v mluveném jazyce",
+    "searchLanguage": "Hledat jazyky",
+    "frequent": "Často používané",
+    "allLanguages": "Všechny jazyky",
+    "show": "Co v rekapitulaci zobrazit",
+    "section": {
+      "decisions": "Rozhodnutí",
+      "actionItems": "Úkoly",
+      "openQuestions": "Otevřené otázky",
+      "topics": "Témata",
+      "dates": "Důležitá data",
+      "timestamps": "Časové značky (12:04)"
+    },
+    "done": "Hotovo"
   }
 }

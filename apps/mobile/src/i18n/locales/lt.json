@@ -1,6 +1,13 @@
 {
-  "app": { "name": "AI Recap" },
-  "tabs": { "recaps": "Santraukos", "calendar": "Kalendorius", "contexts": "Kontekstai", "settings": "Nustatymai" },
+  "app": {
+    "name": "AI Recap"
+  },
+  "tabs": {
+    "recaps": "Santraukos",
+    "calendar": "Kalendorius",
+    "contexts": "Kontekstai",
+    "settings": "Nustatymai"
+  },
   "home": {
     "startRecap": "Pradėti įrašymą",
     "recent": "Naujausi",
@@ -330,7 +337,20 @@
       "personalVoiceNote": "Asmeninis balso įrašas",
       "interview": "Interviu",
       "lecture": "Paskaita"
-    }
+    },
+    "regenerateTitle": "Generuoti santrauką iš naujo",
+    "retranscribingAll": "Transkribuojama iš naujo…",
+    "retranscribingPct": "Transkribuojama iš naujo… {{pct}}%",
+    "retranscribeHint": "Naudojami šio įrašo modeliai (apvalus mygtukas viršuje). Neribota visuose planuose.",
+    "useDefaultModels": "Naudoti numatytuosius iš Nustatymų",
+    "recapModelsHint": "Tik šiam įrašui – naudojama generuojant arba transkribuojant iš naujo. Naujų įrašų numatytieji nustatymai yra Nustatymuose.",
+    "otherModel": "Kitas…",
+    "change": "Keisti",
+    "manageKey": "Tvarkyti",
+    "byokModelHint": "Veikia su jūsų OpenRouter raktu. Gemini ir OpenAI – mūsų išbandyti modeliai; „Kitas…“ atveria visą OpenRouter katalogą (santraukai rodomi tik teksto modeliai, transkripcijai – tik garsą girdintys modeliai).",
+    "audioHigh": "Aukšta",
+    "audioQualityHint": "Aukštesnė kokybė įrašo sodresnį garsą (didesni failai). Standartinė pritaikyta kalbai.",
+    "recordingLanguageTitle": "Įrašo kalba"
   },
   "processing": {
     "transcribing": "Transkribuojamas tavo įrašas…",
@@ -432,6 +452,119 @@
       "event": "Įvykis",
       "deadline": "Terminas",
       "mention": "Data"
+    },
+    "scanFailed": "Šiuo metu nepavyko ieškoti datų. Netrukus bandykite dar kartą."
+  },
+  "ad": {
+    "title": "Nemokamos santraukos baigėsi",
+    "body": "Peržiūrėkite trumpą vaizdo įrašą ir atrakinkite dar vieną – su transkripcija ir santrauka. Nemokamai.",
+    "watch": "Žiūrėti reklamą už nemokamą santrauką",
+    "seePlans": "Arba rinkitės Unlimited",
+    "notNow": "Ne dabar",
+    "loadFailed": "Šiuo metu nepavyko įkelti reklamos. Netrukus bandykite dar kartą.",
+    "notEarned": "Peržiūrėkite visą vaizdo įrašą, kad atrakintumėte nemokamą santrauką."
+  },
+  "dates": {
+    "deadlineLower": "terminas",
+    "allDayLower": "visą dieną",
+    "destApp": "AI Recap",
+    "destIos": "iOS kalendorius",
+    "destBoth": "Abu",
+    "whereToAdd": "Pridėti į",
+    "hintApp": "rodoma skirtuke Kalendorius",
+    "hintIos": "išsaugoma iPhone kalendoriuje",
+    "hintBoth": "skirtukas Kalendorius ir iPhone kalendorius",
+    "undo": "Anuliuoti",
+    "allTitle": "Visos datos",
+    "allDates": "Visos datos · {{n}}",
+    "foundInRecap_one": "Šioje santraukoje rasta: {{n}}",
+    "foundInRecap_other": "Šioje santraukoje rasta: {{n}}",
+    "selectAll": "Pažymėti visas",
+    "deselectAll": "Atžymėti visas",
+    "noExactDate": "Be tikslios datos · {{n}}",
+    "pickDate": "Pasirinkite datą",
+    "pickDateConfirm": "Naudoti šią datą",
+    "pickSome": "Pasirinkite datas",
+    "addN_one": "Pridėti {{n}} datą",
+    "addN_other": "Pridėti datas ({{n}})",
+    "alreadyAdded": "Jau kalendoriuje · {{where}}",
+    "whereApp": "AI Recap",
+    "whereIos": "iOS",
+    "whereBoth": "AI Recap ir iOS",
+    "toastAdded_one": "Pridėta {{n}} data",
+    "toastAdded_other": "Pridėta datų: {{n}}",
+    "toastWhereApp": "Skirtuke Kalendorius",
+    "toastWhereIos": "Jūsų iPhone kalendoriuje",
+    "toastWhereBoth": "AI Recap ir iPhone kalendoriuje",
+    "toastDismissed": "Data atmesta",
+    "caption": "Kalendoriuje {{a}} iš {{n}}",
+    "captionUpcoming": "Dar artėja: {{n}}",
+    "captionVague": "Be tikslios datos: {{n}}",
+    "quickAddA11y": "Pridėti į kalendorių: {{title}}",
+    "inCalendar": "Kalendoriuje",
+    "inCalendarButton": "Kalendoriuje",
+    "removeFromApp": "Pašalinti iš AI Recap",
+    "removeFromIos": "Pašalinti iš iOS kalendoriaus",
+    "removeIosManualTitle": "Pašalinkite programoje Kalendorius",
+    "removeIosManualBody": "AI Recap gali pridėti įvykių į jūsų iPhone kalendorių, bet negali jų vėl atidaryti. Ištrinkite šį įvykį programoje Kalendorius; jis nebus pridėtas dukart.",
+    "dismissDate": "Atmesti datą",
+    "noIosAccess": "Nėra prieigos prie iPhone kalendoriaus",
+    "noIosAccessBody": "Datos pridėtos į AI Recap. Kad jos būtų išsaugotos ir iPhone kalendoriuje, iOS nustatymuose leiskite prieigą prie kalendoriaus.",
+    "openSettings": "Atidaryti Nustatymus",
+    "iosNotesFrom": "Iš AI Recap įrašo „{{title}}“"
+  },
+  "calSettings": {
+    "title": "Kalendoriaus nustatymai",
+    "iphone": "iPhone kalendorius",
+    "accessGranted": "Prieiga leista · numatytasis kalendorius",
+    "noAccess": "Nėra prieigos",
+    "accessAsk": "Įjunkite, kad datos būtų išsaugomos iPhone kalendoriuje",
+    "autoAdd": "Pridėti automatiškai",
+    "autoNo": "Ne",
+    "autoHint": {
+      "no": "Rastos datos lieka įraše kaip pasiūlymai; jūs renkatės, ką pridėti.",
+      "app": "Datos su tikslia diena iškart atsiranda šiame skirtuke. Neaiškios – niekada.",
+      "both": "Datos su tikslia diena iškart patenka čia ir į jūsų iPhone kalendorių. Neaiškios – niekada."
+    },
+    "defaultReminder": "Numatytasis priminimas",
+    "defaultReminderHint": "Naujoms datoms. Kiekvienai datai jį galite pakeisti įvykio puslapyje.",
+    "scanKinds": "Ko ieškoti įrašuose",
+    "kind": {
+      "event": "Įvykiai",
+      "deadline": "Terminai",
+      "mention": "Datos"
     }
+  },
+  "recapSettings": {
+    "title": "Santraukos nustatymai",
+    "caption": "Taikoma visiems įrašams. Esamos santraukos lieka nepakitusios – galite jas sugeneruoti iš naujo.",
+    "defaultContext": "Numatytasis kontekstas",
+    "defaultContextSub": "Naujiems įrašams, kai kontekstas nepasirinktas",
+    "length": "Ilgis",
+    "lengthShort": "Trumpa",
+    "lengthStandard": "Standartinė",
+    "lengthDetailed": "Išsami",
+    "lengthHint": {
+      "short": "2–3 sakiniai, tada tik sprendimai ir užduotys.",
+      "standard": "Subalansuota santrauka – kaip dabar.",
+      "detailed": "Ilgesnė santrauka ir daugiau detalių kiekviename punkte."
+    },
+    "language": "Santraukos kalba",
+    "languageSub": "Kokia kalba rašomos santraukos",
+    "langRecording": "Kaip įraše",
+    "langRecordingSub": "Santrauka rašoma ta kalba, kuria buvo kalbama",
+    "searchLanguage": "Ieškoti kalbų",
+    "frequent": "Dažnai naudojamos",
+    "allLanguages": "Visos kalbos",
+    "show": "Ką rodyti santraukoje",
+    "section": {
+      "decisions": "Sprendimai",
+      "actionItems": "Užduotys",
+      "openQuestions": "Atviri klausimai",
+      "topics": "Temos",
+      "dates": "Svarbios datos",
+      "timestamps": "Laiko žymos (12:04)"
+    },
+    "done": "Atlikta"
   }
 }
