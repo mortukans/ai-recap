@@ -7,6 +7,7 @@
  * transcribe Latvian and left new Free users with no transcript; hosted now serves every plan.
  */
 import { getRecapModels, getTranscriptionModel } from '../../lib/prefs';
+import { getActiveOpenRouterKey } from '../../security/activeKey';
 import { getOpenRouterKey } from '../../security/byok-store';
 import type { TranscriptionInput, TranscriptionProvider, TranscriptionResult } from '../types';
 import { HostedTranscriber } from './hosted';
@@ -19,10 +20,11 @@ export class SmartTranscriber implements TranscriptionProvider {
   async transcribe(input: TranscriptionInput): Promise<TranscriptionResult> {
     let impl: TranscriptionProvider;
     const override = (await getRecapModels(input.recapId)).transcriptionModel;
-    if (override && (await getOpenRouterKey())) {
+    const activeKey = await getActiveOpenRouterKey();
+    if (override && activeKey) {
       // Per-recap model experiment (quality tuning) — always through OpenRouter.
       impl = new OpenRouterAudioTranscriber(getOpenRouterKey, async () => override);
-    } else if (await getOpenRouterKey()) {
+    } else if (activeKey) {
       impl = new OpenRouterAudioTranscriber(getOpenRouterKey, getTranscriptionModel);
     } else {
       // Free + Unlimited: hosted on our key (server defaults to Gemini; honours a free OpenAI choice).

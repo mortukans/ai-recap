@@ -6,6 +6,7 @@
  * tier (fast/balanced/best), Free by a simple Google/OpenAI/Anthropic choice (Google by default).
  */
 import { type HostedSummaryChoice, getHostedSummaryChoice } from '../lib/prefs';
+import { getActiveOpenRouterKey } from '../security/activeKey';
 import { getOpenRouterKey } from '../security/byok-store';
 import { HostedLLMProvider } from './llm/hosted';
 import { OpenRouterLLMProvider, isSttModel } from './llm/openrouter';
@@ -39,7 +40,7 @@ export type LlmRoute = { provider: LLMProvider; kind: 'byok' | 'hosted'; model: 
  * Never returns null now that Free has hosted access — the `| null` stays for legacy callers.
  */
 export async function resolveLLMRoute(preferredModel: string, hostedChoice?: HostedSummaryChoice): Promise<LlmRoute> {
-  if ((await getOpenRouterKey()) !== null) {
+  if ((await getActiveOpenRouterKey()) !== null) {
     // A speech-to-text model (e.g. elevenlabs/scribe-v2) picked as the summary model can't do text
     // tasks — every recap/date/chat call would fail. Fall back to the default chat model instead.
     const model = isSttModel(preferredModel) ? DEFAULT_SUMMARY_MODEL : preferredModel;

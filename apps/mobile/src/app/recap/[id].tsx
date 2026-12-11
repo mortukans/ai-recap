@@ -47,7 +47,7 @@ import { MARKDOWN, exportTextFile, safeFilename, shareRichText } from '../../fea
 import { preferredRecapLanguage, preferredRecapLength } from '../../i18n/recapLang';
 import { newId } from '../../lib/ids';
 import { type RecapModels, getDefaultContextId, getDoneTasks, getRecapModels, getSummaryModel, getTranscriptionCoverage, getTranscriptionModel, setDefaultContextId, setRecapModels } from '../../lib/prefs';
-import { getOpenRouterKey } from '../../security/byok-store';
+import { getActiveOpenRouterKey } from '../../security/activeKey';
 import { Colors } from '@/constants/theme';
 import { DEFAULT_TRANSCRIPTION_MODEL, type LlmModel, getByokLLMProvider } from '../../ai';
 import { ModelPicker } from '../../features/settings/ModelPicker';
@@ -143,7 +143,7 @@ export default function RecapDetailScreen() {
     if (!id) return;
     try {
       const recap = await recapsRepo.getRecap(id);
-      setHasKey((await getOpenRouterKey().catch(() => null)) !== null);
+      setHasKey((await getActiveOpenRouterKey().catch(() => null)) !== null);
       if (recap) {
         setTitle(recap.title);
         setStartedAt(recap.startedAt);
