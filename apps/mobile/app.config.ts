@@ -15,7 +15,7 @@ const ADMOB_ANDROID_APP_ID = process.env.EXPO_PUBLIC_ADMOB_ANDROID_APP_ID || 'ca
 const config: ExpoConfig = {
   name: 'AI Recap',
   slug: 'ai-recap',
-  version: '1.5.0',
+  version: '1.5.1',
   orientation: 'portrait',
   icon: './assets/images/icon.png',
   scheme: 'airecap',
