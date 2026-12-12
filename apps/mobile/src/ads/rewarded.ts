@@ -12,6 +12,7 @@
  */
 import { Platform } from 'react-native';
 
+import { ensureSession, supabase } from '../api/supabase';
 import { config } from '../config';
 import { reportHandledError } from '../lib/crash';
 
@@ -64,6 +65,15 @@ export async function showRewardedAd(): Promise<RewardOutcome> {
   const mod = ads();
   if (!mod) return { earned: false, failed: true };
   await initAds();
+  // AdMob server-side verification: Google calls our `admob-ssv` function with this account id, and
+  // `reward-grant` only grants a credit for a reward Google has signed for this account.
+  let userId: string | undefined;
+  try {
+    await ensureSession();
+    userId = (await supabase.auth.getSession()).data.session?.user.id;
+  } catch {
+    userId = undefined;
+  }
 
   const { RewardedAd, RewardedAdEventType, AdEventType } = mod;
   return new Promise<RewardOutcome>((resolve) => {
@@ -83,7 +93,10 @@ export async function showRewardedAd(): Promise<RewardOutcome> {
       resolve(o);
     };
     try {
-      const rewarded = RewardedAd.createForAdRequest(rewardedUnitId(mod), { requestNonPersonalizedAdsOnly: true });
+      const rewarded = RewardedAd.createForAdRequest(rewardedUnitId(mod), {
+        requestNonPersonalizedAdsOnly: true,
+        ...(userId ? { serverSideVerificationOptions: { userId } } : {}),
+      });
       unsubs.push(
         rewarded.addAdEventListener(RewardedAdEventType.LOADED, () => {
           try {

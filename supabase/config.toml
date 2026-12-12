@@ -38,3 +38,7 @@ verify_jwt = true
 # In-app "Report an issue" / "Request a feature" (needs the anonymous session).
 [functions.feedback]
 verify_jwt = true
+
+# AdMob rewarded-ad SSV callback: called by Google (no JWT); trust = ECDSA signature.
+[functions.admob-ssv]
+verify_jwt = false
