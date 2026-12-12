@@ -69,10 +69,12 @@ What's New text: `docs/notes/release-1.5.0.md` (English + Latvian).
 - Screenshots of real screens per plan: `apps/mobile/scripts/screens/capture.mjs` (web build + Playwright;
   `byokKey` option simulates a saved key).
 
-## Owner to-dos (App Store Connect web UI — not possible via the API)
-- Subscription + BYOK product descriptions still say "90-min" → change to "300-min".
-- App Privacy: add Contact Info → Email Address (optional) and User Content → Customer Support
-  (feedback form), not linked to tracking; keep Usage Data + Diagnostics.
+## App Store Connect updates (done 2026-12-12, in Chrome)
+- Unlimited subscription + BYOK lifetime descriptions → "300-min" (submitted for review together; they
+  go live when Apple approves, ~48 h).
+- App Privacy published: added **Crash Data** (not linked), **Email Address** and **Customer Support**
+  (linked to identity, feedback form) — all "App Functionality", none used for tracking. Existing:
+  Product Interaction, User ID, Audio Data, Purchase History.
 
 ## Known gaps
 - No real 3–5 h recording tested end to end yet (one-pass summary must fit the 150 s Edge Function limit).
