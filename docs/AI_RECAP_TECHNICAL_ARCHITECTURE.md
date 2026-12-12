@@ -539,10 +539,10 @@ Cross-platform IAP is the reason to use **RevenueCat** rather than hand-rolling 
   user's own provider key (app→OpenRouter direct), so we bear no inference cost. They differ in hosted AI:
   Unlimited includes our hosted LLM/transcription; BYOK does not.
 - **Free enforcement (Product Plan §21/§22):** warn 13:00, strong warn 14:00, **auto-stop 15:00, still
-  save + process**; 5 recaps/week enforced client + server (`/quota/consume`); Unlimited 90-min cap +
+  save + process**; 5 recaps/week enforced client + server (`/quota/consume`); Unlimited + BYOK **300-min** cap (90 until 1.5.0) +
   server fair-use guards.
 - **Hosted-AI fair use (per user, rolling 24 h — `FAIR_USE` in `supabase/functions/_shared/hosted.ts`):**
-  **1000 transcription minutes** (raised from 600 in 1.4.1 — ~11 full 90-min recordings a day) and
+  **1000 transcription minutes** (raised from 600 in 1.4.1 — ~3 full 300-min recordings a day) and
   **400 hosted LLM calls** (recaps + Ask AI). Over the limit the function answers `429 fair_use_exceeded`;
   the app stops that pass and shows "Daily fair-use limit reached", and a later Retry resumes where it
   stopped (transcribed fragments are cached). Change both places together.
@@ -553,9 +553,18 @@ Cross-platform IAP is the reason to use **RevenueCat** rather than hand-rolling 
   **Default hosted transcription (1.4.1): ElevenLabs Scribe v2** (`elevenlabs/scribe-v2` via OpenRouter
   STT, ~$0.22/h, 90+ languages) with `diarize: true` → per-chunk "Speaker N" labels
   (`supabase/functions/_shared/stt.ts`); Free users can switch to Gemini / Whisper / MAI-Transcribe 2.5
-  (also diarized); Unlimited has no picker and gets the default. A pinned recording language is passed
+  (also diarized). **Since 1.5.0:** Free and Unlimited share the same pickers (Settings = defaults,
+  Kopsavilkumu iestatījumi = per recording, `RecapModels.summaryChoice/transcriptionChoice`); defaults are
+  **OpenAI** summary (`gpt-4o-mini`) + **OpenAI** transcription (`whisper-large-v3-turbo`); hosted summary
+  choices `google`→gemini-2.5-flash-lite, `anthropic`→claude-haiku-5.5, `openai`→gpt-4o-mini,
+  `mistral`→mistral-small-2603 (`LLM_TIERS`). The own OpenRouter key counts only on the BYOK plan
+  (`security/activeKey.ts`). A pinned recording language is passed
   as `language`; requests step down (diarize → verbose_json → plain json) if a provider rejects an option.
-  **Background continuation (iOS 26+):** while the queue has work, leaving the app submits a
+  **Background continuation (iOS 26+) — DISABLED since 1.5.0** (`ProcessingCoordinator.SYSTEM_CONTINUED_PROCESSING
+  = false`): iOS pops the system card out big when it appears, when its text changes and when it finishes,
+  which the user rejected. Now: our own compact processing Live Activity (started the moment Pabeigt is
+  tapped) + ~30 s background grace; finishing from the Dynamic Island holds ~25 s of background time in
+  `Recorder.finish` so the recording is saved. The dormant design, for reference: leaving the app submits a
   `BGContinuedProcessingTask` (`modules/recorder/ios/ContinuedProcessing.swift`, Info.plist
   `BGTaskSchedulerPermittedIdentifiers: lv.airecap.app.continued.*`): the app keeps running, the system
   shows a progress card (our own processing Live Activity steps aside meanwhile), the user can stop it
@@ -566,6 +575,12 @@ Cross-platform IAP is the reason to use **RevenueCat** rather than hand-rolling 
   1 = each 60 s fragment as soon as it closes) the finished fragments are transcribed in the background
   into the resume cache, so after Finish only the last minute is sent. No extra tokens: every fragment is
   transcribed once; only a recording discarded afterwards costs what was already transcribed.
+- **Feedback (1.5.0):** Settings → Atsauksmes → Edge Function `feedback` (verify_jwt, 20/day/user) →
+  `public.feedback` (kind bug|feature, message, optional contact_email, app/device/plan metadata, owner
+  triage `status`; RLS with no client policies). Privacy policy §3.c.
+- **Calendar data (1.5.0):** `calendar_events.status` suggested/added/dismissed, `in_app`, `ios_event_id`,
+  `confidence` exact/vague, `source_text`; bulk iPhone writes via expo-calendar write-only API after a
+  5 s undo window (`features/calendar/addDates.ts`).
 - Apple IAP / Google Play Billing are required for these digital unlocks; **no custom license flow**.
   Re-verify store policies before submission.
 

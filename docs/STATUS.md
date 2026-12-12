@@ -1,7 +1,30 @@
 # AI Recap — project status
 
-_Last updated: 2026-10-07 — **🎉 LIVE ON THE APP STORE** — v1.0.1 (build 41) approved and published. Owner: Martins Mortukans._
+_Last updated: 2026-12-12 — **1.5.0 (build 92) approved and LIVE on the App Store.** Owner: Martins Mortukans._
 
+**Live:** [AI Recap – Meeting Recaps](https://apps.apple.com/app/id6813450802) · App Store Connect app id `6813450802`.
+
+**1.5.0** (see `docs/RELEASE_1_5_0.md`): dates picker (suggestions, AI Recap / iPhone calendar / both,
+undo, vague dates), calendar + recap settings, AI model choice (Settings = defaults, per recording in
+Recap settings; Free/Unlimited hosted Gemini/Claude/OpenAI/Mistral + ElevenLabs/Gemini/OpenAI/Microsoft,
+default OpenAI + Whisper turbo; BYOK Gemini/OpenAI/Cits…), re-transcribe for everyone, 300-min
+recordings for Unlimited + BYOK, feedback buttons → Supabase `feedback`, Dynamic Island fixes, all 37
+languages complete.
+
+**Release pipeline:** GitHub Actions `macos-26` → `eas build --local` → `altool` upload to TestFlight
+(`gh workflow run ios-build.yml -f profile=production -f submit=true --ref main`), then App Store via
+the ASC API from this PC: `tools/asc/release.mjs` (create · notes · build · submit · status) and
+`swap-build.mjs`. All build repos are public → GitHub Actions minutes are free.
+
+**Owner to-dos:** product descriptions "90-min" → "300-min" and App Privacy (email + customer support for
+feedback) in App Store Connect; one long (3–5 h) recording test.
+
+**Next:** recap/transcript screen redesign (designer), watch-face record button (`feat/watch-face-record`,
+needs `eas credentials`), analytics dashboard, Android.
+
+---
+
+## Earlier status (1.0.1 launch, 2026-10-07)
 **Live:** [AI Recap – Meeting Recaps](https://apps.apple.com/app/id6813450802) · App Store Connect app id `6813450802` · Free + in-app purchases · iPhone + Apple Watch.
 
 **What shipped in 1.0.1 (the launch build):** everything in the 1.0 feature set plus anonymous crash/error diagnostics (`log-error` Edge Function + `error_events`), resilient resumable transcription (one bad chunk no longer loses a recording), background grace + live processing progress, the **Dynamic Island / Lock Screen processing activity**, the playback-crash fix, and the paywall **Terms of Use (EULA) + Privacy Policy** links that cleared App Review guideline 3.1.2(c). The `release/1.0.1` branch is merged into `main`.

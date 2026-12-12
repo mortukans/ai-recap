@@ -26,7 +26,7 @@ a recap with re-based timestamps (`features/rewind/liveRewind.ts`, `app/live-rew
 was never buffered). Next, based on testing: a Dynamic Island / persistent indicator while listening,
 and a "rewind, then keep recording" flow.
 
-## 1.4.1 — reliable long recordings ✅ built (TestFlight)
+## 1.4.1 — reliable long recordings ✅ shipped (inside 1.5.0)
 Triggered by a 15-min Free recording that failed with "Edge Function returned a non-2xx status code":
 one fragment out of 15 failed (a 502 from the provider, then a 546 when a provider call hung past
 Supabase's 150 s limit) and the hosted path had no retry, no resume and no progress, so one fragment
@@ -62,7 +62,7 @@ lost the whole recap. Fixed:
   the foreground, so a recording finished from the Lock Screen still pauses after ~30 s (live
   transcription has done most of it by then); it resumes when the app is opened.
 
-## 1.5.0 — dates picker + recap settings (designer v5) ✅ built (TestFlight)
+## 1.5.0 — dates picker + recap settings (designer v5) ✅ LIVE on the App Store (build 92) — details: `docs/RELEASE_1_5_0.md`
 From the designer's v5 hand-off (`AI-Recap-dates-picker-2026-12-08`: DATES-PICKER-PLAN.md + BUTTONS.md):
 - **Found dates are suggestions** (`calendar_events.status` suggested/added/dismissed, `in_app`,
   `ios_event_id`, `confidence` exact/vague, `source_text`; migration 0004 keeps every existing date
@@ -81,16 +81,18 @@ From the designer's v5 hand-off (`AI-Recap-dates-picker-2026-12-08`: DATES-PICKE
   language), section switches (hide/show + share/export; timestamps too).
 - **Extraction**: only plans count, vague instead of invented days, reference date + weekday + time
   zone, new response shape; safety net demotes >3 untimed same-day dates to vague.
-- Not yet: the other 35 UI languages fall back to English for the new strings; removing an event
-  from the iPhone calendar may not be possible under write-only access (user is told to delete it in
-  the Calendar app).
+- Also in 1.5.0: Settings AI models card (Free = Unlimited hosted 4+4, BYOK Gemini/OpenAI/Cits…),
+  per-recording models in Recap settings, OpenAI defaults, Claude fixed (retired model), Mistral,
+  re-transcribe for all plans, own key only on BYOK, Dynamic Island finish + processing island fixes,
+  feedback buttons → Supabase `feedback`, all 37 languages at 100 %.
+- Known: removing an event from the iPhone calendar may not be possible under write-only access.
 
 ## 300-minute recordings for Unlimited + BYOK — shipped in 1.5.0 (user decision 2026-12-11)
 - `LIMITS.paidMinutes` 90 → 300 (user decision 2026-12-11); paywall line "Recordings up to 300 minutes" in
   all 37 languages. Free stays 15 min.
-- Before release: update the App Store description / subscription + BYOK product descriptions that say
-  90 minutes (App Store Connect), and test one real 3–5 h recording end to end (one-pass summary of a
-  ~50k-word transcript must finish inside the 150 s Edge Function limit; if not, do section summaries).
+- Still open: product descriptions in App Store Connect say "90-min" (web UI only); test one real
+  3–5 h recording end to end (one-pass summary of ~50k words must finish inside the 150 s Edge Function
+  limit; if not, do section summaries).
 
 ## Next — UX
 - **Redesign the recap / transcript screen to be more efficient** (`app/recap/[id].tsx`: player on
@@ -98,8 +100,9 @@ From the designer's v5 hand-off (`AI-Recap-dates-picker-2026-12-08`: DATES-PICKE
   less scrolling and tapping. Scope to define before building (e.g. what sits above the fold, how the
   player and tabs share space, how long transcripts are navigated).
 
-## Track B — product analytics (next, in parallel)
-Currently flying blind on activation, paywall view→purchase, and failed-transcription rate. Plan:
+## Track B — product analytics ✅ built in 1.4.0 (log-event + analytics_events, 15 events)
+Remaining: saved SQL queries / a small dashboard, and richer events (model used, island finish,
+Ask AI, share, calendar). Original plan:
 a privacy-respecting, anonymous event layer keyed to the existing anonymous account id — a small
 `analytics_events` table (service-role insert only) + a thin client logger, instrumenting a handful
 of funnel events (onboarding choice, paywall view, purchase, recap success/failure). Disclosed in the
