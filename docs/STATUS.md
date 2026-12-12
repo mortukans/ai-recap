@@ -16,8 +16,8 @@ languages complete.
 the ASC API from this PC: `tools/asc/release.mjs` (create · notes · build · submit · status) and
 `swap-build.mjs`. All build repos are public → GitHub Actions minutes are free.
 
-**Owner to-dos:** product descriptions "90-min" → "300-min" and App Privacy (email + customer support for
-feedback) in App Store Connect; one long (3–5 h) recording test.
+**Owner to-dos:** one long (3–5 h) recording test. (Product descriptions → 300-min submitted and App
+Privacy updated on 2026-12-12.)
 
 **Next:** recap/transcript screen redesign (designer), watch-face record button (`feat/watch-face-record`,
 needs `eas credentials`), analytics dashboard, Android.
