@@ -32,7 +32,12 @@
       }
     },
     "production": {
-      "autoIncrement": true
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_ADS_ENABLED": "1",
+        "EXPO_PUBLIC_ADMOB_IOS_APP_ID": "ca-app-pub-8093231342012061~3127423769",
+        "EXPO_PUBLIC_ADMOB_IOS_REWARDED": "ca-app-pub-8093231342012061/8749230192"
+      }
     },
     "internal": {
       "extends": "production",
