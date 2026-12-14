@@ -6,7 +6,7 @@
 import type { Context, TranscriptSegment } from '@ai-recap/core';
 import { RECAP_DOCUMENT_JSON_SCHEMA, formatTimestamp } from '@ai-recap/core';
 
-export const RECAP_PROMPT_VERSION = 'recap/2026-12-10.1';
+export const RECAP_PROMPT_VERSION = 'recap/2026-12-14.1';
 export const CHAT_PROMPT_VERSION = 'chat/2026-09-10.1';
 
 export interface LlmMessage {
@@ -38,6 +38,11 @@ export interface RecapPromptInput {
   transcript: TranscriptSegment[] | string;
   /** Extra reusable context text (e.g. extracted attachment text). */
   extraContext?: string;
+  /**
+   * The transcript is condensed per-part notes of a long recording (see buildPartNotesMessages), not
+   * the verbatim transcript. Their [mm:ss] / [h:mm:ss] markers still refer to the original audio.
+   */
+  transcriptIsNotes?: boolean;
 }
 
 const RECAP_SYSTEM = [
@@ -122,7 +127,11 @@ export function buildRecapMessages(input: RecapPromptInput): LlmMessage[] {
 
   parts.push(`# Recap template\n${input.templateInstructions}`);
   parts.push(`# Output JSON schema\n${JSON.stringify(RECAP_DOCUMENT_JSON_SCHEMA)}`);
-  parts.push(`# Transcript\n${renderTranscript(input.transcript)}`);
+  parts.push(
+    input.transcriptIsNotes
+      ? `# Transcript (condensed notes of a long recording, written part by part; every [time] marker is the\noriginal audio time — convert it to seconds for timestampRefs)\n${renderTranscript(input.transcript)}`
+      : `# Transcript\n${renderTranscript(input.transcript)}`,
+  );
 
   return [
     { role: 'system', content: RECAP_SYSTEM },
@@ -158,4 +167,67 @@ export function buildChatMessages(input: ChatPromptInput): LlmMessage[] {
     ...input.history,
     { role: 'user', content: input.question },
   ];
+}
+
+/* ── Long recordings: condense the transcript part by part, then recap the notes ─────────────────── */
+
+export interface PartNotesInput {
+  context: Context | null;
+  /** 1-based part number and total, e.g. part 2 of 5. */
+  part: number;
+  parts: number;
+  /** This part's transcript segments (times are the original audio times). */
+  transcript: TranscriptSegment[];
+  recordedAt?: number;
+}
+
+const PART_NOTES_SYSTEM = [
+  'You are AI Recap. You receive ONE part of a long meeting transcript. Condense it into dense notes that',
+  'a later step will turn into the final recap, so nothing important may be lost.',
+  'Keep, each on its own line starting with the [time] marker of the transcript line it came from:',
+  'every action item, task, promise or "we need to / I have to" (with who and any deadline); every',
+  'decision; every date, time, deadline, appointment or event mentioned; every open question; key numbers,',
+  'names, products and figures; and the main points of each discussion topic. Prefix the speaker when known.',
+  'Copy [time] markers exactly as they appear in the transcript; never invent or shift times.',
+  'Write in the language the meeting was spoken in; keep names and terms as said. Plain text lines only —',
+  'no JSON, no headings, no commentary. Be concise: drop small talk and repetition, not substance.',
+].join(' ');
+
+export function buildPartNotesMessages(input: PartNotesInput): LlmMessage[] {
+  const parts: string[] = [];
+  const ctx = renderContext(input.context);
+  if (ctx) parts.push(`# User context\n${ctx}`);
+  parts.push(`# Part\nPart ${input.part} of ${input.parts}${renderRecordedAt(input.recordedAt)}`);
+  parts.push(`# Transcript (this part)\n${renderTranscript(input.transcript)}`);
+  return [
+    { role: 'system', content: PART_NOTES_SYSTEM },
+    { role: 'user', content: parts.join('\n\n') },
+  ];
+}
+
+/**
+ * Splits a transcript into consecutive parts of at most ~`maxChars` rendered characters (never splitting
+ * a segment). One part when it already fits.
+ */
+export function splitTranscriptForNotes(transcript: TranscriptSegment[], maxChars: number): TranscriptSegment[][] {
+  const out: TranscriptSegment[][] = [];
+  let cur: TranscriptSegment[] = [];
+  let size = 0;
+  for (const s of transcript) {
+    const len = s.text.length + (s.speakerLabel?.length ?? 0) + 12;
+    if (cur.length > 0 && size + len > maxChars) {
+      out.push(cur);
+      cur = [];
+      size = 0;
+    }
+    cur.push(s);
+    size += len;
+  }
+  if (cur.length > 0) out.push(cur);
+  return out;
+}
+
+/** Rendered transcript length in characters (what the recap prompt would carry). */
+export function renderedTranscriptLength(transcript: TranscriptSegment[] | string): number {
+  return renderTranscript(transcript).length;
 }

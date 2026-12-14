@@ -438,7 +438,9 @@
     "seePlans": "Atau pilih tanpa batas",
     "notNow": "Jangan sekarang",
     "loadFailed": "Tidak dapat memuat iklan saat ini. Coba lagi sebentar lagi.",
-    "notEarned": "Tonton video sampai habis untuk membuka rekap gratis Anda."
+    "notEarned": "Tonton video sampai habis untuk membuka rekap gratis Anda.",
+    "privacyRow": "Pilihan privasi iklan",
+    "privacyRowSub": "Ubah persetujuan iklan (UE)"
   },
   "dates": {
     "deadlineLower": "tenggat",

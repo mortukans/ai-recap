@@ -29,6 +29,7 @@ import { AiModelsCard } from '../../features/settings/AiModelsCard';
 import { type FeedbackKind, FeedbackSheet } from '../../features/settings/FeedbackSheet';
 import { ModelPicker } from '../../features/settings/ModelPicker';
 import { WatchAdSheet } from '../../features/paywall/WatchAdSheet';
+import { adPrivacyOptionsRequired, showAdPrivacyOptions } from '../../ads/rewarded';
 import { applyAudioRetention, deleteAllRecordings, formatBytes, getAudioStorageBytes } from '../../features/storage/audioStorage';
 import i18n, { resolveLanguage } from '../../i18n';
 import { languageNativeName } from '../../i18n/languages';
@@ -69,6 +70,17 @@ export default function SettingsScreen() {
   const caps = useCapabilities();
   // BYOK and Unlimited both lift the weekly cap now, so check the key path first to keep the label right.
   const [feedbackKind, setFeedbackKind] = useState<FeedbackKind | null>(null);
+  // Google requires an in-app way to change ad consent for EEA/UK/CH users who saw the consent form.
+  const [adPrivacyRow, setAdPrivacyRow] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    void adPrivacyOptionsRequired().then((v) => {
+      if (alive) setAdPrivacyRow(v);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
   const planName = caps.byokEnabled ? 'BYOK' : caps.maxRecapsPerWeek === null ? 'Unlimited' : t('ui.planFree');
 
   const [hasKey, setHasKey] = useState(false);
@@ -393,7 +405,16 @@ export default function SettingsScreen() {
           <SectionLabel>{t('feedback.section')}</SectionLabel>
           <Group>
             <Row title={t('feedback.bugRow')} subtitle={t('feedback.bugRowSub')} onPress={() => setFeedbackKind('bug')} chevron />
-            <Row title={t('feedback.featureRow')} subtitle={t('feedback.featureRowSub')} onPress={() => setFeedbackKind('feature')} chevron last />
+            <Row
+              title={t('feedback.featureRow')}
+              subtitle={t('feedback.featureRowSub')}
+              onPress={() => setFeedbackKind('feature')}
+              chevron
+              last={!adPrivacyRow}
+            />
+            {adPrivacyRow ? (
+              <Row title={t('ad.privacyRow')} subtitle={t('ad.privacyRowSub')} onPress={() => void showAdPrivacyOptions()} chevron last />
+            ) : null}
           </Group>
         </Rise>
 

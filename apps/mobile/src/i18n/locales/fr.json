@@ -446,7 +446,9 @@
     "seePlans": "Ou passez en illimité",
     "notNow": "Pas maintenant",
     "loadFailed": "Impossible de charger une pub pour le moment. Réessayez dans un instant.",
-    "notEarned": "Regardez la vidéo en entier pour débloquer votre récap gratuit."
+    "notEarned": "Regardez la vidéo en entier pour débloquer votre récap gratuit.",
+    "privacyRow": "Choix de confidentialité des annonces",
+    "privacyRowSub": "Modifier votre consentement publicitaire (UE)"
   },
   "dates": {
     "deadlineLower": "échéance",

@@ -446,7 +446,9 @@
     "seePlans": "Tai valitse rajaton",
     "notNow": "Ei nyt",
     "loadFailed": "Mainosta ei voitu ladata juuri nyt. Yritä hetken kuluttua uudelleen.",
-    "notEarned": "Katso video loppuun avataksesi ilmaisen yhteenvedon."
+    "notEarned": "Katso video loppuun avataksesi ilmaisen yhteenvedon.",
+    "privacyRow": "Mainosten tietosuojavalinnat",
+    "privacyRowSub": "Muuta mainossuostumusta (EU)"
   },
   "dates": {
     "deadlineLower": "määräaika",

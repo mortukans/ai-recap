@@ -454,7 +454,9 @@
     "seePlans": "Ili prijeđite na neograničeno",
     "notNow": "Ne sada",
     "loadFailed": "Oglas se trenutačno ne može učitati. Pokušajte ponovno za trenutak.",
-    "notEarned": "Pogledajte cijeli video da biste otključali besplatni sažetak."
+    "notEarned": "Pogledajte cijeli video da biste otključali besplatni sažetak.",
+    "privacyRow": "Postavke privatnosti oglasa",
+    "privacyRowSub": "Promijeni privolu za oglase (EU)"
   },
   "dates": {
     "deadlineLower": "rok",

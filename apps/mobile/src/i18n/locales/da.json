@@ -446,7 +446,9 @@
     "seePlans": "Eller gå ubegrænset",
     "notNow": "Ikke nu",
     "loadFailed": "Kunne ikke indlæse en reklame lige nu. Prøv igen om lidt.",
-    "notEarned": "Se hele videoen for at låse op for din gratis recap."
+    "notEarned": "Se hele videoen for at låse op for din gratis recap.",
+    "privacyRow": "Privatlivsvalg for annoncer",
+    "privacyRowSub": "Skift dit annoncesamtykke (EU)"
   },
   "dates": {
     "deadlineLower": "deadline",

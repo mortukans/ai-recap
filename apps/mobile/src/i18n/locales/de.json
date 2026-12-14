@@ -446,7 +446,9 @@
     "seePlans": "Oder unbegrenzt nutzen",
     "notNow": "Nicht jetzt",
     "loadFailed": "Werbung konnte gerade nicht geladen werden. Bitte versuche es gleich noch einmal.",
-    "notEarned": "Sieh dir das ganze Video an, um dein Gratis-Recap freizuschalten."
+    "notEarned": "Sieh dir das ganze Video an, um dein Gratis-Recap freizuschalten.",
+    "privacyRow": "Datenschutzoptionen für Werbung",
+    "privacyRowSub": "Werbeeinwilligung ändern (EU)"
   },
   "dates": {
     "deadlineLower": "Frist",

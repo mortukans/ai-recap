@@ -446,7 +446,9 @@
     "seePlans": "Oppure passa a Unlimited",
     "notNow": "Non ora",
     "loadFailed": "Impossibile caricare un annuncio ora. Riprova tra poco.",
-    "notEarned": "Guarda tutto il video per sbloccare il recap gratuito."
+    "notEarned": "Guarda tutto il video per sbloccare il recap gratuito.",
+    "privacyRow": "Scelte sulla privacy degli annunci",
+    "privacyRowSub": "Modifica il consenso agli annunci (UE)"
   },
   "dates": {
     "deadlineLower": "scadenza",

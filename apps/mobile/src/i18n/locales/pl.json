@@ -462,7 +462,9 @@
     "seePlans": "Lub przejdź na Unlimited",
     "notNow": "Nie teraz",
     "loadFailed": "Nie udało się teraz wczytać reklamy. Spróbuj ponownie za chwilę.",
-    "notEarned": "Obejrzyj cały film, aby odblokować darmowe podsumowanie."
+    "notEarned": "Obejrzyj cały film, aby odblokować darmowe podsumowanie.",
+    "privacyRow": "Ustawienia prywatności reklam",
+    "privacyRowSub": "Zmień zgodę na reklamy (UE)"
   },
   "dates": {
     "deadlineLower": "termin",

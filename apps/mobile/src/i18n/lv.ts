@@ -122,6 +122,8 @@ export const lv: TranslationKeys = {
     upgrade: 'Skatīt plānus',
   },
   ad: {
+    privacyRow: "Reklāmu privātuma izvēles",
+    privacyRowSub: "Mainīt reklāmu piekrišanu (ES)",
     title: 'Bezmaksas kopsavilkumi beigušies',
     body: 'Noskaties īsu video un atbloķē vēl vienu — ar transkriptu un kopsavilkumu. Bez maksas.',
     watch: 'Skatīties reklāmu par bezmaksas kopsavilkumu',
