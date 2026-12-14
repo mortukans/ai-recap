@@ -126,3 +126,9 @@ The visual redesign from `design/ai-recap-design-handoff/HANDOFF.md` is implemen
 
 - Launch: `docs/LAUNCH_CHECKLIST.md` · Store texts: `docs/APP_STORE_LISTING.md` · App Review prep: `docs/APP_REVIEW_NOTES.md` · Privacy: `docs/PRIVACY_POLICY.md` · Setup runbook: `docs/BACKEND_SETUP.md` · Tasks: `docs/AI_RECAP_MVP_TASKS.md` · Architecture: `docs/AI_RECAP_TECHNICAL_ARCHITECTURE.md`
 - App Store Connect app id `6813450802` · RevenueCat project `19269c38` · EAS project `77676bfa-…`
+
+## 1.5.2 (in progress, 2026-12-14)
+- **AdMob approved** (app verified 2026-12-13). 1.5.1 live with rewarded ads.
+- **EU consent:** Google UMP gathered before the first ad (form only in EEA/UK/CH); "Ad privacy choices" row in Settings when Google requires it. AdMob → Privacy & messaging → European regulations message "AI Recap EU consent" published (32 languages, Consent / Do not consent / Manage options).
+- **Long recordings:** transcripts over 60k chars are condensed in ~40k-char parts (3 in parallel), then one recap from the notes. `recap-generate` now aborts at 110 s and returns a retryable 504 (deployed).
+- Open: "Jautāt AI" (chat) still sends the whole transcript — may exceed smaller models' context on 4–5 h recordings.
