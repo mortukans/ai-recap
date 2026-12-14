@@ -438,7 +438,9 @@
     "seePlans": "或升級為無限制",
     "notNow": "以後再說",
     "loadFailed": "目前無法載入廣告。請稍後再試。",
-    "notEarned": "看完整部影片即可解鎖免費摘要。"
+    "notEarned": "看完整部影片即可解鎖免費摘要。",
+    "privacyRow": "廣告隱私選項",
+    "privacyRowSub": "變更廣告同意（歐盟）"
   },
   "dates": {
     "deadlineLower": "截止日期",

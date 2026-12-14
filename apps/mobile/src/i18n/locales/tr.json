@@ -446,7 +446,9 @@
     "seePlans": "Ya da sınırsıza geçin",
     "notNow": "Şimdi değil",
     "loadFailed": "Şu anda reklam yüklenemedi. Lütfen biraz sonra tekrar deneyin.",
-    "notEarned": "Ücretsiz özetinizi açmak için videonun tamamını izleyin."
+    "notEarned": "Ücretsiz özetinizi açmak için videonun tamamını izleyin.",
+    "privacyRow": "Reklam gizlilik seçenekleri",
+    "privacyRowSub": "Reklam onayını değiştir (AB)"
   },
   "dates": {
     "deadlineLower": "son tarih",

@@ -8,7 +8,8 @@
  * real unit id for the public release.
  *
  * TRACKING: none. We request non-personalized (contextual) ads only, so there is no IDFA use and no
- * App Tracking Transparency prompt — nothing about the user is shared with the ad network.
+ * App Tracking Transparency prompt. In the EEA/UK/CH, Google's consent form (UMP) is shown once before
+ * the first ad, and Settings offers "Ad privacy choices" to change it.
  */
 import { Platform } from 'react-native';
 
@@ -40,16 +41,63 @@ export function adsAvailable(): boolean {
   return config.adsEnabled && ads() !== null;
 }
 
-/** Initialize the SDK once. No tracking prompt — we only ever request non-personalized ads. Best-effort. */
-export async function initAds(): Promise<void> {
-  if (initialized) return;
+/**
+ * EU/UK/CH consent (Google UMP, the AdMob "Privacy & messaging" GDPR message). Shows Google's consent
+ * form only where it is required (EEA, UK, Switzerland) and only until the user has answered; elsewhere
+ * it resolves immediately. Returns whether ads may be requested. Best-effort: on any error we still try
+ * to request (Google then serves limited, non-personalized ads).
+ */
+async function gatherConsent(mod: any): Promise<boolean> {
+  try {
+    const info = await mod.AdsConsent.gatherConsent();
+    return info?.canRequestAds !== false;
+  } catch (e) {
+    reportHandledError(e, 'ads/consent');
+    try {
+      const info = await mod.AdsConsent.getConsentInfo();
+      return info?.canRequestAds !== false;
+    } catch {
+      return true;
+    }
+  }
+}
+
+/** Initialize the SDK once, after consent. No tracking prompt — non-personalized ads only. Best-effort. */
+export async function initAds(): Promise<boolean> {
   const mod = ads();
-  if (!mod) return;
+  if (!mod) return false;
+  const canRequest = await gatherConsent(mod);
+  if (!canRequest) return false;
+  if (initialized) return true;
   initialized = true;
   try {
     await mod.default().initialize();
   } catch (e) {
     reportHandledError(e, 'ads/init');
+  }
+  return true;
+}
+
+/** Whether Google requires a "privacy choices" entry point in the app (EEA/UK/CH users who saw the form). */
+export async function adPrivacyOptionsRequired(): Promise<boolean> {
+  if (!adsAvailable()) return false;
+  const mod = ads();
+  try {
+    const info = await mod.AdsConsent.getConsentInfo();
+    return info?.privacyOptionsRequirementStatus === 'REQUIRED';
+  } catch {
+    return false;
+  }
+}
+
+/** Re-open Google's consent form so the user can change their ad privacy choices. Never throws. */
+export async function showAdPrivacyOptions(): Promise<void> {
+  const mod = ads();
+  if (!mod) return;
+  try {
+    await mod.AdsConsent.showPrivacyOptionsForm();
+  } catch (e) {
+    reportHandledError(e, 'ads/privacyOptions');
   }
 }
 
@@ -64,7 +112,9 @@ export interface RewardOutcome {
 export async function showRewardedAd(): Promise<RewardOutcome> {
   const mod = ads();
   if (!mod) return { earned: false, failed: true };
-  await initAds();
+  // EU consent first (Google's form, only where required). If the user declined so that no ad may be
+  // requested at all, report a load failure — the sheet shows its normal "couldn't load an ad" text.
+  if (!(await initAds())) return { earned: false, failed: true };
   // AdMob server-side verification: Google calls our `admob-ssv` function with this account id, and
   // `reward-grant` only grants a credit for a reward Google has signed for this account.
   let userId: string | undefined;

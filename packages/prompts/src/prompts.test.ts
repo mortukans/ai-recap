@@ -1,6 +1,6 @@
 import type { Context, TranscriptSegment } from '@ai-recap/core';
 import { describe, expect, it } from 'vitest';
-import { buildChatMessages, buildRecapMessages } from './assembler';
+import { buildChatMessages, buildPartNotesMessages, buildRecapMessages, splitTranscriptForNotes } from './assembler';
 import { PRESET_DEFINITIONS, builtInContexts, presetContextId } from './presets';
 
 describe('presets', () => {
@@ -67,5 +67,46 @@ describe('buildChatMessages', () => {
     expect(msgs[0]?.role).toBe('system');
     expect(msgs[0]?.content).toContain('Transcript body');
     expect(msgs.at(-1)?.content).toBe('What was decided?');
+  });
+});
+
+describe('long recordings', () => {
+  const seg = (i: number, text: string): TranscriptSegment => ({
+    id: `s${i}`,
+    recapId: 'r',
+    startTime: i * 60,
+    endTime: i * 60 + 59,
+    text,
+  } as TranscriptSegment);
+
+  it('splits into consecutive parts under the size cap, never splitting a segment', () => {
+    const t = Array.from({ length: 10 }, (_, i) => seg(i, 'x'.repeat(90)));
+    const parts = splitTranscriptForNotes(t, 300);
+    expect(parts.length).toBeGreaterThan(1);
+    expect(parts.flat()).toEqual(t);
+    for (const p of parts) expect(p.length).toBeGreaterThan(0);
+  });
+
+  it('keeps a short transcript as one part', () => {
+    const t = [seg(0, 'hi'), seg(1, 'there')];
+    expect(splitTranscriptForNotes(t, 10_000)).toEqual([t]);
+  });
+
+  it('part notes carry the part number and original [time] markers', () => {
+    const msgs = buildPartNotesMessages({ context: null, part: 2, parts: 3, transcript: [seg(65, 'Budget is 5k')] });
+    expect(msgs[1]?.content).toContain('Part 2 of 3');
+    expect(msgs[1]?.content).toContain('[1:05:00]');
+  });
+
+  it('recap from notes says the markers are original audio times', () => {
+    const msgs = buildRecapMessages({
+      context: null,
+      templateInstructions: '',
+      meta: { detectedLanguages: [], durationSeconds: 18000 },
+      transcript: '## Part 1 of 2\n[0:10] Decided X',
+      transcriptIsNotes: true,
+    });
+    expect(msgs[1]?.content).toContain('condensed notes of a long recording');
+    expect(msgs[1]?.content).toContain('[0:10] Decided X');
   });
 });

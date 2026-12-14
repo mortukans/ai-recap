@@ -462,7 +462,9 @@
     "seePlans": "Nebo bez omezení",
     "notNow": "Teď ne",
     "loadFailed": "Reklamu se teď nepodařilo načíst. Zkuste to prosím za chvíli znovu.",
-    "notEarned": "Zhlédněte celé video a odemkněte rekapitulaci zdarma."
+    "notEarned": "Zhlédněte celé video a odemkněte rekapitulaci zdarma.",
+    "privacyRow": "Volby soukromí reklam",
+    "privacyRowSub": "Změnit souhlas s reklamami (EU)"
   },
   "dates": {
     "deadlineLower": "termín",

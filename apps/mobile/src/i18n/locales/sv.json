@@ -446,7 +446,9 @@
     "seePlans": "Eller välj obegränsat",
     "notNow": "Inte nu",
     "loadFailed": "Det gick inte att läsa in en annons just nu. Försök igen om en stund.",
-    "notEarned": "Se hela videon för att låsa upp din gratis sammanfattning."
+    "notEarned": "Se hela videon för att låsa upp din gratis sammanfattning.",
+    "privacyRow": "Integritetsval för annonser",
+    "privacyRowSub": "Ändra ditt annonssamtycke (EU)"
   },
   "dates": {
     "deadlineLower": "deadline",

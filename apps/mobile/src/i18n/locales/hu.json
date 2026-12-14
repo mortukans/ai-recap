@@ -446,7 +446,9 @@
     "seePlans": "Vagy válts korlátlanra",
     "notNow": "Most nem",
     "loadFailed": "Most nem sikerült reklámot betölteni. Próbáld újra egy pillanat múlva.",
-    "notEarned": "Nézd végig a videót az ingyenes összefoglaló feloldásához."
+    "notEarned": "Nézd végig a videót az ingyenes összefoglaló feloldásához.",
+    "privacyRow": "Hirdetési adatvédelmi beállítások",
+    "privacyRowSub": "Hirdetési hozzájárulás módosítása (EU)"
   },
   "dates": {
     "deadlineLower": "határidő",

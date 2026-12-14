@@ -438,7 +438,9 @@
     "seePlans": "または Unlimited にする",
     "notNow": "今はしない",
     "loadFailed": "現在広告を読み込めません。しばらくしてからもう一度お試しください。",
-    "notEarned": "無料のまとめを利用するには、動画を最後まで見てください。"
+    "notEarned": "無料のまとめを利用するには、動画を最後まで見てください。",
+    "privacyRow": "広告のプライバシー設定",
+    "privacyRowSub": "広告の同意を変更（EU）"
   },
   "dates": {
     "deadlineLower": "締め切り",

@@ -446,7 +446,9 @@
     "seePlans": "Of kies Unlimited",
     "notNow": "Niet nu",
     "loadFailed": "Kan nu geen advertentie laden. Probeer het zo opnieuw.",
-    "notEarned": "Bekijk de hele video om je gratis recap te ontgrendelen."
+    "notEarned": "Bekijk de hele video om je gratis recap te ontgrendelen.",
+    "privacyRow": "Privacykeuzes voor advertenties",
+    "privacyRowSub": "Je advertentietoestemming wijzigen (EU)"
   },
   "dates": {
     "deadlineLower": "deadline",

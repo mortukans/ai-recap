@@ -438,7 +438,9 @@
     "seePlans": "Hoặc dùng không giới hạn",
     "notNow": "Để sau",
     "loadFailed": "Hiện không thể tải quảng cáo. Vui lòng thử lại sau giây lát.",
-    "notEarned": "Xem hết video để mở khóa bản tóm tắt miễn phí của bạn."
+    "notEarned": "Xem hết video để mở khóa bản tóm tắt miễn phí của bạn.",
+    "privacyRow": "Lựa chọn quyền riêng tư quảng cáo",
+    "privacyRowSub": "Thay đổi đồng ý quảng cáo (EU)"
   },
   "dates": {
     "deadlineLower": "hạn chót",

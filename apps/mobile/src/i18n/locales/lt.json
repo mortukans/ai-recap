@@ -462,7 +462,9 @@
     "seePlans": "Arba rinkitės Unlimited",
     "notNow": "Ne dabar",
     "loadFailed": "Šiuo metu nepavyko įkelti reklamos. Netrukus bandykite dar kartą.",
-    "notEarned": "Peržiūrėkite visą vaizdo įrašą, kad atrakintumėte nemokamą santrauką."
+    "notEarned": "Peržiūrėkite visą vaizdo įrašą, kad atrakintumėte nemokamą santrauką.",
+    "privacyRow": "Reklamų privatumo pasirinkimai",
+    "privacyRowSub": "Keisti sutikimą dėl reklamų (ES)"
   },
   "dates": {
     "deadlineLower": "terminas",

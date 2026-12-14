@@ -462,7 +462,9 @@
     "seePlans": "Alebo prejdite na Unlimited",
     "notNow": "Teraz nie",
     "loadFailed": "Reklamu sa teraz nepodarilo načítať. Skúste to znova o chvíľu.",
-    "notEarned": "Pozrite si celé video a odomknite bezplatné zhrnutie."
+    "notEarned": "Pozrite si celé video a odomknite bezplatné zhrnutie.",
+    "privacyRow": "Voľby súkromia reklám",
+    "privacyRowSub": "Zmeniť súhlas s reklamami (EÚ)"
   },
   "dates": {
     "deadlineLower": "termín",

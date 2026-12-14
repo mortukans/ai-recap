@@ -446,7 +446,9 @@
     "seePlans": "O passa a il·limitat",
     "notNow": "Ara no",
     "loadFailed": "Ara no s’ha pogut carregar cap anunci. Torna-ho a provar d’aquí a un moment.",
-    "notEarned": "Mira el vídeo sencer per desbloquejar el teu resum gratuït."
+    "notEarned": "Mira el vídeo sencer per desbloquejar el teu resum gratuït.",
+    "privacyRow": "Opcions de privadesa dels anuncis",
+    "privacyRowSub": "Canvia el consentiment d'anuncis (UE)"
   },
   "dates": {
     "deadlineLower": "termini",

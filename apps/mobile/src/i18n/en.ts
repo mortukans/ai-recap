@@ -120,6 +120,8 @@ export const en = {
     upgrade: 'See plans',
   },
   ad: {
+    privacyRow: "Ad privacy choices",
+    privacyRowSub: "Change your ad consent (EU)",
     title: 'Out of free recaps',
     body: 'Watch a short video to unlock another one — with transcript and recap. Free.',
     watch: 'Watch ad for a free recap',

@@ -446,7 +446,9 @@
     "seePlans": "Või vali piiramatu pakett",
     "notNow": "Mitte praegu",
     "loadFailed": "Reklaami ei õnnestunud praegu laadida. Proovi hetke pärast uuesti.",
-    "notEarned": "Vaata video lõpuni, et avada tasuta kokkuvõte."
+    "notEarned": "Vaata video lõpuni, et avada tasuta kokkuvõte.",
+    "privacyRow": "Reklaamide privaatsusvalikud",
+    "privacyRowSub": "Muuda reklaaminõusolekut (EL)"
   },
   "dates": {
     "deadlineLower": "tähtaeg",

@@ -446,7 +446,9 @@
     "seePlans": "O pasa a ilimitado",
     "notNow": "Ahora no",
     "loadFailed": "No se ha podido cargar un anuncio. Inténtalo de nuevo en un momento.",
-    "notEarned": "Mira el vídeo completo para desbloquear tu resumen gratis."
+    "notEarned": "Mira el vídeo completo para desbloquear tu resumen gratis.",
+    "privacyRow": "Opciones de privacidad de anuncios",
+    "privacyRowSub": "Cambiar tu consentimiento de anuncios (UE)"
   },
   "dates": {
     "deadlineLower": "fecha límite",

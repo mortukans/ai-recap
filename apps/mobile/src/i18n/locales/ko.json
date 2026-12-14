@@ -438,7 +438,9 @@
     "seePlans": "또는 Unlimited로 업그레이드",
     "notNow": "나중에",
     "loadFailed": "지금은 광고를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.",
-    "notEarned": "무료 요약을 받으려면 동영상을 끝까지 시청하세요."
+    "notEarned": "무료 요약을 받으려면 동영상을 끝까지 시청하세요.",
+    "privacyRow": "광고 개인정보 선택",
+    "privacyRowSub": "광고 동의 변경 (EU)"
   },
   "dates": {
     "deadlineLower": "마감일",

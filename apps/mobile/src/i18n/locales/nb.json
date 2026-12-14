@@ -446,7 +446,9 @@
     "seePlans": "Eller velg Unlimited",
     "notNow": "Ikke nå",
     "loadFailed": "Kunne ikke laste inn en reklame nå. Prøv igjen om litt.",
-    "notEarned": "Se hele videoen for å låse opp den gratis oppsummeringen."
+    "notEarned": "Se hele videoen for å låse opp den gratis oppsummeringen.",
+    "privacyRow": "Personvernvalg for annonser",
+    "privacyRowSub": "Endre annonsesamtykke (EU)"
   },
   "dates": {
     "deadlineLower": "frist",

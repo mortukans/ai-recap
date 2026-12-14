@@ -446,7 +446,9 @@
     "seePlans": "Sau treci la Unlimited",
     "notNow": "Nu acum",
     "loadFailed": "Nu s-a putut încărca o reclamă acum. Încearcă din nou peste puțin timp.",
-    "notEarned": "Urmărește tot videoclipul pentru a debloca rezumatul gratuit."
+    "notEarned": "Urmărește tot videoclipul pentru a debloca rezumatul gratuit.",
+    "privacyRow": "Opțiuni de confidențialitate pentru reclame",
+    "privacyRowSub": "Modifică acordul pentru reclame (UE)"
   },
   "dates": {
     "deadlineLower": "termen limită",

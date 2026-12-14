@@ -462,7 +462,9 @@
     "seePlans": "Ali preidite na Unlimited",
     "notNow": "Ne zdaj",
     "loadFailed": "Oglasa trenutno ni bilo mogoče naložiti. Poskusite znova čez trenutek.",
-    "notEarned": "Oglejte si celoten video, da odklenete brezplačen povzetek."
+    "notEarned": "Oglejte si celoten video, da odklenete brezplačen povzetek.",
+    "privacyRow": "Izbire zasebnosti oglasov",
+    "privacyRowSub": "Spremeni privolitev za oglase (EU)"
   },
   "dates": {
     "deadlineLower": "rok",

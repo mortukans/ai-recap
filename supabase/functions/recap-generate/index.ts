@@ -2,7 +2,18 @@
 // Body: LlmRequest from the app { model: 'fast'|'balanced'|'best'|'google'|'openai'|'anthropic'|<ignored>,
 //       messages, temperature?, maxOutputTokens?, responseJsonSchema? } plus optional recapId for metering.
 // Returns LlmResult { text, model, usage }. Unknown model keys fall back to Google (Gemini).
-import { LLM_TIERS, admin, callOpenRouter, costMicros, json, recordUsage, requireFairUse, requireUser } from '../_shared/hosted.ts';
+import {
+  LLM_TIERS,
+  PROVIDER_TIMEOUT_MS,
+  admin,
+  callOpenRouter,
+  costMicros,
+  isProviderTimeout,
+  json,
+  recordUsage,
+  requireFairUse,
+  requireUser,
+} from '../_shared/hosted.ts';
 
 interface Body {
   model?: string;
@@ -39,7 +50,8 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const r = await callOpenRouter(payload);
+    // Give up before Supabase's 150 s wall clock so the app gets a clean, retryable 504 (not an opaque 546).
+    const r = await callOpenRouter(payload, AbortSignal.timeout(PROVIDER_TIMEOUT_MS));
     await recordUsage(db, {
       user_id: who.userId,
       recap_client_id: body.recapId ?? null,
@@ -55,6 +67,8 @@ Deno.serve(async (req) => {
       usage: r.usage ? { inputTokens: r.usage.prompt_tokens ?? 0, outputTokens: r.usage.completion_tokens ?? 0 } : null,
     });
   } catch (e) {
-    return json({ error: String(e) }, 502);
+    const timeout = isProviderTimeout(e);
+    console.error(`[recap-generate] ${model} ${timeout ? 'timed out' : 'failed'}: ${String(e).slice(0, 300)}`);
+    return timeout ? json({ error: 'provider_timeout' }, 504) : json({ error: String(e).slice(0, 300) }, 502);
   }
 });

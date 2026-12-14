@@ -438,7 +438,9 @@
     "seePlans": "Atau naik taraf ke Unlimited",
     "notNow": "Bukan sekarang",
     "loadFailed": "Tidak dapat memuatkan iklan sekarang. Sila cuba lagi sebentar lagi.",
-    "notEarned": "Tonton video sepenuhnya untuk membuka recap percuma anda."
+    "notEarned": "Tonton video sepenuhnya untuk membuka recap percuma anda.",
+    "privacyRow": "Pilihan privasi iklan",
+    "privacyRowSub": "Tukar persetujuan iklan (EU)"
   },
   "dates": {
     "deadlineLower": "tarikh akhir",
