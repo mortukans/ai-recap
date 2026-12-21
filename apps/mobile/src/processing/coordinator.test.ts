@@ -102,6 +102,7 @@ vi.mock('../lib/prefs', () => ({
   getRecapModels: async () => ({}),
   getSummaryModel: async () => null,
   getRecordingLanguage: async () => 'auto',
+  getRecapLanguage: async () => 'auto',
   getProcessingPaused: async () => h.state.pausedPref,
   setProcessingPaused: async (v: boolean) => {
     h.state.pausedPref = v;

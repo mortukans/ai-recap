@@ -8,7 +8,7 @@ import { AiRecapError } from '@ai-recap/core';
 import { DEFAULT_TRANSCRIPTION_MODEL, SmartTranscriber } from '../../ai';
 import { artifactsRepo, chunksRepo, recapsRepo, segmentsRepo } from '../../db';
 import { newId } from '../../lib/ids';
-import { getHostedTranscriptionChoice, getRecapModels, getRecordingLanguage, getTranscriptionModel } from '../../lib/prefs';
+import { getHostedTranscriptionChoice, getRecapLanguage, getRecapModels, getTranscriptionModel } from '../../lib/prefs';
 import { clearResume } from './transcriptResume';
 import { getActiveOpenRouterKey } from '../../security/activeKey';
 
@@ -81,7 +81,7 @@ export async function retranscribe(recapId: string, opts?: { onProgress?: (done:
   const result = await new SmartTranscriber().transcribe({
     recapId,
     audioUris: chunks.map((ch) => ch.relativePath),
-    languageHint: await getRecordingLanguage(),
+    languageHint: await getRecapLanguage(recapId),
     onProgress: opts?.onProgress,
   });
   if (result.segments.length === 0) {

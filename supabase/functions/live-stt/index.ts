@@ -95,7 +95,7 @@ Deno.serve(async (req) => {
     const m = typeof e.data === 'string' ? e.data : '';
     if (!m) return;
     if (upstream?.readyState === WS.OPEN) upstream.send(m);
-    else if (pending.length < 200) pending.push(m);
+    else if (pending.length < 400) pending.push(m);
   };
   client.onclose = () => closeAll('client_closed');
   client.onerror = () => closeAll('client_error');

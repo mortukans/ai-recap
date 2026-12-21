@@ -253,6 +253,8 @@ export interface RecapModels {
   transcriptionModel?: string;
   summaryChoice?: HostedSummaryChoice;
   transcriptionChoice?: HostedTranscriptionChoice;
+  /** Language pinned for this recording (set when it was recorded with the real-time live transcript). */
+  language?: string;
 }
 
 export async function getRecapModels(recapId: string): Promise<RecapModels> {
@@ -401,6 +403,11 @@ export async function getRecordingLanguage(): Promise<RecordingLanguage> {
   } catch {
     return 'auto';
   }
+}
+
+/** Transcription language for one recap: its pinned language if any, else the global setting. */
+export async function getRecapLanguage(recapId: string): Promise<RecordingLanguage> {
+  return (await getRecapModels(recapId)).language || (await getRecordingLanguage());
 }
 
 export async function setRecordingLanguage(lang: RecordingLanguage): Promise<void> {

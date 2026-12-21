@@ -39,6 +39,7 @@ export function useRecording() {
   const [level, setLevel] = useState(0);
   const [contextId, setContextIdState] = useState<string | null>(null);
   const recapIdRef = useRef<string | null>(null);
+  const [recapId, setRecapId] = useState<string | null>(null);
   const secondsRef = useRef(0); // latest duration for callbacks that must not re-create on every tick
   const subsRef = useRef<{ remove: () => void }[]>([]);
 
@@ -82,6 +83,7 @@ export function useRecording() {
         updatedAt: now,
       });
       recapIdRef.current = id;
+      setRecapId(id);
       createdId = id;
 
       subsRef.current.push(
@@ -153,6 +155,7 @@ export function useRecording() {
       cleanup();
       if (createdId) {
         recapIdRef.current = null;
+        setRecapId(null);
         await deleteRecapCompletely(createdId).catch(() => undefined);
       }
       setError(isAudio ? 'audio' : msg);
@@ -227,6 +230,7 @@ export function useRecording() {
       setSeconds(0);
       secondsRef.current = 0;
       recapIdRef.current = null;
+      setRecapId(null);
     }
   }, [cleanup]);
 
@@ -256,8 +260,9 @@ export function useRecording() {
       setSeconds(0);
       secondsRef.current = 0;
       recapIdRef.current = null;
+      setRecapId(null);
     }
   }, [cleanup]);
 
-  return { status, seconds, error, start, pause, resume, finish, cancel, chunkCount, contextId, setContext, level };
+  return { status, seconds, error, start, pause, resume, finish, cancel, chunkCount, contextId, setContext, level, recapId };
 }

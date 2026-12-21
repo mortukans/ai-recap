@@ -30,7 +30,7 @@ export default function RecordingScreen() {
   const router = useRouter();
   const th = useTheme();
   useKeepAwake();
-  const { status, seconds, error, start, pause, resume, finish, cancel, chunkCount, contextId, setContext, level } = useRecording();
+  const { status, seconds, error, start, pause, resume, finish, cancel, chunkCount, contextId, setContext, level, recapId } = useRecording();
   const insets = useSafeAreaInsets();
   const caps = useCapabilities();
   const limit = recordingLimitState(seconds, caps.maxRecordingMinutes);
@@ -59,7 +59,7 @@ export default function RecordingScreen() {
 
   const isPaused = status === 'paused';
   const isActive = status === 'recording' || status === 'paused';
-  const live = useLiveTranscript(isActive);
+  const live = useLiveTranscript(isActive, recapId);
   const liveScroll = useRef<ScrollView>(null);
   const liveOn = live.enabled;
 
