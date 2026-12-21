@@ -49,3 +49,4 @@ coverage/
 
 # supabase cli scratch
 supabase/.temp/
+design/store-screenshots/locales/
