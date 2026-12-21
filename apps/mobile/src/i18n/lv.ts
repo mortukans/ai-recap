@@ -582,7 +582,7 @@ export const lv: TranslationKeys = {
   live: {
     setting: "Transkripcija ierakstot",
     realtime: "Reāllaikā",
-    settingHint: "Reāllaikā vārdi parādās ekrānā, kamēr runā. Dažās valodās (piemēram, latviešu) teksts seko ar dažu sekunžu nobīdi. Saglabātais transkripts un kopsavilkums tiek izveidoti pēc ieraksta beigām, kā līdz šim.",
+    settingHint: "Reāllaikā vārdi parādās ekrānā, kamēr runā, ar runātāju atzīmēm. Saglabātais transkripts un kopsavilkums tiek izveidoti pēc ieraksta beigām, kā līdz šim.",
     listening: "Klausos… vārdi parādīsies šeit, kamēr runā.",
     unsupported: "Šai valodai šajā iPhone tiešraides teksts nav pieejams. Pilns transkripts būs gatavs pēc ieraksta beigām. Valodu var mainīt Iestatījumi → Ieraksts.",
     denied: "Atļauj AI Recap runas atpazīšanu iOS iestatījumos, lai redzētu tiešraides tekstu. Ieraksts turpinās kā parasti.",

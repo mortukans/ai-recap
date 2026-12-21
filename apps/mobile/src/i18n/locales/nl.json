@@ -577,7 +577,7 @@
   "live": {
     "setting": "Transcriptie tijdens opname",
     "realtime": "Realtime",
-    "settingHint": "Realtime toont de woorden op het scherm terwijl je spreekt. In sommige talen (bijv. Lets) loopt de tekst een paar seconden achter. Het opgeslagen transcript en de recap worden zoals voorheen gemaakt nadat je klaar bent.",
+    "settingHint": "Realtime toont de woorden op het scherm terwijl je spreekt, met sprekerlabels. Het opgeslagen transcript en de recap worden zoals voorheen gemaakt nadat je klaar bent.",
     "listening": "Luistert… woorden verschijnen hier terwijl je spreekt.",
     "unsupported": "Live tekst is niet beschikbaar voor deze taal op deze iPhone. Je volledige transcript is klaar zodra je klaar bent. Je kunt de taal wijzigen in Instellingen → Opname.",
     "denied": "Sta spraakherkenning toe voor AI Recap in iOS-instellingen om live tekst te zien. De opname gaat gewoon door."

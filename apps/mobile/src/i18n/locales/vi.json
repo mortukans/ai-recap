@@ -569,7 +569,7 @@
   "live": {
     "setting": "Chép lời khi ghi âm",
     "realtime": "Trực tiếp",
-    "settingHint": "Trực tiếp hiển thị lời trên màn hình khi bạn nói. Ở một số ngôn ngữ (ví dụ: tiếng Latvia), văn bản hiển thị chậm vài giây. Bản chép lời và bản tóm tắt được lưu sẽ được tạo sau khi bạn kết thúc, như trước.",
+    "settingHint": "Trực tiếp hiển thị lời trên màn hình khi bạn nói, kèm nhãn người nói. Bản chép lời và bản tóm tắt được lưu sẽ được tạo sau khi bạn kết thúc, như trước.",
     "listening": "Đang nghe… lời sẽ hiện ở đây khi bạn nói.",
     "unsupported": "Văn bản trực tiếp không khả dụng cho ngôn ngữ này trên iPhone này. Bản chép lời đầy đủ sẽ sẵn sàng sau khi bạn kết thúc. Bạn có thể đổi ngôn ngữ trong Cài đặt → Ghi âm.",
     "denied": "Cho phép Nhận dạng giọng nói cho AI Recap trong Cài đặt iOS để xem văn bản trực tiếp. Quá trình ghi âm vẫn tiếp tục bình thường."

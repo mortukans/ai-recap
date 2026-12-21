@@ -166,7 +166,19 @@ export default function RecordingScreen() {
                 showsVerticalScrollIndicator={false}
                 onContentSizeChange={() => liveScroll.current?.scrollToEnd({ animated: true })}
               >
-                {live.committed || live.partial ? (
+                {live.turns && live.turns.length > 0 ? (
+                  <View style={{ gap: 10 }}>
+                    {live.turns.map((turn, i) => (
+                      <Text key={i} style={[Type.body, { color: th.text, fontSize: 17, lineHeight: 24 }]}>
+                        {turn.speaker !== null && (i === 0 || live.turns![i - 1].speaker !== turn.speaker) ? (
+                          <Text style={{ color: th.accentText, fontWeight: '600' }}>{`${t('ui.speakerN', { n: turn.speaker })}: `}</Text>
+                        ) : null}
+                        {turn.text}
+                      </Text>
+                    ))}
+                    {live.partial ? <Text style={[Type.body, { color: th.text2, fontSize: 17, lineHeight: 24 }]}>{live.partial}</Text> : null}
+                  </View>
+                ) : live.committed || live.partial ? (
                   <Text style={[Type.body, { color: th.text, fontSize: 17, lineHeight: 24 }]}>
                     {live.committed}
                     {live.committed && live.partial ? ' ' : ''}

@@ -569,7 +569,7 @@
   "live": {
     "setting": "Transkripsi semasa merakam",
     "realtime": "Masa nyata",
-    "settingHint": "Masa nyata memaparkan perkataan pada skrin semasa anda bercakap. Dalam sesetengah bahasa (cth. bahasa Latvia), teks muncul beberapa saat lewat. Transkrip dan ringkasan yang disimpan dibuat selepas anda selesai, seperti biasa.",
+    "settingHint": "Masa nyata memaparkan perkataan pada skrin semasa anda bercakap, dengan label penutur. Transkrip dan ringkasan yang disimpan dibuat selepas anda selesai, seperti biasa.",
     "listening": "Mendengar… perkataan akan muncul di sini semasa anda bercakap.",
     "unsupported": "Teks langsung tidak tersedia untuk bahasa ini pada iPhone ini. Transkrip penuh anda akan sedia selepas anda selesai. Anda boleh menukar bahasa dalam Tetapan → Rakaman.",
     "denied": "Benarkan Pengecaman Pertuturan untuk AI Recap dalam Tetapan iOS untuk melihat teks langsung. Rakaman diteruskan seperti biasa."

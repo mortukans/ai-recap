@@ -577,7 +577,7 @@
   "live": {
     "setting": "Transcrição durante a gravação",
     "realtime": "Em direto",
-    "settingHint": "«Em direto» mostra as palavras no ecrã enquanto fala. Em alguns idiomas (p. ex., letão) o texto surge com alguns segundos de atraso. A transcrição guardada e o resumo são criados quando terminar, como antes.",
+    "settingHint": "«Em direto» mostra as palavras no ecrã enquanto fala, com identificação dos oradores. A transcrição guardada e o resumo são criados quando terminar, como antes.",
     "listening": "A ouvir… as palavras aparecem aqui enquanto fala.",
     "unsupported": "O texto em direto não está disponível para este idioma neste iPhone. A transcrição completa estará pronta quando terminar. Pode alterar o idioma em Definições → Gravação.",
     "denied": "Permita o Reconhecimento de voz para o AI Recap nas Definições do iOS para ver o texto em direto. A gravação continua normalmente."

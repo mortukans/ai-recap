@@ -577,7 +577,7 @@
   "live": {
     "setting": "Trascrizione durante la registrazione",
     "realtime": "In diretta",
-    "settingHint": "In diretta mostra le parole sullo schermo mentre parli. In alcune lingue (ad es. il lettone) il testo arriva con qualche secondo di ritardo. La trascrizione salvata e il riepilogo vengono creati al termine, come prima.",
+    "settingHint": "In diretta mostra le parole sullo schermo mentre parli, con l'indicazione di chi parla. La trascrizione salvata e il riepilogo vengono creati al termine, come prima.",
     "listening": "In ascolto… le parole appariranno qui mentre parli.",
     "unsupported": "Il testo in tempo reale non è disponibile per questa lingua su questo iPhone. La trascrizione completa sarà pronta al termine. Puoi cambiare la lingua in Impostazioni → Registrazione.",
     "denied": "Consenti il Riconoscimento vocale per AI Recap nelle Impostazioni di iOS per vedere il testo in tempo reale. La registrazione continua normalmente."

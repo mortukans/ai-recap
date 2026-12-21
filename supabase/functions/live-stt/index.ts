@@ -13,7 +13,9 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import WS from 'npm:ws@8.18.0';
 import { LIVE_PROVIDER, admin, recordUsage, requireFairUse } from '../_shared/hosted.ts';
 
-const MODEL = 'elevenlabs/scribe-v2-realtime';
+const MODEL_V2 = 'elevenlabs/scribe-v2-realtime';
+/** Scribe v3 Live: realtime speaker labels (diarize=true). */
+const MODEL_V3 = 'elevenlabs/scribe-v3-live';
 const UPSTREAM = 'wss://openrouter.ai/api/alpha/realtime';
 
 async function userFromJwt(jwt: string): Promise<string | null> {
@@ -35,7 +37,11 @@ Deno.serve(async (req) => {
   if (throttled) return throttled;
 
   const lang = (url.searchParams.get('lang') ?? '').replace(/[^a-zA-Z-]/g, '').split('-')[0];
+  // ?speakers=1 → Scribe v3 Live with diarization (draft labels on partials + diarized_transcript events).
+  const speakers = url.searchParams.get('speakers') === '1';
+  const MODEL = speakers ? MODEL_V3 : MODEL_V2;
   const params = new URLSearchParams({ model: MODEL, audio_format: 'pcm_16000', commit_strategy: 'vad' });
+  if (speakers) params.set('diarize', 'true');
   if (lang) params.set('language_code', lang);
 
   const { socket: client, response } = Deno.upgradeWebSocket(req);

@@ -577,7 +577,7 @@
   "live": {
     "setting": "Transkription während der Aufnahme",
     "realtime": "Echtzeit",
-    "settingHint": "Echtzeit zeigt die Wörter beim Sprechen auf dem Bildschirm. In manchen Sprachen (z. B. Lettisch) folgt der Text mit einigen Sekunden Verzögerung. Das gespeicherte Transkript und der Recap entstehen wie bisher nach dem Ende der Aufnahme.",
+    "settingHint": "Echtzeit zeigt die Wörter beim Sprechen auf dem Bildschirm, mit Sprecherkennzeichnung. Das gespeicherte Transkript und der Recap entstehen wie bisher nach dem Ende der Aufnahme.",
     "listening": "Hört zu… die Wörter erscheinen hier, während du sprichst.",
     "unsupported": "Live-Text ist für diese Sprache auf diesem iPhone nicht verfügbar. Dein vollständiges Transkript ist nach dem Ende fertig. Die Sprache kannst du unter Einstellungen → Aufnahme ändern.",
     "denied": "Erlaube die Spracherkennung für AI Recap in den iOS-Einstellungen, um Live-Text zu sehen. Die Aufnahme läuft normal weiter."

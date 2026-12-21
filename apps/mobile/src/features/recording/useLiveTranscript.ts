@@ -1,11 +1,11 @@
 /**
  * Real-time transcript on the recording screen (Settings → "Transcription while recording" → Real-time).
  *
- * Engines, picked per language:
- *  - Apple Speech (instant, on-device when available) for the languages Apple recognizes live;
- *  - stream (e.g. Latvian): microphone PCM → our `live-stt` relay → ElevenLabs Scribe v2 Realtime
- *    (OpenRouter), partial + committed text within a second;
- *  - pieces (fallback when the stream can't connect): short clips cut at pauses, transcribed one by one.
+ * Engines, in order of preference:
+ *  - stream: microphone PCM → our `live-stt` relay → ElevenLabs Scribe v3 Live (OpenRouter realtime),
+ *    text within a second, with speaker labels — every language, incl. Latvian;
+ *  - Apple Speech (on-device when available) if the stream can't connect and Apple knows the language;
+ *  - pieces: short clips cut at pauses, transcribed one by one (last resort).
  * Display only: the saved transcript and recap still come from the chunk pipeline after Finish.
  */
 import { Recorder, type LiveTranscriptMode } from '@ai-recap/recorder';
@@ -18,6 +18,12 @@ import { getLiveTranscriptPref, getRecordingLanguage } from '../../lib/prefs';
 
 export type LiveEngine = LiveTranscriptMode | 'cloud' | 'stream';
 
+/** One speaker's consecutive words (stream engine with speaker detection). speaker = 1-based. */
+export interface LiveTurn {
+  speaker: number | null;
+  text: string;
+}
+
 export interface LiveTranscriptState {
   /** false = Standard mode (no panel). */
   enabled: boolean;
@@ -27,6 +33,8 @@ export interface LiveTranscriptState {
   partial: string;
   /** Language code used for recognition (e.g. "en"). */
   language: string;
+  /** Committed text split by speaker (stream engine only); when set, render this instead of `committed`. */
+  turns?: LiveTurn[];
 }
 
 /**
@@ -116,11 +124,30 @@ export function useLiveTranscript(active: boolean): LiveTranscriptState {
     let ws: WebSocket | null = null;
     let connecting = false;
     let streamCommitted = '';
+    // segment_index → turns. committed_transcript fills a segment without speakers; the following
+    // diarized_transcript replaces it with per-speaker turns.
+    const segments = new Map<number, LiveTurn[]>();
+    const turnsNow = (): LiveTurn[] => {
+      const out: LiveTurn[] = [];
+      for (const k of [...segments.keys()].sort((a, b) => a - b)) {
+        for (const t of segments.get(k) ?? []) {
+          const last = out[out.length - 1];
+          if (last && (last.speaker === t.speaker || t.speaker === null)) last.text = `${last.text} ${t.text}`;
+          else out.push({ ...t });
+        }
+      }
+      return out;
+    };
     let failures = 0;
     let streamLang = '';
     const backlog: string[] = []; // audio captured while (re)connecting, ~2 s max
     const switchToPieces = async () => {
       await Recorder.setLiveStream(false);
+      const apple = await Recorder.startLiveTranscript(streamLang);
+      if (apple === 'on-device' || apple === 'server') {
+        if (alive) setState((s) => ({ ...s, mode: apple, turns: undefined }));
+        return;
+      }
       const ok = await Recorder.setLiveSegments(true);
       shown = streamCommitted;
       if (alive) setState((s) => ({ ...s, mode: ok ? 'cloud' : 'unsupported' }));
@@ -130,14 +157,19 @@ export function useLiveTranscript(active: boolean): LiveTranscriptState {
       connecting = true;
       const { data } = await supabase.auth.getSession();
       const jwt = data.session?.access_token ?? '';
-      const url = `${SUPABASE_URL.replace(/^http/, 'ws')}/functions/v1/live-stt?jwt=${encodeURIComponent(jwt)}&lang=${encodeURIComponent(streamLang)}`;
+      const url = `${SUPABASE_URL.replace(/^http/, 'ws')}/functions/v1/live-stt?jwt=${encodeURIComponent(jwt)}&lang=${encodeURIComponent(streamLang)}&speakers=1`;
       const sock = new WebSocket(url);
       ws = sock;
       sock.onopen = () => {
         connecting = false;
       };
       sock.onmessage = (e) => {
-        let m: { message_type?: string; text?: string };
+        let m: {
+          message_type?: string;
+          text?: string;
+          segment_index?: number;
+          words?: { text: string; type?: string; speaker_id?: string }[];
+        };
         try {
           m = JSON.parse(String(e.data));
         } catch {
@@ -151,7 +183,23 @@ export function useLiveTranscript(active: boolean): LiveTranscriptState {
         } else if (m.message_type === 'committed_transcript') {
           const piece = (m.text ?? '').trim();
           if (piece) streamCommitted = streamCommitted ? `${streamCommitted} ${piece}` : piece;
-          if (alive) setState((s) => ({ ...s, committed: streamCommitted, partial: '' }));
+          const idx = m.segment_index ?? segments.size + 100000;
+          if (piece && !segments.has(idx)) segments.set(idx, [{ speaker: null, text: piece }]);
+          if (alive) setState((s) => ({ ...s, committed: streamCommitted, partial: '', turns: turnsNow() }));
+        } else if (m.message_type === 'diarized_transcript' && m.words && m.segment_index !== undefined) {
+          const turns: LiveTurn[] = [];
+          for (const w of m.words) {
+            const n = Number((w.speaker_id ?? '').replace(/\D/g, ''));
+            const speaker = Number.isFinite(n) && (w.speaker_id ?? '') !== '' ? n + 1 : null;
+            const last = turns[turns.length - 1];
+            if (last && (last.speaker === speaker || w.type === 'spacing')) last.text += w.text;
+            else turns.push({ speaker, text: w.text });
+          }
+          segments.set(
+            m.segment_index,
+            turns.map((t) => ({ ...t, text: t.text.trim() })).filter((t) => t.text),
+          );
+          if (alive) setState((s) => ({ ...s, turns: turnsNow() }));
         }
       };
       const dropped = () => {
@@ -190,16 +238,16 @@ export function useLiveTranscript(active: boolean): LiveTranscriptState {
       // Always pin the language for cloud pieces: a few seconds of audio is too little to detect it.
       hint = language.split('-')[0];
       if (alive) setState((s) => ({ ...s, enabled: true, language }));
-      const apple = await Recorder.startLiveTranscript(language);
-      if (apple === 'on-device' || apple === 'server') {
-        if (alive) setState((s) => ({ ...s, mode: apple }));
-        return;
-      }
-      // Apple can't do this language live (or Speech Recognition is off) → stream (pieces as fallback).
       streamLang = language.split('-')[0];
       if (await Recorder.setLiveStream(true)) {
         if (alive) setState((s) => ({ ...s, mode: 'stream' }));
         void connect();
+        return;
+      }
+      // Build without streaming → Apple Speech, then pieces.
+      const apple = await Recorder.startLiveTranscript(language);
+      if (apple === 'on-device' || apple === 'server') {
+        if (alive) setState((s) => ({ ...s, mode: apple }));
         return;
       }
       const ok = await Recorder.setLiveSegments(true);
