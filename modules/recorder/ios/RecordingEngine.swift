@@ -47,8 +47,8 @@ final class RecordingEngine {
   private var liveFile: AVAudioFile?
   private var liveFrames: AVAudioFrameCount = 0
   private var liveIndex = 0
-  private static let liveMinSeconds = 2.5
-  private static let liveMaxSeconds = 7.0
+  private static let liveMinSeconds = 3.0
+  private static let liveMaxSeconds = 9.0
   private static let livePauseLevel = 0.32
 
   // MARK: - Permission

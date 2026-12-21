@@ -93,7 +93,7 @@ Deno.serve(async (req) => {
         signal: deadline,
         // Pinned recording language → ISO-639-1 (zh-Hans → zh); 'auto' keeps detection on for LV/EN mixes.
         language: body.languageHint && body.languageHint !== 'auto' ? body.languageHint.split('-')[0] : undefined,
-        diarize: DIARIZE_CHOICES.has(choice),
+        diarize: DIARIZE_CHOICES.has(choice) && !body.live, // live pieces: speed over speaker labels
       });
       await recordUsage(db, {
         user_id: who.userId,

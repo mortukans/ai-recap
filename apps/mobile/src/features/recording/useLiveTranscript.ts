@@ -28,8 +28,11 @@ export interface LiveTranscriptState {
   language: string;
 }
 
-/** The cloud model for live pieces: Whisper large-v3-turbo — the fastest hosted choice. */
-const CLOUD_LIVE_MODEL = 'openai';
+/**
+ * The cloud model for live pieces: ElevenLabs Scribe — by far the best on Latvian. (Whisper turbo was
+ * tried first: on 3-second clips it guessed the language wrong and produced near-translations.)
+ */
+const CLOUD_LIVE_MODEL = 'elevenlabs';
 const CLOUD_CONCURRENCY = 2;
 
 interface TranscribeResponse {
@@ -115,7 +118,8 @@ export function useLiveTranscript(active: boolean): LiveTranscriptState {
       }
       const rec = await getRecordingLanguage();
       const language = rec !== 'auto' ? rec : i18n.language || 'en';
-      hint = rec !== 'auto' ? rec : 'auto';
+      // Always pin the language for cloud pieces: a few seconds of audio is too little to detect it.
+      hint = language.split('-')[0];
       if (alive) setState((s) => ({ ...s, enabled: true, language }));
       const apple = await Recorder.startLiveTranscript(language);
       if (apple === 'on-device' || apple === 'server') {
