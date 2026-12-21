@@ -9,7 +9,9 @@ Run from anywhere:  python design/store-screenshots/make_shots.py
 Needs Chrome at CHROME and network access for Google Fonts.
 """
 import html
+import json
 import os
+import sys
 import struct
 import subprocess
 
@@ -43,8 +45,9 @@ SUBST = [
     ("Ideja: automātiski marķēt ierakstus pēc kalendāra", "Idea: tag recordings automatically from the calendar"),
     ("Transkribē · 38%", "Transcribing · 38%"),
     # Recording
-    ("no 15 min · audio tiek saglabāts nepārtraukti", "of 15 min · audio is saved continuously"),
+    ("no 15 min · audio tiek saglabāts nepārtraukti", "of 300 min · audio is saved continuously"),
     ("4 fragmenti nosūtīti", "4 segments sent"),
+    ("LV + EN", "EN + ES"),
     # Detail (summary)
     ("Komanda pārskatīja PIM un Sales7 sinhronizācijas kļūdas un vienojās par labojumu līdz piektdienai. Atvērts jautājums — vai cenas eksportēt no PIM vai atstāt ERP.",
      "The team reviewed the Q4 roadmap and agreed to ship the new onboarding flow by the end of October. Open question — whether annual pricing launches this quarter or next."),
@@ -129,17 +132,24 @@ def english_mock(name: str) -> str:
     return path
 
 
-# (file stem, mock(s), caption, subcaption, theme)
-SHOTS = [
-    ("01-home", ["HomeL.dc.html"], "Record once.<br>Remember everything.", "Meetings, calls and voice notes — transcribed and recapped in minutes.", LIGHT),
-    ("02-calendar", ["CalendarL.dc.html"], "Every date, caught.<br>On one calendar.", "AI Recap finds the dates in your recordings — month and list views, past and upcoming.", LIGHT),
-    ("02-recording", ["RecordingL.dc.html"], "Latvian and English.<br>Even mixed.", "Live waveform, Dynamic Island controls, records with the screen locked.", LIGHT),
-    ("03-recap", ["DetailL.dc.html"], "Decisions, tasks, dates.<br>Structured.", "Tick off action items. Regenerate with any context — every version is kept.", LIGHT),
-    ("04-transcript", ["TranscriptL.dc.html"], "Tap a line.<br>Hear the moment.", "Speakers, search and playback that follows the text.", LIGHT),
-    ("05-watch", ["WatchHomeL.dc.html", "WatchRecordingL.dc.html"], "Start from your wrist.", "The watch records on its own and hands the audio to your iPhone.", DARK),
-    ("06-contexts", ["ContextsL.dc.html"], "Contexts that speak<br>your vocabulary.", "Sales call, interview, lecture — or your own, with terms and instructions.", LIGHT),
-    ("07-dark", ["Detail.dc.html"], "Share it anywhere.<br>Formatting intact.", "Apple Notes, Mail, Notion, Markdown. Audio stays on your device.", DARK),
-]
+# (caption id, mock(s), theme) — captions per locale live in captions.json (order = App Store order).
+SHOT_MOCKS = {
+    "01-recap": (["DetailL.dc.html"], LIGHT),
+    "02-recording": (["RecordingL.dc.html"], LIGHT),
+    "03-transcript": (["TranscriptL.dc.html"], LIGHT),
+    "04-calendar": (["CalendarL.dc.html"], LIGHT),
+    "05-home": (["HomeL.dc.html"], LIGHT),
+    "06-contexts": (["ContextsL.dc.html"], LIGHT),
+    "07-watch": (["WatchHomeL.dc.html", "WatchRecordingL.dc.html"], DARK),
+    "08-private": (["Detail.dc.html"], DARK),
+}
+CAPTIONS = json.load(open(os.path.join(OUT, "captions.json"), encoding="utf-8"))
+
+
+def shots_for(locale):
+    caps = CAPTIONS[locale]
+    return [(k, SHOT_MOCKS[k][0], caps[k][0], caps[k][1], SHOT_MOCKS[k][1]) for k in CAPTIONS["_order"]]
+
 
 WATCH_SHOTS = [("01-watch-home", "WatchHomeL.dc.html"), ("02-watch-recording", "WatchRecordingL.dc.html"), ("03-watch-saved", "WatchSavedL.dc.html")]
 
@@ -175,7 +185,7 @@ def iframe(mock_path, w, h, scale):
     return f'<iframe src="{html.escape(mock_path)}" scrolling="no" style="border:0;width:{w}px;height:{h}px;transform:scale({scale:.4f});transform-origin:0 0;display:block"></iframe>'
 
 
-def wrapper(shot, W, H):
+def wrapper(shot, W, H, lang="en"):
     stem, mocks, cap, sub, th = shot
     margin = 84
     cap_h = 470
@@ -199,14 +209,21 @@ def wrapper(shot, W, H):
             top = top0 + i * (ph + gap)
             frames += f'''<div style="position:absolute;left:{left:.1f}px;top:{top:.1f}px;width:{pw:.1f}px;height:{ph:.1f}px;border-radius:{110*s:.0f}px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.45), 0 0 0 {10*s:.0f}px #2A2D33, 0 0 0 {14*s:.0f}px #111;background:#000">
 {iframe(english_mock(m), mw, mh, s)}</div>'''
-    return f'''<!doctype html><html><head><meta charset="utf-8">{FONTS}
-<style>html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden;background:{th["bg"]};font-family:'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}}
+    return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8">{FONTS}
+<style>html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden;background:{th["bg"]};font-family:'Hanken Grotesk','Segoe UI','Yu Gothic UI','Malgun Gothic','Microsoft YaHei UI','Microsoft JhengHei UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}}
 .cap{{position:absolute;left:{margin}px;right:{margin}px;top:{margin+16}px;color:{th["ink"]}}}
-h1{{margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:100px;line-height:1.04;letter-spacing:-0.02em}}
+h1{{margin:0;white-space:nowrap;font-family:'Newsreader',Georgia,'Yu Mincho','Batang','SimSun','MingLiU',serif;font-weight:500;font-size:100px;line-height:1.04;letter-spacing:-0.02em}}
 p{{margin:26px 0 0;font-size:38px;line-height:1.3;color:{th["muted"]};max-width:{W-2*margin-40}px}}
 </style></head><body>
 <div class="cap"><h1>{cap}</h1><p>{sub}</p></div>
 {frames}
+<script>
+(function () {{
+  var cap = document.querySelector('.cap'), h = cap.querySelector('h1'), p = cap.querySelector('p');
+  var fs = 100, ps = 38, maxW = cap.clientWidth, maxH = {cap_h - margin - 30};
+  while ((h.scrollWidth > maxW || cap.scrollHeight > maxH) && fs > 56) {{ fs -= 2; h.style.fontSize = fs + 'px'; if (fs < 84 && ps > 30) {{ ps -= 1; p.style.fontSize = ps + 'px'; }} }}
+}})();
+</script>
 {EXPAND_JS}
 </body></html>'''
 
@@ -257,29 +274,16 @@ def shoot(html_path, png_path, w, h, scale=1):
 
 
 if __name__ == "__main__":
-    results = []
-    for key, (W, H) in SIZES.items():
-        d = os.path.join(OUT, key)
+    # python make_shots.py [locale ...]   (default: every locale in captions.json) → locales/<locale>/NN-*.png at 1284x2778
+    locales = sys.argv[1:] or [k for k in CAPTIONS if not k.startswith("_")]
+    W, H = SIZES["iphone-6.5"]
+    for loc in locales:
+        d = os.path.join(OUT, "locales", loc)
         os.makedirs(d, exist_ok=True)
-        for shot in SHOTS:
-            hp = os.path.join(WORK, f"{shot[0]}-{key}.html")
-            open(hp, "w", encoding="utf-8").write(wrapper(shot, W, H))
+        lang = loc.split("-")[0] if not loc.startswith("zh") else ("zh-CN" if loc == "zh-Hans" else "zh-TW")
+        for shot in shots_for(loc):
+            hp = os.path.join(WORK, f"{shot[0]}-{loc}.html")
+            open(hp, "w", encoding="utf-8").write(wrapper(shot, W, H, lang))
             pp = os.path.join(d, f"{shot[0]}.png")
-            results.append((pp, shoot(hp, pp, W, H)))
-
-    d = os.path.join(OUT, "apple-watch")
-    os.makedirs(d, exist_ok=True)
-    for stem, mock in WATCH_SHOTS:
-        hp = os.path.join(WORK, f"{stem}.html")
-        open(hp, "w", encoding="utf-8").write(watch_wrapper(mock))
-        pp = os.path.join(d, f"{stem}.png")
-        results.append((pp, shoot(hp, pp, 416, 496)))
-
-    # IAP review screenshot: the paywall as a 6.1" device capture (1170x2532)
-    hp = os.path.join(WORK, "paywall.html")
-    open(hp, "w", encoding="utf-8").write(paywall_html())
-    pp = os.path.join(OUT, "iap-review-paywall-1170x2532.png")
-    results.append((pp, shoot(hp, pp, 390, 844, scale=3)))
-
-    for p, (w, h) in results:
-        print(f"{w}x{h}  {os.path.relpath(p, REPO)}")
+            w, h = shoot(hp, pp, W, H)
+            print(f"{w}x{h}  {os.path.relpath(pp, REPO)}")

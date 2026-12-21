@@ -1,0 +1,263 @@
+{
+  "_order": ["01-recap", "02-recording", "03-transcript", "04-calendar", "05-home", "06-contexts", "07-watch", "08-private"],
+  "en-US": {
+    "01-recap": ["Meeting notes,<br>written for you.", "Summary, decisions, action items and dates — from any recording."],
+    "02-recording": ["Record up to 5 hours.<br>Even screen-locked.", "Meetings, lectures and calls, with live status in the Dynamic Island."],
+    "03-transcript": ["Every word.<br>Dozens of languages.", "Speakers, search and playback that follows the text — even mixed languages."],
+    "04-calendar": ["Dates go straight<br>to your calendar.", "Deadlines and follow-ups found in your recordings, added in one tap."],
+    "05-home": ["Every conversation.<br>Searchable.", "Find any decision, task or quote in seconds."],
+    "06-contexts": ["Recaps that speak<br>your vocabulary.", "Sales call, interview, lecture — or your own, with names and terms."],
+    "07-watch": ["Start from<br>your wrist.", "Apple Watch records on its own and hands the audio to your iPhone."],
+    "08-private": ["Private by design.<br>Share anywhere.", "Stored on your device. Send to Apple Notes, Mail or Notion."]
+  },
+  "en-GB": {
+    "01-recap": ["Meeting notes,<br>written for you.", "Summary, decisions, action items and dates — from any recording."],
+    "02-recording": ["Record up to 5 hours.<br>Even screen-locked.", "Meetings, lectures and calls, with live status in the Dynamic Island."],
+    "03-transcript": ["Every word.<br>Dozens of languages.", "Speakers, search and playback that follows the text — even mixed languages."],
+    "04-calendar": ["Dates go straight<br>to your calendar.", "Deadlines and follow-ups found in your recordings, added in one tap."],
+    "05-home": ["Every conversation.<br>Searchable.", "Find any decision, task or quote in seconds."],
+    "06-contexts": ["Recaps that speak<br>your vocabulary.", "Sales call, interview, lecture — or your own, with names and terms."],
+    "07-watch": ["Start from<br>your wrist.", "Apple Watch records on its own and hands the audio to your iPhone."],
+    "08-private": ["Private by design.<br>Share anywhere.", "Stored on your device. Send to Apple Notes, Mail or Notion."]
+  },
+  "en-AU": {
+    "01-recap": ["Meeting notes,<br>written for you.", "Summary, decisions, action items and dates — from any recording."],
+    "02-recording": ["Record up to 5 hours.<br>Even screen-locked.", "Meetings, lectures and calls, with live status in the Dynamic Island."],
+    "03-transcript": ["Every word.<br>Dozens of languages.", "Speakers, search and playback that follows the text — even mixed languages."],
+    "04-calendar": ["Dates go straight<br>to your calendar.", "Deadlines and follow-ups found in your recordings, added in one tap."],
+    "05-home": ["Every conversation.<br>Searchable.", "Find any decision, task or quote in seconds."],
+    "06-contexts": ["Recaps that speak<br>your vocabulary.", "Sales call, interview, lecture — or your own, with names and terms."],
+    "07-watch": ["Start from<br>your wrist.", "Apple Watch records on its own and hands the audio to your iPhone."],
+    "08-private": ["Private by design.<br>Share anywhere.", "Stored on your device. Send to Apple Notes, Mail or Notion."]
+  },
+  "en-CA": {
+    "01-recap": ["Meeting notes,<br>written for you.", "Summary, decisions, action items and dates — from any recording."],
+    "02-recording": ["Record up to 5 hours.<br>Even screen-locked.", "Meetings, lectures and calls, with live status in the Dynamic Island."],
+    "03-transcript": ["Every word.<br>Dozens of languages.", "Speakers, search and playback that follows the text — even mixed languages."],
+    "04-calendar": ["Dates go straight<br>to your calendar.", "Deadlines and follow-ups found in your recordings, added in one tap."],
+    "05-home": ["Every conversation.<br>Searchable.", "Find any decision, task or quote in seconds."],
+    "06-contexts": ["Recaps that speak<br>your vocabulary.", "Sales call, interview, lecture — or your own, with names and terms."],
+    "07-watch": ["Start from<br>your wrist.", "Apple Watch records on its own and hands the audio to your iPhone."],
+    "08-private": ["Private by design.<br>Share anywhere.", "Stored on your device. Send to Apple Notes, Mail or Notion."]
+  },
+  "de-DE": {
+    "01-recap": ["Meeting-Notizen,<br>für dich geschrieben.", "Zusammenfassung, Entscheidungen, Aufgaben und Termine – aus jeder Aufnahme."],
+    "02-recording": ["Bis zu 5 Stunden.<br>Selbst gesperrt.", "Meetings, Vorlesungen und Anrufe – mit Live-Status in der Dynamic Island."],
+    "03-transcript": ["Jedes Wort.<br>Dutzende Sprachen.", "Sprecher, Suche und Wiedergabe, die dem Text folgt – auch bei gemischten Sprachen."],
+    "04-calendar": ["Termine direkt<br>in den Kalender.", "Fristen und Follow-ups aus deinen Aufnahmen – mit einem Tipp eingetragen."],
+    "05-home": ["Jedes Gespräch.<br>Durchsuchbar.", "Finde jede Entscheidung, Aufgabe oder jedes Zitat in Sekunden."],
+    "06-contexts": ["Recaps, die deine<br>Sprache sprechen.", "Sales-Call, Interview, Vorlesung – oder eigene Vorlagen mit Namen und Begriffen."],
+    "07-watch": ["Start direkt<br>am Handgelenk.", "Die Apple Watch nimmt eigenständig auf und übergibt den Ton an dein iPhone."],
+    "08-private": ["Privat gedacht.<br>Überall teilen.", "Auf deinem Gerät gespeichert. Senden an Apple Notes, Mail oder Notion."]
+  },
+  "fr-FR": {
+    "01-recap": ["Vos notes de réunion,<br>rédigées pour vous.", "Résumé, décisions, actions et dates — à partir de n'importe quel enregistrement."],
+    "02-recording": ["Jusqu'à 5 heures.<br>Même écran verrouillé.", "Réunions, cours et appels, avec statut en direct dans la Dynamic Island."],
+    "03-transcript": ["Chaque mot,<br>chaque langue.", "Intervenants, recherche, lecture synchronisée — des dizaines de langues, même mélangées."],
+    "04-calendar": ["Les dates filent<br>dans votre agenda.", "Échéances et relances repérées dans vos enregistrements, ajoutées d'un toucher."],
+    "05-home": ["Chaque échange.<br>Retrouvable.", "Retrouvez une décision, une tâche ou une citation en quelques secondes."],
+    "06-contexts": ["Des recaps qui parlent<br>votre langage.", "Appel commercial, entretien, cours — ou le vôtre, avec noms et termes."],
+    "07-watch": ["Lancez-le<br>depuis votre poignet.", "L'Apple Watch enregistre seule et transmet l'audio à votre iPhone."],
+    "08-private": ["Privé par nature.<br>Partagez partout.", "Stocké sur votre appareil. Envoyez vers Apple Notes, Mail ou Notion."]
+  },
+  "fr-CA": {
+    "01-recap": ["Vos notes de réunion,<br>rédigées pour vous.", "Résumé, décisions, actions et dates — à partir de n'importe quel enregistrement."],
+    "02-recording": ["Jusqu'à 5 heures.<br>Même écran verrouillé.", "Réunions, cours et appels, avec statut en direct dans la Dynamic Island."],
+    "03-transcript": ["Chaque mot,<br>chaque langue.", "Intervenants, recherche, lecture synchronisée — des dizaines de langues, même mélangées."],
+    "04-calendar": ["Les dates vont droit<br>dans votre calendrier.", "Échéances et suivis repérés dans vos enregistrements, ajoutés d'un simple toucher."],
+    "05-home": ["Chaque échange.<br>Retrouvable.", "Retrouvez une décision, une tâche ou une citation en quelques secondes."],
+    "06-contexts": ["Des recaps qui parlent<br>votre langage.", "Appel commercial, entretien, cours — ou le vôtre, avec noms et termes."],
+    "07-watch": ["Démarrez<br>à votre poignet.", "L'Apple Watch enregistre seule et transfère l'audio à votre iPhone."],
+    "08-private": ["Privé par nature.<br>Partagez partout.", "Stocké sur votre appareil. Envoyez vers Apple Notes, Mail ou Notion."]
+  },
+  "es-ES": {
+    "01-recap": ["Actas de reunión,<br>escritas para ti.", "Resumen, decisiones, tareas y fechas, de cualquier grabación."],
+    "02-recording": ["Graba hasta 5 horas.<br>Incluso bloqueado.", "Reuniones, clases y llamadas, con estado en directo en la Dynamic Island."],
+    "03-transcript": ["Cada palabra.<br>Decenas de idiomas.", "Hablantes, búsqueda y reproducción que sigue el texto, incluso con idiomas mezclados."],
+    "04-calendar": ["Las fechas, directas<br>a tu calendario.", "Plazos y seguimientos detectados en tus grabaciones, añadidos con un toque."],
+    "05-home": ["Cada conversación.<br>Fácil de buscar.", "Encuentra cualquier decisión, tarea o cita en segundos."],
+    "06-contexts": ["Resúmenes que hablan<br>tu idioma.", "Llamada de ventas, entrevista, clase… o tu propio contexto, con nombres y términos."],
+    "07-watch": ["Empieza desde<br>tu muñeca.", "El Apple Watch graba por sí solo y envía el audio a tu iPhone."],
+    "08-private": ["Privado por diseño.<br>Compártelo donde sea.", "Guardado en tu dispositivo. Envíalo a Apple Notes, Mail o Notion."]
+  },
+  "es-MX": {
+    "01-recap": ["Minutas de reunión,<br>escritas para ti.", "Resumen, decisiones, pendientes y fechas, de cualquier grabación."],
+    "02-recording": ["Graba hasta 5 horas.<br>Incluso bloqueado.", "Reuniones, clases y llamadas, con estado en vivo en la Dynamic Island."],
+    "03-transcript": ["Cada palabra.<br>Decenas de idiomas.", "Hablantes, búsqueda y reproducción que sigue el texto, incluso con idiomas mezclados."],
+    "04-calendar": ["Las fechas, directas<br>a tu calendario.", "Fechas límite y seguimientos detectados en tus grabaciones, agregados con un toque."],
+    "05-home": ["Cada conversación.<br>Fácil de buscar.", "Encuentra cualquier decisión, tarea o cita en segundos."],
+    "06-contexts": ["Resúmenes que hablan<br>tu idioma.", "Llamada de ventas, entrevista, clase… o tu propio contexto, con nombres y términos."],
+    "07-watch": ["Empieza desde<br>tu muñeca.", "El Apple Watch graba por sí solo y envía el audio a tu iPhone."],
+    "08-private": ["Privado por diseño.<br>Compártelo donde sea.", "Guardado en tu dispositivo. Envíalo a Apple Notes, Mail o Notion."]
+  },
+  "it": {
+    "01-recap": ["Note di riunione,<br>scritte per te.", "Riepilogo, decisioni, azioni e scadenze: da qualsiasi registrazione."],
+    "02-recording": ["Registra fino a 5 ore.<br>Anche bloccato.", "Riunioni, lezioni e chiamate, con stato live nella Dynamic Island."],
+    "03-transcript": ["Ogni parola.<br>Decine di lingue.", "Speaker, ricerca e riproduzione che segue il testo, anche con lingue miste."],
+    "04-calendar": ["Le date finiscono<br>in calendario.", "Scadenze e follow-up trovati nelle registrazioni, aggiunti con un tocco."],
+    "05-home": ["Ogni conversazione.<br>Ricercabile.", "Trova qualsiasi decisione, attività o citazione in pochi secondi."],
+    "06-contexts": ["Riepiloghi che parlano<br>la tua lingua.", "Call di vendita, colloquio, lezione, o il tuo contesto, con nomi e termini."],
+    "07-watch": ["Parti dal<br>tuo polso.", "Apple Watch registra da solo e passa l'audio al tuo iPhone."],
+    "08-private": ["Privato per natura.<br>Condividi ovunque.", "Salvato sul dispositivo. Invialo ad Apple Notes, Mail o Notion."]
+  },
+  "pt-BR": {
+    "01-recap": ["Atas de reunião,<br>escritas para você.", "Resumo, decisões, tarefas e datas — de qualquer gravação."],
+    "02-recording": ["Grave até 5 horas.<br>Mesmo bloqueado.", "Reuniões, aulas e chamadas, com status ao vivo na Dynamic Island."],
+    "03-transcript": ["Cada palavra.<br>Dezenas de idiomas.", "Falantes, busca e reprodução que acompanha o texto — até com idiomas misturados."],
+    "04-calendar": ["Datas direto<br>na sua agenda.", "Prazos e follow-ups encontrados nas gravações, adicionados com um toque."],
+    "05-home": ["Cada conversa.<br>Pesquisável.", "Encontre qualquer decisão, tarefa ou citação em segundos."],
+    "06-contexts": ["Resumos que falam<br>a sua língua.", "Ligação de vendas, entrevista, aula — ou o seu próprio, com nomes e termos."],
+    "07-watch": ["Comece pelo<br>seu pulso.", "O Apple Watch grava sozinho e envia o áudio para o seu iPhone."],
+    "08-private": ["Privado por padrão.<br>Compartilhe onde for.", "Salvo no seu aparelho. Envie para Apple Notes, Mail ou Notion."]
+  },
+  "pt-PT": {
+    "01-recap": ["Atas de reunião,<br>escritas para si.", "Resumo, decisões, tarefas e datas — a partir de qualquer gravação."],
+    "02-recording": ["Grave até 5 horas.<br>Mesmo bloqueado.", "Reuniões, aulas e chamadas, com estado em direto na Dynamic Island."],
+    "03-transcript": ["Cada palavra.<br>Dezenas de idiomas.", "Oradores, pesquisa e reprodução que acompanha o texto — mesmo com idiomas misturados."],
+    "04-calendar": ["Datas direto<br>para o calendário.", "Prazos e seguimentos detetados nas gravações, adicionados com um toque."],
+    "05-home": ["Cada conversa.<br>Pesquisável.", "Encontre qualquer decisão, tarefa ou citação em segundos."],
+    "06-contexts": ["Resumos que falam<br>a sua língua.", "Chamada comercial, entrevista, aula — ou o seu, com nomes e termos."],
+    "07-watch": ["Comece a partir<br>do seu pulso.", "O Apple Watch grava sozinho e envia o áudio para o seu iPhone."],
+    "08-private": ["Privado de raiz.<br>Partilhe onde quiser.", "Guardado no seu dispositivo. Envie para Apple Notes, Mail ou Notion."]
+  },
+  "nl-NL": {
+    "01-recap": ["Vergadernotities,<br>voor je geschreven.", "Samenvatting, besluiten, actiepunten en data — uit elke opname."],
+    "02-recording": ["Tot 5 uur opnemen.<br>Ook vergrendeld.", "Vergaderingen, colleges en gesprekken, met live status in het Dynamic Island."],
+    "03-transcript": ["Elk woord.<br>Tientallen talen.", "Sprekers, zoeken en afspelen dat de tekst volgt — ook bij gemengde talen."],
+    "04-calendar": ["Data direct<br>in je agenda.", "Deadlines en follow-ups uit je opnames, met één tik toegevoegd."],
+    "05-home": ["Elk gesprek.<br>Doorzoekbaar.", "Vind elk besluit, elke taak of elk citaat in seconden."],
+    "06-contexts": ["Recaps die jouw<br>taal spreken.", "Salesgesprek, sollicitatie, college — of je eigen, met namen en termen."],
+    "07-watch": ["Start vanaf<br>je pols.", "Apple Watch neemt zelfstandig op en geeft de audio door aan je iPhone."],
+    "08-private": ["Privé in de kern.<br>Deel het overal.", "Opgeslagen op je apparaat. Stuur naar Apple Notes, Mail of Notion."]
+  },
+  "ja": {
+    "01-recap": ["会議メモを、<br>AIが自動で作成。", "要約・決定事項・ToDo・日付を、どんな録音からも。"],
+    "02-recording": ["最長5時間録音。<br>ロック中も。", "会議・講義・通話を録音。Dynamic Islandで状況を表示。"],
+    "03-transcript": ["すべての言葉を。<br>数十の言語で。", "話者識別、検索、テキスト連動再生。複数言語の混在にも対応。"],
+    "04-calendar": ["日付はそのまま<br>カレンダーへ。", "録音から締め切りやフォローアップを検出し、ワンタップで追加。"],
+    "05-home": ["すべての会話を<br>検索可能に。", "決定事項、タスク、発言を数秒で見つけられます。"],
+    "06-contexts": ["あなたの言葉が<br>わかる要約。", "商談、面接、講義。独自の名前や用語も設定できます。"],
+    "07-watch": ["手元の時計から<br>録音開始。", "Apple Watch単体で録音し、音声をiPhoneに転送。"],
+    "08-private": ["プライバシー重視。<br>どこへでも共有。", "データは端末に保存。Apple Notes、Mail、Notionに送信。"]
+  },
+  "ko": {
+    "01-recap": ["회의록,<br>대신 써 드립니다.", "요약, 결정 사항, 할 일, 날짜까지 — 어떤 녹음에서든."],
+    "02-recording": ["최대 5시간 녹음.<br>잠금 화면에서도.", "회의, 강의, 통화를 녹음하고 Dynamic Island에서 실시간 확인."],
+    "03-transcript": ["모든 단어를.<br>수십 개 언어로.", "화자 구분, 검색, 텍스트 연동 재생 — 여러 언어가 섞여도."],
+    "04-calendar": ["날짜는 바로<br>캘린더로.", "녹음 속 마감일과 후속 일정을 찾아 탭 한 번으로 추가."],
+    "05-home": ["모든 대화를<br>검색하세요.", "결정 사항, 할 일, 발언을 몇 초 만에 찾으세요."],
+    "06-contexts": ["내 용어를<br>이해하는 요약.", "영업 통화, 인터뷰, 강의 — 또는 이름과 용어를 담은 나만의 설정."],
+    "07-watch": ["손목에서<br>바로 시작.", "Apple Watch가 단독으로 녹음하고 iPhone으로 오디오를 전송."],
+    "08-private": ["프라이버시 우선.<br>어디든 공유.", "기기에 저장. Apple Notes, Mail, Notion으로 보내기."]
+  },
+  "zh-Hans": {
+    "01-recap": ["会议纪要，<br>为你写好。", "摘要、决策、待办和日期——任何录音都能生成。"],
+    "02-recording": ["最长录音5小时。<br>锁屏也不停。", "会议、讲座、通话皆可录，在 Dynamic Island 实时显示状态。"],
+    "03-transcript": ["字字不漏，<br>支持数十种语言。", "区分说话人、可搜索、播放随文本同步——混合语言也行。"],
+    "04-calendar": ["日期一键<br>加入日历。", "自动找出录音中的截止日期和跟进事项，一键添加。"],
+    "05-home": ["每段对话，<br>随时可搜。", "几秒内找到任何决定、任务或原话。"],
+    "06-contexts": ["懂你行话的<br>会议摘要。", "销售电话、面试、讲座——或自定义名称和术语。"],
+    "07-watch": ["抬起手腕，<br>即可开录。", "Apple Watch 可独立录音，并将音频传到 iPhone。"],
+    "08-private": ["隐私至上，<br>随处分享。", "数据存于设备。可发送到 Apple Notes、Mail 或 Notion。"]
+  },
+  "zh-Hant": {
+    "01-recap": ["會議記錄，<br>幫你寫好。", "摘要、決策、待辦事項與日期——任何錄音都能產生。"],
+    "02-recording": ["最長錄音5小時。<br>鎖定畫面也不停。", "會議、課堂、通話都能錄，在 Dynamic Island 即時顯示狀態。"],
+    "03-transcript": ["一字不漏，<br>支援數十種語言。", "區分講者、可搜尋、播放隨文字同步——混合語言也沒問題。"],
+    "04-calendar": ["日期一點<br>加入行事曆。", "自動找出錄音中的截止日與後續事項，一點即可加入。"],
+    "05-home": ["每段對話，<br>隨時可搜尋。", "幾秒內找到任何決定、任務或原話。"],
+    "06-contexts": ["聽得懂行話的<br>會議摘要。", "業務電話、面試、課堂——或自訂名稱與術語。"],
+    "07-watch": ["抬起手腕，<br>立即開錄。", "Apple Watch 可獨立錄音，並將音訊傳到 iPhone。"],
+    "08-private": ["隱私至上，<br>隨處分享。", "資料存於裝置。可傳送到 Apple Notes、Mail 或 Notion。"]
+  },
+  "ru": {
+    "01-recap": ["Заметки со встреч,<br>написаны за вас.", "Итоги, решения, задачи и даты — из любой записи."],
+    "02-recording": ["До 5 часов записи.<br>Даже с блокировкой.", "Встречи, лекции и звонки — с live-статусом в Dynamic Island."],
+    "03-transcript": ["Каждое слово.<br>Десятки языков.", "Спикеры, поиск и воспроизведение по тексту — даже при смешении языков."],
+    "04-calendar": ["Даты — сразу<br>в календарь.", "Дедлайны и договорённости из записей добавляются одним касанием."],
+    "05-home": ["Каждый разговор.<br>Мгновенный поиск.", "Найдите любое решение, задачу или цитату за секунды."],
+    "06-contexts": ["Итоги, что знают<br>ваши термины.", "Продажи, собеседование, лекция — или свой шаблон с именами и терминами."],
+    "07-watch": ["Запуск<br>с запястья.", "Apple Watch записывает сама и передаёт аудио на iPhone."],
+    "08-private": ["Приватность в основе.<br>Делитесь где угодно.", "Хранится на устройстве. Отправляйте в Apple Notes, Mail или Notion."]
+  },
+  "uk": {
+    "01-recap": ["Нотатки зустрічей,<br>написані за вас.", "Підсумки, рішення, завдання й дати — з будь-якого запису."],
+    "02-recording": ["До 5 годин запису.<br>Навіть заблоковано.", "Зустрічі, лекції та дзвінки — зі статусом наживо в Dynamic Island."],
+    "03-transcript": ["Кожне слово.<br>Десятки мов.", "Спікери, пошук і відтворення за текстом — навіть коли мови змішані."],
+    "04-calendar": ["Дати — одразу<br>у календар.", "Дедлайни й домовленості із записів додаються одним дотиком."],
+    "05-home": ["Кожна розмова.<br>Миттєвий пошук.", "Знайдіть будь-яке рішення, завдання чи цитату за секунди."],
+    "06-contexts": ["Підсумки, що знають<br>ваші терміни.", "Продажі, співбесіда, лекція — або свій шаблон з іменами й термінами."],
+    "07-watch": ["Запуск<br>із зап’ястя.", "Apple Watch записує самостійно й передає аудіо на iPhone."],
+    "08-private": ["Приватність в основі.<br>Діліться будь-де.", "Зберігається на пристрої. Надсилайте в Apple Notes, Mail або Notion."]
+  },
+  "pl": {
+    "01-recap": ["Notatki ze spotkań,<br>gotowe za Ciebie.", "Podsumowanie, decyzje, zadania i daty — z każdego nagrania."],
+    "02-recording": ["Do 5 godzin nagrania.<br>Nawet z blokadą.", "Spotkania, wykłady i rozmowy ze statusem na żywo w Dynamic Island."],
+    "03-transcript": ["Każde słowo.<br>Dziesiątki języków.", "Mówcy, wyszukiwanie i odtwarzanie śledzące tekst — nawet przy mieszanych językach."],
+    "04-calendar": ["Daty prosto<br>do kalendarza.", "Terminy i ustalenia z nagrań dodane jednym stuknięciem."],
+    "05-home": ["Każda rozmowa.<br>Do wyszukania.", "Znajdź każdą decyzję, zadanie lub cytat w kilka sekund."],
+    "06-contexts": ["Podsumowania<br>w Twoim języku.", "Rozmowa handlowa, rekrutacja, wykład — lub własny szablon z nazwami i terminami."],
+    "07-watch": ["Startuj<br>z nadgarstka.", "Apple Watch nagrywa samodzielnie i przekazuje dźwięk do iPhone’a."],
+    "08-private": ["Prywatność w genach.<br>Udostępniaj wszędzie.", "Przechowywane na urządzeniu. Wysyłaj do Apple Notes, Mail lub Notion."]
+  },
+  "sv": {
+    "01-recap": ["Mötesanteckningar,<br>skrivna åt dig.", "Sammanfattning, beslut, att göra och datum – från vilken inspelning som helst."],
+    "02-recording": ["Upp till 5 timmar.<br>Även med låst skärm.", "Möten, föreläsningar och samtal, med livestatus i Dynamic Island."],
+    "03-transcript": ["Varje ord.<br>Dussintals språk.", "Talare, sökning och uppspelning som följer texten – även blandade språk."],
+    "04-calendar": ["Datum direkt<br>till kalendern.", "Deadlines och uppföljningar från dina inspelningar, tillagda med ett tryck."],
+    "05-home": ["Varje samtal.<br>Sökbart.", "Hitta varje beslut, uppgift eller citat på några sekunder."],
+    "06-contexts": ["Sammanfattningar<br>på ditt språk.", "Säljsamtal, intervju, föreläsning – eller din egen, med namn och termer."],
+    "07-watch": ["Starta från<br>handleden.", "Apple Watch spelar in på egen hand och skickar ljudet till din iPhone."],
+    "08-private": ["Privat från grunden.<br>Dela var som helst.", "Lagras på din enhet. Skicka till Apple Notes, Mail eller Notion."]
+  },
+  "da": {
+    "01-recap": ["Mødenoter,<br>skrevet til dig.", "Resumé, beslutninger, opgaver og datoer – fra enhver optagelse."],
+    "02-recording": ["Op til 5 timer.<br>Også med låst skærm.", "Møder, forelæsninger og opkald med live-status i Dynamic Island."],
+    "03-transcript": ["Hvert ord.<br>Snesevis af sprog.", "Talere, søgning og afspilning, der følger teksten – også ved blandede sprog."],
+    "04-calendar": ["Datoer direkte<br>i kalenderen.", "Deadlines og opfølgninger fra dine optagelser, tilføjet med ét tryk."],
+    "05-home": ["Hver samtale.<br>Søgbar.", "Find enhver beslutning, opgave eller citat på få sekunder."],
+    "06-contexts": ["Resuméer, der taler<br>dit sprog.", "Salgsopkald, interview, forelæsning – eller din egen, med navne og termer."],
+    "07-watch": ["Start fra<br>håndleddet.", "Apple Watch optager selv og sender lyden videre til din iPhone."],
+    "08-private": ["Privat fra bunden.<br>Del overalt.", "Gemt på din enhed. Send til Apple Notes, Mail eller Notion."]
+  },
+  "no": {
+    "01-recap": ["Møtenotater,<br>skrevet for deg.", "Sammendrag, beslutninger, oppgaver og datoer – fra ethvert opptak."],
+    "02-recording": ["Opptil 5 timer.<br>Også med låst skjerm.", "Møter, forelesninger og samtaler, med live-status i Dynamic Island."],
+    "03-transcript": ["Hvert ord.<br>Dusinvis av språk.", "Talere, søk og avspilling som følger teksten – også med blandede språk."],
+    "04-calendar": ["Datoer rett<br>i kalenderen.", "Frister og oppfølginger fra opptakene dine, lagt til med ett trykk."],
+    "05-home": ["Hver samtale.<br>Søkbar.", "Finn enhver beslutning, oppgave eller sitat på sekunder."],
+    "06-contexts": ["Sammendrag som<br>snakker ditt språk.", "Salgssamtale, intervju, forelesning – eller din egen, med navn og termer."],
+    "07-watch": ["Start fra<br>håndleddet.", "Apple Watch tar opp på egen hånd og sender lyden til iPhonen din."],
+    "08-private": ["Privat fra grunnen.<br>Del hvor som helst.", "Lagret på enheten din. Send til Apple Notes, Mail eller Notion."]
+  },
+  "fi": {
+    "01-recap": ["Kokousmuistiot,<br>valmiina sinulle.", "Yhteenveto, päätökset, tehtävät ja päivämäärät – mistä tahansa tallenteesta."],
+    "02-recording": ["Jopa 5 tuntia.<br>Myös lukittuna.", "Kokoukset, luennot ja puhelut – tila näkyy livenä Dynamic Islandissa."],
+    "03-transcript": ["Joka sana.<br>Kymmeniä kieliä.", "Puhujat, haku ja tekstiä seuraava toisto – myös sekakielisenä."],
+    "04-calendar": ["Päivät suoraan<br>kalenteriin.", "Tallenteiden määräajat ja jatkotoimet lisätään yhdellä napautuksella."],
+    "05-home": ["Jokainen keskustelu.<br>Haettavissa.", "Löydä mikä tahansa päätös, tehtävä tai lainaus sekunneissa."],
+    "06-contexts": ["Yhteenvedot<br>sinun kielelläsi.", "Myyntipuhelu, haastattelu, luento – tai oma pohja nimillä ja termeillä."],
+    "07-watch": ["Aloita<br>ranteesta.", "Apple Watch tallentaa itsenäisesti ja siirtää äänen iPhoneen."],
+    "08-private": ["Yksityisyys edellä.<br>Jaa minne vain.", "Tallennetaan laitteellesi. Lähetä: Apple Notes, Mail tai Notion."]
+  },
+  "tr": {
+    "01-recap": ["Toplantı notların,<br>senin için hazır.", "Özet, kararlar, görevler ve tarihler — her kayıttan."],
+    "02-recording": ["5 saate kadar kayıt.<br>Kilitliyken bile.", "Toplantılar, dersler ve aramalar; Dynamic Island'da canlı durumla."],
+    "03-transcript": ["Her kelime.<br>Onlarca dil.", "Konuşmacılar, arama ve metni takip eden oynatma — karışık dillerde bile."],
+    "04-calendar": ["Tarihler doğrudan<br>takvimine.", "Kayıtlardaki son tarihler ve takipler tek dokunuşla eklenir."],
+    "05-home": ["Her konuşma.<br>Aranabilir.", "Her kararı, görevi veya alıntıyı saniyeler içinde bul."],
+    "06-contexts": ["Senin dilini<br>konuşan özetler.", "Satış görüşmesi, mülakat, ders — ya da isim ve terimlerle kendi şablonun."],
+    "07-watch": ["Bileğinden<br>başlat.", "Apple Watch kendi başına kaydeder ve sesi iPhone'una aktarır."],
+    "08-private": ["Gizlilik odaklı.<br>Her yerde paylaş.", "Cihazında saklanır. Apple Notes, Mail veya Notion'a gönder."]
+  },
+  "cs": {
+    "01-recap": ["Zápisy z porad,<br>sepsané za vás.", "Shrnutí, rozhodnutí, úkoly a termíny — z jakékoli nahrávky."],
+    "02-recording": ["Až 5 hodin záznamu.<br>I při zamčení.", "Porady, přednášky a hovory s živým stavem v Dynamic Island."],
+    "03-transcript": ["Každé slovo.<br>Desítky jazyků.", "Mluvčí, vyhledávání a přehrávání podle textu — i při smíšených jazycích."],
+    "04-calendar": ["Termíny rovnou<br>do kalendáře.", "Uzávěrky a další kroky z nahrávek přidáte jedním klepnutím."],
+    "05-home": ["Každý rozhovor.<br>Dohledatelný.", "Najděte jakékoli rozhodnutí, úkol nebo citát během pár sekund."],
+    "06-contexts": ["Shrnutí, která mluví<br>vaším jazykem.", "Obchodní hovor, pohovor, přednáška — nebo vlastní šablona se jmény a pojmy."],
+    "07-watch": ["Spusťte to<br>ze zápěstí.", "Apple Watch nahrává samostatně a zvuk předá do iPhonu."],
+    "08-private": ["Soukromí v základu.<br>Sdílejte kamkoli.", "Uloženo ve vašem zařízení. Odeslat do Apple Notes, Mail nebo Notion."]
+  }
+}
