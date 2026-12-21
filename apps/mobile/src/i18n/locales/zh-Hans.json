@@ -565,5 +565,13 @@
     "thanksBody": "你的消息已送达 AI Recap 团队。",
     "failedTitle": "无法发送",
     "failedBody": "请检查网络连接后重试。"
+  },
+  "live": {
+    "setting": "录音时转写",
+    "realtime": "实时",
+    "settingHint": "“实时”会在你说话时将文字显示在屏幕上（Apple 语音识别，可用时在设备上处理）。保存的转写稿和总结仍会在你结束后生成。",
+    "listening": "正在聆听… 你说话时文字会显示在这里。",
+    "unsupported": "此 iPhone 不支持该语言的实时文字。完整转写稿会在你结束后准备好。你可以在“设置 → 录音”中更改语言。",
+    "denied": "请在 iOS 设置中允许 AI Recap 使用语音识别以查看实时文字。录音会正常继续。"
   }
 }

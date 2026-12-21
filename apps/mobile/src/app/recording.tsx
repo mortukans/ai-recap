@@ -7,7 +7,7 @@ import { useKeepAwake } from 'expo-keep-awake';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, AppState, StyleSheet, Text, View } from 'react-native';
+import { Alert, AppState, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { contextsRepo } from '../db';
@@ -18,7 +18,9 @@ import { Type } from '../design/typography';
 import { useTheme } from '../design/useTheme';
 import { builtinName } from '../features/contexts/builtinMeta';
 import { ContextPicker } from '../features/contexts/ContextPicker';
+import { useLiveTranscript } from '../features/recording/useLiveTranscript';
 import { useRecording } from '../features/recording/useRecording';
+import { languageNativeName } from '../i18n/languages';
 import { registerRecordingControls } from '../features/recording/watchBridge';
 import { processingCoordinator } from '../processing/coordinator';
 import { useCapabilities } from '../purchases/useCapabilities';
@@ -57,6 +59,9 @@ export default function RecordingScreen() {
 
   const isPaused = status === 'paused';
   const isActive = status === 'recording' || status === 'paused';
+  const live = useLiveTranscript(isActive);
+  const liveScroll = useRef<ScrollView>(null);
+  const liveOn = live.enabled;
 
   const onFinish = async () => {
     const id = await finish();
@@ -129,15 +134,45 @@ export default function RecordingScreen() {
           )}
         </View>
 
-        <View style={styles.wave}>
-          <LiveWaveform level={level} active={status === 'recording'} width={350} height={120} />
+        <View style={[styles.wave, liveOn && { height: 56 }]}>
+          <LiveWaveform level={level} active={status === 'recording'} width={350} height={liveOn ? 56 : 120} />
         </View>
 
         <View style={styles.meta}>
           <Text style={[Type.meta, { color: th.text2 }]}>{t('ui.fragmentsSent', { count: chunkCount })}</Text>
-          <Dot size={4} />
-          <Text style={[Type.meta, { color: th.text2 }]}>LV + EN</Text>
+          {liveOn && live.language ? (
+            <>
+              <Dot size={4} />
+              <Text style={[Type.meta, { color: th.text2 }]}>{languageNativeName(live.language) || live.language}</Text>
+            </>
+          ) : null}
         </View>
+
+        {liveOn ? (
+          <View style={[styles.livePanel, { backgroundColor: th.surface, borderColor: th.line }]}>
+            {live.mode === 'unsupported' || live.mode === 'denied' ? (
+              <Text style={[Type.caption, { color: th.text2, textAlign: 'center' }]}>
+                {live.mode === 'denied' ? t('live.denied') : t('live.unsupported')}
+              </Text>
+            ) : (
+              <ScrollView
+                ref={liveScroll}
+                showsVerticalScrollIndicator={false}
+                onContentSizeChange={() => liveScroll.current?.scrollToEnd({ animated: true })}
+              >
+                {live.committed || live.partial ? (
+                  <Text style={[Type.body, { color: th.text, fontSize: 17, lineHeight: 24 }]}>
+                    {live.committed}
+                    {live.committed && live.partial ? ' ' : ''}
+                    <Text style={{ color: th.text2 }}>{live.partial}</Text>
+                  </Text>
+                ) : (
+                  <Text style={[Type.caption, { color: th.text2, textAlign: 'center' }]}>{t('live.listening')}</Text>
+                )}
+              </ScrollView>
+            )}
+          </View>
+        ) : null}
 
         {error === 'permission' ? (
           <Text style={[Type.meta, { color: th.record, textAlign: 'center' }]}>{t('recording.permissionNeeded')}</Text>
@@ -177,5 +212,6 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 28 },
   wave: { height: 120, alignItems: 'center', justifyContent: 'center' },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 16 },
+  livePanel: { alignSelf: 'stretch', height: 200, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 16, paddingVertical: 14, justifyContent: 'center' },
   controls: { flexDirection: 'row', gap: 12 },
 });

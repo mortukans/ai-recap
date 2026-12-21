@@ -579,6 +579,14 @@ export const lv: TranslationKeys = {
     failedTitle: 'Neizdevās nosūtīt',
     failedBody: 'Pārbaudi savienojumu un mēģini vēlreiz.',
   },
+  live: {
+    setting: "Transkripcija ierakstot",
+    realtime: "Reāllaikā",
+    settingHint: "Reāllaikā vārdi parādās ekrānā, kamēr runā (Apple runas atpazīšana, ja iespējams — ierīcē). Saglabātais transkripts un kopsavilkums tiek izveidoti pēc ieraksta beigām, kā līdz šim.",
+    listening: "Klausos… vārdi parādīsies šeit, kamēr runā.",
+    unsupported: "Šai valodai šajā iPhone tiešraides teksts nav pieejams. Pilns transkripts būs gatavs pēc ieraksta beigām. Valodu var mainīt Iestatījumi → Ieraksts.",
+    denied: "Atļauj AI Recap runas atpazīšanu iOS iestatījumos, lai redzētu tiešraides tekstu. Ieraksts turpinās kā parasti.",
+  },
 };
 
 export default lv;

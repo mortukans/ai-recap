@@ -39,7 +39,7 @@ public class RecorderModule: Module {
   public func definition() -> ModuleDefinition {
     Name("AiRecapRecorder")
 
-    Events("duration", "chunkClosed", "interrupted", "resumed", "error", "level", "watchCommand", "watchRecordingReceived", "continuedProcessing")
+    Events("duration", "chunkClosed", "interrupted", "resumed", "error", "level", "watchCommand", "watchRecordingReceived", "continuedProcessing", "liveTranscript")
 
     OnCreate {
       self.engine.onEvent = { [weak self] name, payload in
@@ -129,6 +129,24 @@ public class RecorderModule: Module {
 
     AsyncFunction("pause") {
       try self.engine.pause()
+    }
+
+    /// Real-time transcript while recording (call after start). Resolves "on-device" | "server" |
+    /// "unsupported" | "denied"; text arrives as `liveTranscript` events { committed, partial }.
+    AsyncFunction("startLiveTranscript") { (locale: String) -> String in
+      self.engine.liveSpeech?.stop()
+      let live = LiveSpeech()
+      live.onText = { [weak self] committed, partial in
+        self?.sendEvent("liveTranscript", ["committed": committed, "partial": partial])
+      }
+      let result = await live.start(localeId: locale)
+      if result == .onDevice || result == .server { self.engine.liveSpeech = live }
+      return result.rawValue
+    }
+
+    AsyncFunction("stopLiveTranscript") {
+      self.engine.liveSpeech?.stop()
+      self.engine.liveSpeech = nil
     }
 
     AsyncFunction("resume") {

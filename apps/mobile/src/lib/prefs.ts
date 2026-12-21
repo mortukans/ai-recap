@@ -410,3 +410,23 @@ export async function setRecordingLanguage(lang: RecordingLanguage): Promise<voi
     /* non-fatal */
   }
 }
+
+const LIVE_TRANSCRIPT_MODE_KEY = 'airecap.pref.liveTranscriptMode';
+/** "standard" = transcript after recording (as before); "realtime" = words on screen while recording. */
+export type LiveTranscriptPref = 'standard' | 'realtime';
+
+export async function getLiveTranscriptPref(): Promise<LiveTranscriptPref> {
+  try {
+    return (await AsyncStorage.getItem(LIVE_TRANSCRIPT_MODE_KEY)) === 'realtime' ? 'realtime' : 'standard';
+  } catch {
+    return 'standard';
+  }
+}
+
+export async function setLiveTranscriptPref(v: LiveTranscriptPref): Promise<void> {
+  try {
+    await AsyncStorage.setItem(LIVE_TRANSCRIPT_MODE_KEY, v);
+  } catch {
+    /* non-fatal */
+  }
+}

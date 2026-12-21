@@ -573,5 +573,13 @@
     "thanksBody": "Mesajul tău a ajuns la echipa AI Recap.",
     "failedTitle": "Nu s-a putut trimite",
     "failedBody": "Verifică conexiunea și încearcă din nou."
+  },
+  "live": {
+    "setting": "Transcriere în timpul înregistrării",
+    "realtime": "În timp real",
+    "settingHint": "În timp real afișează cuvintele pe ecran în timp ce vorbești (recunoașterea vocală Apple, pe dispozitiv când e posibil). Transcrierea salvată și rezumatul se creează după ce termini, ca înainte.",
+    "listening": "Ascult… cuvintele vor apărea aici în timp ce vorbești.",
+    "unsupported": "Textul live nu este disponibil pentru această limbă pe acest iPhone. Transcrierea completă va fi gata după ce termini. Poți schimba limba din Setări → Înregistrare.",
+    "denied": "Permite Recunoașterea vorbirii pentru AI Recap în Configurările iOS pentru a vedea textul live. Înregistrarea continuă normal."
   }
 }

@@ -77,6 +77,16 @@ export interface RecorderEvents {
   watchRecordingReceived: WatchRecordingReceivedEvent;
   /** iOS 26+: the system's continued-processing task (progress card) started / ended. */
   continuedProcessing: { running: boolean };
+  /** Real-time transcript while recording: finished text + the sentence still being recognized. */
+  liveTranscript: LiveTranscriptEvent;
 }
+
+export interface LiveTranscriptEvent {
+  committed: string;
+  partial: string;
+}
+
+/** How live transcription runs: Apple on-device, Apple server, or not available (language/permission/old build). */
+export type LiveTranscriptMode = 'on-device' | 'server' | 'unsupported' | 'denied';
 
 export type RecorderEventName = keyof RecorderEvents;

@@ -573,5 +573,13 @@
     "thanksBody": "Je bericht is aangekomen bij het AI Recap-team.",
     "failedTitle": "Kan niet versturen",
     "failedBody": "Controleer je verbinding en probeer het opnieuw."
+  },
+  "live": {
+    "setting": "Transcriptie tijdens opname",
+    "realtime": "Realtime",
+    "settingHint": "Realtime toont de woorden op het scherm terwijl je spreekt (spraakherkenning van Apple, op het apparaat indien mogelijk). Het opgeslagen transcript en de recap worden zoals voorheen gemaakt nadat je klaar bent.",
+    "listening": "Luistert… woorden verschijnen hier terwijl je spreekt.",
+    "unsupported": "Live tekst is niet beschikbaar voor deze taal op deze iPhone. Je volledige transcript is klaar zodra je klaar bent. Je kunt de taal wijzigen in Instellingen → Opname.",
+    "denied": "Sta spraakherkenning toe voor AI Recap in iOS-instellingen om live tekst te zien. De opname gaat gewoon door."
   }
 }

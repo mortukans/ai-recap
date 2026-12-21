@@ -38,6 +38,8 @@ final class RecordingEngine {
   private var observersRegistered = false
   /// Set while the system (call/Siri) paused us, so `.ended` only auto-resumes what it interrupted.
   private var pausedBySystem = false
+  /// Real-time transcript (optional, display only) fed from the same microphone buffers.
+  var liveSpeech: LiveSpeech?
 
   // MARK: - Permission
 
@@ -250,6 +252,8 @@ final class RecordingEngine {
   }
 
   func finish() throws -> RecordResult {
+    liveSpeech?.stop()
+    liveSpeech = nil
     state = .finishing
     audioEngine.inputNode.removeTap(onBus: 0)
     audioEngine.stop()
@@ -303,6 +307,7 @@ final class RecordingEngine {
       return
     }
     framesInChunk += buffer.frameLength
+    liveSpeech?.append(buffer)
     onEvent?("level", ["level": level(of: buffer)])
 
     // Emit a duration tick at most once per second (total elapsed across chunks).

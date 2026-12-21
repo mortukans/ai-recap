@@ -565,5 +565,13 @@
     "thanksBody": "Pesan Anda telah sampai ke tim AI Recap.",
     "failedTitle": "Tidak dapat mengirim",
     "failedBody": "Periksa koneksi Anda dan coba lagi."
+  },
+  "live": {
+    "setting": "Transkripsi saat merekam",
+    "realtime": "Waktu nyata",
+    "settingHint": "Waktu nyata menampilkan kata-kata di layar saat Anda berbicara (pengenalan ucapan Apple, di perangkat jika tersedia). Transkrip dan ringkasan yang disimpan dibuat setelah Anda selesai, seperti sebelumnya.",
+    "listening": "Mendengarkan… kata-kata akan muncul di sini saat Anda berbicara.",
+    "unsupported": "Teks langsung tidak tersedia untuk bahasa ini di iPhone ini. Transkrip lengkap Anda akan siap setelah selesai. Anda dapat mengubah bahasa di Setelan → Perekaman.",
+    "denied": "Izinkan Pengenalan Ucapan untuk AI Recap di Pengaturan iOS untuk melihat teks langsung. Perekaman berlanjut seperti biasa."
   }
 }

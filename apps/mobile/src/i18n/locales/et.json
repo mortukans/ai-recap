@@ -573,5 +573,13 @@
     "thanksBody": "Sinu sõnum jõudis AI Recapi meeskonnani.",
     "failedTitle": "Saatmine ebaõnnestus",
     "failedBody": "Kontrolli ühendust ja proovi uuesti."
+  },
+  "live": {
+    "setting": "Transkriptsioon salvestamise ajal",
+    "realtime": "Reaalajas",
+    "settingHint": "Reaalajas näitab sõnu ekraanil sinu rääkimise ajal (Apple'i kõnetuvastus, võimalusel seadmes). Salvestatud transkriptsioon ja kokkuvõte valmivad pärast lõpetamist, nagu varemgi.",
+    "listening": "Kuulan… sõnad ilmuvad siia, kui räägid.",
+    "unsupported": "Reaalajas tekst pole selle keele jaoks selles iPhone'is saadaval. Täielik transkriptsioon on valmis pärast lõpetamist. Keelt saad muuta: Seaded → Salvestamine.",
+    "denied": "Reaalajas teksti nägemiseks luba AI Recapile kõnetuvastus iOS-i seadetes. Salvestamine jätkub tavapäraselt."
   }
 }

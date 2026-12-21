@@ -45,6 +45,9 @@ import {
   getAudioRetentionDays,
   getDevTierOverride,
   getRecordingLanguage,
+  getLiveTranscriptPref,
+  setLiveTranscriptPref,
+  type LiveTranscriptPref,
   getSummaryModel,
   getTranscriptionModel,
   setAudioQuality,
@@ -105,6 +108,7 @@ export default function SettingsScreen() {
   const [audioQuality, setAudioQualityState] = useState<AudioQuality>('standard');
   const [recordingLanguage, setRecordingLanguageState] = useState<RecordingLanguage>('auto');
   const [recLangPicker, setRecLangPicker] = useState(false);
+  const [liveMode, setLiveModeState] = useState<LiveTranscriptPref>('standard');
 
   const refreshStorage = useCallback(async () => setAudioBytes(await getAudioStorageBytes()), []);
 
@@ -130,6 +134,7 @@ export default function SettingsScreen() {
       setStartedThisWeek(await recapsRepo.countNonFailedSince(startOfWeek(Date.now())));
       setAudioQualityState(await getAudioQuality());
       setRecordingLanguageState(await getRecordingLanguage());
+      setLiveModeState(await getLiveTranscriptPref());
       if (DEV_TOOLS_ENABLED) setDevTier((await getDevTierOverride()) ?? 'off');
       void refreshStorage();
       usageRepo.summarizeUsageSince(startOfMonth()).then(setUsage).catch(() => undefined);
@@ -329,6 +334,21 @@ export default function SettingsScreen() {
               ]}
             />
             <Text style={[Type.caption, { color: th.text2 }]}>{t('ui.audioQualityHint')}</Text>
+          </Card>
+          <Card style={{ gap: 10 }}>
+            <Text style={[Type.body, { fontSize: 16, lineHeight: 20, color: th.text }]}>{t('live.setting')}</Text>
+            <Segmented<LiveTranscriptPref>
+              value={liveMode}
+              onChange={(v) => {
+                setLiveModeState(v);
+                void setLiveTranscriptPref(v);
+              }}
+              options={[
+                { value: 'standard', label: t('ui.standard') },
+                { value: 'realtime', label: t('live.realtime') },
+              ]}
+            />
+            <Text style={[Type.caption, { color: th.text2 }]}>{t('live.settingHint')}</Text>
           </Card>
         </Rise>
 

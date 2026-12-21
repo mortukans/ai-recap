@@ -573,5 +573,13 @@
     "thanksBody": "Mesajınız AI Recap ekibine ulaştı.",
     "failedTitle": "Gönderilemedi",
     "failedBody": "Bağlantınızı kontrol edip tekrar deneyin."
+  },
+  "live": {
+    "setting": "Kayıt sırasında transkripsiyon",
+    "realtime": "Canlı",
+    "settingHint": "Canlı, siz konuşurken kelimeleri ekranda gösterir (Apple konuşma tanıma, mümkün olduğunda cihaz üzerinde). Kaydedilen transkript ve özet, eskisi gibi bitirdikten sonra oluşturulur.",
+    "listening": "Dinleniyor… konuştukça kelimeler burada görünecek.",
+    "unsupported": "Bu iPhone'da bu dil için canlı metin kullanılamıyor. Tam transkriptiniz bitirdikten sonra hazır olacak. Dili Ayarlar → Kayıt bölümünden değiştirebilirsiniz.",
+    "denied": "Canlı metni görmek için iOS Ayarları'nda AI Recap'e Konuşma Tanıma izni verin. Kayıt normal şekilde devam eder."
   }
 }

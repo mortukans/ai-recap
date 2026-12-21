@@ -573,5 +573,13 @@
     "thanksBody": "Votre message est bien parvenu à l’équipe AI Recap.",
     "failedTitle": "Envoi impossible",
     "failedBody": "Vérifiez votre connexion et réessayez."
+  },
+  "live": {
+    "setting": "Transcription pendant l'enregistrement",
+    "realtime": "En direct",
+    "settingHint": "« En direct » affiche les mots à l'écran pendant que vous parlez (reconnaissance vocale d'Apple, sur l'appareil si possible). La transcription enregistrée et le résumé sont créés une fois terminé, comme avant.",
+    "listening": "À l'écoute… les mots apparaîtront ici pendant que vous parlez.",
+    "unsupported": "Le texte en direct n'est pas disponible pour cette langue sur cet iPhone. Votre transcription complète sera prête une fois terminé. Vous pouvez changer la langue dans Réglages → Enregistrement.",
+    "denied": "Autorisez la Reconnaissance vocale pour AI Recap dans les Réglages iOS pour voir le texte en direct. L'enregistrement continue normalement."
   }
 }

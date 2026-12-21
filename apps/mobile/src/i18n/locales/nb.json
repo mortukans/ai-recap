@@ -573,5 +573,13 @@
     "thanksBody": "Meldingen din har nådd AI Recap-teamet.",
     "failedTitle": "Kunne ikke sende",
     "failedBody": "Sjekk tilkoblingen og prøv igjen."
+  },
+  "live": {
+    "setting": "Transkripsjon under opptak",
+    "realtime": "Sanntid",
+    "settingHint": "Sanntid viser ordene på skjermen mens du snakker (Apples talegjenkjenning, på enheten når det er mulig). Den lagrede transkripsjonen og oppsummeringen lages når du er ferdig, som før.",
+    "listening": "Lytter… ordene vises her mens du snakker.",
+    "unsupported": "Direktetekst er ikke tilgjengelig for dette språket på denne iPhonen. Hele transkripsjonen er klar når du er ferdig. Du kan endre språket under Innstillinger → Opptak.",
+    "denied": "Tillat talegjenkjenning for AI Recap i iOS-innstillinger for å se direktetekst. Opptaket fortsetter som normalt."
   }
 }

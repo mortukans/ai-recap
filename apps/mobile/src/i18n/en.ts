@@ -577,6 +577,14 @@ export const en = {
     failedTitle: 'Couldn’t send',
     failedBody: 'Check your connection and try again.',
   },
+  live: {
+    setting: "Transcription while recording",
+    realtime: "Real-time",
+    settingHint: "Real-time shows the words on screen as you speak (Apple speech recognition, on-device when available). The saved transcript and recap are made after you finish, as before.",
+    listening: "Listening… words will appear here as you speak.",
+    unsupported: "Live text isn't available for this language on this iPhone. Your full transcript will be ready after you finish. You can change the language in Settings → Recording.",
+    denied: "Allow Speech Recognition for AI Recap in iOS Settings to see live text. Recording continues normally.",
+  },
 };
 
 export type TranslationKeys = typeof en;

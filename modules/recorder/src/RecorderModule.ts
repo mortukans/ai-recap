@@ -10,6 +10,7 @@ import type {
   RecorderEventName,
   RecorderEvents,
   WatchRecorderState,
+  LiveTranscriptMode,
 } from './Recorder.types';
 import { createDemoRecorder } from './demoRecorder';
 
@@ -24,6 +25,8 @@ interface NativeRecorder {
   finish(): Promise<RecordResult>;
   addMarker(label: string | null): Promise<void>;
   transcribeFile(uri: string, locale: string): Promise<string>;
+  startLiveTranscript?(locale: string): Promise<LiveTranscriptMode>;
+  stopLiveTranscript?(): Promise<void>;
   splitAudioFile?(uri: string, maxSeconds: number): Promise<AudioFilePart[]>;
   beginBackgroundTask?(): Promise<void>;
   endBackgroundTask?(): Promise<void>;
@@ -76,6 +79,11 @@ export const Recorder = {
   finish: () => native.finish(),
   addMarker: (label: string | null = null) => native.addMarker(label),
   transcribeFile: (uri: string, locale: string) => native.transcribeFile(uri, locale),
+  /** Real-time transcript while recording (display only). "unsupported" on old builds / languages Apple can't do. */
+  startLiveTranscript: (locale: string): Promise<LiveTranscriptMode> =>
+    native.startLiveTranscript ? native.startLiveTranscript(locale).catch(() => 'unsupported' as const) : Promise.resolve('unsupported'),
+  stopLiveTranscript: (): Promise<void> =>
+    native.stopLiveTranscript ? native.stopLiveTranscript().catch(() => undefined) : Promise.resolve(),
   /** Split one long audio file into ≤ maxSeconds parts; [] when unsupported or not needed. */
   splitAudioFile: (uri: string, maxSeconds: number): Promise<AudioFilePart[]> =>
     native.splitAudioFile ? native.splitAudioFile(uri, maxSeconds) : Promise.resolve([]),
