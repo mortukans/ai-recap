@@ -593,7 +593,7 @@
   "live": {
     "setting": "Transkrypcja podczas nagrywania",
     "realtime": "Na żywo",
-    "settingHint": "Na żywo wyświetla słowa na ekranie, gdy mówisz (rozpoznawanie mowy Apple, na urządzeniu, gdy to możliwe). Zapisana transkrypcja i podsumowanie powstają po zakończeniu, tak jak dotąd.",
+    "settingHint": "Na żywo wyświetla słowa na ekranie, gdy mówisz. W niektórych językach (np. łotewskim) tekst pojawia się z kilkusekundowym opóźnieniem. Zapisana transkrypcja i podsumowanie powstają po zakończeniu, tak jak dotąd.",
     "listening": "Słucham… słowa pojawią się tutaj, gdy będziesz mówić.",
     "unsupported": "Tekst na żywo nie jest dostępny dla tego języka na tym iPhonie. Pełna transkrypcja będzie gotowa po zakończeniu. Język możesz zmienić w Ustawienia → Nagrywanie.",
     "denied": "Aby widzieć tekst na żywo, zezwól na rozpoznawanie mowy dla AI Recap w Ustawieniach iOS. Nagrywanie trwa normalnie."

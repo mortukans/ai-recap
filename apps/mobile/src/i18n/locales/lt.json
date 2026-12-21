@@ -593,7 +593,7 @@
   "live": {
     "setting": "Transkripcija įrašant",
     "realtime": "Tiesiogiai",
-    "settingHint": "Tiesiogiai rodo žodžius ekrane, kai kalbate („Apple“ kalbos atpažinimas, kai įmanoma – įrenginyje). Išsaugota transkripcija ir santrauka sukuriamos baigus, kaip ir anksčiau.",
+    "settingHint": "Tiesiogiai rodo žodžius ekrane, kai kalbate. Kai kuriomis kalbomis (pvz., latvių) tekstas atsilieka keliomis sekundėmis. Išsaugota transkripcija ir santrauka sukuriamos baigus, kaip ir anksčiau.",
     "listening": "Klausausi… žodžiai pasirodys čia, kai kalbėsite.",
     "unsupported": "Tiesioginis tekstas šiai kalbai šiame iPhone nepasiekiamas. Visa transkripcija bus paruošta baigus. Kalbą galite pakeisti skiltyje Nustatymai → Įrašymas.",
     "denied": "Kad matytumėte tiesioginį tekstą, „iOS“ nustatymuose leiskite AI Recap naudoti kalbos atpažinimą. Įrašymas tęsiasi įprastai."

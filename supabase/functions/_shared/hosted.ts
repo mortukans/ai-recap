@@ -92,6 +92,8 @@ export async function requireUnlimited(db: SupabaseClient, userId: string): Prom
 export const FAIR_USE = {
   /** Transcription minutes per user per rolling 24 h (~3 full 300-min Unlimited recordings a day). */
   transcriptionMinutesPerDay: 1000,
+  /** Real-time (live) transcription pieces, counted separately so they never block the real transcript. */
+  liveMinutesPerDay: 600,
   /** Hosted LLM calls per user per rolling 24 h (recaps + chat). */
   llmCallsPerDay: 400,
 };
@@ -100,10 +102,13 @@ export const FAIR_USE = {
  * Returns a 429 Response when the caller exceeded the rolling-24h fair-use budget, else null.
  * Reads our own usage_events (service role); never blocks on metering errors.
  */
+/** usage_events.provider for real-time pieces (display only; excluded from the main fair-use budget). */
+export const LIVE_PROVIDER = 'openrouter-hosted-live';
+
 export async function requireFairUse(
   db: SupabaseClient,
   userId: string,
-  kind: 'transcription' | 'llm',
+  kind: 'transcription' | 'llm' | 'live',
 ): Promise<Response | null> {
   try {
     const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
@@ -111,10 +116,13 @@ export async function requireFairUse(
       .from('usage_events')
       .select('transcription_seconds, input_tokens, output_tokens')
       .eq('user_id', userId)
-      .eq('provider', 'openrouter-hosted')
+      .eq('provider', kind === 'live' ? LIVE_PROVIDER : 'openrouter-hosted')
       .gte('occurred_at', since);
     const rows = data ?? [];
-    if (kind === 'transcription') {
+    if (kind === 'live') {
+      const minutes = rows.reduce((s, r) => s + (r.transcription_seconds ?? 0), 0) / 60;
+      if (minutes >= FAIR_USE.liveMinutesPerDay) return json({ error: 'fair_use_exceeded', kind }, 429);
+    } else if (kind === 'transcription') {
       const minutes = rows.reduce((s, r) => s + (r.transcription_seconds ?? 0), 0) / 60;
       if (minutes >= FAIR_USE.transcriptionMinutesPerDay) return json({ error: 'fair_use_exceeded', kind }, 429);
     } else {

@@ -577,7 +577,7 @@
   "live": {
     "setting": "Transkribering under inspelning",
     "realtime": "Realtid",
-    "settingHint": "Realtid visar orden på skärmen medan du pratar (Apples taligenkänning, på enheten när det går). Den sparade transkriberingen och sammanfattningen skapas när du är klar, precis som förut.",
+    "settingHint": "Realtid visar orden på skärmen medan du pratar. På vissa språk (t.ex. lettiska) kommer texten några sekunder efter. Den sparade transkriberingen och sammanfattningen skapas när du är klar, precis som förut.",
     "listening": "Lyssnar… orden visas här medan du pratar.",
     "unsupported": "Live-text är inte tillgänglig för det här språket på den här iPhonen. Hela transkriberingen är klar när du är färdig. Du kan ändra språk under Inställningar → Inspelning.",
     "denied": "Tillåt taligenkänning för AI Recap i iOS-inställningar för att se live-text. Inspelningen fortsätter som vanligt."

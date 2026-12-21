@@ -577,7 +577,7 @@
   "live": {
     "setting": "Transskription under optagelse",
     "realtime": "Realtid",
-    "settingHint": "Realtid viser ordene på skærmen, mens du taler (Apples talegenkendelse, på enheden når det er muligt). Den gemte transskription og opsummering laves, når du er færdig, som hidtil.",
+    "settingHint": "Realtid viser ordene på skærmen, mens du taler. På nogle sprog (f.eks. lettisk) kommer teksten et par sekunder bagefter. Den gemte transskription og opsummering laves, når du er færdig, som hidtil.",
     "listening": "Lytter… ordene vises her, mens du taler.",
     "unsupported": "Live-tekst er ikke tilgængelig for dette sprog på denne iPhone. Din fulde transskription er klar, når du er færdig. Du kan ændre sproget under Indstillinger → Optagelse.",
     "denied": "Tillad Talegenkendelse for AI Recap i iOS-indstillinger for at se live-tekst. Optagelsen fortsætter som normalt."

@@ -585,7 +585,7 @@
   "live": {
     "setting": "Transkripcija tijekom snimanja",
     "realtime": "Uživo",
-    "settingHint": "Uživo prikazuje riječi na zaslonu dok govorite (Appleovo prepoznavanje govora, na uređaju kad je moguće). Spremljena transkripcija i sažetak izrađuju se nakon završetka, kao i dosad.",
+    "settingHint": "Uživo prikazuje riječi na zaslonu dok govorite. Na nekim jezicima (npr. latvijskom) tekst kasni nekoliko sekundi. Spremljena transkripcija i sažetak izrađuju se nakon završetka, kao i dosad.",
     "listening": "Slušam… riječi će se pojavljivati ovdje dok govorite.",
     "unsupported": "Tekst uživo nije dostupan za ovaj jezik na ovom iPhoneu. Potpuna transkripcija bit će spremna nakon završetka. Jezik možete promijeniti u Postavke → Snimanje.",
     "denied": "Dopustite prepoznavanje govora za AI Recap u postavkama iOS-a kako biste vidjeli tekst uživo. Snimanje se nastavlja normalno."

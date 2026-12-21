@@ -151,12 +151,18 @@ export default function RecordingScreen() {
         {liveOn ? (
           <View style={[styles.livePanel, { backgroundColor: th.surface, borderColor: th.line }]}>
             {live.mode === 'unsupported' || live.mode === 'denied' ? (
-              <Text style={[Type.caption, { color: th.text2, textAlign: 'center' }]}>
-                {live.mode === 'denied' ? t('live.denied') : t('live.unsupported')}
-              </Text>
+              <View style={{ flex: 1, justifyContent: 'center' }}>
+                <Text style={[Type.caption, { color: th.text2, textAlign: 'center' }]}>
+                  {live.mode === 'denied' ? t('live.denied') : t('live.unsupported')}
+                </Text>
+              </View>
             ) : (
+              // Fills from the bottom like captions; once full, older lines scroll up so the words being
+              // spoken now (and the last few sentences) are always in view.
               <ScrollView
                 ref={liveScroll}
+                style={{ flex: 1 }}
+                contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-end' }}
                 showsVerticalScrollIndicator={false}
                 onContentSizeChange={() => liveScroll.current?.scrollToEnd({ animated: true })}
               >
@@ -212,6 +218,6 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 28 },
   wave: { height: 120, alignItems: 'center', justifyContent: 'center' },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 16 },
-  livePanel: { alignSelf: 'stretch', height: 200, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 16, paddingVertical: 14, justifyContent: 'center' },
+  livePanel: { alignSelf: 'stretch', height: 200, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 16, paddingVertical: 14, overflow: 'hidden' },
   controls: { flexDirection: 'row', gap: 12 },
 });

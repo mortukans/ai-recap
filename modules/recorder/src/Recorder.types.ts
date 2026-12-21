@@ -79,6 +79,8 @@ export interface RecorderEvents {
   continuedProcessing: { running: boolean };
   /** Real-time transcript while recording: finished text + the sentence still being recognized. */
   liveTranscript: LiveTranscriptEvent;
+  /** Cloud live text: a short audio piece (cut at a pause) ready to transcribe; delete it afterwards. */
+  liveSegment: { uri: string; index: number; duration: number };
 }
 
 export interface LiveTranscriptEvent {

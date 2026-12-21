@@ -593,7 +593,7 @@
   "live": {
     "setting": "Přepis během nahrávání",
     "realtime": "Živě",
-    "settingHint": "„Živě“ zobrazuje slova na obrazovce, zatímco mluvíte (rozpoznávání řeči od Apple, pokud možno přímo v zařízení). Uložený přepis a shrnutí vzniknou po dokončení, jako dosud.",
+    "settingHint": "„Živě“ zobrazuje slova na obrazovce, zatímco mluvíte. V některých jazycích (např. lotyštině) se text zobrazuje s několikasekundovým zpožděním. Uložený přepis a shrnutí vzniknou po dokončení, jako dosud.",
     "listening": "Poslouchám… slova se tu budou objevovat, jak mluvíte.",
     "unsupported": "Živý text není pro tento jazyk na tomto iPhonu k dispozici. Celý přepis bude hotový po dokončení. Jazyk můžete změnit v Nastavení → Nahrávání.",
     "denied": "Chcete-li vidět živý text, povolte pro AI Recap Rozpoznávání řeči v Nastavení iOS. Nahrávání pokračuje normálně."

@@ -13,6 +13,7 @@ import {
   admin,
   callOpenRouter,
   callOpenRouterSTT,
+  LIVE_PROVIDER,
   costMicros,
   isProviderTimeout,
   json,
@@ -34,6 +35,8 @@ interface Body {
   recapId?: string;
   languageHint?: string;
   modelChoice?: string;
+  /** Real-time piece shown while recording (separate fair-use budget). */
+  live?: boolean;
 }
 
 const MAX_BASE64 = 12 * 1024 * 1024; // ~9 MB of audio — far above a 60 s AAC chunk
@@ -65,15 +68,15 @@ Deno.serve(async (req) => {
   if (who instanceof Response) return who;
   const db = admin();
   // Hosted transcription is open to Free + Unlimited; cost is bounded by the weekly recap quota and fair use.
-  const throttled = await requireFairUse(db, who.userId, 'transcription');
-  if (throttled) return throttled;
-
   let body: Body;
   try {
     body = (await req.json()) as Body;
   } catch {
     return json({ error: 'bad_json' }, 400);
   }
+  const throttled = await requireFairUse(db, who.userId, body.live ? 'live' : 'transcription');
+  if (throttled) return throttled;
+  const usageProvider = body.live ? LIVE_PROVIDER : 'openrouter-hosted';
   if (!body.audioBase64 || body.audioBase64.length > MAX_BASE64) return json({ error: 'audio_invalid' }, 400);
 
   const duration = Math.max(0, Number(body.durationSeconds ?? 0));
@@ -97,7 +100,7 @@ Deno.serve(async (req) => {
         recap_client_id: body.recapId ?? null,
         transcription_seconds: duration,
         model: TRANSCRIPTION_MODELS[choice],
-        provider: 'openrouter-hosted',
+        provider: usageProvider,
       });
       return json({
         language: stt.language,
@@ -133,7 +136,7 @@ Deno.serve(async (req) => {
       input_tokens: r.usage?.prompt_tokens ?? 0,
       output_tokens: r.usage?.completion_tokens ?? 0,
       model: r.model,
-      provider: 'openrouter-hosted',
+      provider: usageProvider,
       estimated_cost_micros: costMicros(r.usage),
     });
 

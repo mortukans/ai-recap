@@ -593,7 +593,7 @@
   "live": {
     "setting": "Prepis med snemanjem",
     "realtime": "V živo",
-    "settingHint": "V živo prikazuje besede na zaslonu, medtem ko govorite (Applovo prepoznavanje govora, v napravi, ko je mogoče). Shranjeni prepis in povzetek nastaneta po koncu, kot doslej.",
+    "settingHint": "V živo prikazuje besede na zaslonu, medtem ko govorite. V nekaterih jezikih (npr. latvijščini) besedilo zaostaja nekaj sekund. Shranjeni prepis in povzetek nastaneta po koncu, kot doslej.",
     "listening": "Poslušam … besede se bodo prikazovale tukaj, ko govorite.",
     "unsupported": "Besedilo v živo za ta jezik v tem iPhonu ni na voljo. Celoten prepis bo pripravljen po koncu. Jezik lahko spremenite v Nastavitve → Snemanje.",
     "denied": "Za prikaz besedila v živo v nastavitvah iOS dovolite prepoznavanje govora za AI Recap. Snemanje se nadaljuje normalno."

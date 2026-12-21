@@ -577,7 +577,7 @@
   "live": {
     "setting": "Transkriptsioon salvestamise ajal",
     "realtime": "Reaalajas",
-    "settingHint": "Reaalajas näitab sõnu ekraanil sinu rääkimise ajal (Apple'i kõnetuvastus, võimalusel seadmes). Salvestatud transkriptsioon ja kokkuvõte valmivad pärast lõpetamist, nagu varemgi.",
+    "settingHint": "Reaalajas näitab sõnu ekraanil sinu rääkimise ajal. Mõnes keeles (nt läti keeles) jõuab tekst ekraanile mõnesekundilise viivitusega. Salvestatud transkriptsioon ja kokkuvõte valmivad pärast lõpetamist, nagu varemgi.",
     "listening": "Kuulan… sõnad ilmuvad siia, kui räägid.",
     "unsupported": "Reaalajas tekst pole selle keele jaoks selles iPhone'is saadaval. Täielik transkriptsioon on valmis pärast lõpetamist. Keelt saad muuta: Seaded → Salvestamine.",
     "denied": "Reaalajas teksti nägemiseks luba AI Recapile kõnetuvastus iOS-i seadetes. Salvestamine jätkub tavapäraselt."

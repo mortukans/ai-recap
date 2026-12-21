@@ -41,6 +41,16 @@ final class RecordingEngine {
   /// Real-time transcript (optional, display only) fed from the same microphone buffers.
   var liveSpeech: LiveSpeech?
 
+  // Cloud live text (languages Apple can't recognize live, e.g. Latvian): short segments cut at natural
+  // pauses, written next to the chunks as live_*.m4a, announced as `liveSegment` and deleted by JS.
+  private var liveSegmentsOn = false
+  private var liveFile: AVAudioFile?
+  private var liveFrames: AVAudioFrameCount = 0
+  private var liveIndex = 0
+  private static let liveMinSeconds = 2.5
+  private static let liveMaxSeconds = 7.0
+  private static let livePauseLevel = 0.32
+
   // MARK: - Permission
 
   static func requestPermission() async -> Bool {
@@ -212,7 +222,7 @@ final class RecordingEngine {
     guard state == .recording else { return }
     pausedBySystem = false
     audioEngine.pause()
-    writeQueue.sync { closeCurrentChunk() }
+    writeQueue.sync { closeCurrentChunk(); closeLive(emit: true) }
     state = .paused
   }
 
@@ -254,6 +264,7 @@ final class RecordingEngine {
   func finish() throws -> RecordResult {
     liveSpeech?.stop()
     liveSpeech = nil
+    writeQueue.sync { liveSegmentsOn = false; closeLive(emit: false) }
     state = .finishing
     audioEngine.inputNode.removeTap(onBus: 0)
     audioEngine.stop()
@@ -308,7 +319,9 @@ final class RecordingEngine {
     }
     framesInChunk += buffer.frameLength
     liveSpeech?.append(buffer)
-    onEvent?("level", ["level": level(of: buffer)])
+    let lvl = level(of: buffer)
+    appendLive(buffer, level: lvl)
+    onEvent?("level", ["level": lvl])
 
     // Emit a duration tick at most once per second (total elapsed across chunks).
     let total = accumulatedSeconds + Double(framesInChunk) / fileSampleRate
@@ -322,6 +335,46 @@ final class RecordingEngine {
     if Double(framesInChunk) >= chunkSeconds * fileSampleRate {
       closeCurrentChunk()
       try? openNextChunk()
+    }
+  }
+
+  // MARK: - Live segments (writeQueue)
+
+  func setLiveSegments(_ on: Bool) {
+    writeQueue.async { [weak self] in
+      guard let self else { return }
+      self.liveSegmentsOn = on
+      if !on { self.closeLive(emit: false) }
+    }
+  }
+
+  private func appendLive(_ buffer: AVAudioPCMBuffer, level: Double) {
+    guard liveSegmentsOn, let dir = recapDir else { return }
+    if liveFile == nil {
+      liveIndex += 1
+      liveFrames = 0
+      let url = dir.appendingPathComponent(String(format: "live_%05d.m4a", liveIndex))
+      liveFile = try? AVAudioFile(forWriting: url, settings: settingsForChunk())
+    }
+    guard let file = liveFile else { return }
+    do { try file.write(from: buffer) } catch { closeLive(emit: false); return }
+    liveFrames += buffer.frameLength
+    let secs = Double(liveFrames) / fileSampleRate
+    if (secs >= Self.liveMinSeconds && level < Self.livePauseLevel) || secs >= Self.liveMaxSeconds {
+      closeLive(emit: true)
+    }
+  }
+
+  private func closeLive(emit: Bool) {
+    guard let file = liveFile else { return }
+    let url = file.url
+    let duration = Double(liveFrames) / fileSampleRate
+    liveFile = nil // finalizes the file
+    liveFrames = 0
+    if emit && duration >= 0.6 {
+      onEvent?("liveSegment", ["uri": url.absoluteString, "index": liveIndex, "duration": duration])
+    } else {
+      try? FileManager.default.removeItem(at: url)
     }
   }
 

@@ -577,7 +577,7 @@
   "live": {
     "setting": "Litterointi tallennuksen aikana",
     "realtime": "Reaaliaika",
-    "settingHint": "Reaaliaika näyttää sanat näytöllä puhuessasi (Applen puheentunnistus, laitteella kun mahdollista). Tallennettu litterointi ja yhteenveto tehdään lopetettuasi, kuten ennenkin.",
+    "settingHint": "Reaaliaika näyttää sanat näytöllä puhuessasi. Joissakin kielissä (esim. latviassa) teksti tulee muutaman sekunnin viiveellä. Tallennettu litterointi ja yhteenveto tehdään lopetettuasi, kuten ennenkin.",
     "listening": "Kuunnellaan… sanat näkyvät tässä puhuessasi.",
     "unsupported": "Live-teksti ei ole saatavilla tälle kielelle tässä iPhonessa. Koko litterointi on valmis, kun lopetat. Voit vaihtaa kielen kohdassa Asetukset → Tallennus.",
     "denied": "Salli puheentunnistus AI Recapille iOS:n asetuksissa nähdäksesi live-tekstin. Tallennus jatkuu normaalisti."

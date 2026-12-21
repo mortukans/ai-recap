@@ -39,7 +39,7 @@ public class RecorderModule: Module {
   public func definition() -> ModuleDefinition {
     Name("AiRecapRecorder")
 
-    Events("duration", "chunkClosed", "interrupted", "resumed", "error", "level", "watchCommand", "watchRecordingReceived", "continuedProcessing", "liveTranscript")
+    Events("duration", "chunkClosed", "interrupted", "resumed", "error", "level", "watchCommand", "watchRecordingReceived", "continuedProcessing", "liveTranscript", "liveSegment")
 
     OnCreate {
       self.engine.onEvent = { [weak self] name, payload in
@@ -147,6 +147,12 @@ public class RecorderModule: Module {
     AsyncFunction("stopLiveTranscript") {
       self.engine.liveSpeech?.stop()
       self.engine.liveSpeech = nil
+      self.engine.setLiveSegments(false)
+    }
+
+    /// Cloud live text: emit short `liveSegment` files (cut at pauses) while recording.
+    AsyncFunction("setLiveSegments") { (on: Bool) in
+      self.engine.setLiveSegments(on)
     }
 
     AsyncFunction("resume") {

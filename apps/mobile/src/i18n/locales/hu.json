@@ -577,7 +577,7 @@
   "live": {
     "setting": "Átírás rögzítés közben",
     "realtime": "Valós idejű",
-    "settingHint": "A Valós idejű mód beszéd közben megjeleníti a szavakat a képernyőn (Apple beszédfelismerés, lehetőség szerint az eszközön). A mentett átirat és az összefoglaló a befejezés után készül el, ahogy eddig.",
+    "settingHint": "A Valós idejű mód beszéd közben megjeleníti a szavakat a képernyőn. Egyes nyelveken (pl. lettül) a szöveg néhány másodperces késéssel követi a beszédet. A mentett átirat és az összefoglaló a befejezés után készül el, ahogy eddig.",
     "listening": "Figyelek… a szavak itt jelennek meg, ahogy beszélsz.",
     "unsupported": "Az élő szöveg ezen a nyelven nem érhető el ezen az iPhone-on. A teljes átirat a befejezés után elkészül. A nyelvet itt módosíthatod: Beállítások → Rögzítés.",
     "denied": "Az élő szöveghez engedélyezd a Beszédfelismerést az AI Recap számára az iOS Beállításokban. A rögzítés normálisan folytatódik."

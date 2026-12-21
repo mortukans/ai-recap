@@ -577,7 +577,7 @@
   "live": {
     "setting": "Transcripció durant la gravació",
     "realtime": "En directe",
-    "settingHint": "«En directe» mostra les paraules a la pantalla mentre parles (reconeixement de veu d'Apple, al dispositiu quan és possible). La transcripció desada i el resum es fan quan acabes, com sempre.",
+    "settingHint": "«En directe» mostra les paraules a la pantalla mentre parles. En alguns idiomes (p. ex. el letó) el text va uns segons endarrerit. La transcripció desada i el resum es fan quan acabes, com sempre.",
     "listening": "Escoltant… les paraules apareixeran aquí mentre parles.",
     "unsupported": "El text en directe no està disponible per a aquest idioma en aquest iPhone. La transcripció completa estarà llesta quan acabis. Pots canviar l'idioma a Configuració → Gravació.",
     "denied": "Permet el Reconeixement de veu per a AI Recap a la Configuració d'iOS per veure el text en directe. La gravació continua amb normalitat."
