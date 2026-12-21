@@ -28,7 +28,7 @@ for (const loc of locales) {
     const va = { description: d.description, keywords: d.keywords, promotionalText: d.promotionalText, whatsNew: d.whatsNew,
       supportUrl: 'https://mortukans.github.io/ai-recap/', marketingUrl: 'https://mortukans.github.io/ai-recap/' };
     const vl = (await asc('GET', `/appStoreVersions/${v.id}/appStoreVersionLocalizations?limit=200`)).data.find(x => x.attributes.locale === loc);
-    if (vl) await asc('PATCH', `/appStoreVersionLocalizations/${vl.id}`, { data: { type: 'appStoreVersionLocalizations', id: vl.id, attributes: { description: va.description, keywords: va.keywords, promotionalText: va.promotionalText, whatsNew: va.whatsNew } } });
+    if (vl) await asc('PATCH', `/appStoreVersionLocalizations/${vl.id}`, { data: { type: 'appStoreVersionLocalizations', id: vl.id, attributes: va } });
     else await asc('POST', '/appStoreVersionLocalizations', { data: { type: 'appStoreVersionLocalizations', attributes: { locale: loc, ...va }, relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: v.id } } } } });
     console.log('ok  ', loc, '|', d.name, '|', d.subtitle);
   } catch (e) { console.log('FAIL', loc, String(e.message ?? e).slice(0, 300)); }
