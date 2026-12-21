@@ -81,6 +81,8 @@ export interface RecorderEvents {
   liveTranscript: LiveTranscriptEvent;
   /** Cloud live text: a short audio piece (cut at a pause) ready to transcribe; delete it afterwards. */
   liveSegment: { uri: string; index: number; duration: number };
+  /** Streaming live text: ~250 ms of microphone audio as base64 PCM16 16 kHz mono. */
+  liveAudio: { pcm: string };
 }
 
 export interface LiveTranscriptEvent {

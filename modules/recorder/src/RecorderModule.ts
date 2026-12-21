@@ -28,6 +28,7 @@ interface NativeRecorder {
   startLiveTranscript?(locale: string): Promise<LiveTranscriptMode>;
   stopLiveTranscript?(): Promise<void>;
   setLiveSegments?(on: boolean): Promise<void>;
+  setLiveStream?(on: boolean): Promise<void>;
   splitAudioFile?(uri: string, maxSeconds: number): Promise<AudioFilePart[]>;
   beginBackgroundTask?(): Promise<void>;
   endBackgroundTask?(): Promise<void>;
@@ -85,6 +86,9 @@ export const Recorder = {
     native.startLiveTranscript ? native.startLiveTranscript(locale).catch(() => 'unsupported' as const) : Promise.resolve('unsupported'),
   stopLiveTranscript: (): Promise<void> =>
     native.stopLiveTranscript ? native.stopLiveTranscript().catch(() => undefined) : Promise.resolve(),
+  /** Streaming live text: emit `liveAudio` packets while recording. Resolves false on builds without it. */
+  setLiveStream: (on: boolean): Promise<boolean> =>
+    native.setLiveStream ? native.setLiveStream(on).then(() => true, () => false) : Promise.resolve(false),
   /** Cloud live text: emit `liveSegment` pieces while recording. Resolves false on builds without it. */
   setLiveSegments: (on: boolean): Promise<boolean> =>
     native.setLiveSegments ? native.setLiveSegments(on).then(() => true, () => false) : Promise.resolve(false),

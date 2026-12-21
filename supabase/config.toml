@@ -42,3 +42,7 @@ verify_jwt = true
 # AdMob rewarded-ad SSV callback: called by Google (no JWT); trust = ECDSA signature.
 [functions.admob-ssv]
 verify_jwt = false
+
+# Live transcript relay (WebSocket; the user JWT comes as ?jwt= and is verified in the function).
+[functions.live-stt]
+verify_jwt = false

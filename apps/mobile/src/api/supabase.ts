@@ -9,7 +9,7 @@ import { config, isBackendConfigured } from '../config';
 
 // Fall back to harmless placeholders when the backend isn't configured, so importing this module
 // never throws at startup. When unconfigured, ensureSession() no-ops and no requests are made.
-const SUPABASE_URL = config.supabaseUrl || 'https://placeholder.supabase.co';
+export const SUPABASE_URL = config.supabaseUrl || 'https://placeholder.supabase.co';
 const SUPABASE_ANON_KEY = config.supabaseAnonKey || 'placeholder-anon-key';
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {

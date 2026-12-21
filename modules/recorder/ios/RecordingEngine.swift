@@ -51,6 +51,14 @@ final class RecordingEngine {
   private static let liveMaxSeconds = 9.0
   private static let livePauseLevel = 0.32
 
+  // Streaming live text (ElevenLabs Scribe realtime via our relay): microphone → PCM16 16 kHz mono,
+  // emitted as base64 `liveAudio` packets of ~250 ms.
+  private var streamOn = false
+  private var streamConverter: AVAudioConverter?
+  private var streamFormat = AVAudioFormat(commonFormat: .pcmFormatInt16, sampleRate: 16000, channels: 1, interleaved: true)!
+  private var streamBuffer = Data()
+  private static let streamPacketBytes = 8000 // 250 ms of 16 kHz PCM16
+
   // MARK: - Permission
 
   static func requestPermission() async -> Bool {
@@ -264,7 +272,7 @@ final class RecordingEngine {
   func finish() throws -> RecordResult {
     liveSpeech?.stop()
     liveSpeech = nil
-    writeQueue.sync { liveSegmentsOn = false; closeLive(emit: false) }
+    writeQueue.sync { liveSegmentsOn = false; closeLive(emit: false); streamOn = false; streamBuffer.removeAll() }
     state = .finishing
     audioEngine.inputNode.removeTap(onBus: 0)
     audioEngine.stop()
@@ -321,6 +329,7 @@ final class RecordingEngine {
     liveSpeech?.append(buffer)
     let lvl = level(of: buffer)
     appendLive(buffer, level: lvl)
+    appendStream(buffer)
     onEvent?("level", ["level": lvl])
 
     // Emit a duration tick at most once per second (total elapsed across chunks).
@@ -335,6 +344,43 @@ final class RecordingEngine {
     if Double(framesInChunk) >= chunkSeconds * fileSampleRate {
       closeCurrentChunk()
       try? openNextChunk()
+    }
+  }
+
+  // MARK: - Live audio stream (writeQueue)
+
+  func setLiveStream(_ on: Bool) {
+    writeQueue.async { [weak self] in
+      guard let self else { return }
+      self.streamOn = on
+      self.streamConverter = nil
+      self.streamBuffer.removeAll(keepingCapacity: true)
+    }
+  }
+
+  private func appendStream(_ buffer: AVAudioPCMBuffer) {
+    guard streamOn else { return }
+    if streamConverter == nil || streamConverter?.inputFormat != buffer.format {
+      streamConverter = AVAudioConverter(from: buffer.format, to: streamFormat)
+    }
+    guard let conv = streamConverter else { return }
+    let ratio = streamFormat.sampleRate / buffer.format.sampleRate
+    let capacity = AVAudioFrameCount(Double(buffer.frameLength) * ratio) + 32
+    guard let out = AVAudioPCMBuffer(pcmFormat: streamFormat, frameCapacity: capacity) else { return }
+    var fed = false
+    var err: NSError?
+    conv.convert(to: out, error: &err) { _, status in
+      if fed { status.pointee = .noDataNow; return nil }
+      fed = true
+      status.pointee = .haveData
+      return buffer
+    }
+    guard err == nil, out.frameLength > 0, let ch = out.int16ChannelData else { return }
+    streamBuffer.append(UnsafeBufferPointer(start: ch[0], count: Int(out.frameLength)))
+    while streamBuffer.count >= Self.streamPacketBytes {
+      let packet = streamBuffer.prefix(Self.streamPacketBytes)
+      streamBuffer.removeFirst(Self.streamPacketBytes)
+      onEvent?("liveAudio", ["pcm": Data(packet).base64EncodedString()])
     }
   }
 
