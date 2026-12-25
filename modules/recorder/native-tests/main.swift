@@ -123,5 +123,31 @@ do {
   check(r.durationSeconds >= 1.95, "broken engine: audio before the pause kept (\(r.durationSeconds))")
 }
 
+// 6. Storage is so full that the chunk list (manifest) can't be rewritten when a chunk closes: the entry must
+//    not be lost — it follows by itself once there is space, and later chunks don't push it out.
+do {
+  let id = "t-manifest-\(UUID().uuidString)"
+  let (e, _) = try makeEngine(id, chunkSeconds: 5)
+  let dir = try RecapStorage.recapDirectory(for: id)
+  func lock(_ on: Bool) { try? FileManager.default.setAttributes([.posixPermissions: on ? 0o555 : 0o755], ofItemAtPath: dir.path) }
+  feed(e, 5) // chunk 1 listed
+  let before = manifest(id).count
+  lock(true)
+  feed(e, 5) // chunk 2 closes, the list can't be written
+  let during = manifest(id).count
+  lock(false)
+  Thread.sleep(forTimeInterval: 2.5)
+  check(before == 1 && during == 1 && manifest(id).count == 2, "manifest: a missed entry follows by itself (\(before), \(during), \(manifest(id).count))")
+  lock(true)
+  feed(e, 5) // chunk 3 missed
+  _ = manifest(id)
+  lock(false)
+  feed(e, 5) // chunk 4
+  let r = try e.finish()
+  let m = manifest(id)
+  check(m.compactMap { $0["index"] as? Int } == [1, 2, 3, 4] && r.chunkCount == 4, "manifest: all chunks listed once, in order (\(m.compactMap { $0["index"] as? Int }))")
+  check(abs(m.map { playableSeconds(id, $0) }.reduce(0, +) - 20) < 0.4, "manifest: all audio playable")
+}
+
 print(failures == 0 ? "ALL PASS" : "\(failures) FAILED")
 exit(failures == 0 ? 0 : 1)
