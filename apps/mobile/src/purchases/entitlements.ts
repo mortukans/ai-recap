@@ -13,7 +13,7 @@ import { isBackendConfigured } from '../config';
 import { ensureSession, supabase } from '../api/supabase';
 import { DEV_TOOLS_ENABLED } from '../lib/devtools';
 import { type DevTierOverride, getDevTierOverride } from '../lib/prefs';
-import { getStoreEntitlements, isPurchasesConfigured, onCustomerInfoChange } from './revenuecat';
+import { getStoreEntitlements, onCustomerInfoChange } from './revenuecat';
 
 const CACHE_KEY = 'airecap.entitlements';
 
@@ -88,9 +88,10 @@ export function subscribeEntitlements(listener: (e: Entitlements) => void): () =
 /** Re-resolve from server + store. Safe to call often. */
 export async function refreshEntitlements(): Promise<Entitlements> {
   const [server, store] = await Promise.all([fetchServerEntitlements(), getStoreEntitlements()]);
-  const resolved = merge(server ?? NO_ENTITLEMENTS, store);
-  // Nothing authoritative reachable → keep whatever we last knew.
-  if (server === null && !isPurchasesConfigured()) return current;
+  // Neither the server nor the store answered (offline) → keep what we last knew: a paying user must
+  // not be cut down to Free limits, e.g. a 15-minute recording, for lack of a network.
+  if (server === null && store === null) return current;
+  const resolved = merge(server ?? NO_ENTITLEMENTS, store ?? NO_ENTITLEMENTS);
   set(resolved);
   return resolved;
 }
@@ -100,23 +101,31 @@ export function applyEntitlements(e: Entitlements): void {
   set(merge(current, e));
 }
 
+/**
+ * Apply the last known plan from the device. Called first thing at launch: the network steps before
+ * initEntitlements() can take half a minute offline, during which a paying user would count as Free.
+ */
+export async function loadCachedEntitlements(): Promise<void> {
+  if (loaded) return;
+  try {
+    const raw = await AsyncStorage.getItem(CACHE_KEY);
+    if (raw && !loaded) {
+      current = JSON.parse(raw) as Entitlements;
+      loaded = true;
+      notify();
+    }
+  } catch {
+    /* no cache */
+  }
+}
+
 /** Bootstrap: load the cache, then refresh; keep following RevenueCat updates. */
 export async function initEntitlements(): Promise<void> {
   if (DEV_TOOLS_ENABLED) {
     const t = await getDevTierOverride();
     if (t) override = OVERRIDE_ENTITLEMENTS[t];
   }
-  if (!loaded) {
-    try {
-      const raw = await AsyncStorage.getItem(CACHE_KEY);
-      if (raw) {
-        current = JSON.parse(raw) as Entitlements;
-        loaded = true;
-      }
-    } catch {
-      /* no cache */
-    }
-  }
+  await loadCachedEntitlements();
   onCustomerInfoChange((e) => set(merge(e, current)));
   await refreshEntitlements();
 }

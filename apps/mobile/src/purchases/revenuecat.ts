@@ -3,7 +3,7 @@
  * The RevenueCat app user id is the Supabase auth user id, so the webhook can map purchases to our
  * `entitlements` table. Everything here is tolerant of a missing key (dev/preview builds).
  */
-import { type Entitlements, NO_ENTITLEMENTS } from '@ai-recap/core';
+import type { Entitlements } from '@ai-recap/core';
 import { Platform } from 'react-native';
 import Purchases, {
   type CustomerInfo,
@@ -57,12 +57,13 @@ export function entitlementsFromCustomerInfo(info: CustomerInfo): Entitlements {
   };
 }
 
-export async function getStoreEntitlements(): Promise<Entitlements> {
-  if (!configured) return NO_ENTITLEMENTS;
+/** What the store says is owned; null when it couldn't be asked (not configured, offline without a cache). */
+export async function getStoreEntitlements(): Promise<Entitlements | null> {
+  if (!configured) return null;
   try {
     return entitlementsFromCustomerInfo(await Purchases.getCustomerInfo());
   } catch {
-    return NO_ENTITLEMENTS;
+    return null;
   }
 }
 

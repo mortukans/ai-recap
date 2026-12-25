@@ -11,7 +11,7 @@ import { endStaleRecordingActivities } from '../features/recording/liveActivity'
 import { applyAudioRetention } from '../features/storage/audioStorage';
 import { syncUsage } from '../features/usage/syncUsage';
 import { processingCoordinator } from '../processing/coordinator';
-import { initEntitlements } from '../purchases/entitlements';
+import { initEntitlements, loadCachedEntitlements } from '../purchases/entitlements';
 import { configurePurchases } from '../purchases/revenuecat';
 
 /**
@@ -31,6 +31,7 @@ export function useBootstrap() {
     }, 4000);
     installAnalytics(); // flush funnel events on background
     track('app_open');
+    void loadCachedEntitlements();
     (async () => {
       try {
         await initDatabase();
