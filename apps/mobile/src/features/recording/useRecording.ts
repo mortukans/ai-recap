@@ -203,7 +203,9 @@ export function useRecording() {
     try {
       const result = await Recorder.finish();
       await setAdUnlock(false); // a recording earned with an ad is used once it is really made
-      if (id) {
+      // Held until every chunk is registered: opening the app right now (finished from the Lock Screen)
+      // would otherwise start transcribing without the last ones.
+      if (id) await processingCoordinator.hold(id, async () => {
         // Save the native duration first (reliable) — never blocked by chunk persistence.
         await recapsRepo.updateRecap(id, {
           endedAt: Date.now(),
@@ -235,7 +237,7 @@ export function useRecording() {
           occurredAt: Date.now(),
           syncedToBackend: false,
         });
-      }
+      });
       return id;
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));

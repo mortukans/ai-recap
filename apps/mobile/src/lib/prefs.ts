@@ -440,11 +440,15 @@ export async function clearRecapPrefs(recapId: string): Promise<void> {
   }
 }
 
-/** Remove entries of recaps that no longer exist. */
-export async function clearOrphanedRecapPrefs(existingIds: string[]): Promise<void> {
+/**
+ * Remove entries of recaps that no longer exist. The entries are listed BEFORE the recaps: the other way
+ * round, a recap created in between would look deleted and lose its entries.
+ */
+export async function clearOrphanedRecapPrefs(listExistingIds: () => Promise<string[]>): Promise<void> {
   try {
-    const existing = new Set(existingIds);
-    const stale = (await AsyncStorage.getAllKeys()).filter((k) => {
+    const keys = await AsyncStorage.getAllKeys();
+    const existing = new Set(await listExistingIds());
+    const stale = keys.filter((k) => {
       const prefix = PER_RECAP_PREFIXES.find((p) => k.startsWith(p));
       return prefix !== undefined && !existing.has(k.slice(prefix.length));
     });

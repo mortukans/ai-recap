@@ -24,5 +24,5 @@ export async function deleteRecapCompletely(recapId: string): Promise<void> {
 /** Launch sweep: content of recaps that no longer exist (see recapsRepo.deleteOrphanedContent). */
 export async function sweepDeletedRecaps(): Promise<void> {
   await recapsRepo.deleteOrphanedContent();
-  await clearOrphanedRecapPrefs(await recapsRepo.listRecapIds());
+  await clearOrphanedRecapPrefs(recapsRepo.listRecapIds);
 }
