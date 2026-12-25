@@ -25,6 +25,11 @@ on:
         description: Submit to TestFlight after building (production only)
         type: boolean
         default: true
+      runner:
+        description: Mac to build on (the Intel one is slower but gets assigned when arm64 Macs are not)
+        type: choice
+        default: macos-26
+        options: [macos-26, macos-15-intel]
 
 concurrency:
   group: ios-build
@@ -33,8 +38,8 @@ concurrency:
 jobs:
   build:
     name: eas build --local (${{ inputs.profile }})
-    runs-on: macos-26
-    timeout-minutes: 60
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 150
     env:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       # Faster, deterministic installs on the runner.
