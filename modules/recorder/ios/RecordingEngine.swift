@@ -38,6 +38,19 @@ final class RecordingEngine {
   private var observersRegistered = false
   /// Set while the system (call/Siri) paused us, so `.ended` only auto-resumes what it interrupted.
   private var pausedBySystem = false
+  /// Serializes pause / resume / finish (module queue) with rebuilds from route changes (main).
+  private let lifecycle = NSRecursiveLock()
+  /// The session claim start() succeeded with — needed again after a media-services reset wipes the category.
+  private var activeClaim: Claim = .takeOver
+  /// The engine was torn down and not (fully) rebuilt: resume() must rebuild it, never just restart it —
+  /// an engine without a tap "runs" but records nothing.
+  private var captureBroken = false
+  /// Newest restart request; retries of an older one stop when a newer route change arrives.
+  private var restartGeneration = 0
+  /// Writing audio failed (iPhone storage full): keep trying to open a new chunk while the mic runs.
+  private var storageFailing = false
+  private var nextReopenAt = Date.distantPast
+  private static let reopenInterval: TimeInterval = 2
   /// Real-time transcript (optional, display only) fed from the same microphone buffers.
   var liveSpeech: LiveSpeech?
 
@@ -165,6 +178,8 @@ final class RecordingEngine {
     self.chunkIndex = 0
     self.accumulatedSeconds = 0
     self.lastEmittedSecond = -1
+    self.captureBroken = false
+    self.storageFailing = false
 
     // Retry ladder — pressing Record should just work, so we claim the audio system progressively harder
     // instead of giving up. Every rung after the first fully resets the stack (fresh engine, session
@@ -213,6 +228,7 @@ final class RecordingEngine {
 
     audioEngine.prepare()
     try audioEngine.start()
+    activeClaim = claim
     state = .recording
   }
 
@@ -227,42 +243,83 @@ final class RecordingEngine {
   }
 
   func pause() throws {
+    lifecycle.lock(); defer { lifecycle.unlock() }
     guard state == .recording else { return }
     pausedBySystem = false
     audioEngine.pause()
-    writeQueue.sync { closeCurrentChunk(); closeLive(emit: true) }
+    writeQueue.sync { closeCurrentChunk(); storageFailing = false; closeLive(emit: true) }
     state = .paused
   }
 
   func resume() throws {
+    lifecycle.lock(); defer { lifecycle.unlock() }
     guard state == .paused else { return }
     // After a phone call the session may have been deactivated by the system.
     try AVAudioSession.sharedInstance().setActive(true)
-    try writeQueue.sync { try openNextChunk() }
-    try audioEngine.start()
+    // The input can change while paused (a call, AirPods connected or removed). The old engine and its tap
+    // are bound to the old input, so then — or when the engine won't restart — rebuild instead.
+    let inputChanged = abs(AVAudioSession.sharedInstance().sampleRate - fileSampleRate) > 1
+    if captureBroken || inputChanged {
+      try rebuildCapture()
+    } else {
+      try writeQueue.sync { try openNextChunk() }
+      do { try audioEngine.start() } catch { try rebuildCapture() }
+    }
     state = .recording
     pausedBySystem = false
     onEvent?("resumed", [:])
   }
 
-  /// Rebuild the capture path when the input hardware changed (AirPods connected/disconnected,
-  /// media services reset). Closes the current chunk (never losing completed audio), re-reads the
-  /// input format, opens a fresh chunk and restarts the engine.
-  private func restartCapture(reason: String) {
-    guard state == .recording else { return }
+  /// Fresh engine + tap + chunk on the current input. The chunk that was open is closed first, so no
+  /// finished audio is ever lost. On failure `captureBroken` stays set and nothing is left half-open.
+  private func rebuildCapture() throws {
+    captureBroken = true
     audioEngine.inputNode.removeTap(onBus: 0)
     audioEngine.stop()
     writeQueue.sync { closeCurrentChunk() }
+    let session = AVAudioSession.sharedInstance()
+    if session.category != .playAndRecord && session.category != .record {
+      try configureSession(activeClaim) // a media-services reset puts the category back to playback-only
+    } else {
+      try session.setActive(true)
+    }
+    audioEngine = AVAudioEngine()
     do {
-      try AVAudioSession.sharedInstance().setActive(true)
-      // New hardware/format → a fresh engine bound to the current route (see beginCapture).
-      audioEngine = AVAudioEngine()
       try installTap()
       try writeQueue.sync { try openNextChunk() }
       audioEngine.prepare()
       try audioEngine.start()
+    } catch {
+      writeQueue.sync { closeCurrentChunk() }
+      throw error
+    }
+    captureBroken = false
+  }
+
+  /// Rebuild the capture path when the input hardware changed (AirPods connected/disconnected, media
+  /// services reset, engine stopped by the system). The new input often needs a moment, so a failed
+  /// rebuild is retried for a few seconds before the recording is reported as paused.
+  private func restartCapture(reason: String) {
+    lifecycle.lock(); defer { lifecycle.unlock() }
+    restartGeneration += 1
+    attemptRestart(reason: reason, generation: restartGeneration, attempt: 0)
+  }
+
+  private static let restartDelays: [TimeInterval] = [0.3, 0.7, 1.5]
+
+  private func attemptRestart(reason: String, generation: Int, attempt: Int) {
+    lifecycle.lock(); defer { lifecycle.unlock() }
+    guard state == .recording, generation == restartGeneration else { return }
+    do {
+      try rebuildCapture()
       onEvent?("resumed", ["reason": reason])
     } catch {
+      if attempt < Self.restartDelays.count {
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.restartDelays[attempt]) { [weak self] in
+          self?.attemptRestart(reason: reason, generation: generation, attempt: attempt + 1)
+        }
+        return
+      }
       state = .paused
       onEvent?("interrupted", ["reason": reason])
       onEvent?("error", ["code": "recorder/route-restart-failed", "message": "\(error)"])
@@ -270,13 +327,14 @@ final class RecordingEngine {
   }
 
   func finish() throws -> RecordResult {
+    lifecycle.lock(); defer { lifecycle.unlock() }
     liveSpeech?.stop()
     liveSpeech = nil
     writeQueue.sync { liveSegmentsOn = false; closeLive(emit: false); streamOn = false; streamBuffer.removeAll() }
     state = .finishing
     audioEngine.inputNode.removeTap(onBus: 0)
     audioEngine.stop()
-    writeQueue.sync { closeCurrentChunk() }
+    writeQueue.sync { closeCurrentChunk(); storageFailing = false }
     try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     let result = RecordResult(durationSeconds: accumulatedSeconds, chunkCount: chunkIndex)
     state = .idle
@@ -318,11 +376,15 @@ final class RecordingEngine {
   }
 
   private func appendBuffer(_ buffer: AVAudioPCMBuffer) {
-    guard let file = currentFile, buffer.frameLength > 0 else { return }
+    guard buffer.frameLength > 0 else { return }
+    if currentFile == nil { reopenAfterStorageFailure() }
+    guard let file = currentFile else { return }
     do {
       try file.write(from: buffer)
     } catch {
-      onEvent?("error", ["code": "recorder/capture-failed", "message": "\(error)"])
+      // Keep what this chunk already holds, then keep trying with a new one (see storageFailed).
+      closeCurrentChunk()
+      storageFailed(error)
       return
     }
     framesInChunk += buffer.frameLength
@@ -343,7 +405,25 @@ final class RecordingEngine {
     // Rotate the chunk when it reaches the configured length.
     if Double(framesInChunk) >= chunkSeconds * fileSampleRate {
       closeCurrentChunk()
-      try? openNextChunk()
+      do { try openNextChunk() } catch { storageFailed(error) }
+    }
+  }
+
+  /// A chunk could not be opened or written — in practice: the iPhone's storage is full. Tell JS, and keep
+  /// the microphone running: as soon as space is freed the recording continues by itself.
+  private func storageFailed(_ error: Error) {
+    storageFailing = true
+    nextReopenAt = Date().addingTimeInterval(Self.reopenInterval)
+    onEvent?("error", ["code": "recorder/storage", "message": "\(error)"])
+  }
+
+  private func reopenAfterStorageFailure() {
+    guard storageFailing, Date() >= nextReopenAt else { return }
+    do {
+      try openNextChunk()
+      storageFailing = false
+    } catch {
+      storageFailed(error)
     }
   }
 
@@ -437,19 +517,27 @@ final class RecordingEngine {
 
   private func openNextChunk() throws {
     guard let dir = recapDir else { throw RecorderError.notStarted }
-    chunkIndex += 1
-    framesInChunk = 0
-    let name = String(format: "chunk_%04d.m4a", chunkIndex)
+    let name = String(format: "chunk_%04d.m4a", chunkIndex + 1)
     let url = dir.appendingPathComponent(name)
     currentFile = try AVAudioFile(forWriting: url, settings: settingsForChunk())
+    chunkIndex += 1 // only for a chunk that exists
+    framesInChunk = 0
   }
 
   private func closeCurrentChunk() {
     guard let file = currentFile else { return }
+    if framesInChunk == 0 { // nothing was recorded into it (e.g. paused right after a route change)
+      let url = file.url
+      currentFile = nil
+      chunkIndex -= 1
+      try? FileManager.default.removeItem(at: url)
+      return
+    }
     let relativePath = "chunks/\(file.url.lastPathComponent)"
     let duration = Double(framesInChunk) / fileSampleRate
     let startOffset = accumulatedSeconds
     accumulatedSeconds += duration
+    framesInChunk = 0
     currentFile = nil
 
     let attrs = try? FileManager.default.attributesOfItem(atPath: file.url.path)
@@ -482,6 +570,8 @@ final class RecordingEngine {
                    name: AVAudioSession.routeChangeNotification, object: nil)
     nc.addObserver(self, selector: #selector(handleMediaServicesReset(_:)),
                    name: AVAudioSession.mediaServicesWereResetNotification, object: nil)
+    nc.addObserver(self, selector: #selector(handleEngineConfigurationChange(_:)),
+                   name: .AVAudioEngineConfigurationChange, object: nil)
   }
 
   /// Phone call / Siri / alarm: auto-pause on `.began`; auto-resume on `.ended` only if the system
@@ -503,12 +593,34 @@ final class RecordingEngine {
       guard pausedBySystem, state == .paused else { return }
       let opts = (info[AVAudioSessionInterruptionOptionKey] as? UInt).map(AVAudioSession.InterruptionOptions.init)
       if opts?.contains(.shouldResume) == true {
-        do { try resume() } catch {
-          onEvent?("error", ["code": "recorder/resume-failed", "message": "\(error)"])
-        }
+        resumeAfterInterruption(attempt: 0)
       }
     @unknown default:
       break
+    }
+  }
+
+  /// Right after a call the audio system can still be busy for a moment; one failed attempt used to leave
+  /// the recording paused for good.
+  private func resumeAfterInterruption(attempt: Int) {
+    guard pausedBySystem, state == .paused else { return }
+    do { try resume() } catch {
+      if attempt < Self.restartDelays.count {
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.restartDelays[attempt]) { [weak self] in
+          self?.resumeAfterInterruption(attempt: attempt + 1)
+        }
+        return
+      }
+      onEvent?("error", ["code": "recorder/resume-failed", "message": "\(error)"])
+    }
+  }
+
+  /// iOS stops the engine by itself when the input's configuration changes, sometimes without a route
+  /// change we act on. Left alone, the screen says "Recording" while nothing is recorded.
+  @objc private func handleEngineConfigurationChange(_ note: Notification) {
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+      guard let self, self.state == .recording, !self.audioEngine.isRunning else { return }
+      self.restartCapture(reason: "engineStopped")
     }
   }
 
@@ -534,18 +646,11 @@ final class RecordingEngine {
   /// Media server crashed/reset: every audio object is invalid; rebuild the whole engine path.
   @objc private func handleMediaServicesReset(_ note: Notification) {
     DispatchQueue.main.async { [weak self] in
-      guard let self = self, self.state == .recording || self.state == .paused else { return }
-      let wasRecording = self.state == .recording
-      self.state = .recording  // restartCapture requires .recording to do work
-      if wasRecording {
+      guard let self else { return }
+      if self.state == .recording {
         self.restartCapture(reason: "mediaServicesReset")
-      } else {
-        // Paused: every audio object is invalid now — build a fresh engine + tap for the eventual resume.
-        self.audioEngine.stop()
-        try? self.configureSession(.takeOver)
-        self.audioEngine = AVAudioEngine()
-        try? self.installTap()
-        self.state = .paused
+      } else if self.state == .paused {
+        self.captureBroken = true // every audio object is invalid now: resume() builds new ones
       }
     }
   }
