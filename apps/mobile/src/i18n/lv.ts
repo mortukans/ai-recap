@@ -26,6 +26,8 @@ export const lv: TranslationKeys = {
     savedContinuously: 'Audio tiek saglabāts nepārtraukti',
     permissionNeeded: 'Ierakstīšanai nepieciešama piekļuve mikrofonam.',
     audioBusy: 'Neizdevās sākt ierakstu. Aizver citas audio vai ierakstu lietotnes, pabeidz zvanu vai pārstartē telefonu un mēģini vēlreiz.',
+    storageFull: 'iPhone krātuve ir pilna. Līdz šim ierakstītais ir saglabāts. Atbrīvo vietu, un ieraksts turpināsies.',
+    interrupted: 'Mikrofons šobrīd nav pieejams. Līdz šim ierakstītais ir saglabāts. Pabeidz zvanu un turpini ierakstu.',
     grantPermission: 'Atļaut piekļuvi mikrofonam',
   },
   contexts: {

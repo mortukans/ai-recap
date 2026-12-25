@@ -63,8 +63,11 @@ export default function RecordingScreen() {
   const liveScroll = useRef<ScrollView>(null);
   const liveOn = live.enabled;
 
+  const leaving = useRef(false);
   const onFinish = async () => {
     const id = await finish();
+    if (leaving.current) return; // a second Finish while the first was still saving
+    leaving.current = true;
     if (id) void processingCoordinator.enqueue(id);
     const navigate = () => (id ? router.replace({ pathname: '/recap/[id]', params: { id } }) : router.back());
     // Finished from the Dynamic Island / Lock Screen: the app is in the background. Navigating then left a
@@ -200,6 +203,10 @@ export default function RecordingScreen() {
             {/* The failed attempt left nothing behind — try again right here instead of going back. */}
             <Button label={t('processing.retry')} variant="secondary" height={44} onPress={() => void start(caps.maxRecordingMinutes * 60)} />
           </View>
+        ) : error === 'storage' || error === 'interrupted' ? (
+          <Text style={[Type.caption, { color: th.record, textAlign: 'center', paddingHorizontal: 24 }]}>
+            {error === 'storage' ? t('recording.storageFull') : t('recording.interrupted')}
+          </Text>
         ) : error ? (
           <Text style={[Type.caption, { color: th.record, textAlign: 'center', paddingHorizontal: 24 }]}>{error}</Text>
         ) : null}
@@ -215,7 +222,7 @@ export default function RecordingScreen() {
           disabled={!isActive}
           onPress={() => void (isPaused ? resume() : pause())}
         />
-        <Button label={t('recording.finish')} icon="stop" variant="primary" height={64} flex={1.4} onPress={() => void onFinish()} />
+        <Button label={t('recording.finish')} icon="stop" variant="primary" height={64} flex={1.4} disabled={status === 'requesting' || status === 'finishing'} onPress={() => void onFinish()} />
       </View>
 
       <ContextPicker visible={pickerOpen} onClose={() => setPickerOpen(false)} selectedId={contextId} onSelect={(id) => void setContext(id)} />

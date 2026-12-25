@@ -31,6 +31,8 @@
     "savedContinuously": "Lyden lagres fortløpende",
     "permissionNeeded": "Mikrofontilgang kreves for å ta opp.",
     "audioBusy": "Kunne ikke starte opptaket. Lukk andre lyd- eller opptaksapper, avslutt samtaler eller start telefonen på nytt, og prøv igjen.",
+    "storageFull": "Lagringsplassen på iPhone er full. Det som er tatt opp til nå, er trygt lagret. Frigjør plass, så fortsetter opptaket.",
+    "interrupted": "Mikrofonen er ikke tilgjengelig akkurat nå. Det som er tatt opp til nå, er trygt lagret. Avslutt samtalen og fortsett opptaket.",
     "grantPermission": "Gi mikrofontilgang"
   },
   "contexts": {

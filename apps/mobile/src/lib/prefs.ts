@@ -326,6 +326,29 @@ export async function setProcessingPaused(paused: boolean): Promise<void> {
   }
 }
 
+const AD_UNLOCK_KEY = 'airecap.pref.adUnlock';
+
+/**
+ * A recording earned with a rewarded ad and not used yet. Set when the ad's credit is spent, cleared when
+ * a recording is finished — so discarding a recording, or one that couldn't start, doesn't cost the reward.
+ */
+export async function getAdUnlock(): Promise<boolean> {
+  try {
+    return (await AsyncStorage.getItem(AD_UNLOCK_KEY)) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export async function setAdUnlock(unlocked: boolean): Promise<void> {
+  try {
+    if (unlocked) await AsyncStorage.setItem(AD_UNLOCK_KEY, '1');
+    else await AsyncStorage.removeItem(AD_UNLOCK_KEY);
+  } catch {
+    /* non-fatal */
+  }
+}
+
 const DEV_TIER_OVERRIDE_KEY = 'airecap.pref.devTierOverride';
 /** Developer-only forced plan for testing gating. null = no override (use real entitlements). */
 export type DevTierOverride = 'free' | 'unlimited' | 'byok' | null;

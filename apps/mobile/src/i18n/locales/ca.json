@@ -31,6 +31,8 @@
     "savedContinuously": "L'àudio es desa de manera contínua",
     "permissionNeeded": "Cal accés al micròfon per gravar.",
     "audioBusy": "No s'ha pogut iniciar la gravació. Tanca altres apps d'àudio o de gravació, finalitza qualsevol trucada o reinicia el telèfon i torna-ho a provar.",
+    "storageFull": "L’emmagatzematge de l’iPhone és ple. El que s’ha gravat fins ara està segur. Allibera espai i la gravació continuarà.",
+    "interrupted": "El micròfon no està disponible ara mateix. El que s’ha gravat fins ara està segur. Acaba la trucada i reprèn la gravació.",
     "grantPermission": "Permet l'accés al micròfon"
   },
   "contexts": {

@@ -31,6 +31,8 @@
     "savedContinuously": "Audio wordt doorlopend opgeslagen",
     "permissionNeeded": "Voor opnemen is toegang tot de microfoon nodig.",
     "audioBusy": "Opnemen kon niet starten. Sluit andere audio- of opname-apps, beëindig gesprekken of herstart je telefoon en probeer het opnieuw.",
+    "storageFull": "De opslag van je iPhone is vol. Wat tot nu toe is opgenomen, is veilig. Maak ruimte vrij en de opname gaat verder.",
+    "interrupted": "De microfoon is nu niet beschikbaar. Wat tot nu toe is opgenomen, is veilig. Beëindig het gesprek en hervat de opname.",
     "grantPermission": "Microfoontoegang toestaan"
   },
   "contexts": {

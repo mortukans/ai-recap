@@ -31,6 +31,8 @@
     "savedContinuously": "Zvok se neprekinjeno shranjuje",
     "permissionNeeded": "Za snemanje je potreben dostop do mikrofona.",
     "audioBusy": "Snemanja ni mogoče začeti. Zaprite druge zvočne aplikacije ali aplikacije za snemanje, končajte klic ali znova zaženite telefon in poskusite znova.",
+    "storageFull": "Shramba iPhona je polna. Dosedanji posnetek je varen. Sprostite prostor in snemanje se bo nadaljevalo.",
+    "interrupted": "Mikrofon trenutno ni na voljo. Dosedanji posnetek je varen. Končajte klic in nadaljujte snemanje.",
     "grantPermission": "Dovoli dostop do mikrofona"
   },
   "contexts": {

@@ -24,6 +24,8 @@ export const en = {
     savedContinuously: 'Audio saved continuously',
     permissionNeeded: 'Microphone access is required to record.',
     audioBusy: 'Couldn’t start recording. Close other audio or recording apps, end any call, or restart your phone, then try again.',
+    storageFull: 'iPhone storage is full. What was recorded so far is safe. Free up space and recording continues.',
+    interrupted: 'The microphone isn’t available right now. What was recorded so far is safe. End any call, then resume recording.',
     grantPermission: 'Grant microphone access',
   },
   contexts: {

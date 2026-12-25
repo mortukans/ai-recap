@@ -31,6 +31,8 @@
     "savedContinuously": "L'audio est enregistré en continu",
     "permissionNeeded": "L'accès au micro est nécessaire pour enregistrer.",
     "audioBusy": "Impossible de démarrer l'enregistrement. Fermez les autres apps audio ou d'enregistrement, terminez tout appel ou redémarrez votre téléphone, puis réessayez.",
+    "storageFull": "Le stockage de l’iPhone est plein. Ce qui a été enregistré jusqu’ici est conservé. Libérez de l’espace et l’enregistrement continuera.",
+    "interrupted": "Le micro n’est pas disponible pour le moment. Ce qui a été enregistré jusqu’ici est conservé. Terminez l’appel, puis reprenez l’enregistrement.",
     "grantPermission": "Autoriser l'accès au micro"
   },
   "contexts": {

@@ -31,6 +31,8 @@
     "savedContinuously": "Zvuk se průběžně ukládá",
     "permissionNeeded": "K nahrávání je potřeba přístup k mikrofonu.",
     "audioBusy": "Nahrávání se nepodařilo spustit. Zavřete ostatní zvukové nebo nahrávací aplikace, ukončete hovor nebo restartujte telefon a zkuste to znovu.",
+    "storageFull": "Úložiště iPhonu je plné. Dosavadní záznam je v bezpečí. Uvolněte místo a nahrávání bude pokračovat.",
+    "interrupted": "Mikrofon teď není dostupný. Dosavadní záznam je v bezpečí. Ukončete hovor a pokračujte v nahrávání.",
     "grantPermission": "Povolit přístup k mikrofonu"
   },
   "contexts": {

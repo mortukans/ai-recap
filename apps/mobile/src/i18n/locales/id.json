@@ -31,6 +31,8 @@
     "savedContinuously": "Audio disimpan secara berkelanjutan",
     "permissionNeeded": "Akses mikrofon diperlukan untuk merekam.",
     "audioBusy": "Tidak dapat memulai perekaman. Tutup aplikasi audio atau perekaman lain, akhiri panggilan, atau mulai ulang ponsel Anda, lalu coba lagi.",
+    "storageFull": "Penyimpanan iPhone penuh. Rekaman sejauh ini aman. Kosongkan ruang dan perekaman akan berlanjut.",
+    "interrupted": "Mikrofon sedang tidak tersedia. Rekaman sejauh ini aman. Akhiri panggilan, lalu lanjutkan perekaman.",
     "grantPermission": "Beri akses mikrofon"
   },
   "contexts": {

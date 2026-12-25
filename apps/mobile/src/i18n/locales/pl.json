@@ -31,6 +31,8 @@
     "savedContinuously": "Dźwięk jest zapisywany na bieżąco",
     "permissionNeeded": "Do nagrywania wymagany jest dostęp do mikrofonu.",
     "audioBusy": "Nie udało się rozpocząć nagrywania. Zamknij inne aplikacje audio lub nagrywające, zakończ połączenie albo uruchom ponownie telefon i spróbuj jeszcze raz.",
+    "storageFull": "Pamięć iPhone’a jest pełna. To, co nagrano do tej pory, jest bezpieczne. Zwolnij miejsce, a nagrywanie będzie kontynuowane.",
+    "interrupted": "Mikrofon jest teraz niedostępny. To, co nagrano do tej pory, jest bezpieczne. Zakończ rozmowę i wznów nagrywanie.",
     "grantPermission": "Zezwól na dostęp do mikrofonu"
   },
   "contexts": {

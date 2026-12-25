@@ -31,6 +31,8 @@
     "savedContinuously": "El audio se guarda de forma continua",
     "permissionNeeded": "Se necesita acceso al micrófono para grabar.",
     "audioBusy": "No se pudo iniciar la grabación. Cierra otras apps de audio o grabación, finaliza cualquier llamada o reinicia el teléfono y vuelve a intentarlo.",
+    "storageFull": "El almacenamiento del iPhone está lleno. Lo grabado hasta ahora está a salvo. Libera espacio y la grabación continuará.",
+    "interrupted": "El micrófono no está disponible en este momento. Lo grabado hasta ahora está a salvo. Termina la llamada y reanuda la grabación.",
     "grantPermission": "Permitir acceso al micrófono"
   },
   "contexts": {

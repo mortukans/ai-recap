@@ -31,6 +31,8 @@
     "savedContinuously": "Audio se salvează continuu",
     "permissionNeeded": "Este necesar accesul la microfon pentru a înregistra.",
     "audioBusy": "Înregistrarea nu a putut porni. Închide alte aplicații audio sau de înregistrare, încheie orice apel sau repornește telefonul, apoi încearcă din nou.",
+    "storageFull": "Spațiul de stocare al iPhone-ului este plin. Ce s-a înregistrat până acum este în siguranță. Eliberează spațiu și înregistrarea va continua.",
+    "interrupted": "Microfonul nu este disponibil acum. Ce s-a înregistrat până acum este în siguranță. Încheie apelul și reia înregistrarea.",
     "grantPermission": "Permite accesul la microfon"
   },
   "contexts": {

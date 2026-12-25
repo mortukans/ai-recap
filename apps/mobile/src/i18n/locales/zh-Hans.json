@@ -31,6 +31,8 @@
     "savedContinuously": "音频持续保存中",
     "permissionNeeded": "录音需要麦克风访问权限。",
     "audioBusy": "无法开始录音。请关闭其他音频或录音应用、结束通话，或重启手机后再试。",
+    "storageFull": "iPhone 储存空间已满。目前已录制的内容是安全的。释放空间后，录音会继续。",
+    "interrupted": "麦克风目前不可用。目前已录制的内容是安全的。请结束通话，然后继续录音。",
     "grantPermission": "授予麦克风访问权限"
   },
   "contexts": {

@@ -31,6 +31,8 @@
     "savedContinuously": "Audio wird laufend gespeichert",
     "permissionNeeded": "Für die Aufnahme ist Mikrofonzugriff nötig.",
     "audioBusy": "Aufnahme konnte nicht gestartet werden. Schließe andere Audio- oder Aufnahme-Apps, beende Anrufe oder starte dein Telefon neu und versuche es erneut.",
+    "storageFull": "Der iPhone-Speicher ist voll. Das bisher Aufgenommene ist gesichert. Gib Speicherplatz frei, dann läuft die Aufnahme weiter.",
+    "interrupted": "Das Mikrofon ist gerade nicht verfügbar. Das bisher Aufgenommene ist gesichert. Beende das Telefonat und setze die Aufnahme fort.",
     "grantPermission": "Mikrofonzugriff erlauben"
   },
   "contexts": {

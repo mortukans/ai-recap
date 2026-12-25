@@ -31,6 +31,8 @@
     "savedContinuously": "Heli salvestatakse pidevalt",
     "permissionNeeded": "Salvestamiseks on vaja juurdepääsu mikrofonile.",
     "audioBusy": "Salvestamist ei õnnestunud alustada. Sulge teised heli- või salvestusrakendused, lõpeta kõned või taaskäivita telefon ja proovi uuesti.",
+    "storageFull": "iPhone’i salvestusruum on täis. Seni salvestatu on alles. Vabasta ruumi ja salvestamine jätkub.",
+    "interrupted": "Mikrofon pole praegu saadaval. Seni salvestatu on alles. Lõpeta kõne ja jätka salvestamist.",
     "grantPermission": "Luba juurdepääs mikrofonile"
   },
   "contexts": {

@@ -31,6 +31,8 @@
     "savedContinuously": "Âm thanh được lưu liên tục",
     "permissionNeeded": "Cần quyền truy cập micrô để ghi âm.",
     "audioBusy": "Không thể bắt đầu ghi âm. Hãy đóng các ứng dụng âm thanh hoặc ghi âm khác, kết thúc cuộc gọi, hoặc khởi động lại điện thoại, rồi thử lại.",
+    "storageFull": "Bộ nhớ iPhone đã đầy. Phần đã ghi đến nay vẫn an toàn. Hãy giải phóng dung lượng, bản ghi sẽ tiếp tục.",
+    "interrupted": "Micrô hiện không khả dụng. Phần đã ghi đến nay vẫn an toàn. Hãy kết thúc cuộc gọi rồi tiếp tục ghi.",
     "grantPermission": "Cấp quyền truy cập micrô"
   },
   "contexts": {

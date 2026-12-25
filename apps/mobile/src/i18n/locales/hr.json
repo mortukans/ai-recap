@@ -31,6 +31,8 @@
     "savedContinuously": "Zvuk se neprekidno sprema",
     "permissionNeeded": "Za snimanje je potreban pristup mikrofonu.",
     "audioBusy": "Snimanje nije moguće pokrenuti. Zatvorite druge audio ili aplikacije za snimanje, prekinite poziv ili ponovno pokrenite telefon pa pokušajte ponovno.",
+    "storageFull": "Pohrana iPhonea je puna. Dosad snimljeno je sigurno. Oslobodite prostor i snimanje će se nastaviti.",
+    "interrupted": "Mikrofon trenutačno nije dostupan. Dosad snimljeno je sigurno. Završite poziv i nastavite snimanje.",
     "grantPermission": "Dopusti pristup mikrofonu"
   },
   "contexts": {

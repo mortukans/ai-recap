@@ -31,6 +31,8 @@
     "savedContinuously": "Ljudet sparas löpande",
     "permissionNeeded": "Mikrofonåtkomst krävs för att spela in.",
     "audioBusy": "Det gick inte att starta inspelningen. Stäng andra ljud- eller inspelningsappar, avsluta samtal eller starta om telefonen och försök igen.",
+    "storageFull": "Lagringsutrymmet på din iPhone är fullt. Det som spelats in hittills är sparat. Frigör utrymme så fortsätter inspelningen.",
+    "interrupted": "Mikrofonen är inte tillgänglig just nu. Det som spelats in hittills är sparat. Avsluta samtalet och fortsätt inspelningen.",
     "grantPermission": "Tillåt mikrofonåtkomst"
   },
   "contexts": {

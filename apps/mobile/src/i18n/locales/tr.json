@@ -31,6 +31,8 @@
     "savedContinuously": "Ses sürekli olarak kaydediliyor",
     "permissionNeeded": "Kayıt için mikrofon erişimi gerekir.",
     "audioBusy": "Kayıt başlatılamadı. Diğer ses veya kayıt uygulamalarını kapatın, varsa çağrıyı sonlandırın ya da telefonunuzu yeniden başlatın ve tekrar deneyin.",
+    "storageFull": "iPhone depolama alanı dolu. Şimdiye kadar kaydedilenler güvende. Yer açın, kayıt devam edecek.",
+    "interrupted": "Mikrofon şu anda kullanılamıyor. Şimdiye kadar kaydedilenler güvende. Aramayı sonlandırıp kayda devam edin.",
     "grantPermission": "Mikrofon erişimine izin ver"
   },
   "contexts": {

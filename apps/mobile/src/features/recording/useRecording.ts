@@ -17,6 +17,7 @@ import {
   getAudioQuality,
   getDefaultContextId,
   getLiveTranscriptionMinutes,
+  setAdUnlock,
   setDefaultContextId,
 } from '../../lib/prefs';
 import { processingCoordinator } from '../../processing/coordinator';
@@ -42,6 +43,10 @@ export function useRecording() {
   const [recapId, setRecapId] = useState<string | null>(null);
   const secondsRef = useRef(0); // latest duration for callbacks that must not re-create on every tick
   const subsRef = useRef<{ remove: () => void }[]>([]);
+
+  // Finish can be asked for twice (double tap, or the Lock Screen button while the time limit stops it).
+  // The second one used to find nothing left to finish and closed the screen instead of opening the recap.
+  const finishingRef = useRef<Promise<string | null> | null>(null);
 
   const cleanup = useCallback(() => {
     for (const s of subsRef.current) s.remove();
@@ -94,6 +99,7 @@ export function useRecording() {
         Recorder.addListener('level', ({ level: l }) => setLevel(l)),
         Recorder.addListener('chunkClosed', (chunk) => {
           setChunkCount((n) => n + 1);
+          setError((e) => (e === 'storage' ? null : e)); // audio is being saved again
           chunksRepo
             .addChunk({
               id: newId(),
@@ -118,7 +124,9 @@ export function useRecording() {
         }),
         Recorder.addListener('error', (e) => {
           console.warn('[recording] native error:', e.code, e.message);
-          setError(e.message);
+          // Friendly, translated messages for the two that can happen in the middle of a recording.
+          setError(e.code === 'recorder/storage' ? 'storage' : e.code === 'recorder/resume-failed' || e.code === 'recorder/route-restart-failed' ? 'interrupted' : e.message);
+          reportHandledError(new Error(`${e.code} ${e.message}`), 'recorder');
         }),
         // System pauses (phone call, Siri, headset unplugged) — keep UI + Live Activity truthful.
         Recorder.addListener('interrupted', () => {
@@ -128,6 +136,7 @@ export function useRecording() {
         }),
         Recorder.addListener('resumed', () => {
           setStatus('recording');
+          setError((e) => (e === 'interrupted' ? null : e));
           void updateRecordingActivity(false, secondsRef.current);
           publishWatchState('recording', secondsRef.current);
         }),
@@ -170,13 +179,21 @@ export function useRecording() {
   }, []);
 
   const resume = useCallback(async () => {
-    await Recorder.resume();
+    try {
+      await Recorder.resume();
+    } catch (e) {
+      // Still paused (e.g. a call holds the microphone): say so — the recording so far is safe.
+      reportHandledError(e, 'recorder-resume');
+      setError('interrupted');
+      return;
+    }
+    setError(null);
     setStatus('recording');
     void updateRecordingActivity(false, secondsRef.current);
     publishWatchState('recording', secondsRef.current);
   }, []);
 
-  const finish = useCallback(async (): Promise<string | null> => {
+  const runFinish = useCallback(async (): Promise<string | null> => {
     const id = recapIdRef.current;
     // Show the processing island now, while the app is surely in front (see startProcessingActivityNow).
     // Not while processing is paused (force-stopped): no pass would ever update or end the island.
@@ -185,6 +202,7 @@ export function useRecording() {
     publishWatchState('finishing', secondsRef.current);
     try {
       const result = await Recorder.finish();
+      await setAdUnlock(false); // a recording earned with an ad is used once it is really made
       if (id) {
         // Save the native duration first (reliable) — never blocked by chunk persistence.
         await recapsRepo.updateRecap(id, {
@@ -233,6 +251,13 @@ export function useRecording() {
       setRecapId(null);
     }
   }, [cleanup]);
+
+  const finish = useCallback((): Promise<string | null> => {
+    finishingRef.current ??= runFinish().finally(() => {
+      finishingRef.current = null;
+    });
+    return finishingRef.current;
+  }, [runFinish]);
 
   /** Change the context of the in-progress recording (also remembered as the default). */
   const setContext = useCallback(async (id: string) => {

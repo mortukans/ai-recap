@@ -31,6 +31,8 @@
     "savedContinuously": "A hang folyamatosan mentésre kerül",
     "permissionNeeded": "A rögzítéshez mikrofon-hozzáférés szükséges.",
     "audioBusy": "Nem sikerült elindítani a felvételt. Zárd be a többi hang- vagy felvevőalkalmazást, fejezd be a hívásokat, vagy indítsd újra a telefont, majd próbáld újra.",
+    "storageFull": "Az iPhone tárhelye megtelt. Az eddig rögzített hang biztonságban van. Szabadíts fel helyet, és a felvétel folytatódik.",
+    "interrupted": "A mikrofon most nem érhető el. Az eddig rögzített hang biztonságban van. Fejezd be a hívást, majd folytasd a felvételt.",
     "grantPermission": "Mikrofon-hozzáférés engedélyezése"
   },
   "contexts": {

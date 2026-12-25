@@ -31,6 +31,8 @@
     "savedContinuously": "Ääni tallennetaan jatkuvasti",
     "permissionNeeded": "Tallentaminen vaatii mikrofonin käyttöoikeuden.",
     "audioBusy": "Tallennusta ei voitu aloittaa. Sulje muut ääni- tai tallennussovellukset, lopeta puhelut tai käynnistä puhelin uudelleen ja yritä uudelleen.",
+    "storageFull": "iPhonen tallennustila on täynnä. Tähän asti nauhoitettu on tallessa. Vapauta tilaa, niin nauhoitus jatkuu.",
+    "interrupted": "Mikrofoni ei ole juuri nyt käytettävissä. Tähän asti nauhoitettu on tallessa. Lopeta puhelu ja jatka nauhoitusta.",
     "grantPermission": "Salli mikrofonin käyttö"
   },
   "contexts": {

@@ -31,6 +31,8 @@
     "savedContinuously": "Lyden gemmes løbende",
     "permissionNeeded": "Mikrofonadgang er påkrævet for at optage.",
     "audioBusy": "Optagelsen kunne ikke startes. Luk andre lyd- eller optageapps, afslut opkald, eller genstart telefonen, og prøv igen.",
+    "storageFull": "Lagerpladsen på din iPhone er fuld. Det, der er optaget indtil nu, er gemt. Frigør plads, så fortsætter optagelsen.",
+    "interrupted": "Mikrofonen er ikke tilgængelig lige nu. Det, der er optaget indtil nu, er gemt. Afslut opkaldet, og fortsæt optagelsen.",
     "grantPermission": "Giv mikrofonadgang"
   },
   "contexts": {

@@ -31,6 +31,8 @@
     "savedContinuously": "Garsas nuolat įrašomas",
     "permissionNeeded": "Įrašymui reikia prieigos prie mikrofono.",
     "audioBusy": "Nepavyko pradėti įrašymo. Uždaryk kitas garso ar įrašymo programas, baik pokalbį arba iš naujo paleisk telefoną ir bandyk dar kartą.",
+    "storageFull": "„iPhone“ saugykla pilna. Tai, kas jau įrašyta, išsaugota. Atlaisvinkite vietos ir įrašymas tęsis.",
+    "interrupted": "Mikrofonas šiuo metu nepasiekiamas. Tai, kas jau įrašyta, išsaugota. Baikite skambutį ir tęskite įrašymą.",
     "grantPermission": "Leisti prieigą prie mikrofono"
   },
   "contexts": {
