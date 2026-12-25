@@ -132,3 +132,9 @@ The visual redesign from `design/ai-recap-design-handoff/HANDOFF.md` is implemen
 - **EU consent:** Google UMP gathered before the first ad (form only in EEA/UK/CH); "Ad privacy choices" row in Settings when Google requires it. AdMob → Privacy & messaging → European regulations message "AI Recap EU consent" published (32 languages, Consent / Do not consent / Manage options).
 - **Long recordings:** transcripts over 60k chars are condensed in ~40k-char parts (3 in parallel), then one recap from the notes. `recap-generate` now aborts at 110 s and returns a retryable 504 (deployed).
 - Open: "Jautāt AI" (chat) still sends the whole transcript — may exceed smaller models' context on 4–5 h recordings.
+
+## 1.5.4 (TestFlight; 1.5.3 is live)
+- Real-time text while recording: `features/recording/liveStream.ts` (stream client, unit-tested) + `useLiveTranscript.ts` (fallbacks). Settings → Transcription while recording.
+- 2026-12-25 reliability pass (branch `r154-fixes`): recorder survives full storage / stopped engine / slow audio routes; offline recaps continue by themselves; recordings cut by a kill are rebuilt from `manifest.json`; deleting a recap really deletes its transcript, summary and chat (SQLite foreign keys were never on); paying users keep their plan offline.
+- `modules/recorder/native-tests/run.sh <simulator>` runs the real Swift recorder code (macOS only).
+- **Not deployed / not published, waiting for the owner:** branch `server/fair-use-and-live-metering` (edge functions) and branch `docs/privacy-realtime` (privacy page: real-time audio goes through our server on every plan). Publish the privacy text before 1.5.4 goes public.
