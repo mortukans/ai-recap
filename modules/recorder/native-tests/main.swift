@@ -4,6 +4,7 @@ import AVFoundation
 import Foundation
 
 setvbuf(stdout, nil, _IONBF, 0)
+NSSetUncaughtExceptionHandler { e in print("EXCEPTION \(e.name.rawValue): \(e.reason ?? "")\n" + e.callStackSymbols.joined(separator: "\n")) }
 var failures = 0
 func check(_ ok: Bool, _ what: String) {
   print(ok ? "PASS \(what)" : "FAIL \(what)")
