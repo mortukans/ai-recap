@@ -335,7 +335,7 @@ export default function RecapDetailScreen() {
       const recapLanguage = await preferredRecapLanguage().catch(() => undefined);
       const recapLength = await preferredRecapLength();
       await recapsRepo.updateRecapStatus(id, 'summarizing');
-      const { doc: generated } = await generateRecap({
+      const { doc: generated } = await processingCoordinator.hold(id, () => generateRecap({
         recapId: id,
         meta: {
           title: title || undefined,
@@ -351,7 +351,7 @@ export default function RecapDetailScreen() {
         provider: route.provider,
         model: route.model,
         extraContext,
-      });
+      }));
       const provisional = titleFromTranscript(segments.map((s) => s.text));
       if (generated.title && (!title.trim() || title.trim() === provisional)) {
         await recapsRepo.updateRecap(id, { title: generated.title });
@@ -375,9 +375,11 @@ export default function RecapDetailScreen() {
     setBusyLabel(t('ui.retranscribingAll'));
     try {
       await attachmentsRepo.setNotes(id, notes, newId);
-      await recapsRepo.updateRecapStatus(id, 'transcribing');
-      await retranscribe(id, {
-        onProgress: (done, total) => total > 0 && setBusyLabel(t('ui.retranscribingPct', { pct: Math.round((done / total) * 100) })),
+      await processingCoordinator.hold(id, async () => {
+        await recapsRepo.updateRecapStatus(id, 'transcribing');
+        await retranscribe(id, {
+          onProgress: (done, total) => total > 0 && setBusyLabel(t('ui.retranscribingPct', { pct: Math.round((done / total) * 100) })),
+        });
       });
       await recapsRepo.updateRecapStatus(id, 'transcribed');
       await load();

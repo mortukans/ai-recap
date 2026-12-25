@@ -26,6 +26,7 @@ import { preferredRecapLanguage, preferredRecapLength } from '../i18n/recapLang'
 // The i18next singleton (initialised by ../i18n at app start) — not ../i18n itself, which loads native
 // localization and every locale file.
 import { t as translate } from 'i18next';
+import { reconcileChunksFromManifest } from '../features/recap/manifest';
 import { ensureShortChunks } from '../features/recap/normalizeChunks';
 import {
   endProcessingActivity,
@@ -157,7 +158,7 @@ export class ProcessingCoordinator {
     this.netUnsub = NetInfo.addEventListener((s) => {
       const wasOnline = this.online;
       this.online = s.isConnected !== false;
-      if (!wasOnline && this.online) void this.pump(); // reconnected → drain queue
+      if (!wasOnline && this.online) void this.resumeWaiting().catch(() => undefined);
     });
     // Returning to the foreground resumes a transcription that iOS suspended/killed while backgrounded.
     // Only when idle, and via resumeResting() (NOT recover()) so a recording that is still live in the
@@ -207,6 +208,43 @@ export class ProcessingCoordinator {
       void Recorder.setBackgroundProgress(fraction);
     }
     if (!this.systemCard) void syncProcessingActivity(activity);
+  }
+
+  /**
+   * Back online: queue the recaps that were parked while offline (waitingForNetwork, or transcribed and
+   * waiting for their summary). A parked recap has left the queue, so draining the queue alone would
+   * leave it waiting until the app is reopened.
+   */
+  private async resumeWaiting(): Promise<void> {
+    if (this.paused) return;
+    for (const r of await recapsRepo.listByStatuses(['waitingForNetwork', 'transcribed'])) {
+      if (!this.queue.includes(r.id) && !this.held.has(r.id)) this.queue.push(r.id);
+    }
+    await this.pump();
+  }
+
+  /** Recaps a screen is regenerating / re-transcribing itself — not to be resumed as interrupted work. */
+  private held = new Set<string>();
+
+  /** Run a screen's own AI work on a recap; returning to the app meanwhile must not start it a second time. */
+  async hold<T>(recapId: string, work: () => Promise<T>): Promise<T> {
+    this.held.add(recapId);
+    try {
+      return await work();
+    } finally {
+      this.held.delete(recapId);
+    }
+  }
+
+  /** The recap is being deleted: stop everything that still works on it and forget it. */
+  async discard(recapId: string): Promise<void> {
+    this.queue = this.queue.filter((q) => q !== recapId);
+    this.lastErrors.delete(recapId);
+    if (this.current?.id === recapId) {
+      this.current.controller.abort();
+      this.current = null;
+    }
+    await this.cancelLiveTranscription(recapId);
   }
 
   /** Subscribe to status changes (UI can refresh). Returns an unsubscribe function. */
@@ -334,6 +372,9 @@ export class ProcessingCoordinator {
    */
   async recover(): Promise<void> {
     for (const r of await recapsRepo.listByStatuses(['recording'])) {
+      // The recorder writes every finished chunk to the manifest first; the app can be killed before the
+      // matching database row lands, so the manifest decides what was recorded.
+      await reconcileChunksFromManifest(r.id, 0).catch(() => 0);
       const chunks = await chunksRepo.listChunks(r.id);
       const duration = chunks.reduce((sum, c) => sum + c.duration, 0);
       await recapsRepo.updateRecap(r.id, { status: 'recorded', durationSeconds: duration, endedAt: Date.now() });
@@ -347,10 +388,10 @@ export class ProcessingCoordinator {
    */
   private async resumeResting(): Promise<void> {
     for (const r of await recapsRepo.listByStatuses(['transcribing'])) {
-      await recapsRepo.updateRecapStatus(r.id, 'recorded');
+      if (!this.held.has(r.id)) await recapsRepo.updateRecapStatus(r.id, 'recorded');
     }
     for (const r of await recapsRepo.listByStatuses(['summarizing'])) {
-      await recapsRepo.updateRecapStatus(r.id, 'transcribed');
+      if (!this.held.has(r.id)) await recapsRepo.updateRecapStatus(r.id, 'transcribed');
     }
     // A force-stop survives relaunch: resting recaps stay put until the user runs one or resumes all.
     if (await getProcessingPaused()) {
@@ -360,7 +401,7 @@ export class ProcessingCoordinator {
     }
     const resumable = await recapsRepo.listByStatuses(['recorded', 'waitingForNetwork', 'transcribed']);
     for (const r of resumable) {
-      if (!this.queue.includes(r.id)) this.queue.push(r.id);
+      if (!this.queue.includes(r.id) && !this.held.has(r.id)) this.queue.push(r.id);
     }
     this.notify();
     // Processing runs in the background — callers (bootstrap) must never wait on network/AI work.
@@ -479,6 +520,12 @@ export class ProcessingCoordinator {
             await this.setStatus(id, 'transcribed');
           } catch (e) {
             if (signal.aborted) return; // force-stopped: forceStop() already rewound to `recorded`
+            if (!this.online) {
+              // The network went away in the middle: not a failure. What was transcribed is cached; the
+              // rest follows when it is back.
+              await this.setStatus(id, 'waitingForNetwork');
+              return;
+            }
             this.recordFailure(id, 'transcription', e); // includes request timeouts — never leave it "transcribing"
 
             await this.setStatus(id, 'transcriptionFailed');
@@ -513,7 +560,7 @@ export class ProcessingCoordinator {
             await clearResume(id).catch(() => undefined);
           } catch (e) {
             if (signal.aborted) return; // force-stopped: forceStop() already rewound to `transcribed`
-            if (isAiRecapError(e) && e.code === 'llm/missing-key') {
+            if ((isAiRecapError(e) && e.code === 'llm/missing-key') || !this.online) {
               await this.setStatus(id, 'transcribed');
               return;
             }
@@ -559,6 +606,11 @@ export class ProcessingCoordinator {
         this.notify();
       },
     });
+    if (!this.online && (result.failedChunks ?? 0) > 0) {
+      // Offline since some chunk: they were skipped for lack of a network, not because they are bad.
+      // Finish the transcript later instead of making a recap of half a meeting.
+      throw new AiRecapError({ code: 'transcription/failed', message: 'No connection.', retryable: true });
+    }
     if (result.segments.length === 0 && recap.durationSeconds >= 5) {
       // Nothing at all came back for a real recording — surface it (Retry / another model) rather than
       // resting forever at "transcribed" with nothing to summarize. Clear the resume cache first, or the

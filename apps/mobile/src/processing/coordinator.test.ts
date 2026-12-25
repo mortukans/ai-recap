@@ -13,6 +13,13 @@ const h = vi.hoisted(() => ({
     segments: null as unknown[] | null, // null → one fixed segment (see segmentsRepo mock)
     generate: (async () => ({})) as () => Promise<unknown>,
   },
+  /** The NetInfo listener the coordinator installed. */
+  net: null as ((s: { isConnected: boolean }) => void) | null,
+  /** The AppState listener the coordinator installed. */
+  app: null as ((s: string) => void) | null,
+  chunks: [] as { index: number; startOffset: number; duration: number }[],
+  /** Chunks only the recorder's manifest knows about (the app was killed before the row was written). */
+  manifest: [] as { index: number; startOffset: number; duration: number }[],
 }));
 
 vi.mock('../i18n/recapLang', () => ({ preferredRecapLanguage: async () => 'English', preferredRecapLength: async () => 'standard' }));
@@ -23,14 +30,23 @@ vi.mock('../analytics/track', () => ({ track: () => undefined, installAnalytics:
 vi.mock('@react-native-community/netinfo', () => ({
   default: {
     fetch: async () => ({ isConnected: h.state.online }),
-    addEventListener: () => () => {},
+    addEventListener: (cb: (s: { isConnected: boolean }) => void) => {
+      h.net = cb;
+      return () => {};
+    },
   },
 }));
 
 // react-native ships Flow syntax that the node test runner can't parse; the coordinator only needs
 // AppState and Platform (the latter via the processing Live Activity bridge, mocked out below anyway).
 vi.mock('react-native', () => ({
-  AppState: { addEventListener: () => ({ remove: () => undefined }), currentState: 'active' },
+  AppState: {
+    addEventListener: (_: string, cb: (s: string) => void) => {
+      h.app = cb;
+      return { remove: () => undefined };
+    },
+    currentState: 'active',
+  },
   Platform: { OS: 'ios' },
 }));
 
@@ -69,7 +85,7 @@ vi.mock('../db', () => ({
     listByStatuses: async (statuses: string[]) =>
       [...h.store.values()].filter((r) => statuses.includes(r.status)),
   },
-  chunksRepo: { listChunks: async () => [] },
+  chunksRepo: { listChunks: async () => h.chunks },
   segmentsRepo: {
     replaceSegments: async () => {},
     listSegments: async () =>
@@ -80,6 +96,12 @@ vi.mock('../db', () => ({
   usageRepo: { addUsage: async () => {} },
 }));
 vi.mock('../features/usage/syncUsage', () => ({ syncUsage: async () => 0 }));
+vi.mock('../features/recap/manifest', () => ({
+  reconcileChunksFromManifest: async () => {
+    h.chunks.push(...h.manifest);
+    return 0;
+  },
+}));
 vi.mock('../features/recap/normalizeChunks', () => ({ ensureShortChunks: async () => 0 }));
 
 vi.mock('../ai', () => ({
@@ -151,6 +173,96 @@ describe('ProcessingCoordinator', () => {
     h.state.pausedPref = false;
     h.state.segments = null;
     h.state.generate = async () => ({});
+    h.chunks.length = 0;
+    h.manifest.length = 0;
+  });
+
+  it('after a kill, the recording is rebuilt from the manifest, not only from the rows already saved', async () => {
+    seed('k', 'recording');
+    h.chunks.push({ index: 1, startOffset: 0, duration: 60 });
+    h.manifest.push({ index: 2, startOffset: 60, duration: 60 });
+    const c = new ProcessingCoordinator(makeTranscriber());
+    await c.recover();
+    expect(h.store.get('k')?.durationSeconds).toBe(120);
+    expect(h.store.get('k')?.status).not.toBe('recording');
+  });
+
+  it('a recap parked offline continues by itself when the network is back', async () => {
+    h.state.online = false;
+    seed('n', 'recorded');
+    const transcriber = makeTranscriber();
+    const c = new ProcessingCoordinator(transcriber);
+    c.start();
+    await flush();
+    await c.enqueue('n');
+    expect(h.store.get('n')?.status).toBe('waitingForNetwork');
+    h.net!({ isConnected: true });
+    await flush();
+    expect(transcriber.transcribe).toHaveBeenCalledTimes(1);
+    expect(h.store.get('n')?.status).toBe('transcribed');
+    c.stop();
+  });
+
+  it('network lost in the middle of a transcription: waits, no recap of half a meeting, then finishes', async () => {
+    h.state.key = 'sk-or-xxx';
+    seed('w', 'recorded');
+    const generate = vi.fn(async () => ({}));
+    h.state.generate = generate;
+    const seg = { startTime: 0, endTime: 1, speakerLabel: null, language: 'lv', text: 'hi' };
+    const transcriber = makeTranscriber();
+    transcriber.transcribe = vi
+      .fn()
+      .mockImplementationOnce(async () => {
+        h.net!({ isConnected: false });
+        return { segments: [seg], detectedLanguages: ['lv'], durationSeconds: 120, failedChunks: 1, failedSeconds: 60 };
+      })
+      .mockImplementationOnce(async () => ({ segments: [seg, seg], detectedLanguages: ['lv'], durationSeconds: 120 }));
+    const c = new ProcessingCoordinator(transcriber);
+    c.start();
+    await flush();
+    await c.enqueue('w');
+    expect(h.store.get('w')?.status).toBe('waitingForNetwork');
+    expect(generate).not.toHaveBeenCalled();
+    h.net!({ isConnected: true });
+    await flush();
+    expect(h.store.get('w')?.status).toBe('ready');
+    expect(generate).toHaveBeenCalledTimes(1);
+    c.stop();
+  });
+
+  it('returning to the app does not start a second pass on a recap a screen is regenerating', async () => {
+    h.state.key = 'sk-or-xxx';
+    const generate = vi.fn(async () => ({}));
+    h.state.generate = generate;
+    seed('r', 'summarizing');
+    const c = new ProcessingCoordinator(makeTranscriber());
+    c.start();
+    let done = () => {};
+    const work = c.hold('r', () => new Promise<void>((res) => (done = res)));
+    h.app!('active');
+    await flush();
+    expect(h.store.get('r')?.status).toBe('summarizing');
+    expect(generate).not.toHaveBeenCalled();
+    done();
+    await work;
+    c.stop();
+  });
+
+  it('discard() stops the pass of a recap that is being deleted', async () => {
+    seed('x', 'recorded');
+    let signal: AbortSignal | undefined;
+    const transcriber = makeTranscriber();
+    transcriber.transcribe = vi.fn((i: { signal: AbortSignal }) => {
+      signal = i.signal;
+      return new Promise(() => {});
+    });
+    const c = new ProcessingCoordinator(transcriber);
+    void c.enqueue('x');
+    await flush();
+    await c.discard('x');
+    await flush();
+    expect(signal?.aborted).toBe(true);
+    expect(c.currentId()).toBeNull();
   });
 
   it('a recap left at transcribed with an empty transcript is transcribed again when run', async () => {
