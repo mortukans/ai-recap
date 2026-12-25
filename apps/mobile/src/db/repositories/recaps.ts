@@ -3,9 +3,9 @@
  * engine stays swappable (AI_RECAP_TECHNICAL_ARCHITECTURE.md §5.1).
  */
 import type { Recap, RecapStatus } from '@ai-recap/core';
-import { and, count, desc, eq, gte, inArray, like, notInArray } from 'drizzle-orm';
+import { and, count, desc, eq, gte, inArray, like, ne, notInArray } from 'drizzle-orm';
 import { getDatabase } from '../client';
-import { recaps } from '../schema';
+import { attachments, audioChunks, calendarEvents, chatMessages, generatedArtifacts, recapSpeakers, recaps, transcriptSegments } from '../schema';
 
 type RecapRow = typeof recaps.$inferSelect;
 
@@ -106,7 +106,32 @@ export async function updateRecap(id: string, patch: Partial<Omit<Recap, 'id' | 
     .where(eq(recaps.id, id));
 }
 
-/** Deleting a recap cascades to chunks/segments/artifacts/speakers/chat via FK ON DELETE CASCADE. */
+/** Tables holding a recap's content, by recap_id. */
+const RECAP_CONTENT = [transcriptSegments, generatedArtifacts, chatMessages, attachments, recapSpeakers, audioChunks, calendarEvents] as const;
+
+/**
+ * Delete a recap and everything made from it. The schema declares ON DELETE CASCADE, but SQLite only
+ * honours that with `PRAGMA foreign_keys = ON`, which this database never set — so the content is deleted
+ * explicitly. The recap row goes first: if the app dies in between, deleteOrphanedContent() finishes it.
+ */
 export async function deleteRecap(id: string): Promise<void> {
-  await getDatabase().delete(recaps).where(eq(recaps.id, id));
+  const db = getDatabase();
+  await db.delete(recaps).where(eq(recaps.id, id));
+  for (const table of RECAP_CONTENT) await db.delete(table).where(eq(table.recapId, id));
+}
+
+/**
+ * Remove content whose recap is gone (left behind by deletes before 1.5.4, or by a delete cut short).
+ * Dates the user had added to the in-app calendar are kept: an update must not empty anyone's calendar.
+ */
+export async function deleteOrphanedContent(): Promise<void> {
+  const db = getDatabase();
+  for (const table of RECAP_CONTENT) {
+    const orphaned = notInArray(table.recapId, db.select({ id: recaps.id }).from(recaps));
+    await db.delete(table).where(table === calendarEvents ? and(orphaned, ne(calendarEvents.status, 'added')) : orphaned);
+  }
+}
+
+export async function listRecapIds(): Promise<string[]> {
+  return (await getDatabase().select({ id: recaps.id }).from(recaps)).map((r) => r.id);
 }

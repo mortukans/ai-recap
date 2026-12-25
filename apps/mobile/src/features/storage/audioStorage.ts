@@ -6,6 +6,7 @@ import { Directory, File, Paths } from 'expo-file-system';
 
 import { chunksRepo, recapsRepo } from '../../db';
 import { getAudioRetentionDays } from '../../lib/prefs';
+import { deleteRecapCompletely } from '../recap/deleteRecap';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -71,9 +72,7 @@ export async function applyAudioRetention(now = Date.now()): Promise<number> {
 
 /** Privacy: wipe every recording, transcript and recap from this device. */
 export async function deleteAllRecordings(): Promise<void> {
-  for (const recap of await recapsRepo.pageRecaps({ limit: 10_000 })) {
-    await recapsRepo.deleteRecap(recap.id);
-  }
+  for (const id of await recapsRepo.listRecapIds()) await deleteRecapCompletely(id);
   try {
     const root = recapsRoot();
     if (root.exists) root.delete();

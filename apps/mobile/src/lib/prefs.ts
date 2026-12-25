@@ -405,6 +405,32 @@ export async function getRecordingLanguage(): Promise<RecordingLanguage> {
   }
 }
 
+/** Per-recap entries: the transcript cache (features/recap/transcriptResume) holds spoken text. */
+const PER_RECAP_PREFIXES = ['airecap.pref.transcriptResume.', DONE_TASKS_PREFIX, RECAP_MODELS_PREFIX, TRANSCRIPTION_COVERAGE_PREFIX];
+
+/** Forget everything stored about one recap (it is being deleted). */
+export async function clearRecapPrefs(recapId: string): Promise<void> {
+  try {
+    await AsyncStorage.multiRemove(PER_RECAP_PREFIXES.map((p) => p + recapId));
+  } catch {
+    /* non-fatal: clearOrphanedRecapPrefs() removes it on the next launch */
+  }
+}
+
+/** Remove entries of recaps that no longer exist. */
+export async function clearOrphanedRecapPrefs(existingIds: string[]): Promise<void> {
+  try {
+    const existing = new Set(existingIds);
+    const stale = (await AsyncStorage.getAllKeys()).filter((k) => {
+      const prefix = PER_RECAP_PREFIXES.find((p) => k.startsWith(p));
+      return prefix !== undefined && !existing.has(k.slice(prefix.length));
+    });
+    if (stale.length > 0) await AsyncStorage.multiRemove(stale);
+  } catch {
+    /* non-fatal */
+  }
+}
+
 /** Transcription language for one recap: its pinned language if any, else the global setting. */
 export async function getRecapLanguage(recapId: string): Promise<RecordingLanguage> {
   return (await getRecapModels(recapId)).language || (await getRecordingLanguage());

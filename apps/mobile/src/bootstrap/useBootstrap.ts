@@ -5,7 +5,9 @@ import { ensureSession, supabase } from '../api/supabase';
 import { contextsRepo, initDatabase } from '../db';
 import { seedDemoData } from '../dev/demoSeed';
 import { scanAllRecapsForDates } from '../features/calendar/scanAllRecaps';
+import { sweepDeletedRecaps } from '../features/recap/deleteRecap';
 import { importPendingWatchRecordings } from '../features/recording/importWatchRecording';
+import { endStaleRecordingActivities } from '../features/recording/liveActivity';
 import { applyAudioRetention } from '../features/storage/audioStorage';
 import { syncUsage } from '../features/usage/syncUsage';
 import { processingCoordinator } from '../processing/coordinator';
@@ -38,6 +40,9 @@ export function useBootstrap() {
         // Repairs interrupted recaps then resumes processing in the background. Never awaited: the
         // queue can hold minutes of transcription/AI work and must not hold the splash screen.
         void processingCoordinator.recover().catch(() => undefined);
+        // A recording cut short by a kill leaves its Lock Screen timer running, as if it still recorded.
+        void endStaleRecordingActivities();
+        void sweepDeletedRecaps().catch(() => undefined);
         // Audio retention (Settings → Storage) is enforced on launch; never blocks the UI on failure.
         void applyAudioRetention().catch(() => undefined);
         // Recordings made on the Apple Watch while the app was closed are registered now.

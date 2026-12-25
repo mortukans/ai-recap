@@ -248,8 +248,6 @@ export function useRecording() {
     try {
       await Recorder.finish().catch(() => undefined);
       if (id) {
-        // Stop its live transcription first, so nothing writes the cache after it is deleted.
-        await processingCoordinator.cancelLiveTranscription(id);
         await deleteRecapCompletely(id).catch(() => undefined);
       }
     } finally {
