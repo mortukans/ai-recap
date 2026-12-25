@@ -87,6 +87,11 @@ final class PhoneLink: NSObject, ObservableObject, WCSessionDelegate {
     recorder.onLevel = { [weak self] l in
       DispatchQueue.main.async { self?.level = l }
     }
+    recorder.onInterruption = { [weak self] paused in
+      guard let self = self, self.mode == .local else { return }
+      self.localState = paused ? .paused : .recording
+      self.haptic(paused ? .stop : .start)
+    }
     guard WCSession.isSupported() else { return }
     let session = WCSession.default
     session.delegate = self
@@ -188,8 +193,7 @@ final class PhoneLink: NSObject, ObservableObject, WCSessionDelegate {
   }
 
   private func resumeLocal() {
-    recorder.resume()
-    localState = .recording
+    if recorder.resume() { localState = .recording }
   }
 
   private func finishLocal() {

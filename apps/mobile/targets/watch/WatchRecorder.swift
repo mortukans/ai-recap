@@ -20,6 +20,44 @@ final class WatchRecorder: NSObject, AVAudioRecorderDelegate {
   private var accumulated: TimeInterval = 0 // seconds recorded before the current run
   private var runStart: Date?
 
+  /// A call, Siri or an alarm took the microphone (true) or gave it back and recording goes on (false).
+  var onInterruption: ((Bool) -> Void)?
+  private var interrupted = false
+
+  override init() {
+    super.init()
+    NotificationCenter.default.addObserver(
+      self, selector: #selector(handleInterruption(_:)), name: AVAudioSession.interruptionNotification, object: nil)
+  }
+
+  /// The system pauses the recorder by itself; without this the watch kept showing "recording" while
+  /// nothing was recorded any more.
+  @objc private func handleInterruption(_ note: Notification) {
+    guard let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+          let type = AVAudioSession.InterruptionType(rawValue: raw) else { return }
+    let options = (note.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt)
+      .map(AVAudioSession.InterruptionOptions.init(rawValue:)) ?? []
+    DispatchQueue.main.async { [weak self] in
+      guard let self = self, self.recorder != nil else { return }
+      if type == .began {
+        guard let s = self.runStart else { return } // already paused by the user
+        self.accumulated += Date().timeIntervalSince(s)
+        self.runStart = nil
+        self.interrupted = true
+        self.recorder?.pause()
+        self.onLevel?(0)
+        self.onInterruption?(true)
+      } else if self.interrupted, options.contains(.shouldResume) {
+        AVAudioSession.sharedInstance().activate(options: []) { [weak self] ok, _ in
+          DispatchQueue.main.async {
+            guard let self = self, ok, self.interrupted, self.resume() else { return }
+            self.onInterruption?(false)
+          }
+        }
+      }
+    }
+  }
+
   var isRecording: Bool { recorder?.isRecording == true }
 
   var elapsed: TimeInterval {
@@ -94,15 +132,22 @@ final class WatchRecorder: NSObject, AVAudioRecorderDelegate {
     runStart = nil
   }
 
-  func resume() {
-    guard let rec = recorder, !rec.isRecording else { return }
-    if rec.record() { runStart = Date() }
+  /// False when the microphone could not be taken again (still paused; everything so far is kept).
+  @discardableResult
+  func resume() -> Bool {
+    guard let rec = recorder else { return false }
+    if rec.isRecording { return true }
+    guard rec.record() else { return false }
+    runStart = Date()
+    interrupted = false
+    return true
   }
 
   func stop() -> Result? {
     guard let rec = recorder else { return nil }
     if let s = runStart { accumulated += Date().timeIntervalSince(s) }
     runStart = nil
+    interrupted = false
     meterTimer?.invalidate()
     meterTimer = nil
     rec.stop()
