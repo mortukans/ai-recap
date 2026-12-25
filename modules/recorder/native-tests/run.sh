@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 SIM="${1:?simulator id}"
 OUT="$(mktemp -d)"
 SDK="$(xcrun --sdk iphonesimulator --show-sdk-path)"
-SWIFTC=(xcrun --sdk iphonesimulator swiftc -sdk "$SDK" -target arm64-apple-ios17.0-simulator -swift-version 5)
+SWIFTC=(xcrun --sdk iphonesimulator swiftc -sdk "$SDK" -target "$(uname -m)-apple-ios17.0-simulator" -swift-version 5)
 "${SWIFTC[@]}" -parse-as-library -emit-library -static -emit-module -module-name ExpoModulesCore \
   -emit-module-path "$OUT/ExpoModulesCore.swiftmodule" -o "$OUT/libExpoModulesCore.a" ExpoModulesCoreStub/Stub.swift
 sed -E 's/^( *)private (static |let|var|func)/\1\2/' ../ios/RecordingEngine.swift > "$OUT/RecordingEngine.swift"
