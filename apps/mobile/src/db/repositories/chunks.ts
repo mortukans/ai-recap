@@ -1,6 +1,6 @@
 /** Audio chunk repository (AI_RECAP_TECHNICAL_ARCHITECTURE.md §5.2 / §7). */
 import type { AudioChunk, UploadStatus } from '@ai-recap/core';
-import { asc, eq } from 'drizzle-orm';
+import { asc, eq, sql } from 'drizzle-orm';
 import { getDatabase } from '../client';
 import { audioChunks } from '../schema';
 
@@ -19,8 +19,16 @@ function toDomain(row: ChunkRow): AudioChunk {
   };
 }
 
-export async function addChunk(chunk: AudioChunk): Promise<void> {
-  await getDatabase().insert(audioChunks).values(chunk);
+/**
+ * Add a chunk unless the recap already has one with this index. One statement, because the same chunk can
+ * be registered from two places at once (a watch recording announced by an event while the launch /
+ * foreground sweep finds it too); a second row would transcribe — and bill — the audio twice.
+ */
+export async function addChunk(c: AudioChunk): Promise<void> {
+  await getDatabase().run(sql`
+    INSERT INTO audio_chunks (id, recap_id, "index", relative_path, start_offset, duration, byte_size, upload_status)
+    SELECT ${c.id}, ${c.recapId}, ${c.index}, ${c.relativePath}, ${c.startOffset}, ${c.duration}, ${c.byteSize}, ${c.uploadStatus}
+    WHERE NOT EXISTS (SELECT 1 FROM audio_chunks WHERE recap_id = ${c.recapId} AND "index" = ${c.index})`);
 }
 
 export async function listChunks(recapId: string): Promise<AudioChunk[]> {

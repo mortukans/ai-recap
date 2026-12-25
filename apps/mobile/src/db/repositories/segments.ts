@@ -1,6 +1,6 @@
 /** Transcript segment repository. */
 import type { TranscriptSegment } from '@ai-recap/core';
-import { asc, eq } from 'drizzle-orm';
+import { asc, eq, inArray } from 'drizzle-orm';
 import { getDatabase } from '../client';
 import { transcriptSegments } from '../schema';
 
@@ -18,13 +18,28 @@ function toDomain(row: SegmentRow): TranscriptSegment {
   };
 }
 
-/** Replace the full transcript for a recap (transcription is regenerated atomically). */
+/** Rows per statement: SQLite allows 32766 values in one, i.e. ~4600 segments — a lively 5-hour meeting has more. */
+const BATCH = 500;
+
+/**
+ * Replace the full transcript for a recap. The new rows are written before the old ones go, so a failed
+ * write (storage full) leaves the previous transcript as it was.
+ */
 export async function replaceSegments(recapId: string, segments: TranscriptSegment[]): Promise<void> {
   const db = getDatabase();
-  await db.delete(transcriptSegments).where(eq(transcriptSegments.recapId, recapId));
-  if (segments.length > 0) {
-    await db.insert(transcriptSegments).values(segments);
+  const remove = async (ids: string[]) => {
+    for (let i = 0; i < ids.length; i += BATCH) {
+      await db.delete(transcriptSegments).where(inArray(transcriptSegments.id, ids.slice(i, i + BATCH)));
+    }
+  };
+  const old = await db.select({ id: transcriptSegments.id }).from(transcriptSegments).where(eq(transcriptSegments.recapId, recapId));
+  try {
+    for (let i = 0; i < segments.length; i += BATCH) await db.insert(transcriptSegments).values(segments.slice(i, i + BATCH));
+  } catch (e) {
+    await remove(segments.map((s) => s.id)).catch(() => undefined);
+    throw e;
   }
+  await remove(old.map((r) => r.id));
 }
 
 export async function listSegments(recapId: string): Promise<TranscriptSegment[]> {
