@@ -6,6 +6,7 @@
 // recap quota and the fair-use guards below. `requireUnlimited` is kept for any Unlimited-only feature.
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 
+import { fetchAllRows } from './paging.ts';
 import { type SttJson, type Utterance, sttUtterances } from './stt.ts';
 
 export const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
@@ -112,13 +113,19 @@ export async function requireFairUse(
 ): Promise<Response | null> {
   try {
     const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-    const { data } = await db
-      .from('usage_events')
-      .select('transcription_seconds, input_tokens, output_tokens')
-      .eq('user_id', userId)
-      .eq('provider', kind === 'live' ? LIVE_PROVIDER : 'openrouter-hosted')
-      .gte('occurred_at', since);
-    const rows = data ?? [];
+    // Read every page: the API returns at most 1000 rows per request, and a heavy day has more (live
+    // sessions are ~25 s each), so the sum used to stop below the limit it is compared with.
+    const rows = await fetchAllRows((from, to) =>
+      db
+        .from('usage_events')
+        .select('transcription_seconds, input_tokens, output_tokens')
+        .eq('user_id', userId)
+        .eq('provider', kind === 'live' ? LIVE_PROVIDER : 'openrouter-hosted')
+        .gte('occurred_at', since)
+        .order('occurred_at')
+        .order('id')
+        .range(from, to),
+    );
     if (kind === 'live') {
       const minutes = rows.reduce((s, r) => s + (r.transcription_seconds ?? 0), 0) / 60;
       if (minutes >= FAIR_USE.liveMinutesPerDay) return json({ error: 'fair_use_exceeded', kind }, 429);

@@ -56,7 +56,11 @@ Deno.serve(async (req) => {
     try { upstream?.close(); } catch { /* ignore */ }
     try { client.close(1000, why.slice(0, 100)); } catch { /* ignore */ }
     const seconds = (Date.now() - startedAt) / 1000;
-    void recordUsage(db, { user_id: userId, transcription_seconds: seconds, model: MODEL, provider: LIVE_PROVIDER });
+    // The worker may be shut down as soon as the socket is closed; without waitUntil the usage row could be
+    // lost and the session would not count towards the daily live limit.
+    const metering = recordUsage(db, { user_id: userId, transcription_seconds: seconds, model: MODEL, provider: LIVE_PROVIDER });
+    // deno-lint-ignore no-explicit-any
+    (globalThis as any).EdgeRuntime?.waitUntil?.(metering);
   };
 
   client.onopen = () => {
