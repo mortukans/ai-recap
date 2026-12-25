@@ -13,6 +13,9 @@ const h = vi.hoisted(() => ({
     segments: null as unknown[] | null, // null → one fixed segment (see segmentsRepo mock)
     generate: (async () => ({})) as () => Promise<unknown>,
   },
+  replaceSegments: (async () => {}) as () => Promise<void>,
+  cacheCleared: 0,
+  adUnlock: false,
   /** The NetInfo listener the coordinator installed. */
   net: null as ((s: { isConnected: boolean }) => void) | null,
   /** The AppState listener the coordinator installed. */
@@ -50,7 +53,7 @@ vi.mock('react-native', () => ({
   Platform: { OS: 'ios' },
 }));
 
-vi.mock('../features/recap/transcriptResume', () => ({ clearResume: async () => undefined }));
+vi.mock('../features/recap/transcriptResume', () => ({ clearResume: async () => { h.cacheCleared += 1; } }));
 
 // The Live Activity bridge pulls in @expo/ui native code; stub it so the coordinator's progress calls are no-ops.
 vi.mock('../features/recap/processingLiveActivity', () => ({
@@ -87,7 +90,7 @@ vi.mock('../db', () => ({
   },
   chunksRepo: { listChunks: async () => h.chunks },
   segmentsRepo: {
-    replaceSegments: async () => {},
+    replaceSegments: () => h.replaceSegments(),
     listSegments: async () =>
       h.state.segments ?? [{ id: 's', recapId: 'x', startTime: 0, endTime: 1, speakerLabel: null, language: 'lv', text: 'hi' }],
   },
@@ -130,6 +133,9 @@ vi.mock('../lib/prefs', () => ({
     h.state.pausedPref = v;
   },
   setTranscriptionCoverage: async () => {},
+  setAdUnlock: async (v: boolean) => {
+    h.adUnlock = v;
+  },
 }));
 vi.mock('../lib/ids', () => ({ newId: () => Math.random().toString(36).slice(2) }));
 
@@ -175,6 +181,9 @@ describe('ProcessingCoordinator', () => {
     h.state.generate = async () => ({});
     h.chunks.length = 0;
     h.manifest.length = 0;
+    h.replaceSegments = async () => {};
+    h.cacheCleared = 0;
+    h.adUnlock = false;
   });
 
   it('after a kill, the recording is rebuilt from the manifest, not only from the rows already saved', async () => {
@@ -185,6 +194,12 @@ describe('ProcessingCoordinator', () => {
     await c.recover();
     expect(h.store.get('k')?.durationSeconds).toBe(120);
     expect(h.store.get('k')?.status).not.toBe('recording');
+    // Launched again after that: nothing is rebuilt a second time.
+    await flush();
+    const status = h.store.get('k')?.status;
+    await new ProcessingCoordinator(makeTranscriber()).recover();
+    expect(h.store.get('k')?.durationSeconds).toBe(120);
+    expect(h.store.get('k')?.status).toBe(status);
   });
 
   it('a recap parked offline continues by itself when the network is back', async () => {
@@ -228,6 +243,77 @@ describe('ProcessingCoordinator', () => {
     expect(h.store.get('w')?.status).toBe('ready');
     expect(generate).toHaveBeenCalledTimes(1);
     c.stop();
+  });
+
+  it('a short network drop that is over before the pass ends: the missing part is still fetched', async () => {
+    h.state.key = 'sk-or-xxx';
+    seed('w2', 'recorded');
+    const generate = vi.fn(async () => ({}));
+    h.state.generate = generate;
+    const seg = { startTime: 0, endTime: 1, speakerLabel: null, language: 'lv', text: 'hi' };
+    const transcriber = makeTranscriber();
+    transcriber.transcribe = vi
+      .fn()
+      .mockImplementationOnce(async () => {
+        h.net!({ isConnected: false });
+        h.net!({ isConnected: true });
+        return { segments: [seg], detectedLanguages: ['lv'], durationSeconds: 120, failedChunks: 1, failedSeconds: 60 };
+      })
+      .mockImplementationOnce(async () => ({ segments: [seg, seg], detectedLanguages: ['lv'], durationSeconds: 120 }));
+    const c = new ProcessingCoordinator(transcriber);
+    c.start();
+    await flush();
+    await c.enqueue('w2');
+    expect(transcriber.transcribe).toHaveBeenCalledTimes(2);
+    expect(h.store.get('w2')?.status).toBe('ready');
+    expect(generate).toHaveBeenCalledTimes(1);
+    c.stop();
+  });
+
+  it('a short network drop while the recap is written is not a failure', async () => {
+    h.state.key = 'sk-or-xxx';
+    seed('w3', 'transcribed');
+    const generate = vi
+      .fn(async () => ({}))
+      .mockImplementationOnce(async () => {
+        h.net!({ isConnected: false });
+        h.net!({ isConnected: true });
+        throw Object.assign(new Error('request aborted'), { name: 'AbortError' });
+      });
+    h.state.generate = generate;
+    const c = new ProcessingCoordinator(makeTranscriber());
+    c.start();
+    await flush();
+    await c.enqueue('w3');
+    expect(h.store.get('w3')?.status).toBe('ready');
+    expect(generate).toHaveBeenCalledTimes(2);
+    c.stop();
+  });
+
+  it('the paid-for transcription stays cached when it cannot be saved (storage full)', async () => {
+    seed('full', 'recorded');
+    h.replaceSegments = async () => {
+      throw new Error('database or disk is full');
+    };
+    const c = new ProcessingCoordinator(makeTranscriber());
+    await c.enqueue('full');
+    expect(h.store.get('full')?.status).toBe('transcriptionFailed');
+    expect(h.cacheCleared).toBe(0);
+    h.replaceSegments = async () => {};
+    await c.retry('full');
+    expect(h.store.get('full')?.status).toBe('transcribed');
+    expect(h.cacheCleared).toBe(1);
+  });
+
+  it('a recording made with an ad reward uses the reward up, also when it was recovered after a kill', async () => {
+    h.adUnlock = true;
+    seed('empty', 'recording');
+    await new ProcessingCoordinator(makeTranscriber()).recover();
+    expect(h.adUnlock).toBe(true); // nothing had been recorded yet
+    seed('ad', 'recording');
+    h.chunks.push({ index: 1, startOffset: 0, duration: 60 });
+    await new ProcessingCoordinator(makeTranscriber()).recover();
+    expect(h.adUnlock).toBe(false);
   });
 
   it('returning to the app does not start a second pass on a recap a screen is regenerating', async () => {

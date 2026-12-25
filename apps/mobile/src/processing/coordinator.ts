@@ -37,7 +37,7 @@ import { clearResume } from '../features/recap/transcriptResume';
 import { syncUsage } from '../features/usage/syncUsage';
 import { track } from '../analytics/track';
 import { newId } from '../lib/ids';
-import { getProcessingPaused, getRecapLanguage, getRecapModels, getSummaryModel, setProcessingPaused, setTranscriptionCoverage } from '../lib/prefs';
+import { getProcessingPaused, getRecapLanguage, getRecapModels, getSummaryModel, setAdUnlock, setProcessingPaused, setTranscriptionCoverage } from '../lib/prefs';
 import { withRetry } from './backoff';
 
 /**
@@ -76,6 +76,8 @@ export class ProcessingCoordinator {
   /** Set by forceStop(); nothing runs until the user reruns a recap or resumes. */
   private paused = false;
   private online = true;
+  /** The network went away at some point during the current stage (it may already be back). */
+  private wentOffline = false;
   private netUnsub: (() => void) | null = null;
   private appStateSub: NativeEventSubscription | null = null;
   private listeners = new Set<() => void>();
@@ -158,6 +160,7 @@ export class ProcessingCoordinator {
     this.netUnsub = NetInfo.addEventListener((s) => {
       const wasOnline = this.online;
       this.online = s.isConnected !== false;
+      if (!this.online) this.wentOffline = true;
       if (!wasOnline && this.online) void this.resumeWaiting().catch(() => undefined);
     });
     // Returning to the foreground resumes a transcription that iOS suspended/killed while backgrounded.
@@ -378,6 +381,7 @@ export class ProcessingCoordinator {
       const chunks = await chunksRepo.listChunks(r.id);
       const duration = chunks.reduce((sum, c) => sum + c.duration, 0);
       await recapsRepo.updateRecap(r.id, { status: 'recorded', durationSeconds: duration, endedAt: Date.now() });
+      if (duration > 0) await setAdUnlock(false); // as after Finish: the ad's recording has been made
     }
     await this.resumeResting();
   }
@@ -520,10 +524,11 @@ export class ProcessingCoordinator {
             await this.setStatus(id, 'transcribed');
           } catch (e) {
             if (signal.aborted) return; // force-stopped: forceStop() already rewound to `recorded`
-            if (!this.online) {
+            if (!this.online || this.wentOffline) {
               // The network went away in the middle: not a failure. What was transcribed is cached; the
-              // rest follows when it is back.
+              // rest follows when it is back — at once if it already is.
               await this.setStatus(id, 'waitingForNetwork');
+              if (this.online) break;
               return;
             }
             this.recordFailure(id, 'transcription', e); // includes request timeouts — never leave it "transcribing"
@@ -560,8 +565,10 @@ export class ProcessingCoordinator {
             await clearResume(id).catch(() => undefined);
           } catch (e) {
             if (signal.aborted) return; // force-stopped: forceStop() already rewound to `transcribed`
-            if ((isAiRecapError(e) && e.code === 'llm/missing-key') || !this.online) {
+            const missingKey = isAiRecapError(e) && e.code === 'llm/missing-key';
+            if (missingKey || !this.online || this.wentOffline) {
               await this.setStatus(id, 'transcribed');
+              if (!missingKey && this.online) break; // only a short drop: try again now
               return;
             }
             this.recordFailure(id, 'summary', e);
@@ -591,6 +598,7 @@ export class ProcessingCoordinator {
       clearInterval(splitBeat);
     }
     const chunks = await chunksRepo.listChunks(recap.id);
+    this.wentOffline = !this.online;
     // The transcriber retries each chunk and SKIPS ones that keep failing, so a single bad chunk never
     // loses the whole recording. It only throws for a bad key or the user's stop.
     const result = await this.transcriber.transcribe({
@@ -606,9 +614,10 @@ export class ProcessingCoordinator {
         this.notify();
       },
     });
-    if (!this.online && (result.failedChunks ?? 0) > 0) {
-      // Offline since some chunk: they were skipped for lack of a network, not because they are bad.
-      // Finish the transcript later instead of making a recap of half a meeting.
+    if ((!this.online || this.wentOffline) && (result.failedChunks ?? 0) > 0) {
+      // Offline during some chunk: skipped for lack of a network, not because they are bad. Finish the
+      // transcript (only the missing chunks are sent) instead of making a recap of half a meeting. The
+      // network being back by now changes nothing: the chunks skipped meanwhile are still missing.
       throw new AiRecapError({ code: 'transcription/failed', message: 'No connection.', retryable: true });
     }
     if (result.segments.length === 0 && recap.durationSeconds >= 5) {
@@ -616,6 +625,7 @@ export class ProcessingCoordinator {
       // resting forever at "transcribed" with nothing to summarize. Clear the resume cache first, or the
       // retry would reuse the cached empty chunks and fail again — making "Try again" futile.
       await clearResume(recap.id).catch(() => undefined);
+      this.wentOffline = false; // every chunk was answered — not a network problem, so don't pay for it again
       throw new AiRecapError({ code: 'transcription/failed', message: 'The transcript came back empty (no speech recognized). Try again or choose another transcription model.', retryable: true });
     }
     // Remember how much couldn't be transcribed, so the recap screen can note the gap (partial success).
@@ -623,9 +633,6 @@ export class ProcessingCoordinator {
       failedSeconds: Math.round(result.failedSeconds ?? 0),
       failedChunks: result.failedChunks ?? 0,
     }).catch(() => undefined);
-    // Fully transcribed → free the resume cache. If chunks are still missing, keep it so a later
-    // Retry reuses the successes and only re-attempts the gaps.
-    if ((result.failedChunks ?? 0) === 0) await clearResume(recap.id).catch(() => undefined);
     const segments = result.segments.map<TranscriptSegment>((s) => ({
       id: newId(),
       recapId: recap.id,
@@ -636,6 +643,10 @@ export class ProcessingCoordinator {
       text: s.text,
     }));
     await segmentsRepo.replaceSegments(recap.id, segments);
+    // Fully transcribed AND saved → free the resume cache (freed earlier, a failed save — storage full —
+    // meant paying for the whole transcription again). If chunks are still missing, keep it so a later
+    // Retry reuses the successes and only re-attempts the gaps.
+    if ((result.failedChunks ?? 0) === 0) await clearResume(recap.id).catch(() => undefined);
     // Provisional name from the first words spoken; replaced by the AI title once the recap is generated.
     const provisionalTitle = recap.title.trim() ? undefined : titleFromTranscript(segments.map((s) => s.text));
     await recapsRepo.updateRecap(recap.id, {
@@ -664,6 +675,7 @@ export class ProcessingCoordinator {
     // Recap generation is a background/foreground-resumable stage too: give it a fresh watchdog window
     // and surface it as active work (Dynamic Island + in-app progress).
     this.heartbeat();
+    this.wentOffline = !this.online;
     this.progress = { id: recap.id, phase: 'summarizing', done: 0, total: 0 };
     // One long AI call with no intermediate progress — the native side creeps the bar while it runs.
     this.reportProgress({ id: recap.id, phase: 'summarizing', done: 0, total: 0, title: recap.title }, 0.88);
