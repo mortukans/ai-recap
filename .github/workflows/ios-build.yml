@@ -29,7 +29,7 @@ on:
         description: Mac to build on (the Intel one is slower but gets assigned when arm64 Macs are not)
         type: choice
         default: macos-26
-        options: [macos-26, macos-15-intel]
+        options: [macos-26, macos-26-intel]
 
 concurrency:
   group: ios-build
