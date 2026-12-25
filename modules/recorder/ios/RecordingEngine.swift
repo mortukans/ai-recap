@@ -276,7 +276,7 @@ final class RecordingEngine {
     captureBroken = true
     audioEngine.inputNode.removeTap(onBus: 0)
     audioEngine.stop()
-    writeQueue.sync { closeCurrentChunk() }
+    writeQueue.sync { closeCurrentChunk(); storageFailing = false }
     let session = AVAudioSession.sharedInstance()
     if session.category != .playAndRecord && session.category != .record {
       try configureSession(activeClaim) // a media-services reset puts the category back to playback-only
@@ -421,7 +421,6 @@ final class RecordingEngine {
     guard storageFailing, Date() >= nextReopenAt else { return }
     do {
       try openNextChunk()
-      storageFailing = false
     } catch {
       storageFailed(error)
     }
@@ -521,6 +520,7 @@ final class RecordingEngine {
     let url = dir.appendingPathComponent(name)
     currentFile = try AVAudioFile(forWriting: url, settings: settingsForChunk())
     chunkIndex += 1 // only for a chunk that exists
+    storageFailing = false
     framesInChunk = 0
   }
 
